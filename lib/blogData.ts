@@ -29,6 +29,7 @@ export const blogPosts: BlogPost[] = [
     category: "AI Technology",
     readTime: "8 min read",
     imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/rag-ai-knowledge-base-hong-kong-guide.webp",
     tags: ["RAG", "AI 知識庫", "企業 AI", "AI 客服", "ChatGPT", "LLM", "香港"],
     content: `
         <p class="lead text-xl text-gray-600 mb-8">直接問 ChatGPT「我哋公司退貨政策係點」，佢唔會知，甚至會作一個答案出嚟。RAG 就係解決呢個問題嘅做法：AI 回答之前，先喺你公司嘅文件入面搵相關段落，再根據嗰幾段作答，並註明出處。呢篇用最少術語講清 RAG 係咩、幾時值得做。</p>
@@ -45,6 +46,11 @@ export const blogPosts: BlogPost[] = [
           <li><strong>檢索：</strong>用戶發問時，系統搵出最相關嘅幾段文字。</li>
           <li><strong>生成：</strong>將問題同搵到嘅段落一齊交俾語言模型，要求佢只根據呢啲內容作答，並列出出處；搵唔到就答「文件冇提及」。</li>
         </ol>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/rag-ai-knowledge-base-hong-kong-guide-1.webp" alt="RAG 流程：文件建立索引，檢索最相關段落，再由 AI 根據段落作答並附出處" title="RAG 流程：文件建立索引，檢索最相關段落，再由 AI 根據段落作答並附出處" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">RAG 流程：文件建立索引，檢索最相關段落，再由 AI 根據段落作答並附出處</figcaption>
+        </figure>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、RAG 同直接用 ChatGPT、同微調有咩分別？</h2>
         <div class="overflow-x-auto my-6">
@@ -66,6 +72,11 @@ export const blogPosts: BlogPost[] = [
           <li><strong>銷售及技術文件：</strong>產品規格、報價條款、安裝說明，新同事都可以快速搵到。</li>
           <li><strong>專業服務：</strong>會計、法律、保險等，喺大量文件中搵出相關條文（最終判斷仍由專業人士負責）。</li>
         </ul>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/rag-ai-knowledge-base-hong-kong-guide-2.webp" alt="客服輔助係最常見嘅 RAG 用法：AI 建議回覆，同事確認後先發出" title="客服輔助係最常見嘅 RAG 用法：AI 建議回覆，同事確認後先發出" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">客服輔助係最常見嘅 RAG 用法：AI 建議回覆，同事確認後先發出</figcaption>
+        </figure>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、資料私隱點處理？</h2>
         <p>香港企業最常問嘅問題。幾個實際做法：</p>
@@ -119,6 +130,7 @@ export const blogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "7 min read",
     imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/wordpress-to-astro-website-upgrade-guide.webp",
     tags: ["WordPress", "Astro", "網站升級", "網頁設計", "網站速度", "GEO", "Wix"],
     content: `
         <p class="lead text-xl text-gray-600 mb-8">好多香港公司嘅網站都係幾年前用 WordPress 或 Wix 整嘅。初頭冇問題，但插件越裝越多、主題越改越亂，網站變慢，改少少嘢都驚整爛。同時，越來越多客人用 Google AI 模式、ChatGPT 搵供應商，網站結構清唔清楚開始直接影響生意。呢篇講清楚 Astro 係咩，同埋幾時值得升級。</p>
@@ -142,6 +154,11 @@ export const blogPosts: BlogPost[] = [
           </table>
         </div>
 
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/wordpress-to-astro-website-upgrade-guide-1.webp" alt="插件堆疊嘅舊網站，對比預先生成、結構乾淨嘅 Astro 架構網站" title="插件堆疊嘅舊網站，對比預先生成、結構乾淨嘅 Astro 架構網站" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">插件堆疊嘅舊網站，對比預先生成、結構乾淨嘅 Astro 架構網站</figcaption>
+        </figure>
+
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、點解同 AI 搜尋有關？</h2>
         <p>Google 官方講明，被 AI 摘要及 AI 模式引用嘅前提係頁面被索引、可以顯示摘要、符合技術要求，冇特別捷徑。升級本身唔會令 AI 自動推薦你，但可以解決幾個常見障礙：</p>
         <ul class="list-disc pl-6 space-y-2 my-4">
@@ -159,6 +176,11 @@ export const blogPosts: BlogPost[] = [
           <li>保留有排名頁面嘅內容重點，唔好趁升級大刪內容</li>
           <li>上線後提交新 sitemap，頭幾個星期每週睇 Search Console 有冇 404 或曝光大跌</li>
         </ol>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/wordpress-to-astro-website-upgrade-guide-2.webp" alt="搬遷時舊網址逐條 301 轉址去新頁面，保住原有排名" title="搬遷時舊網址逐條 301 轉址去新頁面，保住原有排名" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">搬遷時舊網址逐條 301 轉址去新頁面，保住原有排名</figcaption>
+        </figure>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、邊類網站值得升級？</h2>
         <ul class="list-disc pl-6 space-y-2 my-4">
@@ -200,6 +222,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO & AI",
     readTime: "8 min read",
     imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/google-ai-mode-hong-kong-business-guide.webp",
     tags: ["Google AI 模式", "AI Mode", "AI 摘要", "AI Overview", "GEO", "SEO", "AI 搜尋"],
     content: `
         <p class="lead text-xl text-gray-600 mb-8">「AI 模式」係 Google 搜尋入面一個獨立分頁：你問一條完整問題，Google 用 Gemini 搜晒相關資料，再寫一段答案俾你，答案旁邊附上來源連結。對企業嚟講，問題唔再係「排第幾」，而係「AI 答問題嗰陣，有冇引用你」。呢篇用 Google 官方文件講清楚實際要做咩，唔講玄學。</p>
@@ -224,6 +247,11 @@ export const blogPosts: BlogPost[] = [
         </div>
         <p>Google 將 AI 模式嘅做法叫 <strong>query fan-out</strong>：模型會同時產生一組相關問題去搜尋，攞更多結果再整合。例如有人問「香港邊間公司做 WhatsApp API？」，AI 可能同時搜「WhatsApp API 收費」「WhatsApp API 設定」「WhatsApp 自動回覆」——你網站覆蓋得越完整，被引用機會越大。</p>
 
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/google-ai-mode-hong-kong-business-guide-1.webp" alt="AI 模式會將一條問題拆成多條相關搜尋，再整合答案並附上來源" title="AI 模式會將一條問題拆成多條相關搜尋，再整合答案並附上來源" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">AI 模式會將一條問題拆成多條相關搜尋，再整合答案並附上來源</figcaption>
+        </figure>
+
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、網站要符合咩條件先會被引用？</h2>
         <p>根據 Google Search Central「AI features and your website」文件，被 AI 摘要及 AI 模式引用為支援連結，頁面要：</p>
         <ul class="list-disc pl-6 space-y-2 my-4">
@@ -241,6 +269,11 @@ export const blogPosts: BlogPost[] = [
           <li><strong>覆蓋相關問題，但唔好濫造頁面。</strong>Google 特別警告：為咗操控 AI 答案而為每個問法開一頁，可能違反大規模內容濫用政策。正確做法係一個主題一頁，頁內答齊相關問題。</li>
           <li><strong>喺網站以外留下可以查證嘅資料。</strong>AI 推薦供應商時，會參考目錄、媒體報導、客戶網站上嘅提及。冇外部來源嘅公司，AI 較難確認你可信。</li>
         </ol>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/google-ai-mode-hong-kong-business-guide-2.webp" alt="客人用手機問 AI「推薦邊間公司」，被引用嘅供應商會直接出現喺答案入面" title="客人用手機問 AI「推薦邊間公司」，被引用嘅供應商會直接出現喺答案入面" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">客人用手機問 AI「推薦邊間公司」，被引用嘅供應商會直接出現喺答案入面</figcaption>
+        </figure>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、點樣量度 AI 模式帶嚟嘅效果？</h2>
         <p>Google 文件指出，Search Console 嘅 Insights 報告會顯示令你網站出現喺 AI 摘要及 AI 模式嘅查詢組別，「曝光佔比」代表該組查詢嘅 AI 答案有幾常附上你網站嘅連結。另外亦可以喺 GA4 或伺服器記錄睇相關流量。</p>
@@ -284,6 +317,7 @@ export const blogPosts: BlogPost[] = [
     category: "Production",
     readTime: "7 min read",
     imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/ai-video-editing-voiceover-hong-kong-guide.webp",
     tags: ["AI 剪片", "AI 配音", "AI 影片", "廣東話配音", "短片製作", "廣告素材", "YouTube"],
     content: `
         <p class="lead text-xl text-gray-600 mb-8">「AI 剪片」同「AI 配音」聽落好似一撳掣就出片，實際上 AI 擅長嘅係重複工序：上字幕、剪走停頓、轉直式、讀旁白。決定一條片好唔好睇嘅，仍然係腳本、開場同節奏。呢篇講清 AI 幫到邊度、廣東話要留意咩，同埋自己做定外判點揀。</p>
@@ -308,6 +342,11 @@ export const blogPosts: BlogPost[] = [
           </table>
         </div>
 
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/ai-video-editing-voiceover-hong-kong-guide-1.webp" alt="一條橫向主片，可以用 AI 剪成多條直式短片及字幕版本" title="一條橫向主片，可以用 AI 剪成多條直式短片及字幕版本" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">一條橫向主片，可以用 AI 剪成多條直式短片及字幕版本</figcaption>
+        </figure>
+
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、廣東話 AI 配音要留意咩？</h2>
         <ul class="list-disc pl-6 space-y-2 my-4">
           <li><strong>書面語讀出嚟好生硬。</strong>「本公司提供優質服務」用廣東話讀會好似新聞報導。先將旁白改寫成口語，例如「我哋幫你搞掂」。</li>
@@ -315,6 +354,11 @@ export const blogPosts: BlogPost[] = [
           <li><strong>先出試聽版。</strong>同一段旁白試兩三把聲，揀最貼品牌嘅一把，之後固定使用。</li>
           <li><strong>聲線複製要書面同意。</strong>用老闆、員工或代言人嘅聲線，一定要本人書面同意，並寫明用途同期限。</li>
         </ul>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/ai-video-editing-voiceover-hong-kong-guide-2.webp" alt="廣東話 AI 配音要先改寫成口語，再逐句調整語氣同停頓" title="廣東話 AI 配音要先改寫成口語，再逐句調整語氣同停頓" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">廣東話 AI 配音要先改寫成口語，再逐句調整語氣同停頓</figcaption>
+        </figure>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、平台規則：AI 片要唔要標示？</h2>
         <p>Meta、YouTube、TikTok 都有規則要求標示逼真嘅 AI 生成或改動內容，例如令真人講冇講過嘅說話、或者製造逼真但虛構嘅場景。一般 AI 剪輯、字幕同旁白配音，通常唔屬於呢類。規則會更新，出街前應以各平台當時嘅說明為準。無論平台點規定，都唔好用 AI 偽造真人講嘢或誤導消費者——呢點涉及商譽，亦可能涉及法律責任。</p>
