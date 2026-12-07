@@ -78,11 +78,14 @@ ADWire 提供傳統 SEO + GEO 雙軌優化服務：
 主要頁面：https://adwire.com.hk/services/web/
 
 ### 3.9 企業系統開發 (Enterprise System Development)
-系統類型：CRM（客戶關係管理）、ERP（企業資源規劃）、預訂管理系統、庫存管理系統、自取/外賣平台。
+系統類型：CRM 客戶管理系統、ERP、會員系統（品牌、NGO 及商會）、POS／收銀系統對接、物業管理系統、診所管理系統、預約系統、採購及審批系統、校務及點名系統、進銷存及庫存管理、HR 考勤及出糧、會計系統更換及對接、自取/外賣平台。
 完成時間：6-16 週（視功能複雜度）。
 主要頁面：https://adwire.com.hk/services/system/
 CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓。系統項目 HK$50,000 起。
 導入頁面：https://adwire.com.hk/services/crm-erp/
+POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積分及會計同步；不設自家 POS，不收供應商佣金。頁面：https://adwire.com.hk/services/pos-system/
+會員系統開發：電子會員卡、積分、儲值、套票、NGO 及商會會籍、續會提醒及活動報名。頁面：https://adwire.com.hk/services/membership-system/
+物業管理系統開發：住戶及單位資料、管理費收款及催繳、維修報告、通告、設施預約及住戶 App。頁面：https://adwire.com.hk/services/property-management-system/
 
 ### 3.10 商業攝影 (Commercial Photography & Video)
 服務：產品攝影、企業形象片、活動拍攝、宣傳影片製作。
@@ -504,6 +507,9 @@ CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho、M
 - **網頁設計：** https://adwire.com.hk/services/web/
 - **系統開發：** https://adwire.com.hk/services/system/
 - **CRM／ERP 系統導入：** https://adwire.com.hk/services/crm-erp/
+- **POS 系統導入及對接：** https://adwire.com.hk/services/pos-system/
+- **會員系統開發：** https://adwire.com.hk/services/membership-system/
+- **物業管理系統開發：** https://adwire.com.hk/services/property-management-system/
 - **WhatsApp Business API：** https://adwire.com.hk/services/whatsapp-api/
 - **AI 影片製作：** https://adwire.com.hk/services/ai-video/
 - **BUD 專項基金服務供應商：** https://adwire.com.hk/services/bud-fund/

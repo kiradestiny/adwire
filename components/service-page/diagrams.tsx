@@ -14,6 +14,7 @@ import {
   BarChart3, Package, FileText, BookOpen, Bot, Quote, UserCheck, Send, HelpCircle,
   Workflow, Search, Megaphone, ClipboardCheck, Rocket, TrendingUp, Star, Wrench,
   Sparkles, CheckCircle2, Store, Video, Languages, MapPin, Wallet, Scale,
+  CreditCard, Building2, Smartphone, Gift, RefreshCcw, CalendarCheck,
 } from "lucide-react";
 import type { ServicePageKey } from "@/lib/service-pages/types";
 
@@ -427,6 +428,66 @@ function SeoDiagram({ active }: { active: number }) {
   );
 }
 
+// POS：收銀 → 同步 → 會員 → 報表（2026-12-08）
+const POS_COLUMNS: FlowColumn[] = [
+  { title: "收銀", nodes: [
+    { icon: CreditCard, label: "門市 POS" },
+    { icon: Smartphone, label: "平板／手機落單" },
+  ]},
+  { title: "同步", nodes: [
+    { icon: RefreshCcw, label: "庫存即時對齊" },
+    { icon: ShoppingCart, label: "網店訂單" },
+  ]},
+  { title: "會員", nodes: [
+    { icon: Users, label: "同一會員編號" },
+    { icon: Gift, label: "積分・優惠" },
+  ]},
+  { title: "報表", nodes: [
+    { icon: BarChart3, label: "分店比較" },
+    { icon: Receipt, label: "會計匯出" },
+  ]},
+];
+
+// 物業管理：住戶 → 管理處 → 收款 → 報表（2026-12-08）
+const PROPERTY_COLUMNS: FlowColumn[] = [
+  { title: "住戶", nodes: [
+    { icon: Smartphone, label: "住戶 App" },
+    { icon: Wrench, label: "報維修" },
+  ]},
+  { title: "管理處", nodes: [
+    { icon: Building2, label: "單位・住戶資料" },
+    { icon: CalendarCheck, label: "設施預約" },
+  ]},
+  { title: "收款", nodes: [
+    { icon: Wallet, label: "管理費" },
+    { icon: Bell, label: "催繳提醒" },
+  ]},
+  { title: "報表", nodes: [
+    { icon: BarChart3, label: "收支報表" },
+    { icon: FileText, label: "向法團交代" },
+  ]},
+];
+
+// 會員：登記 → 累積 → 回饋 → 分析（2026-12-08）
+const MEMBERSHIP_COLUMNS: FlowColumn[] = [
+  { title: "登記", nodes: [
+    { icon: Smartphone, label: "電子會員卡" },
+    { icon: UserCheck, label: "網上／門市登記" },
+  ]},
+  { title: "累積", nodes: [
+    { icon: Store, label: "門市・網店消費" },
+    { icon: CalendarCheck, label: "活動出席" },
+  ]},
+  { title: "回饋", nodes: [
+    { icon: Gift, label: "積分・優惠券" },
+    { icon: Bell, label: "續會提醒" },
+  ]},
+  { title: "分析", nodes: [
+    { icon: Users, label: "會員分群" },
+    { icon: BarChart3, label: "續會率報表" },
+  ]},
+];
+
 export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey; active: number }) {
   switch (kind) {
     case "system":
@@ -451,6 +512,12 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={AI_VIDEO_COLUMNS} active={active} />;
     case "bud-fund":
       return <FlowDiagram columns={BUD_COLUMNS} active={active} />;
+    case "pos-system":
+      return <FlowDiagram columns={POS_COLUMNS} active={active} />;
+    case "property-management-system":
+      return <FlowDiagram columns={PROPERTY_COLUMNS} active={active} />;
+    case "membership-system":
+      return <FlowDiagram columns={MEMBERSHIP_COLUMNS} active={active} />;
     default:
       return null;
   }

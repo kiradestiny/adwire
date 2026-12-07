@@ -36,7 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services/ads/':    CASE_FIGURES_UPDATE, // 2026-10-26 平均數字換成真實案例數字
     '/services/social/': CASE_FIGURES_UPDATE,
     '/services/seo/':    SERVICE_PAGES_REDESIGN,
-    '/services/system/': SERVICE_PAGES_REDESIGN,
     '/services/web/':    SERVICE_PAGES_REDESIGN,
     '/services/ai/':     SERVICE_PAGES_REDESIGN,
     '/services/ai-agency/': SERVICE_PAGES_REDESIGN,
@@ -45,6 +44,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services/ai-video/':         '2026-12-07', // 2026-12-07 新增 AI 影片製作頁
     '/services/crm-erp/':          '2026-12-07', // 2026-12-07 新增 CRM／ERP 系統導入頁
     '/services/whatsapp-api/':     '2026-12-07', // 2026-12-07 新增 WhatsApp Business API 頁
+    '/services/system/':           '2026-12-08', // 2026-12-08 加「我們做過的系統類型」及 FAQ
+    '/services/pos-system/':       '2026-12-08', // 2026-12-08 新增 POS 系統導入及對接頁
+    '/services/membership-system/': '2026-12-08', // 2026-12-08 新增會員系統頁
+    '/services/property-management-system/': '2026-12-08', // 2026-12-08 新增物業管理系統頁
     '/services/hong-kong-market/': '2026-11-01', // 2026-11-01 重點速覽、繁簡英摘要、路線圖、新圖
     '/services/video/':  SERVICE_LAST_UPDATED_2026_09_24, // P1：H1 改為「香港影片製作公司／抓住黃金 3 秒」
   }
@@ -116,6 +119,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/ai-video/',          lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/whatsapp-api/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/crm-erp/',           lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/pos-system/',        lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/membership-system/', lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/property-management-system/', lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/education/',         lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/consulting/',        lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/healthcare/',        lastModified: SERVICE_LAST_UPDATED },

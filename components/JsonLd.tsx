@@ -262,6 +262,27 @@ export default function JsonLd() {
         "name": "CRM／ERP 系統導入",
         "description": "CRM 及 ERP 選型、訂造開發、系統整合、資料遷移及培訓",
         "url": "https://adwire.com.hk/services/crm-erp/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "POS 系統導入及對接",
+        "description": "POS／收銀系統選型，與網店庫存、會員積分及會計同步",
+        "url": "https://adwire.com.hk/services/pos-system/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "會員系統開發",
+        "description": "電子會員卡、積分儲值、NGO 及商會會籍、WhatsApp 通知",
+        "url": "https://adwire.com.hk/services/membership-system/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "物業管理系統開發",
+        "description": "管理費收款、維修報告、通告、設施預約及住戶 App",
+        "url": "https://adwire.com.hk/services/property-management-system/"
       }
     ]
   };
