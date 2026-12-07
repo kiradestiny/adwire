@@ -38,10 +38,12 @@
 - [企業 AI 應用開發](https://adwire.com.hk/services/ai/)：AI 應用、AI Agent、RAG 企業知識庫、API 及 CRM／ERP 整合；設權限、日誌及人工覆核。
 - [企業流程自動化及 RPA](https://adwire.com.hk/services/automation/)：單據處理、審批、跨系統同步、WhatsApp／CRM／Email 自動化。流程規則明確時，會建議用規則式自動化或 RPA，而非一定使用 AI。
 - [系統及 App 開發](https://adwire.com.hk/services/system/)：CRM、ERP、內部系統、手機 App、MVP 及 API 整合；交付內容、原始碼歸屬及維護安排寫入合約。
+- [CRM 及 ERP 系統導入](https://adwire.com.hk/services/crm-erp/)：流程梳理、現成軟件（Odoo、HubSpot、Zoho 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓；具 API 的軟件大部分均可對接。
+- [WhatsApp Business API](https://adwire.com.hk/services/whatsapp-api/)：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤；Meta 訊息費以官方價目為準。
 - [AI 與系統導入顧問](https://adwire.com.hk/services/consulting/)：AI 導入、系統選型及自動化路線圖評估。
 - [AI Agency 定位與選擇指南](https://adwire.com.hk/services/ai-agency/)：解釋 AI Agency 是甚麼、怎樣評估供應商。
 - 行業方案：[學校及教育機構](https://adwire.com.hk/services/education/)、[診所及醫療機構](https://adwire.com.hk/services/healthcare/)。
-- 收費：AI、自動化及系統項目沒有公開即時價目，先免費診斷、確認範圍後逐項書面報價。
+- 收費：AI 及系統項目 HK$50,000 起，按功能、整合及數據量逐項書面報價；先免費診斷、確認範圍。
 
 ## 核心服務：SEO 與 GEO、網站
 - [SEO 與 GEO 優化](https://adwire.com.hk/services/seo/)：技術 SEO、關鍵字及內容規劃、內部連結、AI 搜尋可見度（GEO）。
@@ -52,6 +54,8 @@
 ## 配套服務：數碼營銷及跨境市場
 - [成效廣告投放](https://adwire.com.hk/services/ads/)：Google、Meta、YouTube、LinkedIn。代操費：入門 HK$4,000／月起、進階 HK$8,800／月起；每月廣告預算 HK$50,000 以上按廣告費 15% 計（最低 HK$8,800）。廣告費另計。
 - [社交媒體代管](https://adwire.com.hk/services/social/)：IG、Facebook、Threads、LinkedIn、小紅書，HK$8,000／月起。
+- [AI 影片製作](https://adwire.com.hk/services/ai-video/)：AI 剪片、廣東話 AI 配音、Infographic 動畫影片、AI 廣告素材及 YouTube 頻道經營，每條影片經人手審核。
+- [BUD 專項基金服務供應商](https://adwire.com.hk/services/bud-fund/)：為申請 BUD 專項基金或「申請易」的企業提供營銷（網站、SEO、廣告、小紅書）及技術（系統、AI、自動化）措施的範圍、報價及執行；申請由企業提交、政府審批，不保證批出。
 - [短視頻製作](https://adwire.com.hk/services/video/)、[KOL 網紅營銷](https://adwire.com.hk/services/kol/)、[商業攝影與影片製作](https://adwire.com.hk/services/production/)。
 - [中國市場推廣](https://adwire.com.hk/services/china-market/)：香港品牌進軍內地。小紅書專業號（企業藍V）開通及代運營、抖音企業號、微信、微博、百度、美團／大眾點評／高德地圖入駐及內地 AI 平台 GEO。合作方式：帳號基建（一次性）、月度代運營、整合推廣；先免費評估先做哪個平台，再按範圍報價。
 - [香港市場在地化推廣](https://adwire.com.hk/services/hong-kong-market/)：協助內地及海外品牌進軍香港。繁體中文及廣東話文案改寫、Google 及 AI 搜尋、IG／FB／Threads、Meta／Google 廣告、香港 KOL、WhatsApp 客服設定及宣傳合規檢視；先免費品牌診斷，再按範圍報價。
