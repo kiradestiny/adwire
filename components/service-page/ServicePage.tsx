@@ -107,9 +107,8 @@ function Hero({ d }: { d: ServicePageData }) {
 
           <motion.div
             data-mobile-visible="true"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            // 首屏大圖係 LCP 元素：唔好由 opacity 0 淡入，否則桌面版要等 JS hydrate 先計 LCP（實測約 3.1s）
+            initial={false}
             className="relative"
           >
             <motion.div

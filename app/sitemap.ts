@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getBlogPosts, getSerializablePortfolioCases } from '@/lib/data-resolver'
 import { isCanonicalSlug } from '@/lib/blog-canonical'
+import { SERVICE_PAGE_LAST_UPDATED } from '@/lib/service-page-dates'
 
 export const dynamic = 'force-static'
 
@@ -22,40 +23,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const LEGAL_LAST_UPDATED    = '2025-01-01'  // 法律條款未變更（誠實值：內容確實未改）
   const PORTFOLIO_LAST_UPDATED = '2026-09-24' // 2026-09-24 見證資料匿名化（16 個案例）
   const ASSESSMENT_LAST_UPDATED = '2026-10-26' // 2026-10-26 /start/ 問卷改版（角色題、結果頁直接留資料）
-  const SERVICE_PAGES_REDESIGN = '2026-10-25'   // 2026-10-25 五個服務頁改版（PR #6）
   const PORTFOLIO_REVAMP       = '2026-10-25'   // 2026-10-25 成功案例改版（PR #3–#5）
   const HUB_REFRESH            = '2026-10-26'   // 2026-10-26 首頁、服務總覽、Blog 列表版面重整
   const TRUST_PAGES_ADDED      = '2026-10-24'   // 2026-10-24 新增技術棧／交付／安全／保固頁
-  const OLD_PAGES_TO_TEMPLATE  = '2026-12-08'   // 2026-12-08 9 個舊服務頁轉統一模板（自我檢查、圖解、案例、FAQ）
 
   // 逐頁 lastmod 覆寫：只對「確實於該日改動過」的頁面設新日期。
   // 唔可以全站一齊推日期 —— Google 對 lastmod 的信任建基於準確性，
   // 造假日期會令整個 sitemap 的 lastmod 被忽略。
-  const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
-    '/services/ads/': OLD_PAGES_TO_TEMPLATE,
-    '/services/social/': OLD_PAGES_TO_TEMPLATE,
-    '/services/video/': OLD_PAGES_TO_TEMPLATE,
-    '/services/kol/': OLD_PAGES_TO_TEMPLATE,
-    '/services/production/': OLD_PAGES_TO_TEMPLATE,
-    '/services/automation/': OLD_PAGES_TO_TEMPLATE,
-    '/services/consulting/': OLD_PAGES_TO_TEMPLATE,
-    '/services/education/': OLD_PAGES_TO_TEMPLATE,
-    '/services/healthcare/': OLD_PAGES_TO_TEMPLATE,
-    '/services/seo/':    SERVICE_PAGES_REDESIGN,
-    '/services/web/':    SERVICE_PAGES_REDESIGN,
-    '/services/ai/':     SERVICE_PAGES_REDESIGN,
-    '/services/ai-agency/': SERVICE_PAGES_REDESIGN,
-    '/services/china-market/':     '2026-11-01', // 2026-11-01 小紅書專業號、90 日路線圖、合作方式、新圖
-    '/services/bud-fund/':         '2026-12-07', // 2026-12-07 新增 BUD 專項基金供應商頁
-    '/services/ai-video/':         '2026-12-07', // 2026-12-07 新增 AI 影片製作頁
-    '/services/crm-erp/':          '2026-12-07', // 2026-12-07 新增 CRM／ERP 系統導入頁
-    '/services/whatsapp-api/':     '2026-12-07', // 2026-12-07 新增 WhatsApp Business API 頁
-    '/services/system/':           '2026-12-08', // 2026-12-08 加「我們做過的系統類型」及 FAQ
-    '/services/pos-system/':       '2026-12-08', // 2026-12-08 新增 POS 系統導入及對接頁
-    '/services/membership-system/': '2026-12-08', // 2026-12-08 新增會員系統頁
-    '/services/property-management-system/': '2026-12-08', // 2026-12-08 新增物業管理系統頁
-    '/services/hong-kong-market/': '2026-11-01', // 2026-11-01 重點速覽、繁簡英摘要、路線圖、新圖
-  }
 
   // 1. 核心頁面 (Core Pages) — 最高優先級
   const coreRoutes: RouteConfig[] = [

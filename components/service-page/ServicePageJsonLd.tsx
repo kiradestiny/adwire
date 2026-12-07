@@ -4,6 +4,7 @@
  * provider 只引用全站唯一的 Organization 節點（@id），避免同 JsonLd.tsx 衝突。
  */
 import type { ServiceFaq } from "@/lib/service-faqs";
+import { SERVICE_PAGE_LAST_UPDATED } from "@/lib/service-page-dates";
 
 const SITE = "https://adwire.com.hk";
 
@@ -67,6 +68,21 @@ export default function ServicePageJsonLd({
       { "@type": "ListItem", position: 3, name: crumb, item: url },
     ],
   };
+  // WebPage + dateModified：畀搜尋引擎同 AI 引擎一個準確嘅「最後更新」訊號（日期同 sitemap lastmod 同一來源）
+  const dateModified = SERVICE_PAGE_LAST_UPDATED[path];
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "zh-HK",
+    isPartOf: { "@id": `${SITE}/#website` },
+    about: { "@id": `${url}#service` },
+    primaryImageOfPage: { "@type": "ImageObject", url: image },
+    ...(dateModified ? { dateModified } : {}),
+  };
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -79,6 +95,7 @@ export default function ServicePageJsonLd({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
     </>
