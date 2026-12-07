@@ -23,6 +23,7 @@ const serviceGroups: {
     group: "Software Development",
     links: [
       { name: "系統及 App 開發",   href: "/services/system",     emoji: "⚙️",  badge: null },
+      { name: "CRM／ERP 系統導入", href: "/services/crm-erp",    emoji: "🗂️", badge: null },
       { name: "網頁設計及電商",     href: "/services/web",        emoji: "🎨", badge: null },
       { name: "網頁設計收費",       href: "/services/web/#pricing", emoji: "💰", badge: null },
     ],

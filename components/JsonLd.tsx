@@ -255,6 +255,13 @@ export default function JsonLd() {
         "name": "WhatsApp Business API",
         "description": "WhatsApp API 設定、自動回覆、共用收件箱及 CRM 對接",
         "url": "https://adwire.com.hk/services/whatsapp-api/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "CRM／ERP 系統導入",
+        "description": "CRM 及 ERP 選型、訂造開發、系統整合、資料遷移及培訓",
+        "url": "https://adwire.com.hk/services/crm-erp/"
       }
     ]
   };

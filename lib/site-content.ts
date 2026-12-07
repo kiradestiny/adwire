@@ -83,6 +83,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "CRM / ERP 及內部工具", href: "/services/system/" },
       { name: "Mobile App / MVP / SaaS", href: "/services/system/" },
       { name: "API 及系統整合", href: "/services/system/" },
+      { name: "CRM／ERP 系統導入", href: "/services/crm-erp/" },
     ],
   },
   {
