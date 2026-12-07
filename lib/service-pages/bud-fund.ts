@@ -148,9 +148,9 @@ export const BUD_FUND_PAGE: ServicePageData = {
 
   proof: {
     title: "屬 BUD 常見措施類型的真實項目",
-    intro: "以下是我們做過、屬 BUD 常見營銷或技術措施類型的項目，不代表該項目有申請資助。個別受資助客戶因私隱不公開。",
+    intro: "以下是我們做過、屬 BUD 常見營銷或技術措施類型的項目，除註明「政府資助項目」外，不代表該項目有申請資助。",
     items: [
-      { title: "香港品牌年度內地營銷", industry: "跨渠道整合推廣", stat: "1,000 萬+", statLabel: "全網曝光", scope: "統籌小紅書、抖音、微信及 KOL 資源，品牌曝光與銷售轉化一併規劃。" },
+      { title: "Morning Global（政府資助項目）", industry: "國際物流／跨境快遞", stat: "25 條", statLabel: "拍攝及製作影片", scope: "以政府資助進行：全站網站 Revamp、LinkedIn 及 Instagram 帖文、30 個設計素材，以及拍攝製作 25 條影片。" },
       { href: "/portfolio/ecommerce-automation/", title: "網店客服自動化", industry: "電商（童裝品牌）", stat: "-70%", statLabel: "客服工作量", scope: "Chatbot 自動回覆與追單系統，解決人手不足。" },
       { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "以 Google Gemini API 開發庫存分析、客服草稿及銷售日報工具。" },
     ],

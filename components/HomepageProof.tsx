@@ -31,8 +31,7 @@ function has600(image: string): boolean {
  *   - 不冒充真團隊或真辦公室照片；門市／品牌圖只作客戶辨識，不代表交付設計作品。
  */
 
-// 2026-12-07 負責人指定首頁三個成功個案：Morning Global、HEYAMI、AllAboutBeaut
-const FEATURED_SLUGS = ["morning-global", "heyami", "allaboutbeaut"] as const;
+const FEATURED_SLUGS = ["aura-tress", "morning-global", "peko"] as const;
 
 /**
  * 每個案例的「角度」標籤（放於圖上）。
@@ -43,8 +42,6 @@ const CAPABILITY: Record<string, string> = {
   "aura-tress": "增長：接單頁面與成效追蹤",
   "morning-global": "品牌與內容：網站重建與影片製作",
   peko: "廣告：Meta 與 Google 雙平台",
-  heyami: "網店＋推廣：Shopify、KOL 與拍攝",
-  allaboutbeaut: "網站升級：Wix 轉新網站＋SEO／GEO＋廣告",
 };
 
 export default function HomepageProof() {
@@ -79,10 +76,10 @@ export default function HomepageProof() {
                 {client.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={client.image.startsWith("https://") ? client.image : `/clients/${client.image}`}
+                    src={`/clients/${client.image}`}
                     alt={`${client.name}｜${client.industry}｜ADWire 客戶項目`}
                     srcSet={
-                      !client.image.startsWith("https://") && has600(client.image)
+                      has600(client.image)
                         ? `/clients/${client.image.replace(/\.webp$/, "-600.webp")} 600w, /clients/${client.image} 1200w`
                         : undefined
                     }
