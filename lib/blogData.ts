@@ -19,6 +19,177 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
 
   {
+    id: 63,
+    slug: "rag-ai-knowledge-base-hong-kong-guide",
+    title: "RAG 係咩？企業 AI 知識庫點樣準確答公司內部問題",
+    excerpt:
+      "RAG（Retrieval-Augmented Generation，檢索增強生成）令 AI 先搵公司文件、再根據文件作答，減少亂答。本文講清 RAG 點運作、同直接用 ChatGPT 有咩分別、適合咩場景、資料私隱點處理、成本由咩組成，以及香港企業導入時最常見嘅錯誤。",
+    date: "2026-12-07",
+    updatedAt: "2026-12-07",
+    category: "AI Technology",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    tags: ["RAG", "AI 知識庫", "企業 AI", "AI 客服", "ChatGPT", "LLM", "香港"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">直接問 ChatGPT「我哋公司退貨政策係點」，佢唔會知，甚至會作一個答案出嚟。RAG 就係解決呢個問題嘅做法：AI 回答之前，先喺你公司嘅文件入面搵相關段落，再根據嗰幾段作答，並註明出處。呢篇用最少術語講清 RAG 係咩、幾時值得做。</p>
+
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#0f4c81] p-6 rounded-r-xl my-8">
+          <p class="font-bold text-[#0f4c81] mb-2 text-lg">💡 最直接答案</p>
+          <p class="text-gray-700 leading-relaxed">RAG（Retrieval-Augmented Generation，檢索增強生成）＝<strong>先檢索、後生成</strong>：系統先喺公司文件庫搵出同問題最相關嘅段落，再交俾大型語言模型根據呢啲段落寫答案，答案可以附上來源。佢最適合「答案寫喺文件入面，但同事搵唔到」嘅情況，例如客服 FAQ、產品規格、內部政策、合約條款。RAG 唔會令 AI 永不出錯，所以對外答案仍然建議保留人手確認。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、RAG 點運作？四個步驟</h2>
+        <ol class="list-decimal pl-6 space-y-3 my-4">
+          <li><strong>整理文件：</strong>將 PDF、Word、網頁、Excel 等文件切成段落，並標記來源、版本同權限。</li>
+          <li><strong>建立索引：</strong>每段文字轉成「向量」（數字表示嘅意思），存入向量資料庫，方便按意思搜尋，而唔只係按關鍵字。</li>
+          <li><strong>檢索：</strong>用戶發問時，系統搵出最相關嘅幾段文字。</li>
+          <li><strong>生成：</strong>將問題同搵到嘅段落一齊交俾語言模型，要求佢只根據呢啲內容作答，並列出出處；搵唔到就答「文件冇提及」。</li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、RAG 同直接用 ChatGPT、同微調有咩分別？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">做法</th><th class="px-4 py-3 text-left">知唔知公司資料</th><th class="px-4 py-3 text-left">更新資料</th><th class="px-4 py-3 text-left">較適合</th></tr></thead>
+            <tbody>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">直接用 ChatGPT 等</th><td class="px-4 py-3">唔知，要每次貼上</td><td class="px-4 py-3">每次手動</td><td class="px-4 py-3">一般寫作、翻譯、腦力激盪</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">RAG 知識庫</th><td class="px-4 py-3">知，答案來自你嘅文件</td><td class="px-4 py-3">上載新文件即可</td><td class="px-4 py-3">客服、內部查詢、文件問答</td></tr>
+              <tr><th scope="row" class="px-4 py-3 text-left">微調（Fine-tuning）</th><td class="px-4 py-3">學到風格同格式</td><td class="px-4 py-3">要重新訓練</td><td class="px-4 py-3">固定格式、特定語氣嘅輸出</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>大部分企業場景，RAG 比微調實際：資料每月都改，RAG 只需要更新文件；而且答案可以追溯到原文，方便核對。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、邊啲場景最值得做？</h2>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li><strong>客服輔助：</strong>同事收到查詢，AI 即時由產品資料及過往答覆搵出建議回覆，同事確認後發出。</li>
+          <li><strong>內部政策查詢：</strong>人事、IT、報銷等問題，員工自己問，唔使次次搵同一個同事。</li>
+          <li><strong>銷售及技術文件：</strong>產品規格、報價條款、安裝說明，新同事都可以快速搵到。</li>
+          <li><strong>專業服務：</strong>會計、法律、保險等，喺大量文件中搵出相關條文（最終判斷仍由專業人士負責）。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、資料私隱點處理？</h2>
+        <p>香港企業最常問嘅問題。幾個實際做法：</p>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li>文件同向量資料庫可以放喺公司自己嘅伺服器或指定雲端地區。</li>
+          <li>按部門設權限：人事文件只有人事部搵得到，AI 答案亦跟權限。</li>
+          <li>選用企業版 AI 服務，確認供應商唔會用你嘅資料訓練模型；高度敏感資料可以考慮本地部署模型。</li>
+          <li>涉及個人資料，要符合《個人資料（私隱）條例》，例如只收集需要嘅資料、限制存取及保留期限。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、成本由咩組成？</h2>
+        <p>RAG 項目成本主要有四部分：<strong>開發</strong>（文件處理、檢索邏輯、介面、權限）、<strong>AI 用量</strong>（按問題數量計，用量大先明顯）、<strong>主機及資料庫</strong>，以及<strong>維護</strong>（新文件、答案質素檢查）。最大嘅變數通常唔係技術，而係文件本身：文件越亂、版本越多，前期整理越花時間。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">六、最常見嘅三個錯誤</h2>
+        <ol class="list-decimal pl-6 space-y-2 my-4">
+          <li><strong>將所有文件一次過倒入去。</strong>舊版本、草稿同正式文件混埋，AI 就會引用錯嘅版本。應該由一個部門、一批已核實文件開始。</li>
+          <li><strong>冇測試題庫。</strong>上線前應該準備 30 至 50 條真實問題同標準答案，每次改動後重測，先知道準確度有冇變。</li>
+          <li><strong>直接對客人自動回覆。</strong>先做內部同事用嘅輔助工具，準確度穩定後，再考慮對外。</li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">七、常見問題</h2>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">RAG 會唔會完全唔出錯？</h3>
+        <p>唔會。RAG 大幅減少「作答案」嘅情況，但如果文件本身有錯、或者檢索搵錯段落，答案都會錯。所以要附出處、設測試題庫，對外重要回覆保留人手確認。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">RAG 可唔可以讀中文同廣東話？</h3>
+        <p>可以。現時主流模型處理繁體中文文件已經好成熟；用戶用廣東話口語發問亦可以理解，但檢索效果要用真實問題測試，有需要時加入同義詞或者常見問法。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐先做到？</h3>
+        <p>單一部門、文件已整理好嘅試點，一般幾個星期可以做到內部測試版；涉及多個系統、權限複雜嘅項目要更長。建議先做一個試點，量度準確度同慳到嘅時間，再決定擴展。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">可唔可以接入 WhatsApp 或者網站？</h3>
+        <p>可以。RAG 知識庫可以接入網站對話框、WhatsApp Business API 或者內部系統。對外使用時，建議先設定只答知識庫範圍內嘅問題，其餘轉交真人。</p>
+
+        <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
+          <p class="text-lg md:text-xl font-bold mb-2">想試吓 RAG 用喺你公司？</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 話我們知你最想解決嘅查詢類型同現有文件，我們會建議試點範圍。AI 系統項目 HK$50,000 起，按需求報價。</p>
+          <a href="/services/ai/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇 AI 應用開發服務 →</a>
+        </div>
+    `,
+  },
+
+  {
+    id: 64,
+    slug: "wordpress-to-astro-website-upgrade-guide",
+    title: "WordPress 網站好慢？升級至 Astro 架構網站值唔值得",
+    excerpt:
+      "WordPress 及 Wix 網站用耐咗，插件多、載入慢、AI 搜尋讀唔清楚。本文講清 Astro 係咩架構、同 WordPress 有咩分別、升級會唔會影響 Google 排名、搬遷要做咩，以及邊類網站值得升級、邊類唔需要。",
+    date: "2026-12-07",
+    updatedAt: "2026-12-07",
+    category: "Web Development",
+    readTime: "7 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    tags: ["WordPress", "Astro", "網站升級", "網頁設計", "網站速度", "GEO", "Wix"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">好多香港公司嘅網站都係幾年前用 WordPress 或 Wix 整嘅。初頭冇問題，但插件越裝越多、主題越改越亂，網站變慢，改少少嘢都驚整爛。同時，越來越多客人用 Google AI 模式、ChatGPT 搵供應商，網站結構清唔清楚開始直接影響生意。呢篇講清楚 Astro 係咩，同埋幾時值得升級。</p>
+
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#0f4c81] p-6 rounded-r-xl my-8">
+          <p class="font-bold text-[#0f4c81] mb-2 text-lg">💡 最直接答案</p>
+          <p class="text-gray-700 leading-relaxed"><strong>Astro 係一種網站架構（framework）</strong>，會喺上線前將每一頁預先生成為靜態 HTML，預設唔載入多餘嘅 JavaScript，所以頁面載入快、結構乾淨，搜尋引擎同 AI 都容易讀。如果你嘅網站以介紹服務、文章、案例為主，而且已經慢或者難維護，升級至 Astro 架構網站通常值得；如果你嘅網站重度依賴 WordPress 插件（例如複雜會員、預約、網店），就要先評估功能點樣搬，未必一定要轉。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、Astro 同 WordPress 有咩分別？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">項目</th><th class="px-4 py-3 text-left">WordPress／Wix</th><th class="px-4 py-3 text-left">Astro 架構網站</th></tr></thead>
+            <tbody>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">頁面點樣出</th><td class="px-4 py-3">訪客打開時由伺服器即時組合（WordPress）</td><td class="px-4 py-3">上線前預先生成，直接派發</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">速度</th><td class="px-4 py-3">視乎主機、主題同插件數量</td><td class="px-4 py-3">預設輕量，一般較快</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">保安</th><td class="px-4 py-3">要定期更新核心同插件</td><td class="px-4 py-3">冇公開後台同資料庫，攻擊面較細</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">內容更新</th><td class="px-4 py-3">有熟悉嘅後台</td><td class="px-4 py-3">可以配內容管理後台，或者交由我們更新</td></tr>
+              <tr><th scope="row" class="px-4 py-3 text-left">適合</th><td class="px-4 py-3">需要大量現成插件功能</td><td class="px-4 py-3">服務介紹、文章、案例、Landing Page</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、點解同 AI 搜尋有關？</h2>
+        <p>Google 官方講明，被 AI 摘要及 AI 模式引用嘅前提係頁面被索引、可以顯示摘要、符合技術要求，冇特別捷徑。升級本身唔會令 AI 自動推薦你，但可以解決幾個常見障礙：</p>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li>內容直接寫喺 HTML，唔使等 JavaScript 執行先睇到</li>
+          <li>標題層次清楚（一頁一個 H1，問題式 H2），機器容易分辨問題同答案</li>
+          <li>結構化資料（服務、FAQ、機構資料）可以統一加入每一頁</li>
+          <li>載入快，用戶體驗同技術評分一齊改善</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、升級會唔會影響 Google 排名？</h2>
+        <p>做得好唔會，做得差會跌。關鍵係搬遷步驟：</p>
+        <ol class="list-decimal pl-6 space-y-2 my-4">
+          <li>先用 Search Console 列出所有有曝光、有點擊嘅網址</li>
+          <li>新網站盡量保留原有網址；要改嘅，逐條做 301 轉址</li>
+          <li>保留有排名頁面嘅內容重點，唔好趁升級大刪內容</li>
+          <li>上線後提交新 sitemap，頭幾個星期每週睇 Search Console 有冇 404 或曝光大跌</li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、邊類網站值得升級？</h2>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li><strong>值得：</strong>服務型公司官網、醫美及美容、專業服務、B2B，內容以介紹、文章同案例為主，而且已經慢或者難改。</li>
+          <li><strong>先評估：</strong>有會員、預約、多語言等插件功能，要確認每個功能喺新架構點樣實現。</li>
+          <li><strong>唔需要：</strong>網站速度同結構已經好好，或者主要係網店（Shopify 等平台已經處理咗大部分技術問題）。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Astro 係咪一個網站建立平台，好似 Wix 咁？</h3>
+        <p>唔係。Astro 係開發者用嚟建立網站嘅架構（framework），唔係拖拉式平台。所以需要開發人員建立，但建好之後網站係你擁有，唔使綁住某個平台月費。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">升級之後我仲可唔可以自己改內容？</h3>
+        <p>可以。視乎需要，可以配一個內容管理後台俾你改文字同上文章；更新唔頻密嘅話，亦可以交由我們代改。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐？</h3>
+        <p>一般服務型網站（十幾至幾十頁）約 3 至 6 星期，包括內容搬遷、301 轉址及測試；文章多或者功能多嘅網站會更長。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Wix 網站都可以升級嗎？</h3>
+        <p>可以。Wix 網站一樣可以將內容搬到 Astro 架構網站，並為舊網址設定轉址。我們有客戶由 Wix 升級至全新 Astro 架構網站，同時做 SEO、GEO 及廣告優化。</p>
+
+        <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
+          <p class="text-lg md:text-xl font-bold mb-2">想知你個網站值唔值得升級？</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 傳你嘅網址，我們會先免費睇速度、頁面結構同 Search Console 數據，再建議升級、改版定維持現狀。</p>
+          <a href="/services/web/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇網頁設計服務 →</a>
+        </div>
+    `,
+  },
+
+  {
     id: 61,
     slug: "google-ai-mode-hong-kong-business-guide",
     title: "Google AI 模式係咩？香港企業點樣喺 AI Mode 被引用",
