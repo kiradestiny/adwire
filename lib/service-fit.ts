@@ -179,6 +179,22 @@ export const SERVICE_FIT: Record<string, ServiceFit> = {
     ],
   },
 
+  "crm-erp": {
+    headline: "最適合：客戶、訂單、庫存或帳目分散喺 Excel 同幾套軟件，想集中管理的中小企。",
+    suitable: [
+      "多個同事同時改同一份 Excel",
+      "客人跟進靠記性，經常漏覆",
+      "網店、會計、WhatsApp 要人手抄資料",
+      "管理層想即時睇銷售及庫存數字",
+    ],
+    notSuitable: [
+      "得一兩個人、客人好少（現成軟件已足夠）",
+      "需要多國、多公司的集團級 ERP",
+      "唔願意花時間梳理現有流程",
+      "期望系統上線後完全唔使改流程",
+    ],
+  },
+
   "whatsapp-api": {
     headline: "最適合：每日 WhatsApp 查詢多、幾個同事一齊覆客、想追蹤廣告查詢的企業。",
     suitable: [

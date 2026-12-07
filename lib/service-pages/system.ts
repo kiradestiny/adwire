@@ -160,12 +160,12 @@ export const SYSTEM_PAGE: ServicePageData = {
   faqs: SYSTEM_FAQS,
 
   related: [
+    { href: "/services/crm-erp/", title: "CRM／ERP 系統導入", desc: "現成軟件設定、訂造及整合、資料遷移。" },
     { href: "/services/web/", title: "網頁設計及開發", desc: "官網或網店與後台系統對接，查詢及訂單直接入系統。" },
     { href: "/services/automation/", title: "企業流程自動化及 RPA", desc: "有固定規則的重複工序，用自動化處理，成本更低。" },
     { href: "/services/ai/", title: "企業 AI 應用開發", desc: "在系統之上加入 AI 知識庫、文件處理及客服輔助。" },
     { href: "/blog/crm-system-selection-guide-hong-kong/", title: "CRM 系統選型指南", desc: "比較導入成本、資料模型、權限及日後遷移自由度。" },
     { href: "/blog/app-development-cost-guide-hong-kong/", title: "App 開發成本結構", desc: "功能範圍、平台數量、後端及維護年期如何影響價錢。" },
-    { href: "/portfolio/", title: "全部客戶項目及案例", desc: "按行業及服務篩選我們做過的真實項目。" },
   ],
 
   finalCta: {

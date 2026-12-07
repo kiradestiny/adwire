@@ -13,7 +13,7 @@ import {
   FileSpreadsheet, MessageCircle, Receipt, ShoppingCart, Database, Bell, Users,
   BarChart3, Package, FileText, BookOpen, Bot, Quote, UserCheck, Send, HelpCircle,
   Workflow, Search, Megaphone, ClipboardCheck, Rocket, TrendingUp, Star, Wrench,
-  Sparkles, CheckCircle2, Store, Video, Languages, MapPin, Wallet,
+  Sparkles, CheckCircle2, Store, Video, Languages, MapPin, Wallet, Scale,
 } from "lucide-react";
 import type { ServicePageKey } from "@/lib/service-pages/types";
 
@@ -224,6 +224,25 @@ const AI_VIDEO_COLUMNS: FlowColumn[] = [
 ];
 
 // WhatsApp API：入口 → 自動回覆／分流 → 人手接手 → CRM 記錄
+const CRM_ERP_COLUMNS: FlowColumn[] = [
+  { title: "而家", nodes: [
+    { icon: FileSpreadsheet, label: "幾份 Excel" },
+    { icon: MessageCircle, label: "WhatsApp 查詢" },
+  ]},
+  { title: "梳理及選型", nodes: [
+    { icon: Workflow, label: "流程圖" },
+    { icon: Scale, label: "現成／訂造" },
+  ]},
+  { title: "一套系統", nodes: [
+    { icon: Users, label: "CRM 客戶跟進" },
+    { icon: Database, label: "ERP 訂單庫存" },
+  ]},
+  { title: "結果", nodes: [
+    { icon: BarChart3, label: "即時報表" },
+    { icon: Bell, label: "自動提醒" },
+  ]},
+];
+
 const WHATSAPP_COLUMNS: FlowColumn[] = [
   { title: "入口", nodes: [
     { icon: Megaphone, label: "廣告／網站按鈕" },
@@ -424,6 +443,8 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={CHINA_COLUMNS} active={active} />;
     case "hong-kong-market":
       return <FlowDiagram columns={HK_COLUMNS} active={active} />;
+    case "crm-erp":
+      return <FlowDiagram columns={CRM_ERP_COLUMNS} active={active} />;
     case "whatsapp-api":
       return <FlowDiagram columns={WHATSAPP_COLUMNS} active={active} />;
     case "ai-video":
