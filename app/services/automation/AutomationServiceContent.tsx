@@ -372,7 +372,7 @@ export default function AutomationServiceContent() {
             <p className="font-bold text-[#0f4c81] mb-2">未有清楚流程？先做 SOP 優化及 AI Skill</p>
             <p className="text-gray-700 text-sm leading-relaxed">
               自動化之前，流程要先寫得清楚。我們會將一至兩個流程整理成 SOP，標記哪些步驟可交給 AI 或自動化，
-              再轉成同事即刻用得著的 AI Skill。HK$1,500 起，按流程數量及複雜度報價。{" "}
+              再轉成同事即刻用得著的 AI Skill。每份 HK$1,500 起（一份 SOP 文件或一條 workflow 計一份），按複雜度報價。{" "}
               <a href="/blog/what-is-sop-ai-automation-guide/" className="text-[#0f4c81] font-semibold hover:underline">SOP 是什麼及點樣用 AI 自動化 →</a>
             </p>
           </div>

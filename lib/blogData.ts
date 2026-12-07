@@ -104,7 +104,7 @@ export const blogPosts: BlogPost[] = [
         <p>涉及金錢批核、法律或合約判斷、對客人有重大影響嘅決定，同埋需要同理心嘅投訴處理，都應該保留人手。AI 可以準備資料同草稿，但最後決定由人做。</p>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">七、ADWire 點樣幫你做 SOP 優化</h2>
-        <p>我們會同你嘅同事傾一至兩個流程，整理成清楚嘅 SOP，標記邊啲步驟可以交俾 AI 或自動化，再將 SOP 轉成 AI Skill，等同事即刻用得著。<strong>SOP 優化及 AI Skill 服務 HK$1,500 起</strong>，按流程數量同複雜度報價。如果之後要將流程同 CRM、ERP、WhatsApp 對接做成完整系統，AI 及系統項目 HK$50,000 起。</p>
+        <p>我們會同你嘅同事傾一至兩個流程，整理成清楚嘅 SOP，標記邊啲步驟可以交俾 AI 或自動化，再將 SOP 轉成 AI Skill，等同事即刻用得著。<strong>SOP 優化及 AI Skill 服務每份 HK$1,500 起</strong>（一份 SOP 文件或一條 workflow 計一份），按複雜度報價。如果之後要將流程同 CRM、ERP、WhatsApp 對接做成完整系統，AI 及系統項目 HK$50,000 起。</p>
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">八、常見問題</h2>
 
@@ -138,7 +138,7 @@ export const blogPosts: BlogPost[] = [
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">想將公司流程寫成 SOP，再交俾 AI 做？</p>
-          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 話我們知你最想先整理嘅流程，我們會建議範圍。SOP 優化及 AI Skill 服務 HK$1,500 起。</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 話我們知你最想先整理嘅流程，我們會建議範圍。SOP 優化及 AI Skill 服務每份 HK$1,500 起。</p>
           <a href="/services/automation/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇企業流程自動化服務 →</a>
         </div>
     `,
