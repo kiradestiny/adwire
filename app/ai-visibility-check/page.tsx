@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: ["AI 可見度", "GEO", "AI 搜尋優化", "AEO", "ChatGPT 推薦", "Google AI 摘要", "免費 GEO 檢查", "香港 GEO"],
   alternates: { canonical: PATH },
+  // Willy 2026-12-07：功能暫未開放，頁面不收錄、不放連結，等確定做法後再開
+  robots: { index: false, follow: false },
   openGraph: {
     images: [{ url: "https://adwire.com.hk/adwire_ogimage.png", width: 1200, height: 634, alt: "ADWire Agency" }],
     title: TITLE,
