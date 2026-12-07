@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ChinaMarketContent from "./ChinaMarketContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { CHINA_MARKET_FAQS } from "@/lib/service-faqs";
 import { CHINA_MARKET_PAGE } from "@/lib/service-pages/china-market";
@@ -48,7 +49,7 @@ export default function ChinaMarketPage() {
         faqs={CHINA_MARKET_FAQS}
         areaServed={["Hong Kong", "China", "Greater Bay Area"]}
       />
-      <ChinaMarketContent />
+      <ChinaMarketContent extras={getServiceExtras("china-market")} />
     </>
   );
 }

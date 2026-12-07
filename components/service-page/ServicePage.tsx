@@ -19,9 +19,7 @@ import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import ServiceDiagram from "@/components/service-page/diagrams";
 import { getWhatsAppUrl } from "@/lib/site-config";
-import { SERVICE_FIT } from "@/lib/service-fit";
-import { SERVICE_DEEP_DIVE } from "@/lib/service-deep-dive";
-import { SERVICE_TECH } from "@/lib/service-tech-stack";
+import type { ServiceExtras } from "@/lib/service-extras";
 import type { FitOption, MarketRates, ServicePageData } from "@/lib/service-pages/types";
 
 const NAVY = "#0f4c81";
@@ -203,10 +201,10 @@ const VERDICT_STYLE: Record<FitOption["verdict"], { label: string; icon: typeof 
   other: { label: "建議你先看另一個服務", icon: Compass, cls: "bg-blue-50 text-[#0f4c81] border-blue-200" },
 };
 
-function FitCheck({ d }: { d: ServicePageData }) {
+function FitCheck({ d, extras }: { d: ServicePageData; extras?: ServiceExtras }) {
   const [picked, setPicked] = useState<number | null>(null);
   const opt = picked === null ? null : d.fit.options[picked];
-  const fitList = SERVICE_FIT[d.key];
+  const fitList = extras?.fit;
 
   return (
     <section id="fit" className="scroll-mt-32 py-16 md:py-24 bg-gray-50">
@@ -774,9 +772,9 @@ function Process({ d }: { d: ServicePageData }) {
 
 // ─── 11. 深入了解（深度內容 + 技術規格，摺疊）──────────────────────────
 
-function DeepDive({ d, extra }: { d: ServicePageData; extra?: ReactNode }) {
-  const deep = SERVICE_DEEP_DIVE[d.key];
-  const tech = SERVICE_TECH[d.key];
+function DeepDive({ extra, extras }: { extra?: ReactNode; extras?: ServiceExtras }) {
+  const deep = extras?.deep;
+  const tech = extras?.tech;
   if (!deep && !tech && !extra) return null;
   return (
     <section className="py-16 md:py-24 bg-gray-50">
@@ -946,13 +944,13 @@ function FinalCta({ d }: { d: ServicePageData }) {
 
 // ─── 組合 ────────────────────────────────────────────────────────────
 
-export default function ServicePage({ data, afterPricing, deepDiveExtra }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode }) {
+export default function ServicePage({ data, afterPricing, deepDiveExtra, extras }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode; extras?: ServiceExtras }) {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
       <Hero d={data} />
       <SubNav whatsapp={data.whatsappMessage} />
-      <FitCheck d={data} />
+      <FitCheck d={data} extras={extras} />
       <Problems d={data} />
       <HowItWorks d={data} />
       <Capabilities d={data} />
@@ -963,7 +961,7 @@ export default function ServicePage({ data, afterPricing, deepDiveExtra }: { dat
       <Proof d={data} />
       <Process d={data} />
       <Faq d={data} />
-      <DeepDive d={data} extra={deepDiveExtra} />
+      <DeepDive extra={deepDiveExtra} extras={extras} />
       <Related d={data} />
       <FinalCta d={data} />
       <ContactSection defaultService={data.contactService} />

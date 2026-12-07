@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import VideoServiceContent from "./VideoServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServiceJsonLd from "@/components/ServiceJsonLd";
 import FAQJsonLd from "@/components/FAQJsonLd";
 import { VIDEO_FAQS } from "@/lib/service-faqs";
@@ -37,7 +38,7 @@ export default function VideoServicePage() {
         url="https://adwire.com.hk/services/video/"
       />
       <FAQJsonLd faqs={VIDEO_FAQS} />
-      <VideoServiceContent />
+      <VideoServiceContent extras={getServiceExtras("video")} />
     </>
   );
 }

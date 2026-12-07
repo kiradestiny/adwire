@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MembershipSystemContent from "./MembershipSystemContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { MEMBERSHIP_SYSTEM_FAQS } from "@/lib/service-faqs";
 import { MEMBERSHIP_SYSTEM_PAGE } from "@/lib/service-pages/membership-system";
@@ -41,7 +42,7 @@ export default function MembershipSystemPage() {
         faqs={MEMBERSHIP_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <MembershipSystemContent />
+      <MembershipSystemContent extras={getServiceExtras("membership-system")} />
     </>
   );
 }

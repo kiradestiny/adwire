@@ -6,6 +6,7 @@
  */
 import Image from "next/image";
 import ServicePage from "@/components/service-page/ServicePage";
+import type { ServiceExtras } from "@/lib/service-extras";
 import { KOL_PAGE } from "@/lib/service-pages/kol";
 
 const GALLERY = [
@@ -18,8 +19,8 @@ const GALLERY = [
   { category: "科技開箱", title: "Gadget 評測", src: "/services/kol/tech.webp" },
 ];
 
-export default function KolServiceContent() {
-  return <ServicePage data={KOL_PAGE} afterPricing={<Gallery />} />;
+export default function KolServiceContent({ extras }: { extras?: ServiceExtras }) {
+  return <ServicePage extras={extras} data={KOL_PAGE} afterPricing={<Gallery />} />;
 }
 
 function Gallery() {

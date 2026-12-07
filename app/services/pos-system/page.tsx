@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PosSystemContent from "./PosSystemContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { POS_SYSTEM_FAQS } from "@/lib/service-faqs";
 import { POS_SYSTEM_PAGE } from "@/lib/service-pages/pos-system";
@@ -41,7 +42,7 @@ export default function PosSystemPage() {
         faqs={POS_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <PosSystemContent />
+      <PosSystemContent extras={getServiceExtras("pos-system")} />
     </>
   );
 }

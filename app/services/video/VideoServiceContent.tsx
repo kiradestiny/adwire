@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 import ServicePage from "@/components/service-page/ServicePage";
+import type { ServiceExtras } from "@/lib/service-extras";
 import { VIDEO_PAGE } from "@/lib/service-pages/video";
 
 const SHOWCASE = [
@@ -14,8 +15,8 @@ const SHOWCASE = [
   { category: "優惠推廣", title: "專業頭皮檢測", src: "/video/aura_tress_scalp.mp4" },
 ];
 
-export default function VideoServiceContent() {
-  return <ServicePage data={VIDEO_PAGE} afterPricing={<Showcase />} />;
+export default function VideoServiceContent({ extras }: { extras?: ServiceExtras }) {
+  return <ServicePage extras={extras} data={VIDEO_PAGE} afterPricing={<Showcase />} />;
 }
 
 function Showcase() {

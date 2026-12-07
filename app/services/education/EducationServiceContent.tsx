@@ -14,6 +14,7 @@ import {
   CalendarCheck, MessageCircle, type LucideIcon,
 } from "lucide-react";
 import ServicePage from "@/components/service-page/ServicePage";
+import type { ServiceExtras } from "@/lib/service-extras";
 import { EDUCATION_PAGE } from "@/lib/service-pages/education";
 import { getWhatsAppUrl } from "@/lib/site-config";
 
@@ -21,9 +22,9 @@ import { getWhatsAppUrl } from "@/lib/site-config";
 const FORM_ENDPOINT =
   process.env.NEXT_PUBLIC_FORM_ENDPOINT || "/send-mail.php";
 
-export default function EducationServiceContent() {
+export default function EducationServiceContent({ extras }: { extras?: ServiceExtras }) {
   return (
-    <ServicePage
+    <ServicePage extras={extras}
       data={EDUCATION_PAGE}
       afterPricing={
         <>

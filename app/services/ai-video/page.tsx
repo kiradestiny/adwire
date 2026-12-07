@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AiVideoContent from "./AiVideoContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { AI_VIDEO_FAQS } from "@/lib/service-faqs";
 import { AI_VIDEO_PAGE } from "@/lib/service-pages/ai-video";
@@ -46,7 +47,7 @@ export default function AiVideoPage() {
         crumb={AI_VIDEO_PAGE.crumb}
         faqs={AI_VIDEO_FAQS}
       />
-      <AiVideoContent />
+      <AiVideoContent extras={getServiceExtras("ai-video")} />
     </>
   );
 }

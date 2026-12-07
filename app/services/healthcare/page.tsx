@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HealthcareServiceContent from "./HealthcareServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { HEALTHCARE_FAQS } from "@/lib/service-faqs";
 import { HEALTHCARE_PAGE } from "@/lib/service-pages/healthcare";
@@ -63,7 +64,7 @@ export default function HealthcareServicePage() {
         faqs={HEALTHCARE_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <HealthcareServiceContent />
+      <HealthcareServiceContent extras={getServiceExtras("healthcare")} />
     </>
   );
 }

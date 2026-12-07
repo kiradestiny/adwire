@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WHATSAPP_E164 } from "@/lib/site-config";
 import AdsServiceContent from "./AdsServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import FAQJsonLd from "@/components/FAQJsonLd";
 import { ADS_FAQS } from "@/lib/service-faqs";
 
@@ -160,7 +161,7 @@ export default function AdsServicePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <AdsServiceContent />
+      <AdsServiceContent extras={getServiceExtras("ads")} />
     </>
   );
 }

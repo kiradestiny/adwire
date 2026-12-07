@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SeoServiceContent from "./SeoServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/ServicePageJsonLd";
 import { SEO_FAQS } from "@/lib/service-faqs";
 import { SEO_PAGE } from "@/lib/service-pages/seo";
@@ -51,7 +52,7 @@ export default function SeoServicePage() {
         faqs={SEO_FAQS}
         offers={OFFERS}
       />
-      <SeoServiceContent />
+      <SeoServiceContent extras={getServiceExtras("seo")} />
     </>
   );
 }

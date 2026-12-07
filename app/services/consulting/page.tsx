@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ConsultingServiceContent from "./ConsultingServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { CONSULTING_FAQS } from "@/lib/service-faqs";
 import { CONSULTING_PAGE } from "@/lib/service-pages/consulting";
@@ -70,7 +71,7 @@ export default function ConsultingServicePage() {
         faqs={CONSULTING_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <ConsultingServiceContent />
+      <ConsultingServiceContent extras={getServiceExtras("consulting")} />
     </>
   );
 }

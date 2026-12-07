@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AiServiceContent from "./AiServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { AI_FAQS } from "@/lib/service-faqs";
 import { AI_PAGE } from "@/lib/service-pages/ai";
@@ -44,7 +45,7 @@ export default function AiServicePage() {
         crumb={AI_PAGE.crumb}
         faqs={AI_FAQS}
       />
-      <AiServiceContent />
+      <AiServiceContent extras={getServiceExtras("ai")} />
     </>
   );
 }

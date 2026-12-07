@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SystemServiceContent from "./SystemServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { SYSTEM_FAQS } from "@/lib/service-faqs";
 import { SYSTEM_PAGE } from "@/lib/service-pages/system";
@@ -44,7 +45,7 @@ export default function SystemServicePage() {
         crumb={SYSTEM_PAGE.crumb}
         faqs={SYSTEM_FAQS}
       />
-      <SystemServiceContent />
+      <SystemServiceContent extras={getServiceExtras("system")} />
     </>
   );
 }

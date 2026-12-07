@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HongKongMarketContent from "./HongKongMarketContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/ServicePageJsonLd";
 import { HONG_KONG_MARKET_FAQS } from "@/lib/service-faqs";
 import { HONG_KONG_MARKET_PAGE } from "@/lib/service-pages/hong-kong-market";
@@ -53,7 +54,7 @@ export default function HongKongMarketPage() {
         faqs={HONG_KONG_MARKET_FAQS}
         offers={OFFERS}
       />
-      <HongKongMarketContent />
+      <HongKongMarketContent extras={getServiceExtras("hong-kong-market")} />
     </>
   );
 }

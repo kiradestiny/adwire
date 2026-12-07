@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProductionServiceContent from "./ProductionServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { PRODUCTION_FAQS } from "@/lib/service-faqs";
 import { PRODUCTION_PAGE } from "@/lib/service-pages/production";
@@ -37,7 +38,7 @@ export default function ProductionServicePage() {
         faqs={PRODUCTION_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <ProductionServiceContent />
+      <ProductionServiceContent extras={getServiceExtras("production")} />
     </>
   );
 }

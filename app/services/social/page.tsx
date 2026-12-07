@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WHATSAPP_E164 } from "@/lib/site-config";
 import SocialServiceContent from "./SocialServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import FAQJsonLd from "@/components/FAQJsonLd";
 import { SOCIAL_FAQS } from "@/lib/service-faqs";
 
@@ -184,7 +185,7 @@ export default function SocialServicePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <SocialServiceContent />
+      <SocialServiceContent extras={getServiceExtras("social")} />
     </>
   );
 }

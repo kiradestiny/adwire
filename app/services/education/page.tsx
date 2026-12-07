@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EducationServiceContent from "./EducationServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { EDUCATION_FAQS } from "@/lib/service-faqs";
 import { EDUCATION_PAGE } from "@/lib/service-pages/education";
@@ -65,7 +66,7 @@ export default function EducationServicePage() {
         faqs={EDUCATION_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <EducationServiceContent />
+      <EducationServiceContent extras={getServiceExtras("education")} />
     </>
   );
 }

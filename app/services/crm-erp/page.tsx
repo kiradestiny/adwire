@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CrmErpContent from "./CrmErpContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { CRM_ERP_FAQS } from "@/lib/service-faqs";
 import { CRM_ERP_PAGE } from "@/lib/service-pages/crm-erp";
@@ -47,7 +48,7 @@ export default function CrmErpPage() {
         faqs={CRM_ERP_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <CrmErpContent />
+      <CrmErpContent extras={getServiceExtras("crm-erp")} />
     </>
   );
 }

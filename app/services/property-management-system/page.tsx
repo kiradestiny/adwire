@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PropertyManagementSystemContent from "./PropertyManagementSystemContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { PROPERTY_MANAGEMENT_SYSTEM_FAQS } from "@/lib/service-faqs";
 import { PROPERTY_MANAGEMENT_SYSTEM_PAGE } from "@/lib/service-pages/property-management-system";
@@ -41,7 +42,7 @@ export default function PropertyManagementSystemPage() {
         faqs={PROPERTY_MANAGEMENT_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <PropertyManagementSystemContent />
+      <PropertyManagementSystemContent extras={getServiceExtras("property-management-system")} />
     </>
   );
 }

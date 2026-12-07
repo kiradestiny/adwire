@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AutomationServiceContent from "./AutomationServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { AUTOMATION_FAQS } from "@/lib/service-faqs";
 import { AUTOMATION_PAGE } from "@/lib/service-pages/automation";
@@ -37,7 +38,7 @@ export default function AutomationServicePage() {
         faqs={AUTOMATION_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <AutomationServiceContent />
+      <AutomationServiceContent extras={getServiceExtras("automation")} />
     </>
   );
 }

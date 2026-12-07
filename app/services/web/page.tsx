@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WebServiceContent from "./WebServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/ServicePageJsonLd";
 import { WEB_FAQS } from "@/lib/service-faqs";
 import { WEB_PAGE } from "@/lib/service-pages/web";
@@ -51,7 +52,7 @@ export default function WebServicePage() {
         faqs={WEB_FAQS}
         offers={OFFERS}
       />
-      <WebServiceContent />
+      <WebServiceContent extras={getServiceExtras("web")} />
     </>
   );
 }
