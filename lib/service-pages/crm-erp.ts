@@ -55,7 +55,7 @@ export const CRM_ERP_PAGE: ServicePageData = {
         label: "已經用緊現成軟件，但同其他系統唔通",
         verdict: "fit",
         answer:
-          "好多公司唔需要換系統，只係需要接駁：例如網店訂單自動入會計軟件、WhatsApp 查詢自動入 CRM。Odoo、HubSpot、Zoho 等有 API 的軟件，大部分都可以做資料對接及自動化。",
+          "好多公司唔需要換系統，只係需要接駁：例如網店訂單自動入會計軟件、WhatsApp 查詢自動入 CRM。Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等有 API 的軟件，大部分都可以做資料對接及自動化。",
       },
       {
         label: "得幾個人，客人唔多",
@@ -103,7 +103,7 @@ export const CRM_ERP_PAGE: ServicePageData = {
     intro: "可以只做選型及整合，亦可以由零開發一套系統。",
     items: [
       { icon: ClipboardList, title: "流程圖及功能清單", desc: "按角色及使用場景寫清楚功能，作為報價及驗收依據。" },
-      { icon: Scale, title: "選型建議及現成軟件設定", desc: "比較現成、訂造及混合方案；用現成軟件（例如 Odoo、HubSpot、Zoho）的話，我們負責設定欄位、流程、權限及自動化。" },
+      { icon: Scale, title: "選型建議及現成軟件設定", desc: "比較現成、訂造及混合方案；用現成軟件（例如 Odoo、HubSpot、Zoho、Dynamics 365）的話，我們負責設定欄位、流程、權限及自動化。" },
       { icon: Code2, title: "CRM／ERP 模組開發", desc: "客戶、查詢跟進、訂單、庫存、採購、報表等，按需要開發。" },
       { icon: Plug, title: "系統整合", desc: "連接會計軟件、網店、WhatsApp、支付及表單，減少人手抄寫。" },
       { icon: Database, title: "資料遷移", desc: "舊 Excel／舊系統資料清洗、去重、遷移及核對。" },
