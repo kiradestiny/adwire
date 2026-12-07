@@ -221,7 +221,7 @@ export const SEO_PAGE: ServicePageData = {
   related: [
     { href: "/services/web/", title: "網頁設計及開發", desc: "網站結構太舊的話，重做時一併規劃 SEO 架構。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "需要短期查詢時，用 Google 廣告配合 SEO。" },
-    { href: "/services/ai-agency/", title: "AI Agency 服務", desc: "想 AI 及營銷一併規劃，先看如何揀合適的方案。" },
+    { href: "/ai-visibility-check/", title: "免費 AI 可見度檢查", desc: "輸入公司資料，睇吓 AI 搜尋有冇推薦你。" },
     { href: "/blog/seo-vs-geo/", title: "SEO 與 GEO 的分別", desc: "兩者如何分工，以及為何應該一併規劃。" },
     { href: "/blog/hong-kong-seo-geo-guide/", title: "香港 SEO 實施指南", desc: "中英混用、地區訊號及用字差異的處理方法。" },
     { href: "/blog/how-to-choose-seo-company-hong-kong/", title: "點揀 SEO 公司", desc: "簽約前應該問清楚的問題。" },

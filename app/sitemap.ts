@@ -90,6 +90,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: '/ai-visibility-check/',     // 2026-12-07 新增：免費 AI 可見度檢查
+      lastModified: '2026-12-07',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: '/start/',                   // 需求評估短問卷：由首頁主 CTA 進入
       lastModified: ASSESSMENT_LAST_UPDATED,
       changeFrequency: 'monthly',
