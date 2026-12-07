@@ -281,11 +281,19 @@ export const clientShowcase: ClientShowcase[] = [
     industry: "美容／醫美服務",
     website: "https://peko.com.hk/", websiteLabel: "peko.com.hk",
     intro: "美容及醫美服務中心。",
+    // 2026-12-07 負責人補充：另做 SEO、GEO、AI 影片、WordPress 升級 Astro、AI 系統建構
     service: { category: "Meta 廣告", items: [
       "Meta 廣告管理",
       "Google Ads 投放及管理",
       "廣告圖片、影片及社交媒體文案製作",
+      "WordPress 網站升級至全新 Astro 架構網站",
+      "SEO 優化",
+      "GEO（生成式 AI 搜尋）優化",
+      "AI 影片設計及製作",
+      "AI 系統建構及設定",
     ]},
+    extraCategories: ["Google 廣告", "網站／Landing Page", "SEO／內容優化", "圖片／影片製作"],
+    featured: true,
     image: "peko-beauty-hong-kong.webp", accent: "#C52B21",
   },
   {
@@ -320,7 +328,7 @@ export const clientShowcase: ClientShowcase[] = [
     intro: "香港醫學美容中心，醫生團隊逾 20 年醫美經驗，先分析膚質及身形，再建議適合的皮膚及輪廓療程。",
     // 2026-12-07 負責人補充：已由 Wix 升級為新網站，另做 Google 廣告、SEO、GEO 及 Meta 廣告優化
     service: { category: "網站／Landing Page", items: [
-      "由 Wix 升級至全新網站",
+      "由 Wix 升級至全新 Astro 架構網站",
       "Google Ads 廣告優化及月度成效報告",
       "SEO 優化",
       "GEO（生成式 AI 搜尋）優化",

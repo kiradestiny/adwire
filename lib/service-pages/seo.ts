@@ -199,6 +199,7 @@ export const SEO_PAGE: ServicePageData = {
       { href: "/portfolio/dr-beauty-local-seo/", title: "醫美診所 Local SEO／GEO", industry: "醫美診所", stat: "No.1", statLabel: "地區關鍵字排名", scope: "優化 Google 商家檔案及網站內容，針對地區性服務關鍵字。" },
       { href: "/portfolio/seo-geo-ranking/", title: "美容及金融行業 SEO", industry: "美容／金融／貸款", stat: "+200%", statLabel: "自然搜尋流量", scope: "重寫高速網站，配合長尾關鍵字策略打入 Google 首頁。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/deep-blue-cpa-website.jpg", title: "Deep Blue CPA 深藍會計師", industry: "會計師事務所", scope: "SEO、GEO 優化，以及網站和內容架構重整。" },
+      { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "WordPress 升級至全新 Astro 架構網站後做 SEO 及 GEO 優化，配合 AI 影片及 Meta／Google 廣告。" },
     ],
   },
 

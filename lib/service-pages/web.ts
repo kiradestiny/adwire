@@ -41,6 +41,12 @@ export const WEB_PAGE: ServicePageData = {
           "我們會先檢查現有網站的流量、速度和查詢路徑，再決定重做還是改版。搬遷會逐條做 301 轉址，保住原有的 Google 排名。",
       },
       {
+        label: "用緊 WordPress／Wix，網站好慢、AI 搜尋搵唔到",
+        verdict: "fit",
+        answer:
+          "可以做網站升級：保留現有內容及網址，轉用 Astro 等靜態網站技術，載入更快、結構更清楚，Google 及 ChatGPT 等 AI 搜尋更容易讀到你的內容。舊網址全部做 301 轉址，保住現有排名。",
+      },
+      {
         label: "想開網店，可以線上收款",
         verdict: "fit",
         answer:
@@ -98,7 +104,7 @@ export const WEB_PAGE: ServicePageData = {
     items: [
       { icon: LayoutTemplate, title: "網站結構及內容規劃", desc: "按你的服務和客人的搜尋習慣，規劃頁面和內容次序。" },
       { icon: Palette, title: "度身版面設計", desc: "手機、平板、桌面三種版面，配合品牌風格。" },
-      { icon: Code2, title: "網站開發", desc: "按需要選用 WordPress、Shopify 或 Next.js 等方案，並說明取捨。" },
+      { icon: Code2, title: "網站開發", desc: "按需要選用 WordPress、Shopify、Astro 或 Next.js 等方案，並說明取捨。" },
       { icon: Search, title: "技術 SEO", desc: "標題、描述、sitemap、結構化資料，舊站搬遷做 301 轉址。" },
       { icon: BarChart3, title: "GA4 及轉換追蹤", desc: "追蹤 WhatsApp、電話、表單等查詢來源。" },
       { icon: KeyRound, title: "交付及培訓", desc: "原始碼、帳戶權限、後台操作說明一併移交。" },
@@ -201,7 +207,8 @@ export const WEB_PAGE: ServicePageData = {
     intro: "以下是真實客戶的網站，可以直接打開看看。",
     items: [
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", title: "HEYAMI", industry: "即飲乳清蛋白茶", scope: "Shopify 網店建立及網站設計，配合 SEO、GEO、FB／IG 廣告、KOL 及產品拍攝。" },
-      { href: "/portfolio/#clients", title: "AllAboutBeaut", industry: "美容／美妝", scope: "由 Wix 升級至全新網站，配合 SEO、GEO、Google 及 Meta 廣告優化。" },
+      { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "WordPress 網站升級至全新 Astro 架構網站，配合 SEO、GEO、AI 影片、AI 系統及 Meta／Google 廣告。" },
+      { href: "/portfolio/#clients", image: "/clients/allaboutbeaut-new-website-2026-12.webp", title: "AllAboutBeaut", industry: "美容／美妝", scope: "由 Wix 升級至全新 Astro 架構網站，配合 SEO、GEO、Google 及 Meta 廣告優化。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/drainageprohk-website.jpg", title: "通渠家", industry: "通渠及渠務工程", scope: "網站建立、18 區服務地區頁及 SEO 架構、WhatsApp 一鍵查詢設計。" },
       { href: "/portfolio/corporate-website-b2b/", title: "大型企業官網升級", industry: "製造業／B2B", stat: "+45%", statLabel: "詢價轉換率", scope: "重塑品牌形象，建立 B2B 專用詢價流程，縮短銷售週期。" },
     ],

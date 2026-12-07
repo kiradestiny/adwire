@@ -94,7 +94,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "AI 應用開發", href: "/services/ai/" },
       { name: "AI 知識庫 / RAG", href: "/services/ai/" },
       { name: "企業流程自動化", href: "/services/automation/" },
-      { name: "WhatsApp / CRM 自動化", href: "/services/automation/" },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api/" },
     ],
   },
   {
@@ -128,6 +128,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "成效廣告投放", href: "/services/ads/" },
       { name: "社交媒體代管", href: "/services/social/" },
       { name: "短片製作", href: "/services/video/" },
+      { name: "AI 影片製作", href: "/services/ai-video/" },
       { name: "KOL 網紅營銷", href: "/services/kol/" },
       { name: "商業攝影", href: "/services/production/" },
     ],

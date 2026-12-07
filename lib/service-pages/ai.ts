@@ -138,6 +138,7 @@ export const AI_PAGE: ServicePageData = {
       { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "以 Google Gemini API 開發庫存分析、客服草稿及銷售日報工具。" },
       { href: "/portfolio/ecommerce-automation/", title: "網店客服自動化", industry: "電商（童裝品牌）", stat: "-70%", statLabel: "客服工作量", scope: "Chatbot 自動回覆與追單系統，解決人手不足。" },
       { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送提醒及跟進查詢，減少 No-show。" },
+      { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "AI 系統建構及設定，同時負責網站升級、SEO、GEO、AI 影片及廣告。" },
     ],
   },
 

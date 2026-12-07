@@ -41,6 +41,7 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
     links: [
       { name: "AI 解決方案", href: "/services/ai" },
       { name: "企業流程自動化", href: "/services/automation" },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api" },
     ],
   },
   {
@@ -61,6 +62,7 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
       { name: "成效廣告投放", href: "/services/ads" },
       { name: "社交媒體管理", href: "/services/social" },
       { name: "短片製作", href: "/services/video" },
+      { name: "AI 影片製作", href: "/services/ai-video" },
       { name: "KOL 網紅營銷", href: "/services/kol" },
       { name: "商業攝影", href: "/services/production" },
     ],

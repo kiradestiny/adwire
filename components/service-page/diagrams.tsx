@@ -203,6 +203,46 @@ const BUD_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+// AI 影片：素材 → 腳本 → AI 剪輯／配音 → 人手審核 → 多版本出街
+const AI_VIDEO_COLUMNS: FlowColumn[] = [
+  { title: "素材", nodes: [
+    { icon: Video, label: "現有片段／相片" },
+    { icon: FileText, label: "產品資料" },
+  ]},
+  { title: "腳本", nodes: [
+    { icon: Quote, label: "首 3 秒 Hook" },
+    { icon: Languages, label: "廣東話／英文" },
+  ]},
+  { title: "AI 製作", nodes: [
+    { icon: Sparkles, label: "AI 剪片・字幕" },
+    { icon: MessageCircle, label: "AI 配音" },
+  ]},
+  { title: "審核及出街", nodes: [
+    { icon: UserCheck, label: "人手審核" },
+    { icon: BarChart3, label: "多版本測試" },
+  ]},
+];
+
+// WhatsApp API：入口 → 自動回覆／分流 → 人手接手 → CRM 記錄
+const WHATSAPP_COLUMNS: FlowColumn[] = [
+  { title: "入口", nodes: [
+    { icon: Megaphone, label: "廣告／網站按鈕" },
+    { icon: MessageCircle, label: "客人 WhatsApp" },
+  ]},
+  { title: "自動處理", nodes: [
+    { icon: Bot, label: "自動回覆・FAQ" },
+    { icon: Workflow, label: "按需要分流" },
+  ]},
+  { title: "人手接手", nodes: [
+    { icon: Users, label: "多人共用收件箱" },
+    { icon: Bell, label: "預約提醒" },
+  ]},
+  { title: "記錄及跟進", nodes: [
+    { icon: Database, label: "CRM／Sheets" },
+    { icon: BarChart3, label: "廣告轉換追蹤" },
+  ]},
+];
+
 // 香港市場：同一個品牌 → 香港用語 → 香港渠道 → 查詢
 const HK_COLUMNS: FlowColumn[] = [
   { title: "品牌診斷", nodes: [
@@ -384,6 +424,10 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={CHINA_COLUMNS} active={active} />;
     case "hong-kong-market":
       return <FlowDiagram columns={HK_COLUMNS} active={active} />;
+    case "whatsapp-api":
+      return <FlowDiagram columns={WHATSAPP_COLUMNS} active={active} />;
+    case "ai-video":
+      return <FlowDiagram columns={AI_VIDEO_COLUMNS} active={active} />;
     case "bud-fund":
       return <FlowDiagram columns={BUD_COLUMNS} active={active} />;
     default:
