@@ -33,6 +33,7 @@ const serviceGroups: {
       { name: "AI 解決方案",        href: "/services/ai",         emoji: "✨", badge: null },
       { name: "AI Agency 服務",     href: "/services/ai-agency",  emoji: "🤝", badge: null },
       { name: "企業流程自動化",     href: "/services/automation", emoji: "🤖", badge: null },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api", emoji: "💬", badge: null },
     ],
   },
   {
@@ -45,6 +46,7 @@ const serviceGroups: {
     group: "Consulting",
     links: [
       { name: "企業顧問服務",       href: "/services/consulting", emoji: "🧭", badge: null },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund",   emoji: "🏛️", badge: null },
     ],
   },
   {
@@ -67,6 +69,7 @@ const serviceGroups: {
       { name: "成效廣告投放",       href: "/services/ads",        emoji: "📈", badge: null },
       { name: "社交媒體管理",       href: "/services/social",     emoji: "📱", badge: null },
       { name: "短片製作",         href: "/services/video",      emoji: "🎬", badge: null },
+      { name: "AI 影片製作",        href: "/services/ai-video",   emoji: "✨", badge: null },
       { name: "KOL 網紅營銷",       href: "/services/kol",        emoji: "🌟", badge: null },
       { name: "商業攝影",           href: "/services/production", emoji: "📷", badge: null },
     ],

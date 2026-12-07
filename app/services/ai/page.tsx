@@ -7,7 +7,7 @@ import { AI_PAGE } from "@/lib/service-pages/ai";
 const PATH = "/services/ai/";
 const TITLE = "企業 AI 應用開發｜AI Agent 及 RAG 知識庫";
 const DESCRIPTION =
-  "客服每日答同一批問題、同事花大量時間找文件和抄資料？ADWire 為香港企業開發 AI 客服輔助、RAG 知識庫及文件處理，接入現有系統並保留人工覆核。先做流程盤點，再試點。";
+  "客服每日答同一批問題、同事花大量時間找文件和抄資料？ADWire 為香港企業開發 AI 客服輔助、RAG 知識庫及文件處理，接入現有系統並保留人工覆核。先做流程盤點，再試點；AI 系統項目 HK$50,000 起。";
 const IMAGE = "https://assets.adwire.com.hk/services/ai-knowledge-base-review.jpg";
 
 export const metadata: Metadata = {

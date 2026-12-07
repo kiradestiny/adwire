@@ -94,7 +94,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "AI 應用開發", href: "/services/ai/" },
       { name: "AI 知識庫 / RAG", href: "/services/ai/" },
       { name: "企業流程自動化", href: "/services/automation/" },
-      { name: "WhatsApp / CRM 自動化", href: "/services/automation/" },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api/" },
     ],
   },
   {
@@ -116,6 +116,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     children: [
       { name: "中國市場推廣（香港品牌進內地）", href: "/services/china-market/" },
       { name: "香港市場在地化推廣（內地品牌來港）", href: "/services/hong-kong-market/" },
+      { name: "BUD 專項基金營銷及技術供應商", href: "/services/bud-fund/" },
     ],
   },
   {
@@ -127,6 +128,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "成效廣告投放", href: "/services/ads/" },
       { name: "社交媒體代管", href: "/services/social/" },
       { name: "短片製作", href: "/services/video/" },
+      { name: "AI 影片製作", href: "/services/ai-video/" },
       { name: "KOL 網紅營銷", href: "/services/kol/" },
       { name: "商業攝影", href: "/services/production/" },
     ],

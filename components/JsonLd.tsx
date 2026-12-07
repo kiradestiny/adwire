@@ -234,6 +234,27 @@ export default function JsonLd() {
         "name": "香港市場在地化推廣",
         "description": "協助內地及海外品牌進入香港市場",
         "url": "https://adwire.com.hk/services/hong-kong-market/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "BUD 專項基金營銷及技術供應商",
+        "description": "BUD 及申請易項目的網站、SEO、廣告、系統及 AI",
+        "url": "https://adwire.com.hk/services/bud-fund/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "AI 影片製作",
+        "description": "AI 剪片、廣東話 AI 配音、infographic 影片、AI 廣告素材及 YouTube 經營",
+        "url": "https://adwire.com.hk/services/ai-video/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "WhatsApp Business API",
+        "description": "WhatsApp API 設定、自動回覆、共用收件箱及 CRM 對接",
+        "url": "https://adwire.com.hk/services/whatsapp-api/"
       }
     ]
   };

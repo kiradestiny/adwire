@@ -160,8 +160,11 @@ export const clientShowcase: ClientShowcase[] = [
       "GEO（生成式 AI 搜尋）優化",
       "Facebook／Instagram 廣告投放",
       "Facebook／Instagram 專頁經營",
+      "KOL 網紅營銷",
+      "活動拍攝及產品拍攝",
     ]},
-    extraCategories: ["SEO／內容優化", "Meta 廣告", "社交媒體管理"],
+    // 2026-12-07 負責人補充：另有 KOL marketing、活動拍攝及產品拍攝
+    extraCategories: ["SEO／內容優化", "Meta 廣告", "社交媒體管理", "KOL／網紅合作", "圖片／影片製作"],
     featured: true,
     image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", accent: "#00897b",
   },
@@ -185,6 +188,7 @@ export const clientShowcase: ClientShowcase[] = [
     service: { category: "圖片／影片製作", items: [
       "全站 Rebranding／網站整體重新設計",
       "LinkedIn 帖文及內容管理",
+      "Instagram 帖文及內容",
       "製作 30 個設計素材",
       "拍攝及製作 25 條影片",
     ]},
@@ -277,11 +281,19 @@ export const clientShowcase: ClientShowcase[] = [
     industry: "美容／醫美服務",
     website: "https://peko.com.hk/", websiteLabel: "peko.com.hk",
     intro: "美容及醫美服務中心。",
+    // 2026-12-07 負責人補充：另做 SEO、GEO、AI 影片、WordPress 升級 Astro、AI 系統建構
     service: { category: "Meta 廣告", items: [
       "Meta 廣告管理",
       "Google Ads 投放及管理",
       "廣告圖片、影片及社交媒體文案製作",
+      "WordPress 網站升級至全新 Astro 架構網站",
+      "SEO 優化",
+      "GEO（生成式 AI 搜尋）優化",
+      "AI 影片設計及製作",
+      "AI 系統建構及設定",
     ]},
+    extraCategories: ["Google 廣告", "網站／Landing Page", "SEO／內容優化", "圖片／影片製作"],
+    featured: true,
     image: "peko-beauty-hong-kong.webp", accent: "#C52B21",
   },
   {
@@ -313,12 +325,19 @@ export const clientShowcase: ClientShowcase[] = [
     name: "AllAboutBeaut",
     industry: "美容／美妝",
     website: "https://www.allabout-beaut.com/", websiteLabel: "allabout-beaut.com",
-    intro: "",
-    service: { category: "Google 廣告", items: [
-      "Google Ads 月度成效報告及彙整",
+    intro: "香港醫學美容中心，醫生團隊逾 20 年醫美經驗，先分析膚質及身形，再建議適合的皮膚及輪廓療程。",
+    // 2026-12-07 負責人補充：已由 Wix 升級為新網站，另做 Google 廣告、SEO、GEO 及 Meta 廣告優化
+    service: { category: "網站／Landing Page", items: [
+      "由 Wix 升級至全新 Astro 架構網站",
+      "Google Ads 廣告優化及月度成效報告",
+      "SEO 優化",
+      "GEO（生成式 AI 搜尋）優化",
+      "Meta 廣告優化",
       "WhatsApp 點擊及廣告電話轉換數據彙整",
     ]},
-    image: "allaboutbeaut-aesthetic-beauty-hong-kong.webp", accent: "#8d6e63",
+    extraCategories: ["Google 廣告", "SEO／內容優化", "Meta 廣告", "數據／轉換追蹤"],
+    featured: true,
+    image: "allaboutbeaut-new-website-2026-12.webp", accent: "#8d6e63",
   },
   // ─── 2026-10-25 新增（負責人確認）──────────────────────────────
   {
