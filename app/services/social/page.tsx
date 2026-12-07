@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { WHATSAPP_E164 } from "@/lib/site-config";
 import SocialServiceContent from "./SocialServiceContent";
 import { getServiceExtras } from "@/lib/service-extras";
-import FAQJsonLd from "@/components/FAQJsonLd";
+import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/ServicePageJsonLd";
+import { SOCIAL_PAGE } from "@/lib/service-pages/social";
 import { SOCIAL_FAQS } from "@/lib/service-faqs";
 
 export const metadata: Metadata = {
@@ -55,135 +55,24 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── JSON-LD Schemas ──────────────────────────────────────────────────────────
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://adwire.com.hk/services/social/#service",
-  name: "社交媒體代管服務 (Social Media Management)",
-  alternateName: "Social Media Agency Hong Kong",
-  description:
-    "ADWire Agency 提供香港一站式社交媒體代管服務，涵蓋 Instagram、Facebook、LinkedIn 及小紅書代營運。服務包括每月內容企劃、視覺設計、Reels 短片製作、社群互動管理及數據分析報告，助品牌將社交媒體流量轉化為實際業績。",
-  url: "https://adwire.com.hk/services/social/",
-  image: "https://adwire.com.hk/services/kol/threads.webp",
-  provider: {
-    // 只引用全站唯一的 Organization 節點（@id），不在同一個 @id 上再次
-    // 宣告 @type／name／url，避免與 components/JsonLd.tsx 的權威節點衝突。
-    "@id": "https://adwire.com.hk/#organization",
-  },
-  areaServed: [
-    { "@type": "Place", name: "Hong Kong" },
-    { "@type": "Place", name: "Greater Bay Area" },
-  ],
-  serviceType: "Social Media Management",
-  category: "Digital Marketing",
-  availableChannel: {
-    "@type": "ServiceChannel",
-    serviceUrl: "https://adwire.com.hk/services/social/",
-    servicePhone: WHATSAPP_E164,
-    availableLanguage: ["zh-Hant", "zh-Yue", "en"],
-  },
-  offers: [
-    {
-      "@type": "Offer",
-      name: "基礎方案 (Basic Plan)",
-      description:
-        "適合剛起步的品牌。包含每月 8–10 個 Feed Post、基本文案撰寫、視覺設計（靜態圖）及月度數據報告。",
-      price: "8000",
-      priceCurrency: "HKD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: "8000",
-        priceCurrency: "HKD",
-        unitText: "月",
-      },
-      itemOffered: {
-        "@type": "Service",
-        name: "社交媒體代管基礎方案",
-      },
-    },
-    {
-      "@type": "Offer",
-      name: "進階方案 (Advanced Plan)",
-      description:
-        "最受客戶歡迎的方案。包含每月 12–15 個 Feed Post、2 條 Reels 短片、專業文案及視覺設計、Story 內容企劃及詳細數據分析。",
-      price: "15000",
-      priceCurrency: "HKD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: "15000",
-        priceCurrency: "HKD",
-        unitText: "月",
-      },
-      itemOffered: {
-        "@type": "Service",
-        name: "社交媒體代管進階方案",
-      },
-    },
-    {
-      "@type": "Offer",
-      name: "全方位方案 (Enterprise Plan)",
-      description:
-        "適合大型品牌。包含 20+ Feed Post + 4 Reels、KOL 合作策劃、多平台管理（IG/FB/Threads）、專屬客戶經理、進階數據分析及整合廣告投放服務。",
-      itemOffered: {
-        "@type": "Service",
-        name: "社交媒體代管全方位方案",
-      },
-    },
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "社交媒體代管服務項目",
-    itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "內容企劃 (Content Planning)" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "視覺設計 (Social Media Design)" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Reels 短片製作" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "社群互動管理 (Community Management)" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "每月數據分析報告 (Insight Report)" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Instagram 代管" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Facebook 代管" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "小紅書代管" } },
-    ],
-  },
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "首頁",
-      item: "https://adwire.com.hk",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "服務",
-      item: "https://adwire.com.hk/services/",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "社交媒體代管",
-      item: "https://adwire.com.hk/services/social/",
-    },
-  ],
-};
+const OFFERS: ServiceOffer[] = [
+  { name: "基礎方案", description: "每月 8–10 個 Feed Post、文案、靜態圖設計及月度數據報告。", price: "8000", unitText: "月" },
+  { name: "進階方案", description: "每月 12–15 個 Feed Post、2 條 Reels、Story 企劃及詳細數據分析。", price: "15000", unitText: "月" },
+];
 
 export default function SocialServicePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <FAQJsonLd faqs={SOCIAL_FAQS} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      <ServicePageJsonLd
+        path="/services/social/"
+        name="社交媒體代管"
+        description="社交媒體代管：內容企劃、文案、視覺設計、Reels、Inbox 回覆及每月數據報告，覆蓋 IG、Facebook、小紅書、LinkedIn 及 Threads。月費 HK$8,000 起。"
+        serviceType="Social Media Management"
+        image={`https://adwire.com.hk${SOCIAL_PAGE.heroImage.src}`}
+        crumb={SOCIAL_PAGE.crumb}
+        faqs={SOCIAL_FAQS}
+        offers={OFFERS}
+        areaServed={["Hong Kong", "Greater Bay Area"]}
       />
       <SocialServiceContent extras={getServiceExtras("social")} />
     </>

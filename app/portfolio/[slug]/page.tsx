@@ -239,10 +239,20 @@ export default async function CaseStudyPage({
   const caseItem = toCase(serializable);
   const extendedData = extendedDataMap[slug];
 
-  // 取得相關案例（同 category，排除自身，最多 3 個）
-  const relatedSerializable = allCases
-    .filter((c) => c.slug !== slug && c.category === serializable.category)
-    .slice(0, 3);
+  // 取得相關案例（同 category 優先，唔夠 3 個就由相近類別補上，排除自身）
+  // 2026-12-08：Production 只得一個案例，以前「相關案例」係空、亦冇其他案例連返去；
+  // 影片／攝影本身同類，所以互相補位。
+  const NEIGHBOUR_CATEGORIES: Record<string, string[]> = {
+    Production: ["KOL & Video"],
+    "KOL & Video": ["Production"],
+  };
+  const sameCategory = allCases.filter(
+    (c) => c.slug !== slug && c.category === serializable.category,
+  );
+  const neighbours = allCases.filter(
+    (c) => c.slug !== slug && (NEIGHBOUR_CATEGORIES[serializable.category] ?? []).includes(c.category),
+  );
+  const relatedSerializable = [...sameCategory, ...neighbours].slice(0, 3);
 
   return (
     <>
