@@ -5,7 +5,7 @@ import { SEO_FAQS } from "@/lib/service-faqs";
 import { SEO_PAGE } from "@/lib/service-pages/seo";
 
 const PATH = "/services/seo/";
-const TITLE = "香港 SEO 公司｜GEO 收費、月費方案 HK$6,000 起";
+const TITLE = "香港 SEO 及 GEO 公司｜收費、月費方案 HK$6,000 起";
 const DESCRIPTION =
   "客人搜尋你的服務只找到對手，AI 搜尋亦沒提過你？ADWire 同時做 SEO 及 GEO：先修技術問題，再做關鍵字及內容。方案 HK$6,000／月起，每月報告列明工作及數據。";
 const IMAGE = "https://assets.adwire.com.hk/services/seo-google-and-ai-search.jpg";
@@ -19,7 +19,7 @@ const OFFERS: ServiceOffer[] = [
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ["SEO 公司", "香港 SEO 公司", "SEO 香港", "GEO 優化", "AI 搜尋優化", "Local SEO 香港", "Technical SEO", "SEO Agency 香港", "搜尋引擎優化", "ChatGPT SEO"],
+  keywords: ["GEO 公司", "GEO 收費", "SEO 收費", "SEO 月費", "SEO 公司", "香港 SEO 公司", "SEO 香港", "GEO 優化", "AI 搜尋優化", "Local SEO 香港", "Technical SEO", "SEO Agency 香港", "搜尋引擎優化", "ChatGPT SEO"],
   alternates: { canonical: PATH },
   openGraph: {
     title: TITLE,

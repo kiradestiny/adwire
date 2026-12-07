@@ -8,7 +8,7 @@ export const SEO_PAGE: ServicePageData = {
   key: "seo",
   crumb: "SEO 及 GEO 優化",
   eyebrow: "SEO・GEO・Local SEO",
-  h1: ["香港 SEO 公司", "Google 搵到你，AI 搜尋都提到你"],
+  h1: ["香港 SEO 及 GEO 公司", "Google 搵到你，AI 搜尋都提到你"],
   lead:
     "客人除了 Google，亦開始直接問 ChatGPT、Perplexity 和 Google AI 摘要。我們用同一套內容和技術基礎，同時做好 SEO（搜尋排名）和 GEO（AI 搜尋引用），每月報告清楚交代做了什麼、帶來什麼。",
   promises: [
