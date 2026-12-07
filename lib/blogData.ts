@@ -19,6 +19,118 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
 
   {
+    id: 65,
+    slug: "ai-ocr-document-automation-hong-kong-guide",
+    title: "AI OCR 係咩？香港企業點樣將發票、收據同表格自動入系統",
+    excerpt:
+      "AI OCR 唔止將圖片轉文字，仲識分辨邊個係發票號碼、金額、日期，再自動填入會計或 ERP 系統。本文講清傳統 OCR 同 AI OCR 嘅分別、中文及手寫文件要留意咩、適合邊類文件、點樣設計人手覆核，以及香港企業導入時嘅私隱同成本考慮。",
+    date: "2026-12-07",
+    updatedAt: "2026-12-07",
+    category: "AI Technology",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/ai-ocr-document-automation-hong-kong-guide.webp",
+    tags: ["AI OCR", "OCR 中文", "文件自動化", "發票處理", "RPA", "ERP", "香港"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">好多公司每個月都有同事坐喺度，將供應商發票、員工報銷收據、客人填嘅申請表逐張打入 Excel 或者會計系統。OCR（光學字元辨識）一直都可以將圖片轉成文字，但轉完仲要人手執。AI OCR 嘅分別，係佢識得「睇明」份文件，直接抽出你要嘅欄位。</p>
+
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#0f4c81] p-6 rounded-r-xl my-8">
+          <p class="font-bold text-[#0f4c81] mb-2 text-lg">💡 最直接答案</p>
+          <p class="text-gray-700 leading-relaxed">AI OCR ＝ <strong>文字辨識＋理解文件結構</strong>。傳統 OCR 只會輸出一堆文字；AI OCR 會分辨邊個係供應商名稱、發票號碼、日期、金額同明細，再按規則檢查（例如明細加總係咪等於總額），然後自動寫入會計、ERP 或 CRM。佢最適合格式多變、數量多、而家靠人手輸入嘅文件。低信心或者金額大嘅文件，應該保留人手覆核。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、傳統 OCR、模板 OCR 同 AI OCR 有咩分別？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">做法</th><th class="px-4 py-3 text-left">做到咩</th><th class="px-4 py-3 text-left">限制</th><th class="px-4 py-3 text-left">適合</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-gray-200"><td class="px-4 py-3 font-semibold">傳統 OCR</td><td class="px-4 py-3">圖片／PDF 轉成文字</td><td class="px-4 py-3">唔知邊段係金額、邊段係日期，要人手整理</td><td class="px-4 py-3">掃描文件做全文搜尋</td></tr>
+              <tr class="border-b border-gray-200 bg-gray-50"><td class="px-4 py-3 font-semibold">模板 OCR</td><td class="px-4 py-3">按固定位置抽欄位</td><td class="px-4 py-3">格式一變就讀錯；每個供應商要設一個模板</td><td class="px-4 py-3">格式固定嘅內部表格</td></tr>
+              <tr class="border-b border-gray-200"><td class="px-4 py-3 font-semibold">AI OCR</td><td class="px-4 py-3">理解文件內容，按意思抽欄位並檢查</td><td class="px-4 py-3">要設計覆核流程；用量大要計 AI 費用</td><td class="px-4 py-3">發票、收據、多種格式嘅申請表</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、AI OCR 流程：由一張相到入系統</h2>
+        <ol class="list-decimal pl-6 space-y-3 my-4">
+          <li><strong>收集：</strong>文件由電郵附件、WhatsApp、掃描器或者手機影相進入系統，統一放入一個收件位置。</li>
+          <li><strong>辨識同抽取：</strong>AI 讀取文件，分辨文件類型（發票、收據、表格），抽出所需欄位。</li>
+          <li><strong>檢查：</strong>按規則核對，例如金額加總、日期格式、供應商是否已存在、發票號碼有冇重複。</li>
+          <li><strong>覆核：</strong>信心低或者唔通過檢查嘅文件，轉俾同事喺畫面上對照原圖修正；其餘自動通過。</li>
+          <li><strong>寫入系統：</strong>結果寫入會計軟件、ERP、CRM 或 Google Sheets，原圖連結一併保存，方便審計。</li>
+        </ol>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/ai-ocr-document-automation-hong-kong-guide-1.webp" alt="AI OCR 流程：文件收集、辨識抽取、規則檢查、人手覆核，再寫入會計或 ERP 系統" title="AI OCR 流程：文件收集、辨識抽取、規則檢查、人手覆核，再寫入會計或 ERP 系統" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">AI OCR 流程：文件收集、辨識抽取、規則檢查、人手覆核，再寫入會計或 ERP 系統</figcaption>
+        </figure>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、香港文件特別要留意嘅地方</h2>
+        <ul class="list-disc pl-6 space-y-3 my-4">
+          <li><strong>中英混合：</strong>香港發票經常中英夾雜，有時仲有簡體字。選工具時要用你真實嘅文件測試，唔好只睇英文示範。</li>
+          <li><strong>熱敏紙收據：</strong>舖頭收據褪色快、影相容易反光。建議收到即影相上載，並設定相片質素檢查（太矇就要求重影）。</li>
+          <li><strong>手寫表格：</strong>AI 對手寫字嘅辨識已經進步好多，但潦草字、剔格同塗改仍然容易出錯，呢類欄位應該預設人手覆核。</li>
+          <li><strong>多頁 PDF：</strong>一份 PDF 可能夾住幾張發票，系統要識得拆開，或者每張獨立處理。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、邊類文件最值得先做？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">文件</th><th class="px-4 py-3 text-left">抽取欄位例子</th><th class="px-4 py-3 text-left">寫入去邊</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-gray-200"><td class="px-4 py-3 font-semibold">供應商發票</td><td class="px-4 py-3">供應商、發票號碼、日期、金額、明細</td><td class="px-4 py-3">會計軟件應付帳、ERP 採購</td></tr>
+              <tr class="border-b border-gray-200 bg-gray-50"><td class="px-4 py-3 font-semibold">員工報銷收據</td><td class="px-4 py-3">商戶、日期、金額、類別</td><td class="px-4 py-3">報銷系統、會計軟件</td></tr>
+              <tr class="border-b border-gray-200"><td class="px-4 py-3 font-semibold">送貨單／入貨單</td><td class="px-4 py-3">貨品編號、數量、送貨日期</td><td class="px-4 py-3">ERP 庫存</td></tr>
+              <tr class="border-b border-gray-200 bg-gray-50"><td class="px-4 py-3 font-semibold">客人申請表</td><td class="px-4 py-3">姓名、聯絡方法、選項</td><td class="px-4 py-3">CRM、申請管理系統</td></tr>
+              <tr class="border-b border-gray-200"><td class="px-4 py-3 font-semibold">銀行月結單</td><td class="px-4 py-3">交易日期、金額、對方名稱</td><td class="px-4 py-3">會計對數</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>揀第一個項目，建議用三個問題判斷：<strong>每月幾多份？而家人手要幾耐？錯一份嘅代價有幾大？</strong>數量多、重複、錯咗可以喺覆核時發現嘅文件，最適合做第一個試點。</p>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/ai-ocr-document-automation-hong-kong-guide-2.webp" alt="人手覆核畫面：左邊係發票原圖，右邊係 AI 抽出嘅欄位，低信心欄位以金色標示" title="人手覆核畫面：左邊係發票原圖，右邊係 AI 抽出嘅欄位，低信心欄位以金色標示" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">人手覆核畫面：左邊係發票原圖，右邊係 AI 抽出嘅欄位，低信心欄位以金色標示</figcaption>
+        </figure>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、人手覆核點設計先唔會白做？</h2>
+        <p>AI OCR 嘅目標唔係零人手，而係<strong>同事只睇需要睇嘅文件</strong>。實際做法：</p>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li>每個欄位都有信心分數，低過門檻就轉人手。</li>
+          <li>金額超過某個數、或者新供應商，一律人手確認。</li>
+          <li>覆核畫面左右對照原圖同抽取結果，改完即寫入系統。</li>
+          <li>同事修正過嘅錯誤要記錄，定期檢討係咪要調整規則或者提示。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">六、私隱同保安</h2>
+        <p>申請表、身份證副本、銀行月結單都涉及個人資料。香港《個人資料（私隱）條例》要求收集時說明用途、只收集需要嘅資料，並採取合理保安措施。私隱專員公署對收集身份證號碼及副本亦有專門嘅實務守則。導入 AI OCR 時要確認：文件存放喺邊、AI 服務會唔會保留或用作訓練、邊啲同事可以睇原圖，以及原圖幾耐刪除。敏感文件可以考慮先遮蓋唔需要嘅欄位，或者用唔保留資料嘅服務設定。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">七、成本由咩組成？</h2>
+        <p>主要分四部分：<strong>系統開發</strong>（收件、抽取規則、覆核畫面、同會計／ERP 對接）、<strong>AI 用量</strong>（按頁數計，數量大先明顯）、<strong>主機及儲存</strong>，以及<strong>維護</strong>（新文件格式、規則調整）。如果你已經用緊有 API 嘅會計軟件或 ERP，對接會簡單好多。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">八、常見問題</h2>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI OCR 同 RPA 有咩關係？</h3>
+        <p>OCR 負責「讀」文件，RPA 負責「做」重複操作，例如登入系統、填表、下載報表。兩者經常一齊用：OCR 讀出發票資料，RPA 或 API 將資料輸入會計系統。詳細可以睇我們嘅 <a href="/blog/rpa-hong-kong-guide/">RPA 指南</a>。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">用免費 OCR 工具得唔得？</h3>
+        <p>偶爾轉一兩份文件，免費工具已經夠用。但如果每月有幾百份、要抽固定欄位、要寫入系統同保留審計紀錄，就需要一個完整流程，而唔只係一個轉文字工具。上載公司文件去免費工具前，亦要留意私隱同資料保留政策。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">準確度有幾高？</h3>
+        <p>視乎文件質素同類型：清晰嘅電子 PDF 發票通常好準；褪色收據、手寫字同複雜表格就較易出錯。與其問一個百分比，不如用你自己 50 至 100 份真實文件做測試，量度每個欄位嘅準確度同需要人手覆核嘅比例。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐先用得？</h3>
+        <p>單一文件類型（例如供應商發票）、對接一套會計軟件嘅試點，一般幾個星期可以做到測試版。涉及多種文件同多個系統嘅項目要更長，建議逐類文件加入。</p>
+
+        <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
+          <p class="text-lg md:text-xl font-bold mb-2">想將發票或表格自動入系統？</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 話我們知你每月處理咩文件、大約幾多份，同埋要寫入邊套系統，我們會建議試點範圍。AI 及系統項目 HK$50,000 起，按需求報價。</p>
+          <a href="/services/automation/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇企業流程自動化服務 →</a>
+        </div>
+    `,
+  },
+
+  {
     id: 63,
     slug: "rag-ai-knowledge-base-hong-kong-guide",
     title: "RAG 係咩？企業 AI 知識庫點樣準確答公司內部問題",
