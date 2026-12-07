@@ -363,8 +363,17 @@ export default function AutomationServiceContent() {
             <p className="font-bold text-[#0f4c81] mb-2">我們實際使用的平台</p>
             <p className="text-blue-900 text-sm leading-relaxed">
               按客戶現有環境及流程性質選擇，包括 Microsoft Power Automate（適用於 Microsoft 365 環境）、
-              UiPath（適用於需要連接遺留系統、桌面軟件的流程）、Zapier（適用於 SaaS 工具之間的連接），
-              以及直接 API 整合。平台選擇以現有系統與實際工序為準，不會一律套用同一套工具。
+              UiPath（適用於需要連接遺留系統、桌面軟件的流程）、Zapier 及 Make（適用於 SaaS 工具之間的連接）、
+              n8n（可自行架設，資料留在自己伺服器），以及直接 API 整合。平台選擇以現有系統與實際工序為準，不會一律套用同一套工具。
+            </p>
+          </div>
+
+          <div className="bg-amber-50 border-l-4 border-[#f5a623] p-5 rounded-r-xl mb-10">
+            <p className="font-bold text-[#0f4c81] mb-2">未有清楚流程？先做 SOP 優化及 AI Skill</p>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              自動化之前，流程要先寫得清楚。我們會將一至兩個流程整理成 SOP，標記哪些步驟可交給 AI 或自動化，
+              再轉成同事即刻用得著的 AI Skill。HK$1,500 起，按流程數量及複雜度報價。{" "}
+              <a href="/blog/what-is-sop-ai-automation-guide/" className="text-[#0f4c81] font-semibold hover:underline">SOP 是什麼及點樣用 AI 自動化 →</a>
             </p>
           </div>
 

@@ -1032,6 +1032,6 @@ export const CRM_ERP_FAQS: ServiceFaq[] = [
   {
     question: "可以同我們現有的會計軟件、網店或 WhatsApp 接駁嗎？",
     answer:
-      "只要對方提供 API 或可匯出資料，一般都可以接駁（Odoo、HubSpot、Zoho 等我們都做過），例如網店訂單自動入系統、WhatsApp 查詢自動建立客戶紀錄、銷售資料同步到會計軟件。我們會在需求整理階段先確認每套軟件的接駁方式。",
+      "只要對方提供 API 或可匯出資料，一般都可以接駁（Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等我們都做過），例如網店訂單自動入系統、WhatsApp 查詢自動建立客戶紀錄、銷售資料同步到會計軟件。我們會在需求整理階段先確認每套軟件的接駁方式。",
   },
 ];

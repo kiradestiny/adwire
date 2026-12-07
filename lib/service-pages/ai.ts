@@ -100,7 +100,7 @@ export const AI_PAGE: ServicePageData = {
       { icon: Workflow, title: "AI Agent 及系統整合", desc: "以 API 接入 CRM、ERP、WhatsApp 等，按權限執行查詢、分類及通知。" },
       { icon: UserCheck, title: "人工覆核設定", desc: "低信心個案轉人手、對外回覆前確認、失敗重試及通知。" },
       { icon: Lock, title: "權限及資料治理", desc: "存取權限、操作日誌、資料保留期及刪除方式。" },
-      { icon: FileCode, title: "文件及交接", desc: "提示詞與規則設定、測試紀錄、部署及交接文件。" },
+      { icon: FileCode, title: "交接、Copilot 導入及培訓", desc: "設定及測試紀錄、交接文件；亦可做 Microsoft 365 Copilot 導入及同事 AI 培訓。" },
     ],
   },
 

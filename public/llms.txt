@@ -35,10 +35,10 @@
 - [XML Sitemap](https://adwire.com.hk/sitemap.xml)
 
 ## 主力服務：AI 與自動化、系統開發
-- [企業 AI 應用開發](https://adwire.com.hk/services/ai/)：AI 應用、AI Agent、RAG 企業知識庫、API 及 CRM／ERP 整合；設權限、日誌及人工覆核。
-- [企業流程自動化及 RPA](https://adwire.com.hk/services/automation/)：單據處理、審批、跨系統同步、WhatsApp／CRM／Email 自動化。流程規則明確時，會建議用規則式自動化或 RPA，而非一定使用 AI。
+- [企業 AI 應用開發](https://adwire.com.hk/services/ai/)：AI 應用、AI Agent、RAG 企業知識庫、API 及 CRM／ERP 整合；設權限、日誌及人工覆核。亦提供 Microsoft 365 Copilot 導入及企業 AI 培訓。
+- [企業流程自動化及 RPA](https://adwire.com.hk/services/automation/)：單據處理、審批、跨系統同步、WhatsApp／CRM／Email 自動化。流程規則明確時，會建議用規則式自動化或 RPA，而非一定使用 AI。常用平台包括 n8n、Zapier、Make、Power Automate 及直接 API 整合。另設 SOP 優化及 AI Skill 服務（把流程整理成 SOP 並轉成 AI 助手可執行的指示），HK$1,500 起。
 - [系統及 App 開發](https://adwire.com.hk/services/system/)：CRM、ERP、內部系統、手機 App、MVP 及 API 整合；交付內容、原始碼歸屬及維護安排寫入合約。
-- [CRM 及 ERP 系統導入](https://adwire.com.hk/services/crm-erp/)：流程梳理、現成軟件（Odoo、HubSpot、Zoho 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓；具 API 的軟件大部分均可對接。
+- [CRM 及 ERP 系統導入](https://adwire.com.hk/services/crm-erp/)：流程梳理、現成軟件（Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓；具 API 的軟件大部分均可對接。
 - [WhatsApp Business API](https://adwire.com.hk/services/whatsapp-api/)：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤；Meta 訊息費以官方價目為準。
 - [AI 與系統導入顧問](https://adwire.com.hk/services/consulting/)：AI 導入、系統選型及自動化路線圖評估。
 - [AI Agency 定位與選擇指南](https://adwire.com.hk/services/ai-agency/)：解釋 AI Agency 是甚麼、怎樣評估供應商。

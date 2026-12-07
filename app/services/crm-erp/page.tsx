@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "CRM系統", "CRM system", "ERP系統", "ERP system", "ERP system Hong Kong", "CRM 香港",
-    "ERP 香港", "CRM 導入", "ERP 實施", "Odoo 香港", "HubSpot 香港", "Zoho CRM", "客戶管理系統",
+    "ERP 香港", "CRM 導入", "ERP 實施", "Odoo 香港", "HubSpot 香港", "Zoho CRM", "Dynamics 365", "Dynamics 365 香港", "客戶管理系統",
   ],
   alternates: { canonical: PATH },
   openGraph: {
