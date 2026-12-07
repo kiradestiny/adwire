@@ -19,6 +19,175 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
 
   {
+    id: 61,
+    slug: "google-ai-mode-hong-kong-business-guide",
+    title: "Google AI 模式係咩？香港企業點樣喺 AI Mode 被引用",
+    excerpt:
+      "Google AI 模式（AI Mode）2025 年 10 月起支援香港及繁體中文。本文用 Google 官方文件講清 AI 模式點運作、同 AI 摘要有咩分別、網站要符合咩條件先會被引用、點樣喺 Search Console 量度，以及香港企業實際要改咩。",
+    date: "2026-12-07",
+    updatedAt: "2026-12-07",
+    category: "SEO & AI",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    tags: ["Google AI 模式", "AI Mode", "AI 摘要", "AI Overview", "GEO", "SEO", "AI 搜尋"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">「AI 模式」係 Google 搜尋入面一個獨立分頁：你問一條完整問題，Google 用 Gemini 搜晒相關資料，再寫一段答案俾你，答案旁邊附上來源連結。對企業嚟講，問題唔再係「排第幾」，而係「AI 答問題嗰陣，有冇引用你」。呢篇用 Google 官方文件講清楚實際要做咩，唔講玄學。</p>
+
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#0f4c81] p-6 rounded-r-xl my-8">
+          <p class="font-bold text-[#0f4c81] mb-2 text-lg">💡 最直接答案</p>
+          <p class="text-gray-700 leading-relaxed">Google AI 模式自 2025 年 10 月起喺香港提供，支援繁體中文。Google 官方講明：想被 AI 模式引用，<strong>唔需要特別嘅 schema、唔需要 llms.txt</strong>，條件同一般搜尋一樣——頁面要被索引、可以顯示摘要、符合技術要求，內容要有用而唔係人有我有。實際上，最影響引用機會嘅係：頁面本身排名、問題有冇直接答案，以及網站講唔講得清自己做咩。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、AI 模式同 AI 摘要有咩分別？</h2>
+        <p>兩樣都係 Google 嘅生成式 AI 功能，但用法唔同：</p>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">項目</th><th class="px-4 py-3 text-left">AI 摘要（AI Overviews）</th><th class="px-4 py-3 text-left">AI 模式（AI Mode）</th></tr></thead>
+            <tbody>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">出現位置</th><td class="px-4 py-3">一般搜尋結果最頂</td><td class="px-4 py-3">獨立分頁，要主動揀</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">問法</th><td class="px-4 py-3">一般關鍵字</td><td class="px-4 py-3">完整問題、可以追問</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">運作</th><td class="px-4 py-3">總結頂部結果</td><td class="px-4 py-3">同時搜多條相關問題，再整合答案</td></tr>
+              <tr><th scope="row" class="px-4 py-3 text-left">對企業影響</th><td class="px-4 py-3">點擊可能減少</td><td class="px-4 py-3">「推薦邊間」類問題直接出供應商</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Google 將 AI 模式嘅做法叫 <strong>query fan-out</strong>：模型會同時產生一組相關問題去搜尋，攞更多結果再整合。例如有人問「香港邊間公司做 WhatsApp API？」，AI 可能同時搜「WhatsApp API 收費」「WhatsApp API 設定」「WhatsApp 自動回覆」——你網站覆蓋得越完整，被引用機會越大。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、網站要符合咩條件先會被引用？</h2>
+        <p>根據 Google Search Central「AI features and your website」文件，被 AI 摘要及 AI 模式引用為支援連結，頁面要：</p>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li>已被 Google 索引，而且可以喺搜尋結果顯示摘要（snippet）</li>
+          <li>符合 Google 搜尋技術要求</li>
+          <li>網站冇喺 Search Console 排除生成式 AI 功能</li>
+        </ul>
+        <p>Google 同時講明：即使符合條件，索引及顯示都<strong>唔保證</strong>；亦<strong>唔需要</strong>特別 schema 或 llms.txt。結構化資料仍然有用，但主要係為咗一般富媒體結果。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、香港企業實際要改咩？五件事</h2>
+        <ol class="list-decimal pl-6 space-y-3 my-4">
+          <li><strong>先睇頁面排名。</strong>AI 模式主要引用本身已經排得前嘅頁面。用 Search Console 睇你最想被推薦嘅服務頁排第幾；排 30 名以外，先做好一般 SEO。</li>
+          <li><strong>服務頁第一段講清楚「你係邊個、做咩、幾錢起」。</strong>AI 答「推薦邊間公司」時，需要一句可以直接引用嘅自我介紹，例如「XX 是位於觀塘的會計師行，提供公司秘書及報稅服務，月費 HK$X 起」。</li>
+          <li><strong>用客人真正嘅問法做標題，標題下面直接答。</strong>例如「WhatsApp API 點收費？」下面第一句就答，唔好鋪陳三段先講。</li>
+          <li><strong>覆蓋相關問題，但唔好濫造頁面。</strong>Google 特別警告：為咗操控 AI 答案而為每個問法開一頁，可能違反大規模內容濫用政策。正確做法係一個主題一頁，頁內答齊相關問題。</li>
+          <li><strong>喺網站以外留下可以查證嘅資料。</strong>AI 推薦供應商時，會參考目錄、媒體報導、客戶網站上嘅提及。冇外部來源嘅公司，AI 較難確認你可信。</li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、點樣量度 AI 模式帶嚟嘅效果？</h2>
+        <p>Google 文件指出，Search Console 嘅 Insights 報告會顯示令你網站出現喺 AI 摘要及 AI 模式嘅查詢組別，「曝光佔比」代表該組查詢嘅 AI 答案有幾常附上你網站嘅連結。另外亦可以喺 GA4 或伺服器記錄睇相關流量。</p>
+        <p>建議每月做一次簡單檢查：揀 10 條你最想被推薦嘅問題（例如「香港 BUD 專項基金供應商」），喺 AI 模式問一次，記錄有冇提到你、引用咗邊頁。數量唔多，但趨勢好清楚。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 模式會唔會令網站冇人撳？</h3>
+        <p>資訊類問題（例如「XX 係咩」）點擊會減少，因為答案已經喺 AI 回應入面。但「邊間公司做 XX」「XX 幾錢」呢類有購買意圖嘅問題，AI 會列出供應商同來源連結，被列出嘅公司反而更易收到查詢。所以重點係令 AI 推薦你，而唔係同 AI 搶答資訊題。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要唔要加 llms.txt 或者特別 schema？</h3>
+        <p>Google 官方講明唔需要。加咗唔會有壞處，但唔好當係捷徑。FAQ 及服務嘅結構化資料仍然值得做，因為令機器更易理解你頁面嘅問答關係。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 模式同 ChatGPT、Perplexity 嘅優化方法一唔一樣？</h3>
+        <p>基本原則一樣：內容清楚、有直接答案、有外部來源支持。分別在於來源：Google AI 模式主要用 Google 索引，ChatGPT 及 Perplexity 用各自嘅搜尋合作夥伴。所以 Google 排名好唔代表其他 AI 一定提到你，要分開檢查。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">香港用戶用 AI 模式要唔要改設定？</h3>
+        <p>唔使。喺 Google 搜尋頁面揀「AI 模式」分頁就可以用，可以用中文或英文問。Google 帳戶語言設定為繁體中文，介面同答案會以繁體中文顯示。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">中小企幾時開始見到效果？</h3>
+        <p>如果頁面本身已經排喺首頁，改好第一段同 FAQ 之後，通常幾個星期內會反映。如果頁面排名仲好後，就要先做一般 SEO 同外部提及，一般以月計。</p>
+
+        <p class="text-gray-500 text-sm italic mt-8">資料來源：Google Search Central〈AI features and your website〉（2026 年 12 月查閱）；Google 官方網誌有關 AI 模式擴展語言及地區的公布（2025 年 10 月）。Google 功能及政策會不時更新，以官方公布為準。</p>
+
+        <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
+          <p class="text-lg md:text-xl font-bold mb-2">想知 AI 模式有冇推薦你？</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 話我們知你最想被推薦嘅服務，我們會用 AI 模式、ChatGPT 及 Perplexity 實際問一次，話你知有冇提到你，同埋應該先改邊幾頁。</p>
+          <a href="/services/seo/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇 SEO 及 GEO 服務 →</a>
+        </div>
+    `,
+  },
+
+  {
+    id: 62,
+    slug: "ai-video-editing-voiceover-hong-kong-guide",
+    title: "AI 剪片同 AI 配音點做？香港企業自己做定外判",
+    excerpt:
+      "AI 剪片（ai剪片）同 AI 配音（ai配音）每月喺香港各有數百次搜尋。本文講清 AI 實際幫到邊幾個剪片工序、廣東話 AI 配音要留意咩、平台標示及聲線授權規則，以及幾時自己用工具做、幾時外判比較划算。",
+    date: "2026-12-07",
+    updatedAt: "2026-12-07",
+    category: "Production",
+    readTime: "7 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    tags: ["AI 剪片", "AI 配音", "AI 影片", "廣東話配音", "短片製作", "廣告素材", "YouTube"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">「AI 剪片」同「AI 配音」聽落好似一撳掣就出片，實際上 AI 擅長嘅係重複工序：上字幕、剪走停頓、轉直式、讀旁白。決定一條片好唔好睇嘅，仍然係腳本、開場同節奏。呢篇講清 AI 幫到邊度、廣東話要留意咩，同埋自己做定外判點揀。</p>
+
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#0f4c81] p-6 rounded-r-xl my-8">
+          <p class="font-bold text-[#0f4c81] mb-2 text-lg">💡 最直接答案</p>
+          <p class="text-gray-700 leading-relaxed">AI 最適合做<strong>字幕、粗剪、轉比例、多版本及旁白</strong>，可以將同一批素材變成多條廣告或短片。廣東話 AI 配音要先將書面語改成口語，並逐句調整語氣；用真人聲線一定要有本人書面同意。每月只出一兩條片，用 CapCut、Premiere Pro 等工具自己做已經夠；需要大量版本做廣告測試、或者唔想員工花時間學工具，外判較划算。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、AI 剪片實際幫到邊幾個工序？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">工序</th><th class="px-4 py-3 text-left">AI 做得好唔好</th><th class="px-4 py-3 text-left">要人手處理嘅部分</th></tr></thead>
+            <tbody>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">自動字幕</th><td class="px-4 py-3">好，大幅慳時間</td><td class="px-4 py-3">廣東話口語、品牌名、專有名詞要校對</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">剪走停頓及口頭禪</th><td class="px-4 py-3">好</td><td class="px-4 py-3">保留自然停頓，唔好剪到太急</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">橫轉直（16:9 → 9:16）</th><td class="px-4 py-3">大致可以</td><td class="px-4 py-3">檢查主角同產品有冇被裁走</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">長片搵精華</th><td class="px-4 py-3">可以做初稿</td><td class="px-4 py-3">揀邊段最有說服力，仍然要人判斷</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">開場 Hook 及腳本</th><td class="px-4 py-3">可以出草稿</td><td class="px-4 py-3">要配合產品、客群同廣告數據</td></tr>
+              <tr><th scope="row" class="px-4 py-3 text-left">節奏、音樂、品牌一致性</th><td class="px-4 py-3">一般</td><td class="px-4 py-3">主要靠剪接師</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、廣東話 AI 配音要留意咩？</h2>
+        <ul class="list-disc pl-6 space-y-2 my-4">
+          <li><strong>書面語讀出嚟好生硬。</strong>「本公司提供優質服務」用廣東話讀會好似新聞報導。先將旁白改寫成口語，例如「我哋幫你搞掂」。</li>
+          <li><strong>逐句調整停頓同重音。</strong>價錢、品牌名、數字最容易讀錯，要逐句聽。</li>
+          <li><strong>先出試聽版。</strong>同一段旁白試兩三把聲，揀最貼品牌嘅一把，之後固定使用。</li>
+          <li><strong>聲線複製要書面同意。</strong>用老闆、員工或代言人嘅聲線，一定要本人書面同意，並寫明用途同期限。</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、平台規則：AI 片要唔要標示？</h2>
+        <p>Meta、YouTube、TikTok 都有規則要求標示逼真嘅 AI 生成或改動內容，例如令真人講冇講過嘅說話、或者製造逼真但虛構嘅場景。一般 AI 剪輯、字幕同旁白配音，通常唔屬於呢類。規則會更新，出街前應以各平台當時嘅說明為準。無論平台點規定，都唔好用 AI 偽造真人講嘢或誤導消費者——呢點涉及商譽，亦可能涉及法律責任。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、自己做定外判？</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm border-collapse">
+            <thead><tr class="bg-[#0f4c81] text-white"><th class="px-4 py-3 text-left">情況</th><th class="px-4 py-3 text-left">建議</th></tr></thead>
+            <tbody>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">每月一兩條片、內容簡單</th><td class="px-4 py-3">自己用工具做，例如 CapCut 自動字幕</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">每月要十條以上廣告版本</th><td class="px-4 py-3">外判或請專人，配合廣告數據做素材</td></tr>
+              <tr class="border-b"><th scope="row" class="px-4 py-3 text-left">要多語言（廣東話、普通話、英文）</th><td class="px-4 py-3">主片自己定稿，配音及字幕可外判</td></tr>
+              <tr><th scope="row" class="px-4 py-3 text-left">要解釋複雜服務</th><td class="px-4 py-3">外判做 infographic 動畫影片</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>計數時唔好只計工具月費：員工學習時間、每條片嘅修改次數，同埋片出得慢令廣告冇新素材，都係成本。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 剪片可唔可以完全取代剪接師？</h3>
+        <p>以現時技術唔可以。AI 可以做到七八成嘅重複工序，但揀邊個鏡頭最有說服力、開場點樣留住人、品牌感覺一唔一致，仍然要人判斷。最實際嘅做法係 AI 做粗剪，剪接師做決定。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 配音會唔會聽得出係 AI？</h3>
+        <p>普通話同英文已經好自然；廣東話因為口語同書面語差距大，未經調整好容易聽得出。改寫成口語、逐句調整之後，大部分觀眾唔會留意。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">用 AI 做廣告素材會唔會被 Meta 降低曝光？</h3>
+        <p>Meta 冇公布會因為使用 AI 而降低曝光。影響廣告表現嘅仍然係素材本身：開場有冇吸引力、訊息清唔清楚、同受眾啱唔啱。AI 嘅作用係令你可以測試更多版本。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Infographic 影片同普通短片有咩分別？</h3>
+        <p>Infographic 影片用動態圖表、圖示同文字講解數據或流程，唔需要拍攝真人，適合保險、金融、B2B 或者療程流程呢類難用畫面表達嘅服務。製作重點在於內容結構同資料準確。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">YouTube 頻道可唔可以用 AI 經營？</h3>
+        <p>AI 可以幫手剪片、上字幕、出標題草稿，但選題同內容質素仍然要人負責。YouTube 影片亦會被 Google 及 AI 搜尋引用，持續更新對品牌搜尋可見度有幫助。</p>
+
+        <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
+          <p class="text-lg md:text-xl font-bold mb-2">唔想自己學工具？</p>
+          <p class="text-blue-100 leading-relaxed mb-5">WhatsApp 傳一條你想參考嘅片同你現有素材，我們會建議用 AI、實地拍攝定兩樣一齊做，並說明報價方式。</p>
+          <a href="/services/ai-video/" class="inline-flex items-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3 rounded-full font-bold">睇 AI 影片製作服務 →</a>
+        </div>
+    `,
+  },
+
+  {
     id: 59,
     slug: "hong-kong-agency-types-how-to-choose",
     title: "香港廣告公司有四類：跨國集團、數碼營銷、製作公司、專項顧問，分別適合邊種客？",
