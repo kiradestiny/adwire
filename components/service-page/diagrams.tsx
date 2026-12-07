@@ -15,6 +15,8 @@ import {
   Workflow, Search, Megaphone, ClipboardCheck, Rocket, TrendingUp, Star, Wrench,
   Sparkles, CheckCircle2, Store, Video, Languages, MapPin, Wallet, Scale,
   CreditCard, Building2, Smartphone, Gift, RefreshCcw, CalendarCheck,
+  Stethoscope, GraduationCap, Camera, Scissors, Target, Image as ImageIcon, Map as MapIcon,
+  ClipboardList, Film, Heart, PenTool,
 } from "lucide-react";
 import type { ServicePageKey } from "@/lib/service-pages/types";
 
@@ -488,6 +490,188 @@ const MEMBERSHIP_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+// ─── 2026-12-08：9 個舊服務頁轉模板，各自一套流程圖 ───────────────────
+
+// 自動化：Lead Form → CRM → WhatsApp → 同事接手
+const AUTOMATION_COLUMNS: FlowColumn[] = [
+  { title: "取得名單", nodes: [
+    { icon: FileText, label: "Lead Form" },
+    { icon: MessageCircle, label: "WhatsApp／電郵" },
+  ]},
+  { title: "自動入庫", nodes: [
+    { icon: Database, label: "寫入 CRM" },
+    { icon: Workflow, label: "去重・分類" },
+  ]},
+  { title: "即時聯絡", nodes: [
+    { icon: Send, label: "歡迎訊息" },
+    { icon: Bell, label: "內部通知" },
+  ]},
+  { title: "同事接手", nodes: [
+    { icon: UserCheck, label: "按規則分派" },
+    { icon: CheckCircle2, label: "跟進紀錄" },
+  ]},
+];
+
+// 顧問：診斷 → 盤點 → 方案 → 驗證
+const CONSULTING_COLUMNS: FlowColumn[] = [
+  { title: "診斷", nodes: [
+    { icon: HelpCircle, label: "業務痛點" },
+    { icon: Scale, label: "值唔值得做" },
+  ]},
+  { title: "盤點", nodes: [
+    { icon: MapIcon, label: "流程地圖" },
+    { icon: Database, label: "系統・資料" },
+  ]},
+  { title: "方案", nodes: [
+    { icon: ClipboardList, label: "選型及範圍" },
+    { icon: CheckCircle2, label: "驗收標準" },
+  ]},
+  { title: "驗證落實", nodes: [
+    { icon: Rocket, label: "PoC" },
+    { icon: TrendingUp, label: "量度成效" },
+  ]},
+];
+
+// 醫療：預約 → 診症 → 收費 → 報表
+const HEALTHCARE_COLUMNS: FlowColumn[] = [
+  { title: "預約", nodes: [
+    { icon: CalendarCheck, label: "線上・電話預約" },
+    { icon: Bell, label: "自動提醒" },
+  ]},
+  { title: "診症", nodes: [
+    { icon: Stethoscope, label: "電子病歷" },
+    { icon: FileText, label: "覆診紀錄" },
+  ]},
+  { title: "收費", nodes: [
+    { icon: Receipt, label: "發票・收款" },
+    { icon: Wallet, label: "保險索償" },
+  ]},
+  { title: "報表", nodes: [
+    { icon: BarChart3, label: "日結・月結" },
+    { icon: FileSpreadsheet, label: "匯出交會計" },
+  ]},
+];
+
+// 教育：需求 → 資助報價 → 開發培訓 → 保養
+const EDUCATION_COLUMNS: FlowColumn[] = [
+  { title: "需求盤點", nodes: [
+    { icon: GraduationCap, label: "到校了解" },
+    { icon: ClipboardList, label: "功能清單" },
+  ]},
+  { title: "資助及報價", nodes: [
+    { icon: FileText, label: "計劃書技術部分" },
+    { icon: Receipt, label: "報價單" },
+  ]},
+  { title: "開發及培訓", nodes: [
+    { icon: Wrench, label: "分階段交付" },
+    { icon: Users, label: "教職員培訓" },
+  ]},
+  { title: "保養跟進", nodes: [
+    { icon: UserCheck, label: "指定聯絡人" },
+    { icon: RefreshCcw, label: "保養期" },
+  ]},
+];
+
+// 廣告：診斷 → 認知 → 考慮轉化 → 優化擴量
+const ADS_COLUMNS: FlowColumn[] = [
+  { title: "診斷", nodes: [
+    { icon: Search, label: "追蹤檢查" },
+    { icon: Target, label: "可接受成本" },
+  ]},
+  { title: "認知", nodes: [
+    { icon: Video, label: "短片・UGC" },
+    { icon: Megaphone, label: "擴大觸及" },
+  ]},
+  { title: "考慮及轉化", nodes: [
+    { icon: Star, label: "評價・對比" },
+    { icon: ShoppingCart, label: "優惠・再營銷" },
+  ]},
+  { title: "優化擴量", nodes: [
+    { icon: BarChart3, label: "每週數據" },
+    { icon: TrendingUp, label: "預算推向贏家" },
+  ]},
+];
+
+// 社交媒體：企劃 → 製作 → 互動 → 分析
+const SOCIAL_COLUMNS: FlowColumn[] = [
+  { title: "企劃", nodes: [
+    { icon: CalendarCheck, label: "Content Calendar" },
+    { icon: Sparkles, label: "節日・熱話" },
+  ]},
+  { title: "製作", nodes: [
+    { icon: PenTool, label: "文案" },
+    { icon: ImageIcon, label: "設計・Reels" },
+  ]},
+  { title: "互動", nodes: [
+    { icon: MessageCircle, label: "Inbox・留言" },
+    { icon: Heart, label: "社群互動" },
+  ]},
+  { title: "分析", nodes: [
+    { icon: BarChart3, label: "Insight Report" },
+    { icon: TrendingUp, label: "下月調整" },
+  ]},
+];
+
+// KOL：目標 → 配對 → 共創 → 追蹤
+const KOL_COLUMNS: FlowColumn[] = [
+  { title: "目標及預算", nodes: [
+    { icon: Target, label: "受眾・目標" },
+    { icon: Wallet, label: "預算" },
+  ]},
+  { title: "配對篩選", nodes: [
+    { icon: Users, label: "粉絲真實度" },
+    { icon: Search, label: "受眾重疊" },
+  ]},
+  { title: "共創審稿", nodes: [
+    { icon: ClipboardList, label: "Brief" },
+    { icon: PenTool, label: "內容監修" },
+  ]},
+  { title: "發佈追蹤", nodes: [
+    { icon: Send, label: "排程發佈" },
+    { icon: BarChart3, label: "成效報告" },
+  ]},
+];
+
+// 短片：劇本 → 拍攝 → 剪輯 → 多平台版本
+const VIDEO_COLUMNS: FlowColumn[] = [
+  { title: "策略劇本", nodes: [
+    { icon: PenTool, label: "分鏡腳本" },
+    { icon: Sparkles, label: "3 秒鉤子" },
+  ]},
+  { title: "拍攝", nodes: [
+    { icon: Camera, label: "Studio／外景" },
+    { icon: Users, label: "演員・KOL" },
+  ]},
+  { title: "剪輯", nodes: [
+    { icon: Scissors, label: "字卡・特效" },
+    { icon: Film, label: "BGM・音效" },
+  ]},
+  { title: "多平台版本", nodes: [
+    { icon: Smartphone, label: "9:16 直式" },
+    { icon: Video, label: "4:5・1:1・16:9" },
+  ]},
+];
+
+// 商業製作：諮詢 → 策劃 → 拍攝 → 後期
+const PRODUCTION_COLUMNS: FlowColumn[] = [
+  { title: "前期諮詢", nodes: [
+    { icon: Target, label: "目標・受眾" },
+    { icon: Wallet, label: "預算" },
+  ]},
+  { title: "策劃", nodes: [
+    { icon: PenTool, label: "腳本・分鏡" },
+    { icon: MapPin, label: "勘景・選角" },
+  ]},
+  { title: "拍攝", nodes: [
+    { icon: Camera, label: "導演團隊" },
+    { icon: CheckCircle2, label: "現場檢視" },
+  ]},
+  { title: "後期", nodes: [
+    { icon: Scissors, label: "剪接・調色" },
+    { icon: Film, label: "多版本輸出" },
+  ]},
+];
+
 export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey; active: number }) {
   switch (kind) {
     case "system":
@@ -518,6 +702,24 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={PROPERTY_COLUMNS} active={active} />;
     case "membership-system":
       return <FlowDiagram columns={MEMBERSHIP_COLUMNS} active={active} />;
+    case "automation":
+      return <FlowDiagram columns={AUTOMATION_COLUMNS} active={active} />;
+    case "consulting":
+      return <FlowDiagram columns={CONSULTING_COLUMNS} active={active} />;
+    case "healthcare":
+      return <FlowDiagram columns={HEALTHCARE_COLUMNS} active={active} />;
+    case "education":
+      return <FlowDiagram columns={EDUCATION_COLUMNS} active={active} />;
+    case "ads":
+      return <FlowDiagram columns={ADS_COLUMNS} active={active} />;
+    case "social":
+      return <FlowDiagram columns={SOCIAL_COLUMNS} active={active} />;
+    case "kol":
+      return <FlowDiagram columns={KOL_COLUMNS} active={active} />;
+    case "video":
+      return <FlowDiagram columns={VIDEO_COLUMNS} active={active} />;
+    case "production":
+      return <FlowDiagram columns={PRODUCTION_COLUMNS} active={active} />;
     default:
       return null;
   }

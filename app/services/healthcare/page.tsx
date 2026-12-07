@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import HealthcareServiceContent from "./HealthcareServiceContent";
+import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
+import { HEALTHCARE_FAQS } from "@/lib/service-faqs";
+import { HEALTHCARE_PAGE } from "@/lib/service-pages/healthcare";
 
 export const metadata: Metadata = {
   title: "診所管理系統｜預約、病歷、收費與合規",
@@ -48,5 +51,19 @@ export const metadata: Metadata = {
 };
 
 export default function HealthcareServicePage() {
-  return <HealthcareServiceContent />;
+  return (
+    <>
+      <ServicePageJsonLd
+        path="/services/healthcare/"
+        name="診所管理系統開發"
+        description="為香港診所及醫療機構提供診所管理系統：線上預約及提醒、電子病歷與權限控制、收費與保險對賬、診所網站，以及與現有系統整合。由需求整理到上線，交付範圍清晰，並協助診所履行相關法規要求。"
+        serviceType="Clinic Management System Development"
+        image={`https://adwire.com.hk${HEALTHCARE_PAGE.heroImage.src}`}
+        crumb={HEALTHCARE_PAGE.crumb}
+        faqs={HEALTHCARE_FAQS}
+        areaServed={["Hong Kong"]}
+      />
+      <HealthcareServiceContent />
+    </>
+  );
 }
