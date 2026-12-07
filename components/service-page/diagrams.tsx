@@ -184,6 +184,25 @@ const CHINA_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+// BUD 專項基金：揀項目 → 寫範圍及報價 → 秘書處審批 → 執行及交報告
+const BUD_COLUMNS: FlowColumn[] = [
+  { title: "定項目", nodes: [
+    { icon: Search, label: "目標市場" },
+    { icon: ClipboardCheck, label: "營銷／技術措施" },
+  ]},
+  { title: "範圍及報價", nodes: [
+    { icon: FileText, label: "工作範圍", sub: "可交付、可量度" },
+    { icon: Receipt, label: "供應商報價" },
+  ]},
+  { title: "企業提交申請", nodes: [
+    { icon: Send, label: "向秘書處遞交", sub: "由政府審批" },
+  ]},
+  { title: "執行及報告", nodes: [
+    { icon: Rocket, label: "按批核範圍執行" },
+    { icon: CheckCircle2, label: "成果及單據" },
+  ]},
+];
+
 // 香港市場：同一個品牌 → 香港用語 → 香港渠道 → 查詢
 const HK_COLUMNS: FlowColumn[] = [
   { title: "品牌診斷", nodes: [
@@ -365,6 +384,8 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={CHINA_COLUMNS} active={active} />;
     case "hong-kong-market":
       return <FlowDiagram columns={HK_COLUMNS} active={active} />;
+    case "bud-fund":
+      return <FlowDiagram columns={BUD_COLUMNS} active={active} />;
     default:
       return null;
   }

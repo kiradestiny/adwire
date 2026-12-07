@@ -45,6 +45,7 @@ const serviceGroups: {
     group: "Consulting",
     links: [
       { name: "企業顧問服務",       href: "/services/consulting", emoji: "🧭", badge: null },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund",   emoji: "🏛️", badge: null },
     ],
   },
   {

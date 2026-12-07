@@ -160,8 +160,11 @@ export const clientShowcase: ClientShowcase[] = [
       "GEO（生成式 AI 搜尋）優化",
       "Facebook／Instagram 廣告投放",
       "Facebook／Instagram 專頁經營",
+      "KOL 網紅營銷",
+      "活動拍攝及產品拍攝",
     ]},
-    extraCategories: ["SEO／內容優化", "Meta 廣告", "社交媒體管理"],
+    // 2026-12-07 負責人補充：另有 KOL marketing、活動拍攝及產品拍攝
+    extraCategories: ["SEO／內容優化", "Meta 廣告", "社交媒體管理", "KOL／網紅合作", "圖片／影片製作"],
     featured: true,
     image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", accent: "#00897b",
   },
@@ -314,10 +317,17 @@ export const clientShowcase: ClientShowcase[] = [
     industry: "美容／美妝",
     website: "https://www.allabout-beaut.com/", websiteLabel: "allabout-beaut.com",
     intro: "",
-    service: { category: "Google 廣告", items: [
-      "Google Ads 月度成效報告及彙整",
+    // 2026-12-07 負責人補充：已由 Wix 升級為新網站，另做 Google 廣告、SEO、GEO 及 Meta 廣告優化
+    service: { category: "網站／Landing Page", items: [
+      "由 Wix 升級至全新網站",
+      "Google Ads 廣告優化及月度成效報告",
+      "SEO 優化",
+      "GEO（生成式 AI 搜尋）優化",
+      "Meta 廣告優化",
       "WhatsApp 點擊及廣告電話轉換數據彙整",
     ]},
+    extraCategories: ["Google 廣告", "SEO／內容優化", "Meta 廣告", "數據／轉換追蹤"],
+    featured: true,
     image: "allaboutbeaut-aesthetic-beauty-hong-kong.webp", accent: "#8d6e63",
   },
   // ─── 2026-10-25 新增（負責人確認）──────────────────────────────

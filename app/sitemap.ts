@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services/ai/':     SERVICE_PAGES_REDESIGN,
     '/services/ai-agency/': SERVICE_PAGES_REDESIGN,
     '/services/china-market/':     '2026-11-01', // 2026-11-01 小紅書專業號、90 日路線圖、合作方式、新圖
+    '/services/bud-fund/':         '2026-12-07', // 2026-12-07 新增 BUD 專項基金供應商頁
     '/services/hong-kong-market/': '2026-11-01', // 2026-11-01 重點速覽、繁簡英摘要、路線圖、新圖
     '/services/video/':  SERVICE_LAST_UPDATED_2026_09_24, // P1：H1 改為「香港影片製作公司／抓住黃金 3 秒」
   }
@@ -108,6 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/ai-agency/',  lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/china-market/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/hong-kong-market/',  lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/bud-fund/',          lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/education/',         lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/consulting/',        lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/healthcare/',        lastModified: SERVICE_LAST_UPDATED },

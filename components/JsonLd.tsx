@@ -234,6 +234,13 @@ export default function JsonLd() {
         "name": "香港市場在地化推廣",
         "description": "協助內地及海外品牌進入香港市場",
         "url": "https://adwire.com.hk/services/hong-kong-market/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "BUD 專項基金營銷及技術供應商",
+        "description": "BUD 及申請易項目的網站、SEO、廣告、系統及 AI",
+        "url": "https://adwire.com.hk/services/bud-fund/"
       }
     ]
   };

@@ -10,7 +10,7 @@ export const AI_AGENCY_PAGE: ServicePageData = {
   eyebrow: "AI Agency 香港",
   h1: ["AI Agency 香港", "由業務問題出發，揀啱 AI 或營銷方案"],
   lead:
-    "「AI Agency」可以是用 AI 做營銷的代理商，亦可以是幫企業導入 AI 系統的技術公司。ADWire 兩樣都做：先弄清楚你的問題，再決定用 AI 解決流程、用營銷帶來查詢，還是兩樣一齊做。",
+    "「AI Agency」可以是用 AI 做營銷的代理商，亦可以是幫企業導入 AI 系統的技術公司。ADWire 是香港葵芳的 AI 及數碼營銷公司，兩樣都做：先弄清楚你的問題，再決定用 AI 解決流程、用營銷帶來查詢，還是兩樣一齊做。",
   promises: [
     "同一隊人負責 AI 開發及數碼營銷，不用夾幾間公司",
     "先診斷；不適合的部分會直接講，並建議合適的供應商類型",

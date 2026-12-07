@@ -116,6 +116,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     children: [
       { name: "中國市場推廣（香港品牌進內地）", href: "/services/china-market/" },
       { name: "香港市場在地化推廣（內地品牌來港）", href: "/services/hong-kong-market/" },
+      { name: "BUD 專項基金營銷及技術供應商", href: "/services/bud-fund/" },
     ],
   },
   {

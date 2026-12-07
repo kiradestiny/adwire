@@ -200,7 +200,8 @@ export const WEB_PAGE: ServicePageData = {
     title: "我們做過的網站",
     intro: "以下是真實客戶的網站，可以直接打開看看。",
     items: [
-      { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", title: "HEYAMI", industry: "即飲乳清蛋白茶", scope: "Shopify 網店建立及網站設計，配合 SEO、GEO 及 FB／IG 廣告。" },
+      { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", title: "HEYAMI", industry: "即飲乳清蛋白茶", scope: "Shopify 網店建立及網站設計，配合 SEO、GEO、FB／IG 廣告、KOL 及產品拍攝。" },
+      { href: "/portfolio/#clients", title: "AllAboutBeaut", industry: "美容／美妝", scope: "由 Wix 升級至全新網站，配合 SEO、GEO、Google 及 Meta 廣告優化。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/drainageprohk-website.jpg", title: "通渠家", industry: "通渠及渠務工程", scope: "網站建立、18 區服務地區頁及 SEO 架構、WhatsApp 一鍵查詢設計。" },
       { href: "/portfolio/corporate-website-b2b/", title: "大型企業官網升級", industry: "製造業／B2B", stat: "+45%", statLabel: "詢價轉換率", scope: "重塑品牌形象，建立 B2B 專用詢價流程，縮短銷售週期。" },
     ],

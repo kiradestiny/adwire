@@ -5,7 +5,7 @@ import FAQJsonLd from "@/components/FAQJsonLd";
 import { ADS_FAQS } from "@/lib/service-faqs";
 
 export const metadata: Metadata = {
-  title: "廣告公司｜Google・Meta 成效代操",
+  title: "香港 Google 及 Meta 廣告公司｜月費 HK$4,000 起",
   description:
     "Google、Meta、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。列明服務費與媒體預算分開計算，並說明成效量度方式及建議最低測試預算。",
   keywords: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     canonical: "/services/ads/",
   },
   openGraph: {
-    title: "廣告公司｜Google・Meta 成效代操",
+    title: "香港 Google 及 Meta 廣告公司｜月費 HK$4,000 起",
     description: "Google、Meta、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。服務費與媒體預算分開計算。",
     url: "https://adwire.com.hk/services/ads/",
     siteName: "ADWire Agency",

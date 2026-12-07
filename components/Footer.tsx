@@ -52,6 +52,7 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
     links: [
       { name: "中國市場推廣", href: "/services/china-market" },
       { name: "香港市場在地化推廣", href: "/services/hong-kong-market" },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund" },
     ],
   },
   {

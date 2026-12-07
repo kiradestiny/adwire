@@ -7,7 +7,7 @@ import { AI_AGENCY_PAGE } from "@/lib/service-pages/ai-agency";
 const PATH = "/services/ai-agency/";
 const TITLE = "AI Agency 香港｜AI 開發及數碼營銷同一隊";
 const DESCRIPTION =
-  "不肯定應該做 AI、自動化、SEO 還是廣告？ADWire 由業務問題出發，同一隊人負責 AI 開發及數碼營銷，並說明與傳統廣告公司、技術供應商的分別及收費模式。30 秒分流。";
+  "不肯定應該做 AI、自動化、SEO 還是廣告？ADWire 由業務問題出發，同一隊人負責 AI 開發及數碼營銷，說明與傳統廣告公司、技術供應商的分別。AI 系統項目 HK$50,000 起，按需求報價。";
 const IMAGE = "https://assets.adwire.com.hk/services/ai-agency-choose-path.jpg";
 
 export const metadata: Metadata = {
