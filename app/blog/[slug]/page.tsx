@@ -343,18 +343,25 @@ export default async function BlogPost({
     return notFound();
   }
 
-  // 取得相關文章 (同分類，排除自己，取前 3 篇)
+  // 取得相關文章：按「共同標籤數＋同分類」評分，同分時揀 id 最接近嘅文章。
+  // 2026-12-08：原本只取同分類嘅頭 3 篇（即最新 3 篇），舊文章永遠冇內連指入去
+  // （audit 見到約 20 篇只得 1–3 個站內連結）；改為按主題相關度分配。
+  const postTags = new Set((post.tags || []).map((t) => t.toLowerCase()));
+  const relatedScore = (p: { category: string; tags?: string[] }) =>
+    (p.category === post.category ? 3 : 0) +
+    (p.tags || []).filter((t) => postTags.has(t.toLowerCase())).length;
   const relatedPosts = allPosts
-    .filter((p) => p.category === post.category && p.id !== post.id)
-    .slice(0, 3);
+    .filter((p) => p.id !== post.id && relatedScore(p) > 0)
+    .sort((a, b) => relatedScore(b) - relatedScore(a) || Math.abs(a.id - post.id) - Math.abs(b.id - post.id))
+    .slice(0, 4);
 
   // 如果相關文章少於 3 篇，補上其他分類的最新文章
-  if (relatedPosts.length < 3) {
+  if (relatedPosts.length < 4) {
     const otherPosts = allPosts
       .filter(
         (p) => p.id !== post.id && !relatedPosts.find((rp) => rp.id === p.id)
       )
-      .slice(0, 3 - relatedPosts.length);
+      .slice(0, 4 - relatedPosts.length);
     relatedPosts.push(...otherPosts);
   }
 
@@ -584,7 +591,7 @@ export default async function BlogPost({
                   相關文章推薦
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {relatedPosts.slice(0, 2).map((relatedPost) => (
+                  {relatedPosts.slice(0, 4).map((relatedPost) => (
                     <Link
                       key={relatedPost.id}
                       href={`/blog/${relatedPost.slug}`}

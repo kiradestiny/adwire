@@ -162,7 +162,7 @@ export const AI_PAGE: ServicePageData = {
     { href: "/services/system/", title: "系統及 App 開發", desc: "需要訂造內部系統，再在上面加 AI 功能。" },
     { href: "/services/ai-agency/", title: "AI Agency：點揀合適供應商", desc: "未確定要 AI 開發還是數碼營銷，先看分工與判斷標準。" },
     { href: "/blog/ai-agent-hong-kong-business-guide/", title: "AI Agent 香港企業應用指南", desc: "AI Agent 與聊天機械人的分別，以及導入成本和風險。" },
-    { href: "/blog/ai-automation-roi-hong-kong/", title: "AI 自動化 ROI 點計", desc: "計算回報時最容易被高估的假設。" },
+    { href: "/blog/enterprise-ai-agent-poc-hong-kong/", title: "企業 AI Agent PoC 點做", desc: "先用小規模試點驗證效果，再決定是否全面導入。" },
     { href: "/blog/hong-kong-government-ai-digital-funding/", title: "香港政府 AI 及數碼轉型資助", desc: "可降低試錯成本的資助計劃及申請注意事項。" },
   ],
 

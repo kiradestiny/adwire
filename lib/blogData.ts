@@ -110,17 +110,33 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">八、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI OCR 同 RPA 有咩關係？</h3>
-        <p>OCR 負責「讀」文件，RPA 負責「做」重複操作，例如登入系統、填表、下載報表。兩者經常一齊用：OCR 讀出發票資料，RPA 或 API 將資料輸入會計系統。詳細可以睇我們嘅 <a href="/blog/rpa-hong-kong-guide/">RPA 指南</a>。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI OCR 同 RPA 有咩關係？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">OCR 負責「讀」文件，RPA 負責「做」重複操作，例如登入系統、填表、下載報表。兩者經常一齊用：OCR 讀出發票資料，RPA 或 API 將資料輸入會計系統。詳細可以睇我們嘅 <a href="/blog/rpa-hong-kong-guide/">RPA 指南</a>。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">用免費 OCR 工具得唔得？</h3>
-        <p>偶爾轉一兩份文件，免費工具已經夠用。但如果每月有幾百份、要抽固定欄位、要寫入系統同保留審計紀錄，就需要一個完整流程，而唔只係一個轉文字工具。上載公司文件去免費工具前，亦要留意私隱同資料保留政策。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">用免費 OCR 工具得唔得？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">偶爾轉一兩份文件，免費工具已經夠用。但如果每月有幾百份、要抽固定欄位、要寫入系統同保留審計紀錄，就需要一個完整流程，而唔只係一個轉文字工具。上載公司文件去免費工具前，亦要留意私隱同資料保留政策。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">準確度有幾高？</h3>
-        <p>視乎文件質素同類型：清晰嘅電子 PDF 發票通常好準；褪色收據、手寫字同複雜表格就較易出錯。與其問一個百分比，不如用你自己 50 至 100 份真實文件做測試，量度每個欄位嘅準確度同需要人手覆核嘅比例。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">準確度有幾高？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">視乎文件質素同類型：清晰嘅電子 PDF 發票通常好準；褪色收據、手寫字同複雜表格就較易出錯。與其問一個百分比，不如用你自己 50 至 100 份真實文件做測試，量度每個欄位嘅準確度同需要人手覆核嘅比例。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐先用得？</h3>
-        <p>單一文件類型（例如供應商發票）、對接一套會計軟件嘅試點，一般幾個星期可以做到測試版。涉及多種文件同多個系統嘅項目要更長，建議逐類文件加入。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">要幾耐先用得？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">單一文件類型（例如供應商發票）、對接一套會計軟件嘅試點，一般幾個星期可以做到測試版。涉及多種文件同多個系統嘅項目要更長，建議逐類文件加入。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">想將發票或表格自動入系統？</p>
@@ -211,17 +227,33 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">七、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">RAG 會唔會完全唔出錯？</h3>
-        <p>唔會。RAG 大幅減少「作答案」嘅情況，但如果文件本身有錯、或者檢索搵錯段落，答案都會錯。所以要附出處、設測試題庫，對外重要回覆保留人手確認。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">RAG 會唔會完全唔出錯？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">唔會。RAG 大幅減少「作答案」嘅情況，但如果文件本身有錯、或者檢索搵錯段落，答案都會錯。所以要附出處、設測試題庫，對外重要回覆保留人手確認。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">RAG 可唔可以讀中文同廣東話？</h3>
-        <p>可以。現時主流模型處理繁體中文文件已經好成熟；用戶用廣東話口語發問亦可以理解，但檢索效果要用真實問題測試，有需要時加入同義詞或者常見問法。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">RAG 可唔可以讀中文同廣東話？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">可以。現時主流模型處理繁體中文文件已經好成熟；用戶用廣東話口語發問亦可以理解，但檢索效果要用真實問題測試，有需要時加入同義詞或者常見問法。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐先做到？</h3>
-        <p>單一部門、文件已整理好嘅試點，一般幾個星期可以做到內部測試版；涉及多個系統、權限複雜嘅項目要更長。建議先做一個試點，量度準確度同慳到嘅時間，再決定擴展。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">要幾耐先做到？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">單一部門、文件已整理好嘅試點，一般幾個星期可以做到內部測試版；涉及多個系統、權限複雜嘅項目要更長。建議先做一個試點，量度準確度同慳到嘅時間，再決定擴展。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">可唔可以接入 WhatsApp 或者網站？</h3>
-        <p>可以。RAG 知識庫可以接入網站對話框、WhatsApp Business API 或者內部系統。對外使用時，建議先設定只答知識庫範圍內嘅問題，其餘轉交真人。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">可唔可以接入 WhatsApp 或者網站？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">可以。RAG 知識庫可以接入網站對話框、WhatsApp Business API 或者內部系統。對外使用時，建議先設定只答知識庫範圍內嘅問題，其餘轉交真人。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">想試吓 RAG 用喺你公司？</p>
@@ -303,17 +335,33 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Astro 係咪一個網站建立平台，好似 Wix 咁？</h3>
-        <p>唔係。Astro 係開發者用嚟建立網站嘅架構（framework），唔係拖拉式平台。所以需要開發人員建立，但建好之後網站係你擁有，唔使綁住某個平台月費。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">Astro 係咪一個網站建立平台，好似 Wix 咁？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">唔係。Astro 係開發者用嚟建立網站嘅架構（framework），唔係拖拉式平台。所以需要開發人員建立，但建好之後網站係你擁有，唔使綁住某個平台月費。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">升級之後我仲可唔可以自己改內容？</h3>
-        <p>可以。視乎需要，可以配一個內容管理後台俾你改文字同上文章；更新唔頻密嘅話，亦可以交由我們代改。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">升級之後我仲可唔可以自己改內容？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">可以。視乎需要，可以配一個內容管理後台俾你改文字同上文章；更新唔頻密嘅話，亦可以交由我們代改。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要幾耐？</h3>
-        <p>一般服務型網站（十幾至幾十頁）約 3 至 6 星期，包括內容搬遷、301 轉址及測試；文章多或者功能多嘅網站會更長。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">要幾耐？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">一般服務型網站（十幾至幾十頁）約 3 至 6 星期，包括內容搬遷、301 轉址及測試；文章多或者功能多嘅網站會更長。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Wix 網站都可以升級嗎？</h3>
-        <p>可以。Wix 網站一樣可以將內容搬到 Astro 架構網站，並為舊網址設定轉址。我們有客戶由 Wix 升級至全新 Astro 架構網站，同時做 SEO、GEO 及廣告優化。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">Wix 網站都可以升級嗎？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">可以。Wix 網站一樣可以將內容搬到 Astro 架構網站，並為舊網址設定轉址。我們有客戶由 Wix 升級至全新 Astro 架構網站，同時做 SEO、GEO 及廣告優化。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">想知你個網站值唔值得升級？</p>
@@ -393,20 +441,40 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 模式會唔會令網站冇人撳？</h3>
-        <p>資訊類問題（例如「XX 係咩」）點擊會減少，因為答案已經喺 AI 回應入面。但「邊間公司做 XX」「XX 幾錢」呢類有購買意圖嘅問題，AI 會列出供應商同來源連結，被列出嘅公司反而更易收到查詢。所以重點係令 AI 推薦你，而唔係同 AI 搶答資訊題。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI 模式會唔會令網站冇人撳？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">資訊類問題（例如「XX 係咩」）點擊會減少，因為答案已經喺 AI 回應入面。但「邊間公司做 XX」「XX 幾錢」呢類有購買意圖嘅問題，AI 會列出供應商同來源連結，被列出嘅公司反而更易收到查詢。所以重點係令 AI 推薦你，而唔係同 AI 搶答資訊題。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">要唔要加 llms.txt 或者特別 schema？</h3>
-        <p>Google 官方講明唔需要。加咗唔會有壞處，但唔好當係捷徑。FAQ 及服務嘅結構化資料仍然值得做，因為令機器更易理解你頁面嘅問答關係。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">要唔要加 llms.txt 或者特別 schema？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">Google 官方講明唔需要。加咗唔會有壞處，但唔好當係捷徑。FAQ 及服務嘅結構化資料仍然值得做，因為令機器更易理解你頁面嘅問答關係。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 模式同 ChatGPT、Perplexity 嘅優化方法一唔一樣？</h3>
-        <p>基本原則一樣：內容清楚、有直接答案、有外部來源支持。分別在於來源：Google AI 模式主要用 Google 索引，ChatGPT 及 Perplexity 用各自嘅搜尋合作夥伴。所以 Google 排名好唔代表其他 AI 一定提到你，要分開檢查。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI 模式同 ChatGPT、Perplexity 嘅優化方法一唔一樣？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">基本原則一樣：內容清楚、有直接答案、有外部來源支持。分別在於來源：Google AI 模式主要用 Google 索引，ChatGPT 及 Perplexity 用各自嘅搜尋合作夥伴。所以 Google 排名好唔代表其他 AI 一定提到你，要分開檢查。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">香港用戶用 AI 模式要唔要改設定？</h3>
-        <p>唔使。喺 Google 搜尋頁面揀「AI 模式」分頁就可以用，可以用中文或英文問。Google 帳戶語言設定為繁體中文，介面同答案會以繁體中文顯示。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">香港用戶用 AI 模式要唔要改設定？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">唔使。喺 Google 搜尋頁面揀「AI 模式」分頁就可以用，可以用中文或英文問。Google 帳戶語言設定為繁體中文，介面同答案會以繁體中文顯示。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">中小企幾時開始見到效果？</h3>
-        <p>如果頁面本身已經排喺首頁，改好第一段同 FAQ 之後，通常幾個星期內會反映。如果頁面排名仲好後，就要先做一般 SEO 同外部提及，一般以月計。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">中小企幾時開始見到效果？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">如果頁面本身已經排喺首頁，改好第一段同 FAQ 之後，通常幾個星期內會反映。如果頁面排名仲好後，就要先做一般 SEO 同外部提及，一般以月計。</p>
+          </div>
+        </div>
 
         <p class="text-gray-500 text-sm italic mt-8">資料來源：Google Search Central〈AI features and your website〉（2026 年 12 月查閱）；Google 官方網誌有關 AI 模式擴展語言及地區的公布（2025 年 10 月）。Google 功能及政策會不時更新，以官方公布為準。</p>
 
@@ -491,20 +559,40 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 剪片可唔可以完全取代剪接師？</h3>
-        <p>以現時技術唔可以。AI 可以做到七八成嘅重複工序，但揀邊個鏡頭最有說服力、開場點樣留住人、品牌感覺一唔一致，仍然要人判斷。最實際嘅做法係 AI 做粗剪，剪接師做決定。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI 剪片可唔可以完全取代剪接師？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">以現時技術唔可以。AI 可以做到七八成嘅重複工序，但揀邊個鏡頭最有說服力、開場點樣留住人、品牌感覺一唔一致，仍然要人判斷。最實際嘅做法係 AI 做粗剪，剪接師做決定。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 配音會唔會聽得出係 AI？</h3>
-        <p>普通話同英文已經好自然；廣東話因為口語同書面語差距大，未經調整好容易聽得出。改寫成口語、逐句調整之後，大部分觀眾唔會留意。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI 配音會唔會聽得出係 AI？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">普通話同英文已經好自然；廣東話因為口語同書面語差距大，未經調整好容易聽得出。改寫成口語、逐句調整之後，大部分觀眾唔會留意。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">用 AI 做廣告素材會唔會被 Meta 降低曝光？</h3>
-        <p>Meta 冇公布會因為使用 AI 而降低曝光。影響廣告表現嘅仍然係素材本身：開場有冇吸引力、訊息清唔清楚、同受眾啱唔啱。AI 嘅作用係令你可以測試更多版本。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">用 AI 做廣告素材會唔會被 Meta 降低曝光？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">Meta 冇公布會因為使用 AI 而降低曝光。影響廣告表現嘅仍然係素材本身：開場有冇吸引力、訊息清唔清楚、同受眾啱唔啱。AI 嘅作用係令你可以測試更多版本。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">Infographic 影片同普通短片有咩分別？</h3>
-        <p>Infographic 影片用動態圖表、圖示同文字講解數據或流程，唔需要拍攝真人，適合保險、金融、B2B 或者療程流程呢類難用畫面表達嘅服務。製作重點在於內容結構同資料準確。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">Infographic 影片同普通短片有咩分別？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">Infographic 影片用動態圖表、圖示同文字講解數據或流程，唔需要拍攝真人，適合保險、金融、B2B 或者療程流程呢類難用畫面表達嘅服務。製作重點在於內容結構同資料準確。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">YouTube 頻道可唔可以用 AI 經營？</h3>
-        <p>AI 可以幫手剪片、上字幕、出標題草稿，但選題同內容質素仍然要人負責。YouTube 影片亦會被 Google 及 AI 搜尋引用，持續更新對品牌搜尋可見度有幫助。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">YouTube 頻道可唔可以用 AI 經營？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">AI 可以幫手剪片、上字幕、出標題草稿，但選題同內容質素仍然要人負責。YouTube 影片亦會被 Google 及 AI 搜尋引用，持續更新對品牌搜尋可見度有幫助。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">唔想自己學工具？</p>
@@ -615,20 +703,40 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">廣告公司同 marketing agency 有咩分別？</h3>
-        <p>在香港嘅用法，兩者高度重疊。「廣告公司」歷史上指做創意同媒體嘅代理商；「marketing agency」或「數碼營銷公司」多數指做社交媒體、投放、內容同數據嘅公司。真正嘅分別唔在名，而在收費模式同交付：按月收費嘅係持續營運，按項目嘅係一次性交付。簽約前問清楚「每月你會交咩」比問「你係邊類公司」實際。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">廣告公司同 marketing agency 有咩分別？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">在香港嘅用法，兩者高度重疊。「廣告公司」歷史上指做創意同媒體嘅代理商；「marketing agency」或「數碼營銷公司」多數指做社交媒體、投放、內容同數據嘅公司。真正嘅分別唔在名，而在收費模式同交付：按月收費嘅係持續營運，按項目嘅係一次性交付。簽約前問清楚「每月你會交咩」比問「你係邊類公司」實際。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">4As 係咩？中小企係唔係一定要用？</h3>
-        <p>4As 指香港廣告商會（HK4As），1957 年成立嘅業界組織，會員約二十多間，主要係跨國廣告集團嘅香港子公司。佢係一個組織，唔係一種服務類型。中小企唔一定要用——4As 公司嘅強項係大眾媒體同大型創意製作，最低消費同流程都係為大品牌設計；如果你的客人主要透過 Google 或 AI 搜尋搵供應商，投放同搜尋優化會直接得多。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">4As 係咩？中小企係唔係一定要用？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">4As 指香港廣告商會（HK4As），1957 年成立嘅業界組織，會員約二十多間，主要係跨國廣告集團嘅香港子公司。佢係一個組織，唔係一種服務類型。中小企唔一定要用——4As 公司嘅強項係大眾媒體同大型創意製作，最低消費同流程都係為大品牌設計；如果你的客人主要透過 Google 或 AI 搜尋搵供應商，投放同搜尋優化會直接得多。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">可唔可以同時請兩間 agency？</h3>
-        <p>可以，而且好常見，但一定要分清界線：例如一間做廣告投放，另一間做 SEO 同網站。最常出事嘅係兩間都「順手」改同一個網站或同一個廣告帳戶，結果冇人講得清楚邊個改動造成咩結果。做法係書面寫明：邊個擁有廣告帳戶、邊個有網站後台權限、報告用邊套數字。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">可唔可以同時請兩間 agency？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">可以，而且好常見，但一定要分清界線：例如一間做廣告投放，另一間做 SEO 同網站。最常出事嘅係兩間都「順手」改同一個網站或同一個廣告帳戶，結果冇人講得清楚邊個改動造成咩結果。做法係書面寫明：邊個擁有廣告帳戶、邊個有網站後台權限、報告用邊套數字。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">點知一間 agency 係唔係真係做過？</h3>
-        <p>睇三樣：一、有冇公開、可撳入去嘅案例頁（唔係只有 logo）；二、案例有冇寫明做咗咩、做幾久、用咩指標；三、可唔可以講出你所在行業嘅具體難處。只講「我們服務過 XX 品牌」但講唔出做咗咩，通常代表佢只係參與過其中一小部分。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">點知一間 agency 係唔係真係做過？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">睇三樣：一、有冇公開、可撳入去嘅案例頁（唔係只有 logo）；二、案例有冇寫明做咗咩、做幾久、用咩指標；三、可唔可以講出你所在行業嘅具體難處。只講「我們服務過 XX 品牌」但講唔出做咗咩，通常代表佢只係參與過其中一小部分。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">收費最平係唔係最好？</h3>
-        <p>唔係，但最貴都唔等於最好。同一個價位可以有完全唔同嘅交付範圍：一個 HK$8,000 嘅網站可以包 8 頁、技術 SEO 同手機版，亦可以只係套版加 3 張圖。正確做法係要求分項報價，比較「同等範圍下嘅總成本」，而唔係比較一個總數。簽約前亦要問清楚：修改幾多輪、上線後保養包咩、網站同廣告帳戶係唔係用你公司名義開。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">收費最平係唔係最好？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">唔係，但最貴都唔等於最好。同一個價位可以有完全唔同嘅交付範圍：一個 HK$8,000 嘅網站可以包 8 頁、技術 SEO 同手機版，亦可以只係套版加 3 張圖。正確做法係要求分項報價，比較「同等範圍下嘅總成本」，而唔係比較一個總數。簽約前亦要問清楚：修改幾多輪、上線後保養包咩、網站同廣告帳戶係唔係用你公司名義開。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">睇完仍然唔確定自己需要邊一類？</p>
@@ -746,20 +854,40 @@ export const blogPosts: BlogPost[] = [
 
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、常見問題</h2>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AEO 同 GEO 係唔係同一樣嘢？</h3>
-        <p>大致重疊，但重點唔同。AEO 講「成為答案」——你嘅內容被抽入去回答；GEO 講「被引用同推薦」——包括域名被列做來源、品牌被提及。實務上兩者一齊做，因為做法九成相同：清楚嘅結論、可核實嘅數字、結構化嘅問答、真表格。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AEO 同 GEO 係唔係同一樣嘢？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">大致重疊，但重點唔同。AEO 講「成為答案」——你嘅內容被抽入去回答；GEO 講「被引用同推薦」——包括域名被列做來源、品牌被提及。實務上兩者一齊做，因為做法九成相同：清楚嘅結論、可核實嘅數字、結構化嘅問答、真表格。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">做 AEO 需唔需要重寫網站？</h3>
-        <p>通常唔需要。大部分情況只需要三件事：把現有頁面嘅第一段改成「結論先行」、把散句整理成真表格、補上 FAQ 同結構化資料。真正要重寫嘅，係技術上做唔到（例如加唔到 schema、載入太慢、內容更新唔到）嘅網站。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">做 AEO 需唔需要重寫網站？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">通常唔需要。大部分情況只需要三件事：把現有頁面嘅第一段改成「結論先行」、把散句整理成真表格、補上 FAQ 同結構化資料。真正要重寫嘅，係技術上做唔到（例如加唔到 schema、載入太慢、內容更新唔到）嘅網站。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">香港海關嘅 AEO 認證同市場推廣嘅 AEO 有冇關係？</h3>
-        <p>完全冇關係。海關嘅 AEO 係供應鏈安全認證，講通關便利同互認安排；市場推廣嘅 AEO 係解答引擎優化。兩者只係撞名。如果你係物流或貿易公司，兩個都要理，但要分開兩條線處理。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">香港海關嘅 AEO 認證同市場推廣嘅 AEO 有冇關係？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">完全冇關係。海關嘅 AEO 係供應鏈安全認證，講通關便利同互認安排；市場推廣嘅 AEO 係解答引擎優化。兩者只係撞名。如果你係物流或貿易公司，兩個都要理，但要分開兩條線處理。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AEO 幾時開始見到效果？</h3>
-        <p>一般 2–3 個月開始見到變化，但比排名更難量化。原因係 AI 回答本身會波動，同一條問題今日引用你、下個月可能換人。所以量度嘅重點唔係「有冇百分百出現」，而係「同一組題目嘅出現率有冇上升」。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AEO 幾時開始見到效果？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">一般 2–3 個月開始見到變化，但比排名更難量化。原因係 AI 回答本身會波動，同一條問題今日引用你、下個月可能換人。所以量度嘅重點唔係「有冇百分百出現」，而係「同一組題目嘅出現率有冇上升」。</p>
+          </div>
+        </div>
 
-        <h3 class="text-xl font-bold text-[#0f4c81] mt-6 mb-2">AI 唔提我，係唔係因為我網站做得差？</h3>
-        <p>唔一定。常見原因有五個：頁面未被索引、排得太後、內容冇可直接抽取嘅結論、缺少結構化資料、或者品牌喺第三方完全冇提及。逐個排查，唔好一嚟就重做網站。</p>
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 class="text-lg font-bold text-[#0f4c81] mb-2" itemprop="name">AI 唔提我，係唔係因為我網站做得差？</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-700 leading-relaxed" itemprop="text">唔一定。常見原因有五個：頁面未被索引、排得太後、內容冇可直接抽取嘅結論、缺少結構化資料、或者品牌喺第三方完全冇提及。逐個排查，唔好一嚟就重做網站。</p>
+          </div>
+        </div>
 
         <div class="bg-[#0f4c81] text-white rounded-2xl p-6 md:p-8 my-10">
           <p class="text-lg md:text-xl font-bold mb-2">想知你嘅品牌喺 AI 搜尋出現幾多次？</p>
@@ -4872,7 +5000,7 @@ export const blogPosts: BlogPost[] = [
     slug: "chatgpt-ads-hong-kong-guide",
     title: "ChatGPT Ads 廣告教學：香港企業如何開戶、投放與優化",
     excerpt:
-      "ChatGPT 廣告是 OpenAI 在 ChatGPT 對話介面內投放的付費廣告，只向免費與 Go 方案用戶顯示。本文以官方文件為據，說明它與 Google 與 Meta 廣告的分別、發展時間線、各地區可用性與每日最低預算、開戶流程、帳戶限制、受眾定位與量度設定，並解釋為何香港註冊實體今日未能自助開戶、香港企業可行的三條路徑，以及開戶與投放的常見錯誤與風險。",
+      "ChatGPT 廣告是 OpenAI 在 ChatGPT 對話內投放的付費廣告。本文按官方文件說明它與 Google、Meta 廣告的分別、可用地區、最低預算、開戶流程與限制，以及香港企業現時可行的三條路徑。",
     date: "2026-10-15",
     updatedAt: "2026-10-15",
     category: "Ads Strategy",
@@ -8341,7 +8469,7 @@ export const blogPosts: BlogPost[] = [
     slug: "school-management-system-hong-kong",
     title: "校務系統、點名系統如何選擇？香港學校自訂 vs 現成完整比較",
     excerpt:
-      "香港學校選校務系統或點名系統，應先弄清楚現有平台的分工。本文比較自訂開發與現成平台的六大維度（資料擁有權、客製彈性、整合能力、三年總成本、維護與升級），說明校務系統包含的模組、QR 碼／智能卡／App／人臉辨識點名技術的實際限制與私隱要求，以及與 eClass、CloudSAMS 共存的整合方式，並整理資助學校的採購報價份數與驗收、培訓、保養標準，協助學校負責人作出有依據的決定。",
+      "香港學校選校務或點名系統，應先比較自訂開發與現成平台的資料擁有權、整合、三年總成本及維護。本文亦解釋各種點名技術的限制與私隱要求，以及採購報價、驗收及保養標準。",
     date: "2026-10-09",
     updatedAt: "2026-10-09",
     category: "System Dev",

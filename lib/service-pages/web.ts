@@ -235,7 +235,7 @@ export const WEB_PAGE: ServicePageData = {
     { href: "/services/system/", title: "系統及 App 開發", desc: "需要會員、預約、報價或內部管理，可延伸成系統。" },
     { href: "/blog/hong-kong-web-design-pricing-guide/", title: "香港網頁設計價錢指南", desc: "影響報價的因素，以及如何比較不同公司的報價。" },
     { href: "/blog/high-converting-landing-page/", title: "高轉換 Landing Page 設計", desc: "廣告著陸頁的結構、文案及追蹤設定。" },
-    { href: "/portfolio/", title: "全部客戶項目及案例", desc: "按行業及服務篩選我們做過的真實項目。" },
+    { href: "/blog/migrate-online-store-seo-301/", title: "網店搬平台點保 SEO", desc: "舊網址 301 轉址及上線後監察步驟。" },
   ],
 
   finalCta: {
