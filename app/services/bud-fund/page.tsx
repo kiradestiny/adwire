@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BudFundContent from "./BudFundContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { BUD_FUND_FAQS } from "@/lib/service-faqs";
 import { BUD_FUND_PAGE } from "@/lib/service-pages/bud-fund";
@@ -47,7 +48,7 @@ export default function BudFundPage() {
         faqs={BUD_FUND_FAQS}
         areaServed={["Hong Kong", "China", "ASEAN"]}
       />
-      <BudFundContent />
+      <BudFundContent extras={getServiceExtras("bud-fund")} />
     </>
   );
 }

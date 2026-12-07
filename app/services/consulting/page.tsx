@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import ConsultingServiceContent from "./ConsultingServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
+import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
+import { CONSULTING_FAQS } from "@/lib/service-faqs";
+import { CONSULTING_PAGE } from "@/lib/service-pages/consulting";
 
 export const metadata: Metadata = {
   title: "AI 與系統導入顧問｜企業落實實施夥伴",
@@ -55,5 +59,19 @@ export const metadata: Metadata = {
 };
 
 export default function ConsultingServicePage() {
-  return <ConsultingServiceContent />;
+  return (
+    <>
+      <ServicePageJsonLd
+        path="/services/consulting/"
+        name="AI 與系統導入顧問"
+        description="ADWire 提供企業 AI 與系統導入顧問服務：AI 導入、系統選型、系統整合、流程自動化、開發及資助計劃顧問。由免費診斷、工序盤點、方案報價到 PoC 與正式交付，協助香港企業把 AI 與系統真正落實，並以一手資料查核可行的資助安排。"
+        serviceType="AI and Systems Implementation Consulting"
+        image={`https://adwire.com.hk${CONSULTING_PAGE.heroImage.src}`}
+        crumb={CONSULTING_PAGE.crumb}
+        faqs={CONSULTING_FAQS}
+        areaServed={["Hong Kong"]}
+      />
+      <ConsultingServiceContent extras={getServiceExtras("consulting")} />
+    </>
+  );
 }

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import EducationServiceContent from "./EducationServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
+import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
+import { EDUCATION_FAQS } from "@/lib/service-faqs";
+import { EDUCATION_PAGE } from "@/lib/service-pages/education";
 
 export const metadata: Metadata = {
   title: "香港學校系統開發及資助申請支援",
@@ -50,5 +54,19 @@ export const metadata: Metadata = {
 };
 
 export default function EducationServicePage() {
-  return <EducationServiceContent />;
+  return (
+    <>
+      <ServicePageJsonLd
+        path="/services/education/"
+        name="學校系統開發及資助申請支援"
+        description="ADWire 為香港中小學提供一站式數碼夥伴服務：學校網站、校務系統、家校通訊 App、電子學習及 AI 教學工具整合、資助計劃（QEF、「智」啟學教等）申請支援，以及與 eClass 等現有平台共存。由資助申請、系統開發到上線後的保養跟進，同一隊人跟到底。"
+        serviceType="School System Development and Funding Application Support"
+        image={`https://adwire.com.hk${EDUCATION_PAGE.heroImage.src}`}
+        crumb={EDUCATION_PAGE.crumb}
+        faqs={EDUCATION_FAQS}
+        areaServed={["Hong Kong"]}
+      />
+      <EducationServiceContent extras={getServiceExtras("education")} />
+    </>
+  );
 }

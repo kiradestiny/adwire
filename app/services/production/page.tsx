@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import ProductionServiceContent from "./ProductionServiceContent";
-import FAQJsonLd from "@/components/FAQJsonLd";
+import { getServiceExtras } from "@/lib/service-extras";
+import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { PRODUCTION_FAQS } from "@/lib/service-faqs";
+import { PRODUCTION_PAGE } from "@/lib/service-pages/production";
 
 export const metadata: Metadata = {
   title: "影片製作公司｜企業影片製作報價、流程與交付",
@@ -26,8 +28,17 @@ export const metadata: Metadata = {
 export default function ProductionServicePage() {
   return (
     <>
-      <FAQJsonLd faqs={PRODUCTION_FAQS} />
-      <ProductionServiceContent />
+      <ServicePageJsonLd
+        path="/services/production/"
+        name="商業攝影與影片製作"
+        description="企業影片製作公司：宣傳片、產品片、活動錄影、訪問及 Podcast 製作。列明報價區間、拍攝日數、交付版本、修改輪數及使用權範圍。"
+        serviceType="Corporate Video Production and Commercial Photography"
+        image={`https://adwire.com.hk${PRODUCTION_PAGE.heroImage.src}`}
+        crumb={PRODUCTION_PAGE.crumb}
+        faqs={PRODUCTION_FAQS}
+        areaServed={["Hong Kong"]}
+      />
+      <ProductionServiceContent extras={getServiceExtras("production")} />
     </>
   );
 }

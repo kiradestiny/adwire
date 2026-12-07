@@ -10,7 +10,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ServiceFaq } from "@/lib/service-faqs";
 
-export type ServicePageKey = "system" | "web" | "seo" | "ai" | "ai-agency" | "china-market" | "hong-kong-market" | "bud-fund" | "ai-video" | "whatsapp-api" | "crm-erp";
+export type ServicePageKey = "system" | "web" | "seo" | "ai" | "ai-agency" | "china-market" | "hong-kong-market" | "bud-fund" | "ai-video" | "whatsapp-api" | "crm-erp" | "pos-system" | "property-management-system" | "membership-system" | "automation" | "consulting" | "education" | "healthcare" | "ads" | "social" | "kol" | "video" | "production";
 
 /** 自我檢查的答案：fit = 我哋直接做；maybe = 可以做但要先釐清；other = 建議睇另一頁 */
 export type FitVerdict = "fit" | "maybe" | "other";
@@ -147,6 +147,14 @@ export interface ServicePageData {
     title: string;
     intro: string;
     items: DeliverableItem[];
+  };
+
+  /** 可選：做過／可以做的系統類型（2026-12-08 加入，令客人一眼見到覆蓋範圍） */
+  capabilities?: {
+    title: string;
+    intro: string;
+    items: { icon: LucideIcon; title: string; desc: string; href?: string; tags?: string[] }[];
+    footnote?: string;
   };
 
   /** 可選：比較表（例如 SEO vs GEO、訂造 vs SaaS） */

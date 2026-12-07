@@ -1,6 +1,7 @@
 import {
   LayoutDashboard, Users, Briefcase, Lock, ClipboardList, PenTool, Code2, Database,
-  CheckCircle2, FileCode,
+  CheckCircle2, FileCode, HeartHandshake, Stethoscope, CreditCard, CalendarCheck, Building2,
+  FileCheck2, GraduationCap, Boxes, Wallet, Calculator,
 } from "lucide-react";
 import { SYSTEM_FAQS } from "@/lib/service-faqs";
 import type { ServicePageData } from "./types";
@@ -91,6 +92,27 @@ export const SYSTEM_PAGE: ServicePageData = {
     ],
   },
 
+  capabilities: {
+    title: "我們做過的系統類型",
+    intro:
+      "以下是我們實際開發、導入或對接過的系統類型。大部分項目未有在網站公開客戶名稱；傾談時可以按你的行業，分享相近項目的做法及經驗。",
+    items: [
+      { icon: Users, title: "CRM 客戶管理系統", desc: "客戶紀錄、銷售跟進、報價及提醒集中一處，可接 WhatsApp、網站表格及會計軟件。", href: "/services/crm-erp/", tags: ["客戶管理系統", "銷售跟進", "HubSpot／Zoho／Odoo"] },
+      { icon: HeartHandshake, title: "會員系統（品牌／NGO／商會）", desc: "會員資料、積分、儲值、會籍續期、活動報名及捐款紀錄，前台可用手機網頁或 App。", href: "/services/membership-system/", tags: ["會員積分", "NGO 會員", "會籍續期"] },
+      { icon: CreditCard, title: "POS／收銀系統對接", desc: "門市收銀與網店、會員、庫存及會計同步，或為特殊流程訂造收銀介面。", href: "/services/pos-system/", tags: ["POS 系統", "收銀系統", "網店同步"] },
+      { icon: Building2, title: "物業管理系統", desc: "住戶及單位資料、管理費收款、維修報告、通告、訪客及設施預約，可配住戶 App。", href: "/services/property-management-system/", tags: ["物業管理系統", "管理費", "維修報告"] },
+      { icon: Stethoscope, title: "診所管理系統", desc: "預約、病人紀錄、收費及提醒，按醫療私隱要求設定權限及操作紀錄。", href: "/blog/clinic-management-system-hong-kong/", tags: ["診所系統", "預約", "病歷"] },
+      { icon: CalendarCheck, title: "預約系統", desc: "網上預約、時段及人手編排、按金、WhatsApp／電郵提醒，可接 Google Calendar。", tags: ["booking system", "預約提醒", "按金"] },
+      { icon: FileCheck2, title: "採購及審批系統", desc: "請購、報價比較、多層審批及供應商紀錄，每一步都有操作紀錄可追查。", href: "/blog/hong-kong-public-sector-system-procurement-guide/", tags: ["採購系統", "審批流程"] },
+      { icon: GraduationCap, title: "校務及點名系統", desc: "學生資料、點名、課堂及活動紀錄、家長通知，按學校流程訂造。", href: "/blog/school-management-system-hong-kong/", tags: ["點名系統", "校務系統"] },
+      { icon: Boxes, title: "進銷存及庫存管理", desc: "入貨、出貨、多倉庫存、盤點及低庫存提醒，可與網店及 POS 同步。", tags: ["進銷存", "inventory system", "倉存"] },
+      { icon: Wallet, title: "HR、考勤及出糧", desc: "員工資料、打卡、假期申請、OT 計算及出糧報表，權限按職級分開。", tags: ["HR 系統", "考勤", "出糧"] },
+      { icon: Calculator, title: "會計系統更換及對接", desc: "由舊會計軟件轉到新平台，或把訂單、發票自動同步到會計系統，減少人手入數。", href: "/blog/erp-system-hong-kong-guide/", tags: ["會計系統", "ERP", "資料遷移"] },
+      { icon: LayoutDashboard, title: "內部管理後台及 App", desc: "以上未包括的流程，例如工程進度、外勤報告、租賃管理，都可以按需要訂造。", tags: ["Web App", "手機 App", "MVP"] },
+    ],
+    footnote: "系統項目一般 HK$50,000 起，按功能清單報價；現成軟件已經夠用的情況，我們會直接建議用現成方案。",
+  },
+
   deliverables: {
     title: "實際交付什麼",
     intro: "報價會逐項列明以下內容，避免開發中途才發現範圍不一致。",
@@ -165,7 +187,8 @@ export const SYSTEM_PAGE: ServicePageData = {
     { href: "/services/automation/", title: "企業流程自動化及 RPA", desc: "有固定規則的重複工序，用自動化處理，成本更低。" },
     { href: "/services/ai/", title: "企業 AI 應用開發", desc: "在系統之上加入 AI 知識庫、文件處理及客服輔助。" },
     { href: "/blog/crm-system-selection-guide-hong-kong/", title: "CRM 系統選型指南", desc: "比較導入成本、資料模型、權限及日後遷移自由度。" },
-    { href: "/blog/app-development-cost-guide-hong-kong/", title: "App 開發成本結構", desc: "功能範圍、平台數量、後端及維護年期如何影響價錢。" },
+    { href: "/blog/ngo-tender-procurement-guide/", title: "NGO 及社福機構系統採購", desc: "招標流程、報價文件同供應商評分點準備。" },
+    { href: "/blog/hong-kong-system-development-quote-guide/", title: "香港系統開發報價點計？", desc: "拆解報價單、常見壓價陷阱及應該問清楚的項目。" },
   ],
 
   finalCta: {

@@ -43,6 +43,9 @@ export default function WhatsAppWidget() {
     if (path.includes("/services/ai"))         return "Hello ADWire, 我想了解更多關於企業 AI Solution 服務！";
     if (path.includes("/services/china-market"))         return "Hello ADWire, 我想了解中國市場推廣（小紅書／抖音／微信／百度）的服務！";
     if (path.includes("/services/crm-erp"))            return "Hello ADWire, 我想了解 CRM／ERP 系統導入！";
+    if (path.includes("/services/pos-system"))         return "Hello ADWire, 我想了解 POS 系統導入及對接！";
+    if (path.includes("/services/membership-system"))  return "Hello ADWire, 我想了解會員系統開發！";
+    if (path.includes("/services/property-management-system")) return "Hello ADWire, 我想了解物業管理系統開發！";
     if (path.includes("/services/whatsapp-api"))       return "Hello ADWire, 我想了解 WhatsApp Business API／自動回覆設定！";
     if (path.includes("/services/ai-video"))           return "Hello ADWire, 我想了解 AI 影片製作（AI 剪片／AI 配音／廣告素材）！";
     if (path.includes("/services/bud-fund"))           return "Hello ADWire, 我打算申請 BUD 專項基金／申請易，想了解你們可以做的營銷或技術項目！";

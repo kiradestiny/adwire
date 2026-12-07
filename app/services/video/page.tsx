@@ -1,7 +1,8 @@
 import { Metadata } from "next";
 import VideoServiceContent from "./VideoServiceContent";
-import ServiceJsonLd from "@/components/ServiceJsonLd";
-import FAQJsonLd from "@/components/FAQJsonLd";
+import { getServiceExtras } from "@/lib/service-extras";
+import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
+import { VIDEO_PAGE } from "@/lib/service-pages/video";
 import { VIDEO_FAQS } from "@/lib/service-faqs";
 
 export const metadata: Metadata = {
@@ -31,13 +32,17 @@ export const metadata: Metadata = {
 export default function VideoServicePage() {
   return (
     <>
-      <ServiceJsonLd 
-        name="Video Production Service" 
-        description="Professional video production services including viral shorts, corporate videos, and commercial ads."
-        url="https://adwire.com.hk/services/video/"
+      <ServicePageJsonLd
+        path="/services/video/"
+        name="短片製作"
+        description="短片製作公司：直式 Reels、TikTok、產品廣告及活動短片的策劃、拍攝及後期。列明腳本、拍攝日數、剪輯版本、字幕、平台比例及交片時間。"
+        serviceType="Short-form Video Production"
+        image={`https://adwire.com.hk${VIDEO_PAGE.heroImage.src}`}
+        crumb={VIDEO_PAGE.crumb}
+        faqs={VIDEO_FAQS}
+        areaServed={["Hong Kong"]}
       />
-      <FAQJsonLd faqs={VIDEO_FAQS} />
-      <VideoServiceContent />
+      <VideoServiceContent extras={getServiceExtras("video")} />
     </>
   );
 }

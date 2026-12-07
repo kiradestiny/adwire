@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import WhatsAppApiContent from "./WhatsAppApiContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { WHATSAPP_API_FAQS } from "@/lib/service-faqs";
 import { WHATSAPP_API_PAGE } from "@/lib/service-pages/whatsapp-api";
@@ -46,7 +47,7 @@ export default function WhatsAppApiPage() {
         crumb={WHATSAPP_API_PAGE.crumb}
         faqs={WHATSAPP_API_FAQS}
       />
-      <WhatsAppApiContent />
+      <WhatsAppApiContent extras={getServiceExtras("whatsapp-api")} />
     </>
   );
 }

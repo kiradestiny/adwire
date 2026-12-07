@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WHATSAPP_E164 } from "@/lib/site-config";
 import KolServiceContent from "./KolServiceContent";
+import { getServiceExtras } from "@/lib/service-extras";
 import FAQJsonLd from "@/components/FAQJsonLd";
 import { KOL_FAQS } from "@/lib/service-faqs";
 
@@ -141,7 +142,7 @@ export default function KolServicePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <KolServiceContent />
+      <KolServiceContent extras={getServiceExtras("kol")} />
     </>
   );
 }

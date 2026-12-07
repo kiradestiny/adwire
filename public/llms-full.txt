@@ -78,11 +78,14 @@ ADWire 提供傳統 SEO + GEO 雙軌優化服務：
 主要頁面：https://adwire.com.hk/services/web/
 
 ### 3.9 企業系統開發 (Enterprise System Development)
-系統類型：CRM（客戶關係管理）、ERP（企業資源規劃）、預訂管理系統、庫存管理系統、自取/外賣平台。
+系統類型：CRM 客戶管理系統、ERP、會員系統（品牌、NGO 及商會）、POS／收銀系統對接、物業管理系統、診所管理系統、預約系統、採購及審批系統、校務及點名系統、進銷存及庫存管理、HR 考勤及出糧、會計系統更換及對接、自取/外賣平台。
 完成時間：6-16 週（視功能複雜度）。
 主要頁面：https://adwire.com.hk/services/system/
 CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓。系統項目 HK$50,000 起。
 導入頁面：https://adwire.com.hk/services/crm-erp/
+POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積分及會計同步；不設自家 POS，不收供應商佣金。頁面：https://adwire.com.hk/services/pos-system/
+會員系統開發：電子會員卡、積分、儲值、套票、NGO 及商會會籍、續會提醒及活動報名。頁面：https://adwire.com.hk/services/membership-system/
+物業管理系統開發：住戶及單位資料、管理費收款及催繳、維修報告、通告、設施預約及住戶 App。頁面：https://adwire.com.hk/services/property-management-system/
 
 ### 3.10 商業攝影 (Commercial Photography & Video)
 服務：產品攝影、企業形象片、活動拍攝、宣傳影片製作。
@@ -482,6 +485,144 @@ CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho、M
 - **標籤：** AI 廣告管理, Meta Marketing API, Google Ads API, advantage+, performance max, 廣告自動化
 - **連結：** https://adwire.com.hk/blog/ai-manage-meta-google-ads/
 
+### 5.45 系統爛尾點救？接手舊系統前的完整 checklist（2026）
+- **標題：** 系統爛尾點救？接手舊系統前的完整 checklist（2026）
+- **摘要：** 系統爛尾、vendor 失聯、原始碼混亂是香港中小企常見情況。本文列明接手前必須拿到的七樣東西、三種救援路線（穩定化／局部重寫／重建）、如何判斷值不值得救，以及避免再次爛尾的合約條款。
+- **標籤：** 系統爛尾, 接手舊系統, 技術診斷, vendor 倒閉, 外判風險, 系統重寫, Software Development
+- **連結：** https://adwire.com.hk/blog/system-rescue-takeover-checklist/
+
+### 5.46 Shopify、SHOPLINE 定自建網站？香港電商 2026 完整比較
+- **標題：** Shopify、SHOPLINE 定自建網站？香港電商 2026 完整比較
+- **摘要：** 香港做電商應該租平台還是擁有自己的網站？本文用官方收費結構比較 SHOPLINE（HKD$499/月起＋0.8% 系統流量維護費）與 Shopify（US$25/月起、卡費 3.3%+HK$2.35 起），拆解三個最常被忽略的隱藏成本，並列出各自適合誰。
+- **標籤：** shopify 香港, shopline 香港, shopify vs shopline, 網店平台 比較, 自建電商, 開網店, E-commerce
+- **連結：** https://adwire.com.hk/blog/shopify-vs-shopline-vs-self-hosted/
+
+### 5.47 RAG 是甚麼？企業 AI 知識庫如何準確回答公司內部問題
+- **標題：** RAG 是甚麼？企業 AI 知識庫如何準確回答公司內部問題
+- **摘要：** RAG（Retrieval-Augmented Generation，檢索增強生成）令 AI 先查找公司文件、再根據文件作答，減少錯答。本文說明 RAG 的運作方式、與直接使用 ChatGPT 的分別、適用場景、資料私隱處理、成本組成，以及香港企業導入時最常見的錯誤。
+- **標籤：** RAG, AI 知識庫, 企業 AI, AI 客服, ChatGPT, LLM, 香港, AI Technology
+- **連結：** https://adwire.com.hk/blog/rag-ai-knowledge-base-hong-kong-guide/
+
+### 5.48 企業 AI Agent POC：用兩星期驗證是否值得投資
+- **標題：** 企業 AI Agent POC：用兩星期驗證是否值得投資
+- **摘要：** 大部分企業 AI 專案失敗，是因為一開始做得太大。本文說明兩星期 POC 應該怎樣設計：如何揀工序、日程安排、三個量度指標（準確度／節省時間／每次處理成本），以及 POC 後三種結果的處理方式。
+- **標籤：** ai agent 香港, 企業 ai 導入, POC, RAG, 流程自動化, AI 成本, AI & Automation
+- **連結：** https://adwire.com.hk/blog/enterprise-ai-agent-poc-hong-kong/
+
+### 5.49 優化版數碼轉型支援先導計劃：AI 方案資助最新消息及準備清單
+- **標題：** 優化版數碼轉型支援先導計劃：AI 方案資助最新消息及準備清單
+- **摘要：** 優化版數碼轉型支援先導計劃（DTSPP 2.0）會擴至所有行業中小企，資助採用現成基本 AI 方案，供應商要先向數碼港登記。截至 2026 年 12 月仍未開放，本文整理已公布事實、未公布細節，以及而家可以點準備。
+- **標籤：** 數碼轉型支援先導計劃, DTSPP, 政府資助, 中小企資助, AI 方案, 數碼港, CorpID, 香港, AI Technology
+- **連結：** https://adwire.com.hk/blog/dtspp-2-ai-solutions-hong-kong-sme/
+
+### 5.50 AEO 是甚麼？三個意思要分清：AI 搜尋優化、香港海關認證、美股代號
+- **標題：** AEO 是甚麼？三個意思要分清：AI 搜尋優化、香港海關認證、美股代號
+- **摘要：** 搜尋「AEO」會見到三種完全不同的意思：Answer Engine Optimization（解答引擎優化）、香港海關的認可經濟營運商認證，以及美國 Eagle Outfitters 的股票代號。本文逐一拆解，再說明香港企業做 AEO（AI 搜尋優化）實際要做甚麼、如何量度，以及與 SEO／GEO 的分別。
+- **標籤：** AEO, Answer Engine Optimization, GEO, AI 搜尋, SEO, AI Overview, SEO & AI
+- **連結：** https://adwire.com.hk/blog/aeo-answer-engine-optimization-hong-kong/
+
+### 5.51 香港廣告公司有四類：跨國集團、數碼營銷、製作公司、專項顧問，分別適合哪類客戶？
+- **標題：** 香港廣告公司有四類：跨國集團、數碼營銷、製作公司、專項顧問，分別適合哪類客戶？
+- **摘要：** 找 agency 之前，先分清香港四類供應商的工作完全不同：跨國廣告集團（4As）、綜合數碼營銷公司、網頁及影片製作公司、專項顧問（SEO／GEO、系統及 AI）。本文用一張表列出各自的交付、收費模式及最適合的客戶，再附五條問題，助你快速判斷需要哪一類。
+- **標籤：** 廣告公司, Marketing Agency, 香港, 4As, SEO 公司, 揀代理, 收費比較, Ads Strategy
+- **連結：** https://adwire.com.hk/blog/hong-kong-agency-types-how-to-choose/
+
+### 5.52 Google AI 模式是甚麼？香港企業如何在 AI Mode 被引用
+- **標題：** Google AI 模式是甚麼？香港企業如何在 AI Mode 被引用
+- **摘要：** Google AI 模式（AI Mode）自 2025 年 10 月起支援香港及繁體中文。本文按 Google 官方文件說明 AI 模式的運作方式、與 AI 摘要的分別、網站被引用需要符合的條件、如何在 Search Console 量度，以及香港企業實際要修改的地方。
+- **標籤：** Google AI 模式, AI Mode, AI 摘要, AI Overview, GEO, SEO, AI 搜尋, SEO & AI
+- **連結：** https://adwire.com.hk/blog/google-ai-mode-hong-kong-business-guide/
+
+### 5.53 學校 AI 方案：中小學 AI 教學工具採購、資助與落實
+- **標題：** 學校 AI 方案：中小學 AI 教學工具採購、資助與落實
+- **摘要：** 學校引入 AI 教學工具，最難不是買軟件，而是選對用途、處理學生資料與找到資助。本文整理四類 AI 工具用途、採購與資助路徑、學生資料與私隱要求、供應商評估清單，以及由試點到全校推行的步驟。
+- **標籤：** 學校 AI 方案, AI 教學工具, 教育科技, 學校採購, 優質教育基金, 學生資料私隱, AI
+- **連結：** https://adwire.com.hk/blog/school-ai-solution-hong-kong-guide/
+
+### 5.54 外判定自建開發團隊？香港中小企的成本與風險比較
+- **標題：** 外判定自建開發團隊？香港中小企的成本與風險比較
+- **摘要：** 比較外判與自建開發團隊時，只看月薪會計錯數。本文列出全職總成本的五個隱藏項、三個應自建與四個應外判的情況、可以自己計的比較框架，以及最常見的混合模式。
+- **標籤：** outsource hong kong, 自建團隊, 開發成本, IT 外判, 團隊管理, 招聘風險, Software Development
+- **連結：** https://adwire.com.hk/blog/outsource-vs-inhouse-development-team/
+
+### 5.55 為何網站 3 年就要重做：技術債、Core Web Vitals 與手機體驗
+- **標題：** 為何網站 3 年就要重做：技術債、Core Web Vitals 與手機體驗
+- **摘要：** 網站不是用舊了，而是累積了決定。本文拆解技術債的五個來源（外掛堆疊、未壓縮圖片、追蹤碼、無版本控制、樣式硬改）、它如何影響速度/排名/改動速度，以及三種處理方式（清理、換前台、重寫）的成本差異。
+- **標籤：** 技術債, core web vitals, 網站速度, 網站 重做, 效能優化, 響應式網站, Web Development
+- **連結：** https://adwire.com.hk/blog/website-technical-debt-core-web-vitals/
+
+### 5.56 網站幾時應該重做？5 個該換的訊號與 3 個不該換的情況
+- **標題：** 網站幾時應該重做？5 個該換的訊號與 3 個不該換的情況
+- **摘要：** 判斷網站是否需要重做，不在於網站有多舊，而在於你想解決甚麼問題。本文列出五個應該重做的訊號（手機體驗、載入速度、改動速度、SEO 結構、系統接口）、三個不應重做的情況，以及成本通常最低的中間路線：只更換前台。
+- **標籤：** 網站改版, 網站翻新, 網站重做, headless, 響應式網站, 網站體檢, Web Development
+- **連結：** https://adwire.com.hk/blog/website-rebuild-signals/
+
+### 5.57 Next.js、WordPress 定自建 CMS？香港企業選擇指南
+- **標題：** Next.js、WordPress 定自建 CMS？香港企業選擇指南
+- **摘要：** 三個方案不是邊個最好，而是邊個適合你未來三年的營運方式。本文比較上線速度、載入效能、安全面、改版與接手難度，並指出香港企業最常犯的兩個錯：用 WordPress 硬砌業務系統，以及選了 Next.js 卻沒有維護能力。
+- **標籤：** nextjs 網站 香港, wordpress 香港, headless cms, 網站架構, core web vitals, 技術選型, Web Development
+- **連結：** https://adwire.com.hk/blog/nextjs-vs-wordpress-hong-kong/
+
+### 5.58 SHOPLINE／Shopify 收費逐年加：幾時應該自建網站（附成本框架）
+- **標題：** SHOPLINE／Shopify 收費逐年加：幾時應該自建網站（附成本框架）
+- **摘要：** 平台收費不是一次加大，而是按營業額慢慢加。本文提供可自己計的公式：月費＋GMV 百分比費＋App 月費，對比自建的開發攤銷與維護，並用三個 GMV 水平示範差異，同時講清「自建不會免手續費」這個最常見誤解。
+- **標籤：** shopline 收費, shopify 手續費, 電商成本, 自建網站, GMV, 平台抽成, E-commerce
+- **連結：** https://adwire.com.hk/blog/shopline-shopify-fee-creep-when-to-self-host/
+
+### 5.59 香港系統開發報價點計？拆解報價單與壓價陷阱
+- **標題：** 香港系統開發報價點計？拆解報價單與壓價陷阱
+- **摘要：** 同一個功能為何報價可以差五倍？本文拆解系統開發報價的四個組成（功能模組、系統整合、交付要求、風險緩衝）、三種收費模式比較、報價單應有的八項內容，以及三個最常見的壓價陷阱。
+- **標籤：** 系統開發 報價, app 開發 價錢, 外判 收費, 報價單, SOW, 香港 IT 外判, Software Development
+- **連結：** https://adwire.com.hk/blog/hong-kong-system-development-quote-guide/
+
+### 5.60 AI OCR 是甚麼？香港企業如何將發票、收據及表格自動輸入系統
+- **標題：** AI OCR 是甚麼？香港企業如何將發票、收據及表格自動輸入系統
+- **摘要：** AI OCR 不只把圖片轉成文字，還能分辨發票號碼、金額及日期，再自動填入會計或 ERP 系統。本文說明傳統 OCR 與 AI OCR 的分別、中文及手寫文件的注意事項、適用的文件類型、人手覆核的設計，以及香港企業導入時的私隱與成本考慮。
+- **標籤：** AI OCR, OCR 中文, 文件自動化, 發票處理, RPA, ERP, 香港, AI Technology
+- **連結：** https://adwire.com.hk/blog/ai-ocr-document-automation-hong-kong-guide/
+
+### 5.61 NGO 招標流程：社福機構採購程序、報價文件與供應商評分
+- **標題：** NGO 招標流程：社福機構採購程序、報價文件與供應商評分
+- **摘要：** NGO 用公帑採購，同一套程序做錯就會被審計質疑。本文拆解社福機構常見的採購方式與金額門檻、報價文件必備項目、供應商評分表、合約與知識產權條款，以及五個最常被忽略的風險。
+- **標籤：** NGO 招標, 社福機構採購, 報價文件, 供應商評分, 非牟利機構, 採購程序, System Dev
+- **連結：** https://adwire.com.hk/blog/ngo-tender-procurement-guide/
+
+### 5.62 App 開發由 MVP 到上架：範圍、報價與維護安排
+- **標題：** App 開發由 MVP 到上架：範圍、報價與維護安排
+- **摘要：** App 開發報價差異極大，原因通常不是框架，而是要接幾多東西、上架要過幾多關、上線後邊個維護。本文列明 MVP 應包含與可延後的模組、四種技術選擇、上架前五件易忽略的事，以及報價差異的四個來源。
+- **標籤：** app 開發 香港, mvp, react native, 上架 app store, app 報價, 流動應用程式, Software Development
+- **連結：** https://adwire.com.hk/blog/app-development-hong-kong-cost-process/
+
+### 5.63 WordPress 網站太慢？升級至全新 Astro 架構網站是否值得
+- **標題：** WordPress 網站太慢？升級至全新 Astro 架構網站是否值得
+- **摘要：** WordPress 及 Wix 網站使用多年後，插件多、載入慢，AI 搜尋亦難以讀取內容。本文說明 Astro 架構是甚麼、與 WordPress 的分別、升級會否影響 Google 排名、搬遷步驟，以及哪類網站值得升級、哪類不需要。
+- **標籤：** WordPress, Astro, 網站升級, 網頁設計, 網站速度, GEO, Wix, Web Development
+- **連結：** https://adwire.com.hk/blog/wordpress-to-astro-website-upgrade-guide/
+
+### 5.64 AI 剪片及 AI 配音怎樣做？香港企業應自行處理還是外判
+- **標題：** AI 剪片及 AI 配音怎樣做？香港企業應自行處理還是外判
+- **摘要：** AI 剪片（ai剪片）及 AI 配音（ai配音）在香港每月各有數百次搜尋。本文說明 AI 實際能協助哪些剪片工序、廣東話 AI 配音的注意事項、平台標示及聲線授權規則，以及何時自行使用工具、何時外判較划算。
+- **標籤：** AI 剪片, AI 配音, AI 影片, 廣東話配音, 短片製作, 廣告素材, YouTube, Production
+- **連結：** https://adwire.com.hk/blog/ai-video-editing-voiceover-hong-kong-guide/
+
+### 5.65 搬網店不失 SEO：301 對照表與流量保護完整清單
+- **標題：** 搬網店不失 SEO：301 對照表與流量保護完整清單
+- **摘要：** 搬網店最怕搬完流量跌一半。本文提供搬遷前的三份清單、301 對照表（產品／分類／文章／分頁／篩選參數）、五個一定要避開的錯，以及上線後 30 日要盯的四個指標。
+- **標籤：** 搬網店, 301 轉址, 網站搬遷, seo 流量, ecommerce migration, 舊網址, SEO
+- **連結：** https://adwire.com.hk/blog/migrate-online-store-seo-301/
+
+### 5.66 SOP 是甚麼？如何撰寫 SOP，再用 AI 將流程自動化（附範本）
+- **標題：** SOP 是甚麼？如何撰寫 SOP，再用 AI 將流程自動化（附範本）
+- **摘要：** SOP（標準作業程序）是把一項工作的步驟、負責人及標準寫下，令不同同事都能做出同一結果。本文說明 SOP 應包括的內容、六個撰寫步驟、退貨處理範本，以及如何把 SOP 變成 AI 助手及自動化流程。
+- **標籤：** SOP, SOP 是什麼, 標準作業程序, 流程優化, AI 自動化, n8n, 企業 AI, 香港, AI Technology
+- **連結：** https://adwire.com.hk/blog/what-is-sop-ai-automation-guide/
+
+### 5.67 香港中小企 AI 工具清單：香港能否使用、收費模式及系統對接比較
+- **標題：** 香港中小企 AI 工具清單：香港能否使用、收費模式及系統對接比較
+- **摘要：** ChatGPT 及 Claude 在香港沒有官方支援，Gemini 網頁版則有。本文按用途整理中小企常用 AI 工具：在香港能否使用、收費方式、能否與現有系統對接，以及何時應由現成工具轉為訂造方案。
+- **標籤：** AI 工具, AI 工具推薦, Microsoft 365 Copilot, Gemini, n8n, Zapier, 中小企 AI, 香港, AI Technology
+- **連結：** https://adwire.com.hk/blog/hong-kong-sme-ai-tools-list/
+
 ## 6. 網站地圖與重要頁面 (Sitemap & Key Pages)
 - [XML Sitemap](https://adwire.com.hk/sitemap.xml)
 - [LLMs Index](https://adwire.com.hk/llms.txt)
@@ -504,6 +645,9 @@ CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho、M
 - **網頁設計：** https://adwire.com.hk/services/web/
 - **系統開發：** https://adwire.com.hk/services/system/
 - **CRM／ERP 系統導入：** https://adwire.com.hk/services/crm-erp/
+- **POS 系統導入及對接：** https://adwire.com.hk/services/pos-system/
+- **會員系統開發：** https://adwire.com.hk/services/membership-system/
+- **物業管理系統開發：** https://adwire.com.hk/services/property-management-system/
 - **WhatsApp Business API：** https://adwire.com.hk/services/whatsapp-api/
 - **AI 影片製作：** https://adwire.com.hk/services/ai-video/
 - **BUD 專項基金服務供應商：** https://adwire.com.hk/services/bud-fund/

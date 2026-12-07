@@ -33,6 +33,9 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
     links: [
       { name: "系統及 App 開發", href: "/services/system" },
       { name: "CRM／ERP 系統導入", href: "/services/crm-erp" },
+      { name: "POS 系統對接", href: "/services/pos-system" },
+      { name: "會員系統開發", href: "/services/membership-system" },
+      { name: "物業管理系統", href: "/services/property-management-system" },
       { name: "網頁設計及電商", href: "/services/web" },
       { name: "網頁設計收費", href: "/services/web/#pricing" },
     ],

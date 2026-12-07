@@ -234,7 +234,7 @@ export const WEB_PAGE: ServicePageData = {
     { href: "/services/ads/", title: "成效廣告投放", desc: "配合 Landing Page 做 Google、Meta 廣告，追蹤每一個查詢。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "需要會員、預約、報價或內部管理，可延伸成系統。" },
     { href: "/blog/hong-kong-web-design-pricing-guide/", title: "香港網頁設計價錢指南", desc: "影響報價的因素，以及如何比較不同公司的報價。" },
-    { href: "/blog/high-converting-landing-page/", title: "高轉換 Landing Page 設計", desc: "廣告著陸頁的結構、文案及追蹤設定。" },
+    { href: "/blog/shopline-shopify-fee-creep-when-to-self-host/", title: "SHOPLINE／Shopify 收費加價點算", desc: "幾時應該轉做自建網店，附成本框架。" },
     { href: "/blog/migrate-online-store-seo-301/", title: "網店搬平台點保 SEO", desc: "舊網址 301 轉址及上線後監察步驟。" },
   ],
 

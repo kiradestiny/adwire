@@ -19,9 +19,7 @@ import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
 import ServiceDiagram from "@/components/service-page/diagrams";
 import { getWhatsAppUrl } from "@/lib/site-config";
-import { SERVICE_FIT } from "@/lib/service-fit";
-import { SERVICE_DEEP_DIVE } from "@/lib/service-deep-dive";
-import { SERVICE_TECH } from "@/lib/service-tech-stack";
+import type { ServiceExtras } from "@/lib/service-extras";
 import type { FitOption, MarketRates, ServicePageData } from "@/lib/service-pages/types";
 
 const NAVY = "#0f4c81";
@@ -109,9 +107,8 @@ function Hero({ d }: { d: ServicePageData }) {
 
           <motion.div
             data-mobile-visible="true"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            // 首屏大圖係 LCP 元素：唔好由 opacity 0 淡入，否則桌面版要等 JS hydrate 先計 LCP（實測約 3.1s）
+            initial={false}
             className="relative"
           >
             <motion.div
@@ -203,10 +200,10 @@ const VERDICT_STYLE: Record<FitOption["verdict"], { label: string; icon: typeof 
   other: { label: "建議你先看另一個服務", icon: Compass, cls: "bg-blue-50 text-[#0f4c81] border-blue-200" },
 };
 
-function FitCheck({ d }: { d: ServicePageData }) {
+function FitCheck({ d, extras }: { d: ServicePageData; extras?: ServiceExtras }) {
   const [picked, setPicked] = useState<number | null>(null);
   const opt = picked === null ? null : d.fit.options[picked];
-  const fitList = SERVICE_FIT[d.key];
+  const fitList = extras?.fit;
 
   return (
     <section id="fit" className="scroll-mt-32 py-16 md:py-24 bg-gray-50">
@@ -455,6 +452,60 @@ function Deliverables({ d }: { d: ServicePageData }) {
             </motion.div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── 6b. 系統類型（可選）──────────────────────────────────────────────
+
+function Capabilities({ d }: { d: ServicePageData }) {
+  if (!d.capabilities) return null;
+  const c = d.capabilities;
+  return (
+    <section id="capabilities" className="scroll-mt-32 py-16 md:py-24 bg-[#f4f8fc]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead eyebrow="Systems we build" title={c.title} intro={c.intro} />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {c.items.map((it, i) => {
+            const inner = (
+              <>
+                <div className="flex items-start gap-4">
+                  <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#0f4c81] flex items-center justify-center">
+                    <it.icon size={22} className="text-[#f5a623]" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-[#0f4c81] text-lg mb-1.5">{it.title}</h3>
+                    <p className="text-sm text-gray-600 leading-relaxed">{it.desc}</p>
+                  </div>
+                </div>
+                {it.tags && it.tags.length > 0 && (
+                  <ul className="flex flex-wrap gap-1.5 mt-4">
+                    {it.tags.map((t) => (
+                      <li key={t} className="text-xs px-2.5 py-1 rounded-full bg-[#0f4c81]/5 text-[#0f4c81]">{t}</li>
+                    ))}
+                  </ul>
+                )}
+                {it.href && (
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#0f4c81] mt-4 group-hover:gap-2 transition-all">
+                    了解詳情 <ArrowRight size={14} />
+                  </span>
+                )}
+              </>
+            );
+            const cls = "group block h-full rounded-2xl bg-white border border-gray-100 p-6 transition-all";
+            return (
+              <motion.div key={it.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }} data-mobile-visible="true">
+                {it.href ? (
+                  <Link href={it.href} className={`${cls} hover:border-[#0f4c81]/30 hover:shadow-lg`}>{inner}</Link>
+                ) : (
+                  <div className={cls}>{inner}</div>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
+        {c.footnote && <p className="mt-6 text-sm text-gray-500 leading-relaxed">{c.footnote}</p>}
       </div>
     </section>
   );
@@ -720,9 +771,9 @@ function Process({ d }: { d: ServicePageData }) {
 
 // ─── 11. 深入了解（深度內容 + 技術規格，摺疊）──────────────────────────
 
-function DeepDive({ d, extra }: { d: ServicePageData; extra?: ReactNode }) {
-  const deep = SERVICE_DEEP_DIVE[d.key];
-  const tech = SERVICE_TECH[d.key];
+function DeepDive({ extra, extras }: { extra?: ReactNode; extras?: ServiceExtras }) {
+  const deep = extras?.deep;
+  const tech = extras?.tech;
   if (!deep && !tech && !extra) return null;
   return (
     <section className="py-16 md:py-24 bg-gray-50">
@@ -892,15 +943,16 @@ function FinalCta({ d }: { d: ServicePageData }) {
 
 // ─── 組合 ────────────────────────────────────────────────────────────
 
-export default function ServicePage({ data, afterPricing, deepDiveExtra }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode }) {
+export default function ServicePage({ data, afterPricing, deepDiveExtra, extras }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode; extras?: ServiceExtras }) {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
       <Hero d={data} />
       <SubNav whatsapp={data.whatsappMessage} />
-      <FitCheck d={data} />
+      <FitCheck d={data} extras={extras} />
       <Problems d={data} />
       <HowItWorks d={data} />
+      <Capabilities d={data} />
       <Deliverables d={data} />
       <Compare d={data} />
       <Pricing d={data} whatsapp={data.whatsappMessage} />
@@ -908,7 +960,7 @@ export default function ServicePage({ data, afterPricing, deepDiveExtra }: { dat
       <Proof d={data} />
       <Process d={data} />
       <Faq d={data} />
-      <DeepDive d={data} extra={deepDiveExtra} />
+      <DeepDive extra={deepDiveExtra} extras={extras} />
       <Related d={data} />
       <FinalCta d={data} />
       <ContactSection defaultService={data.contactService} />

@@ -37,7 +37,10 @@
 ## 主力服務：AI 與自動化、系統開發
 - [企業 AI 應用開發](https://adwire.com.hk/services/ai/)：AI 應用、AI Agent、RAG 企業知識庫、API 及 CRM／ERP 整合；設權限、日誌及人工覆核。亦提供 Microsoft 365 Copilot 導入及企業 AI 培訓。
 - [企業流程自動化及 RPA](https://adwire.com.hk/services/automation/)：單據處理、審批、跨系統同步、WhatsApp／CRM／Email 自動化。流程規則明確時，會建議用規則式自動化或 RPA，而非一定使用 AI。常用平台包括 n8n、Zapier、Make、Power Automate 及直接 API 整合。另設 SOP 優化及 AI Skill 服務（把流程整理成 SOP 並轉成 AI 助手可執行的指示），每份 HK$1,500 起（一份 SOP 文件或一條 workflow 計一份）。
-- [系統及 App 開發](https://adwire.com.hk/services/system/)：CRM、ERP、內部系統、手機 App、MVP 及 API 整合；交付內容、原始碼歸屬及維護安排寫入合約。
+- [系統及 App 開發](https://adwire.com.hk/services/system/)：CRM 客戶管理系統、會員系統、POS 對接、物業管理、診所、預約、採購審批、校務點名、進銷存、HR 考勤出糧及會計系統更換；交付內容、原始碼歸屬及維護安排寫入合約，系統項目 HK$50,000 起。
+- [POS 系統導入及對接](https://adwire.com.hk/services/pos-system/)：按店型建議 POS／收銀系統，並與網店庫存、會員積分、會計及 WhatsApp 同步；不設自家 POS，不收供應商佣金。
+- [會員系統開發](https://adwire.com.hk/services/membership-system/)：電子會員卡、積分、儲值、套票、NGO 及商會會籍、續會提醒、活動報名及捐款紀錄。
+- [物業管理系統開發](https://adwire.com.hk/services/property-management-system/)：物業管理公司、業主立案法團及商場使用的住戶及單位資料、管理費收款及催繳、維修報告、通告、訪客及設施預約，可配自家品牌住戶 App。
 - [CRM 及 ERP 系統導入](https://adwire.com.hk/services/crm-erp/)：流程梳理、現成軟件（Odoo、HubSpot、Zoho、Microsoft Dynamics 365 等）設定、訂造模組、與會計／網店／WhatsApp 整合、舊資料遷移及培訓；具 API 的軟件大部分均可對接。
 - [WhatsApp Business API](https://adwire.com.hk/services/whatsapp-api/)：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤；Meta 訊息費以官方價目為準。
 - [AI 與系統導入顧問](https://adwire.com.hk/services/consulting/)：AI 導入、系統選型及自動化路線圖評估。
