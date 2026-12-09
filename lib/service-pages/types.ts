@@ -185,6 +185,38 @@ export interface ServicePageData {
   /** 相關服務（內部連結，SEO 用） */
   related: { href: string; title: string; desc: string }[];
 
+  /** 可選：專屬交付保證與賣點條（不改顏色與主版面） */
+  guarantees?: { title: string; desc: string }[];
+
+  /** 可選：彈性客製化組合套餐說明（例如 SEO＋社媒、網店＋廣告） */
+  customBundle?: {
+    title: string;
+    intro: string;
+    combos: { name: string; scope: string; benefit: string }[];
+  };
+
+  /** 可選：中段高質感實景／架構配圖與重點清單 */
+  visualSection?: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    src: string;
+    alt: string;
+    bullets: string[];
+  };
+
+  /** 可選：低門檻免費工具／2027 PDF 範本／免費診斷轉換模組 */
+  leadMagnet?: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    primaryHref: string;
+    primaryLabel: string;
+    primaryDownload?: boolean;
+    secondaryHref?: string;
+    secondaryLabel?: string;
+  };
+
   finalCta: {
     title: string;
     desc: string;

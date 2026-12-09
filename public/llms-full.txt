@@ -50,6 +50,9 @@ ADWire 提供傳統 SEO + GEO 雙軌優化服務：
 - GEO 優化：Schema.org 結構化數據、FAQ 內容優化、llms.txt、AI 引用策略
 目標搜尋引擎：Google、ChatGPT、Perplexity、Google AI Overviews、Bing Copilot
 主要頁面：https://adwire.com.hk/services/seo/
+GEO 專頁：https://adwire.com.hk/services/geo/
+免費 SEO／GEO 快速自檢工具：https://adwire.com.hk/seo-geo-check/
+2027 企業 GEO 預算與 KPI 範本 PDF：https://adwire.com.hk/downloads/2027-hk-enterprise-geo-kpi-template.pdf
 
 ### 3.4 成效廣告投放 (Performance Marketing)
 管理平台：Facebook Ads、Instagram Ads、Google Search Ads（SEM）、YouTube Ads、小紅書廣告。
@@ -76,6 +79,7 @@ ADWire 提供傳統 SEO + GEO 雙軌優化服務：
 專案類型：品牌官網、電商網店、著陸頁（Landing Page）。
 完成時間：品牌官網 2-4 週；電商網站 4-8 週。
 主要頁面：https://adwire.com.hk/services/web/
+網店及電商專頁：https://adwire.com.hk/services/ecommerce/（HK$30,000 起，全面支援 FPS、PayMe、AlipayHK、WeChat Pay、信用卡、順豐物流及實體 POS 同步）
 
 ### 3.9 企業系統開發 (Enterprise System Development)
 系統類型：CRM 客戶管理系統、ERP、會員系統（品牌、NGO 及商會）、POS／收銀系統對接、物業管理系統、診所管理系統、預約系統、採購及審批系統、校務及點名系統、進銷存及庫存管理、HR 考勤及出糧、會計系統更換及對接、自取/外賣平台。

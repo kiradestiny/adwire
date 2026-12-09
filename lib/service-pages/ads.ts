@@ -114,6 +114,18 @@ export const ADS_PAGE: ServicePageData = {
     ],
   },
 
+  compare: {
+    title: "自己操作、傳統廣告公司 vs ADWire 透明代操",
+    intro: "很多公司之前落過廣告但覺得「燒錢冇客」，問題往往出在帳戶不透明、漏設轉換追蹤與無人清理無效搜尋字：",
+    columns: ["自己內部操作", "傳統不透明代操", "ADWire 透明成效代操"],
+    rows: [
+      { item: "廣告帳戶與數據擁有權", values: ["公司自持", "常開在代理帳戶內，解約難取回", "100% 歸客戶公司擁有，隨時查閱原始數據"] },
+      { item: "媒體廣告費支付方式", values: ["直付 Google／Meta", "打包代付，易有差價不透明", "客戶直付平台，實報實銷零差價"] },
+      { item: "轉換追蹤與排除無效字", values: ["常停留在點擊層面", "開完計劃少做精細排字與表單測試", "全鏈核對表單／WhatsApp 轉換，每週清理燒錢字"] },
+      { item: "合約靈活性與組合", values: ["需自行負擔全職薪酬", "常要求綁 6–12 個月長約", "最短合約期僅 3 個月，可彈性配搭 SEO／社媒／網站"] },
+    ],
+  },
+
   pricing: {
     title: "廣告代操收費",
     intro: "代操費按月計，廣告費由你直接付給平台。以下是三個公開方案：",
@@ -154,6 +166,47 @@ export const ADS_PAGE: ServicePageData = {
   },
 
   faqs: ADS_FAQS,
+
+  guarantees: [
+    { title: "帳戶與數據 100% 歸客戶", desc: "廣告帳戶開在你的公司名下，媒體費直付 Google／Meta，實報實銷零隱藏差價" },
+    { title: "最短合約期 3 個月・不綁長約", desc: "毋須一簽一年死約，每週／每月提供清晰搜尋字與轉換報告，以真實查詢數據說話" },
+    { title: "轉換追蹤＋落地頁同步把關", desc: "由本地開發＋營銷團隊一併檢查表單、GA4 與落地頁轉換率，唔止盲目買點擊" },
+    { title: "彈性客製化增長組合", desc: "可按業務節奏把廣告代操與 SEO、GEO、社媒管理或 Landing Page 彈性組合" },
+  ],
+
+  visualSection: {
+    eyebrow: "Transparent Performance Ads",
+    title: "唔止買點擊：由排除燒錢字、轉換追蹤到高轉換落地頁一條龍把關",
+    desc: "很多企業覺得 Google 或 Meta 廣告愈來愈貴，其實超過三成預算往往浪費在無關搜尋字、錯配受眾或漏報表單追蹤上。我們結合本地技術開發與多年成效營銷經驗，幫初創、中小企以至上市公司把每一分廣告費集中喺真正有購買意欲的客群。",
+    src: "/services/svc-ads-dashboard.webp",
+    alt: "香港 Google Ads 及 Meta 成效廣告數據監控與優化工作流視覺",
+    bullets: [
+      "上線前先核對 GA4、Google Ads 轉換標籤與 Meta CAPI，確保表單與查詢準確回傳",
+      "每週檢視 Search Terms 並主動加入精準排除關鍵字，截斷免費黨與無關查詢燒錢",
+      "按辦公時間與受眾意向調整出價與廣告素材，並同步提供 Landing Page 轉換優化建議",
+      "支援跨平台客製化組合（例如 Google Ads 搶高意向客 ＋ SEO 長線累積自然流量）",
+    ],
+  },
+
+  customBundle: {
+    title: "廣告代操彈性客製化組合套餐",
+    intro: "廣告效果好唔好，一半靠帳戶操作，一半靠落地頁同品牌信任度。我們支援按預算彈性組合：",
+    combos: [
+      { name: "Google／Meta 廣告 ＋ 高轉換 Landing Page", scope: "專屬轉換落地頁設計與追蹤部署 ＋ 成效廣告代操（最短 3 個月）。", benefit: "大幅提升廣告品質分數與表單轉換率，壓低每次有效查詢成本。" },
+      { name: "成效廣告 ＋ SEO／GEO 長短線組合", scope: "短期靠 Google 搜尋廣告即刻接單 ＋ 長線靠 SEO／GEO 建立免費自然曝光。", benefit: "3–6 個月後自然流量上揚，逐步降低對付費點擊的單一依賴。" },
+      { name: "成效廣告 ＋ 社交媒體內容管理", scope: "IG／FB 恆常品牌內容維護 ＋ 付費廣告再營銷與素材 A/B 測試。", benefit: "訪客睇完廣告點入專頁時見到專業內容，顯著提升查詢信心。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Free 15-Min Account Triage",
+    title: "免費 15 分鐘廣告帳戶止血診斷",
+    desc: "現時已經落緊 Google 或 Meta 廣告但查詢成本偏高？填表預約我們先幫你檢查帳戶有邊啲字燒緊錢、轉換追蹤有冇漏報，講清改善空間先決定是否合作。",
+    primaryHref: "#contact",
+    primaryLabel: "填表預約免費帳戶診斷",
+    secondaryHref: "/services/web/",
+    secondaryLabel: "睇埋高轉換網頁／落地頁設計",
+  },
 
   related: [
     { href: "/services/seo/", title: "SEO 及 GEO", desc: "自然搜尋排名，長期穩定流量。" },

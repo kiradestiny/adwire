@@ -77,6 +77,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: '/seo-geo-check/',           // 免費網站 SEO 及 GEO 快速自檢工具 v1
+      lastModified: '2026-12-10',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: '/ai-visibility-check/',     // 免費 AI 品牌可見度實時檢查工具
+      lastModified: '2026-12-10',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ]
 
   // 2. 服務子頁面 (Service Pages) — 高優先級

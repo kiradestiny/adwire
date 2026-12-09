@@ -229,6 +229,33 @@ export const WEB_PAGE: ServicePageData = {
 
   faqs: WEB_FAQS,
 
+  guarantees: [
+    { title: "原始碼及網域 100% 歸客戶", desc: "設計檔、程式原始碼、網域與後台權限全數移交，絕不鎖死供應商" },
+    { title: "分期驗收・報價透明", desc: "按設計確認、開發測試、上線驗收分期付款，分項報價無隱藏收費" },
+    { title: "舊站改版 301 SEO 保護", desc: "舊網址逐條 301 對照及技術 SEO 檢查，避免改版後自然流量斷崖" },
+    { title: "本地開發＋多年營銷實戰", desc: "服務初創、中小企以至上市公司，網頁結構由第一日就為轉換而設" },
+  ],
+
+  customBundle: {
+    title: "可按預算客製化組合套餐（網頁＋推廣一次過對齊）",
+    intro: "做完網站唔想再另外搵第二間公司接手推廣？我們可按你的業務階段彈性配搭，收費與人手調動更靈活：",
+    combos: [
+      { name: "企業官網 ＋ SEO／GEO 啟動組合", scope: "度身企業官網設計 ＋ 首 3 個月技術 SEO、關鍵字架構及 AI 搜尋可見度部署。", benefit: "網站架構與搜尋策略由同一團隊規劃，避免上線後又要大改結構。" },
+      { name: "高轉換 Landing Page ＋ Google／Meta 廣告組合", scope: "專屬轉換落地頁 ＋ 轉換追蹤設定（表單／WhatsApp）＋ 成效廣告代操（最短 3 個月）。", benefit: "廣告文案與頁面承接完全一致，提升品質分數並降低每次查詢成本。" },
+      { name: "品牌重塑官網 ＋ 社交媒體內容管理", scope: "全新響應式企業網站 ＋ 每月 IG／FB／LinkedIn 品牌內容及廣告素材支援。", benefit: "官網與社媒視覺及訊息統一，適合同時擴展品牌信任與查詢的企業。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Free Website Check",
+    title: "免費檢測你的現有網站 SEO 與 AI 可見度",
+    desc: "改版前先用我們的免費快速自檢工具，3 分鐘找出影響網站載入速度、Google 收錄與詢盤轉換的最大缺口，或直接填表預約 30 分鐘免費技術評估。",
+    primaryHref: "/seo-geo-check/",
+    primaryLabel: "立即免費自檢網站",
+    secondaryHref: "#contact",
+    secondaryLabel: "填表索取正式報價單",
+  },
+
   related: [
     { href: "/services/ecommerce/", title: "香港網店及電商網站開發", desc: "專為開網店而設：Shopify／自建電商、FPS 及 PayMe 收款、HK$30,000 起。" },
     { href: "/services/seo/", title: "SEO 及 GEO 優化", desc: "網站上線後，用內容及關鍵字策略持續提升搜尋排名。" },

@@ -208,6 +208,48 @@ export const GEO_PAGE: ServicePageData = {
 
   faqs: GEO_FAQS,
 
+  guarantees: [
+    { title: "緊貼 2026–2027 AI 搜尋機制", desc: "依據 Google 官方 AI 搜尋指引、Bing／Copilot 索引與實體權威邏輯執行，不做無效噱頭" },
+    { title: "3 個月見初步進展・6 個月明顯上升", desc: "首 3 個月建立技術結構與高引用答案塊，6 個月推動自然曝光、點擊與 AI 提及率穩步攀升" },
+    { title: "不綁長約・最短合約期僅 3 個月", desc: "報價透明無隱藏收費，每月提供實測問題抽查報告，讓高管看得見實際進度" },
+    { title: "本地開發＋營銷團隊・客製化組合", desc: "服務初創、中小企以至上市公司，可與 SEO、社媒管理或網站改版彈性組合" },
+  ],
+
+  visualSection: {
+    eyebrow: "2027 Enterprise GEO Playbook",
+    title: "唔止寫文章：由技術架構、Bing／Copilot 到真實買家痛點 Q&A",
+    desc: "AI 引擎不會因為單一設定檔就推薦你的品牌。我們結合香港真實搜尋數據（GSC 長句提問、Google PAA 相關問題與行業實測），把客戶決策前最常問 AI 的問題拆解成結構化答案、對比表格與可驗證數據，同時兼顧 Google AI Mode、ChatGPT 與 Microsoft Copilot。",
+    src: "/services/svc-geo-ai.webp",
+    alt: "香港企業 GEO 生成式搜尋引擎優化與 AI 引用架構視覺",
+    bullets: [
+      "在服務頁與深度指南頭 30% 部署 40–60 字獨立直答塊，方便 AI 系統準確摘錄品牌與收費範圍",
+      "同步優化 Googlebot、Bingbot（Copilot 來源）、OAI-SearchBot、PerplexityBot 及 Claude-SearchBot 爬蟲可讀性",
+      "建立品牌實體一致訊號（Schema、行業案例、公開收費邏輯），消除 AI 對品牌資料矛盾的疑慮",
+      "每月追蹤核心商業問題的 AI 回答變化，對比主要競爭對手並動態調整內容重點",
+    ],
+  },
+
+  customBundle: {
+    title: "2027 GEO 客製化組合套餐",
+    intro: "GEO 與傳統 SEO、網站結構及品牌內容密不可分。我們提供彈性組合，按你的企業規模與 2027 預算靈活配置：",
+    combos: [
+      { name: "GEO ＋ SEO 完整雙軌方案", scope: "技術 SEO 基礎 ＋ 每月痛點指南文 ＋ AI 搜尋可見度月度抽測（最短 3 個月）。", benefit: "一次建立 Google 首頁排名與 AI 回答引用雙重資產。" },
+      { name: "GEO ＋ 企業網站結構升級", scope: "重構舊站速度與 Schema ＋ 補齊核心服務對比表與 FAQ ＋ 啟動 GEO 內容部署。", benefit: "解決舊站無法被 AI 爬蟲完整解讀的根本技術樽頸。" },
+      { name: "GEO ＋ 社交媒體及專業內容管理", scope: "官網深度專業文章 ＋ LinkedIn／FB／IG 專業見解分發，放大品牌全網討論度。", benefit: "強化站外品牌提及訊號，進一步提升 AI 引擎對品牌的信任度。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Free 2027 Resource & Tool",
+    title: "免費下載《2027 香港企業 GEO 導入預算與 KPI 範本》PDF",
+    desc: "準備向管理層或團隊規劃 2027 年 AI 搜尋預算？直接下載這份專為香港企業整理的實務 PDF（含季度里程碑、預算分配表與 KPI 指標），亦可即場試用我們的免費自檢工具。",
+    primaryHref: "/downloads/2027-hk-enterprise-geo-kpi-template.pdf",
+    primaryLabel: "免費下載 2027 GEO KPI 範本 PDF",
+    primaryDownload: true,
+    secondaryHref: "/seo-geo-check/",
+    secondaryLabel: "試用免費 SEO／GEO 自檢工具",
+  },
+
   related: [
     { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查工具", desc: "即場輸入你的公司名及網址，檢視網站的 AI 搜尋就緒程度。" },
     { href: "/services/seo/", title: "香港 SEO 及 GEO 整合服務", desc: "了解傳統搜尋引擎優化如何與 GEO 協同運作。" },

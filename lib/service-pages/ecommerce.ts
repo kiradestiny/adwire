@@ -208,6 +208,47 @@ export const ECOMMERCE_PAGE: ServicePageData = {
 
   faqs: ECOMMERCE_FAQS,
 
+  guarantees: [
+    { title: "多元香港收款與物流全對接", desc: "支援 FPS、PayMe、AlipayHK、WeChat Pay、信用卡／Stripe 及順豐速運與實體 POS 同步" },
+    { title: "帳戶及原始碼 100% 歸客戶", desc: "Shopify 或自建網店帳戶、商品與會員數據完全屬於你的公司，無綁死條款" },
+    { title: "舊網店零痛搬遷與 301 保護", desc: "保留原有商品頁 SEO 排名、遷移會員及訂單紀錄，分階段驗收上線" },
+    { title: "支援 BUD「電商易」與彈性組合", desc: "分項報價單清晰合規，可按需要客製化配搭網店廣告、SEO 或社媒管理" },
+  ],
+
+  visualSection: {
+    eyebrow: "Hong Kong O2O E-commerce",
+    title: "專為香港商戶設計：線上收款、實體 POS 與轉換追蹤一次到位",
+    desc: "很多香港網店表面上線了，卻卡在金流手續費高、App 裝太多拖慢速度、門市與網店庫存對不上。我們以本地開發及多年電商推廣實戰，幫初創品牌、中小企以至上市公司建立可持續擴展的網店基建。",
+    src: "/services/svc-ecommerce-hk.webp",
+    alt: "香港品牌網店及電子商務收款與出貨管理場景",
+    bullets: [
+      "支援香港主流電子支付（FPS、PayMe、AlipayHK、WeChat Pay、Apple Pay、Visa／Mastercard）與多幣種結帳",
+      "可對接實體店 POS、ERP 庫存同步及順豐電子運單，減少人手對帳出錯",
+      "內置 GA4 電商漏斗、Google Ads 及 Meta Conversions API，清楚量度每個廣告帶來的實際訂單",
+      "清楚計算 3 年總擁有成本（月費＋交易抽佣 vs 自建），幫你揀最划算的平台路線",
+    ],
+  },
+
+  customBundle: {
+    title: "網店＋推廣彈性客製化組合套餐",
+    intro: "開完網店最怕「有舖冇人流」。我們可按你的推廣預算，將網店開發與月費增長服務靈活組合（月費服務最短合約期僅 3 個月，毋須綁長約）：",
+    combos: [
+      { name: "網店開發 ＋ Google／Meta 成效廣告組合", scope: "Shopify 或自建網店開發 ＋ 完整電商追蹤 ＋ 廣告代操與棄單再營銷（最短 3 個月）。", benefit: "上線首月即有精準流量測試爆款商品，數據直接回饋優化商品頁。" },
+      { name: "網店開發 ＋ SEO／GEO 商品曝光組合", scope: "高速度電商架構 ＋ 商品分類頁 SEO、比較文章與 AI 搜尋結構化資料。", benefit: "逐步建立免費自然訂單，減低長期對付費廣告的依賴。" },
+      { name: "網店升級 ＋ 社交媒體／KOL 內容組合", scope: "網店轉換優化 ＋ IG／FB 內容管理及推廣素材規劃，按季節大促彈性調動資源。", benefit: "適合重視品牌形象與回購率的零售、美容、食品及生活品牌。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "E-commerce Planning",
+    title: "未決定用 Shopify、SHOPLINE 定自建網店？",
+    desc: "填表話我哋知你的大約產品數（SKU）、是否需要接門市 POS 或申請 BUD「電商易」，我們會準備清晰分項報價單及 3 年成本對比，再約會議逐項傾。",
+    primaryHref: "#contact",
+    primaryLabel: "填表索取網店報價及成本分析",
+    secondaryHref: "/services/bud-fund/",
+    secondaryLabel: "了解 BUD 基金資助配合",
+  },
+
   related: [
     { href: "/services/web/", title: "香港網頁設計公司", desc: "企業官網及功能型網站設計，形象網站 HK$8,000 起。" },
     { href: "/services/ads/", title: "Google 及 Meta 廣告代操", desc: "網店上線後即配成效廣告與棄單再營銷，快速帶來訂單。" },

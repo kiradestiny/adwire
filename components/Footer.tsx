@@ -36,7 +36,8 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
       { name: "POS 系統對接", href: "/services/pos-system" },
       { name: "會員系統開發", href: "/services/membership-system" },
       { name: "物業管理系統", href: "/services/property-management-system" },
-      { name: "網頁設計及電商", href: "/services/web" },
+      { name: "網頁設計及開發", href: "/services/web" },
+      { name: "網店及電商開發", href: "/services/ecommerce" },
       { name: "網頁設計收費", href: "/services/web/#pricing" },
     ],
   },
@@ -50,7 +51,12 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
   },
   {
     group: "SEO & GEO",
-    links: [{ name: "SEO 與 GEO 優化", href: "/services/seo" }],
+    links: [
+      { name: "SEO 搜尋引擎優化", href: "/services/seo" },
+      { name: "GEO 生成式搜尋優化", href: "/services/geo" },
+      { name: "免費 SEO／GEO 自檢工具", href: "/seo-geo-check" },
+      { name: "免費 AI 品牌可見度檢查", href: "/ai-visibility-check" },
+    ],
   },
   {
     group: "Cross-border Marketing",

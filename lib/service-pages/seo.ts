@@ -218,6 +218,33 @@ export const SEO_PAGE: ServicePageData = {
 
   faqs: SEO_FAQS,
 
+  guarantees: [
+    { title: "合規白帽 SEO・自家網站實證", desc: "絕不用黑帽手法或高風險垃圾外鏈，我們自己官網同樣以合規架構與內容實戰運作" },
+    { title: "3 個月見初步進展・6 個月明顯上升", desc: "一般 3 個月看到核心字排名與曝光進展，6 個月曝光與點擊率出現更明顯升幅" },
+    { title: "不綁長約・最短合約期僅 3 個月", desc: "毋須一簽 12 個月死約，每月交付透明 Search Console 數據與優化清單" },
+    { title: "彈性客製化組合（SEO＋社媒／廣告）", desc: "可與社交媒體管理、Google／Meta 廣告或網站改版靈活配搭，由本地技術＋營銷團隊統籌" },
+  ],
+
+  customBundle: {
+    title: "SEO 客製化組合套餐：按業務節奏靈活配搭",
+    intro: "我們深明每個企業的增長階段不同。除了獨立 SEO 月費方案，亦可按預算將 SEO 與其他渠道彈性組合，隨時按季度數據調動比重：",
+    combos: [
+      { name: "SEO ＋ GEO AI 搜尋雙軌組合", scope: "傳統 Google 搜尋排名優化 ＋ ChatGPT／Perplexity／Google AI Mode 品牌引用佈局。", benefit: "一次內容投入同時覆蓋搜尋引擎與 AI 回答入口，長遠獲客成本最低。" },
+      { name: "SEO ＋ 社交媒體管理（IG／FB／LinkedIn）", scope: "每月技術與文章 SEO ＋ 社交平台內容規劃與貼文管理，統一品牌專業形象。", benefit: "社媒放大品牌搜尋量與信任度，反過來強化 SEO 與 GEO 實體訊號。" },
+      { name: "SEO ＋ Google 搜尋廣告短期補位", scope: "首 3 個月用精準 Google Ads 搶即時查詢，同時用 SEO 建立長期免費流量。", benefit: "短線有客落單、長線逐步減低廣告費支出，最適合新站或擴張期企業。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Free SEO & GEO Self-Check v1",
+    title: "3 分鐘免費自檢你的網站 SEO 與 AI（GEO）健康度",
+    desc: "想先了解自己網站卡在技術收錄、內容結構定轉換引導？即用我們推出的免費快速自檢工具取得 0–100 分診斷與 2027 優先改善清單，再決定是否約會議深入研究。",
+    primaryHref: "/seo-geo-check/",
+    primaryLabel: "立即使用免費 SEO／GEO 自檢工具",
+    secondaryHref: "/downloads/2027-hk-enterprise-geo-kpi-template.pdf",
+    secondaryLabel: "下載 2027 GEO 預算與 KPI 範本 PDF",
+  },
+
   related: [
     { href: "/services/geo/", title: "GEO 生成式引擎優化專頁", desc: "針對 ChatGPT、Perplexity 及 Google AI Overview 的專屬 AI 搜尋優化方案。" },
     { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查", desc: "即場檢視你的網站在 AI 搜尋及結構化資料上的就緒程度。" },

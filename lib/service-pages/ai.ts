@@ -157,6 +157,47 @@ export const AI_PAGE: ServicePageData = {
 
   faqs: AI_FAQS,
 
+  guarantees: [
+    { title: "原始碼與數據 100% 歸客戶", desc: "所有自建系統原始碼、知識庫資料與 API 帳戶歸客戶公司擁有，不被任何供應商綁死" },
+    { title: "支援 2 星期低風險 POC 試點", desc: "毋須一開波就投入大筆預算，可先挑 1 條最耗人手工序做小範圍驗證，見效才擴展" },
+    { title: "PDPO 私隱意識與權限分級", desc: "選用企業級不作模型訓練的 API 設定、角色權限控管及關鍵步驟人工覆核閘門" },
+    { title: "香港本地工程團隊・分期驗收", desc: "由初創、中小企到上市公司均有實戰經驗，每個開發階段設明確 UAT 驗收準則" },
+  ],
+
+  visualSection: {
+    eyebrow: "Enterprise AI Privacy & Architecture",
+    title: "香港企業最關心：公司資料會唔會外洩？我們點樣設計安全邊界",
+    desc: "很多老闆想導入 AI 客服或內部知識庫，但最怕報價單、合約或客戶資料被公有 AI 拿去訓練。我們在架構設計階段就將資料隔離、存取權限與人工覆核放喺第一位，令項目能順利通過管理層與合規審視。",
+    src: "/services/svc-ai-pdpo-architecture.webp",
+    alt: "香港企業 AI 應用數據隔離與權限治理架構視覺",
+    bullets: [
+      "企業 API 隔離原則：預設關閉供應商模型訓練用途，並清楚列明資料駐留與保留週期",
+      "RBAC 角色權限分級：銷售、客服、財務與管理層只可檢索各自權限範圍內的內部文件",
+      "Human-in-the-loop 人工覆核閘門：對外報價、退款或合約草稿必經同事一鍵確認才發送",
+      "完整操作日誌（Audit Log）：記錄每次 AI 查詢來源與引用頁碼，減少幻覺並方便事後追溯",
+    ],
+  },
+
+  customBundle: {
+    title: "AI 應用彈性客製化組合",
+    intro: "AI 工具必須結合實際業務流程或系統才見效。我們可按你公司現有基礎靈活組合：",
+    combos: [
+      { name: "2 星期 AI POC 試點 ＋ 流程盤點", scope: "盤點 1–2 條核心重複工序（如單據 OCR 或內部 RAG 知識庫）＋ 真實資料原型測試。", benefit: "以可控預算先驗證準確度與同事接受度，避免盲目投資。" },
+      { name: "企業 AI 知識庫 ＋ CRM／ERP 系統整合", scope: "將 AI 搜尋、報價草稿或客戶摘要直接接入現有 CRM／ERP 與 WhatsApp Business API。", benefit: "同事不用切換多個軟件，在日常工作介面直接提升效率。" },
+      { name: "AI 客服分流 ＋ 網站／網店轉換升級", scope: "高轉換官網或網店 ＋ 智能客服問答及線索收集，自動整理潛客需求並轉交真人跟進。", benefit: "辦公時間外仍可接住高意向查詢，減少潛在客戶流失。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Low-Risk Starting Point",
+    title: "想先用 2 星期試點驗證 AI 成效？",
+    desc: "填表簡單講講團隊目前最耗人手的一條工序（例如處理發票、重複答客、翻查舊文件），我們會先做可行性評估與試點報價，再約會議示範做法。",
+    primaryHref: "#contact",
+    primaryLabel: "填表預約 AI 試點評估與會議",
+    secondaryHref: "/services/automation/",
+    secondaryLabel: "睇埋企業流程自動化（RPA）",
+  },
+
   related: [
     { href: "/services/automation/", title: "企業流程自動化及 RPA", desc: "有固定規則的流程，用自動化更穩定、成本更低。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "需要訂造內部系統，再在上面加 AI 功能。" },

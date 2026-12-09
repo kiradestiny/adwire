@@ -107,21 +107,39 @@ const pillars = [
     items: [
       {
         id: "seo",
-        title: "SEO 與 GEO 優化",
+        title: "SEO 搜尋引擎優化",
         icon: Search,
         content:
-          "技術 SEO、內容與搜尋意圖規劃、品牌在 AI 搜尋的能見度。按 Google 官方指引調整內容結構，令頁面更容易被搜尋引擎理解及被 AI 引用。我們不會作任何排名保證，但會逐項說明做了甚麼、為甚麼這樣做。",
-        features: ["關鍵字與搜尋意圖研究", "技術 SEO 與 Core Web Vitals", "內容與內部連結規劃", "GEO：AI 搜尋可見度"],
+          "合規白帽技術 SEO、內容與搜尋意圖規劃及內部連結。一般 3 個月見初步進展、6 個月曝光與點擊率明顯上升；最短合約期 3 個月不綁長約，亦可與社交媒體或廣告客製化組合。",
+        features: ["關鍵字與搜尋意圖研究", "技術 SEO 與 Core Web Vitals", "內容與內部連結規劃", "3–6 個月合規見效節奏"],
         link: "/services/seo",
       },
       {
+        id: "geo",
+        title: "GEO 生成式搜尋優化",
+        icon: Bot,
+        content:
+          "針對 Google AI Overviews、AI Mode、ChatGPT Search、Perplexity 及 Microsoft Copilot 的結構化與可引用內容優化，建立真實買家痛點問答與品牌實體訊號。月費 HK$6,000 起。",
+        features: ["Google AI Mode 與 AI Overview 佈局", "頭 30% 可引用直答塊與比較表", "Bing／Copilot 與 AI 爬蟲開放", "月度 AI 品牌提及抽測報告"],
+        link: "/services/geo",
+      },
+      {
         id: "web",
-        title: "網頁設計及電商開發",
+        title: "網頁設計及開發",
         icon: Globe,
         content:
-          "網站是搜尋可見度的載體。我們開發載入快、結構清晰、手機優先的網站，由 Landing Page 到 B2B 報價系統。速度與結構本身就是 SEO 的一部分，不是做完設計再補救。",
-        features: ["UI/UX 與響應式設計", "CMS 後台開發", "電商系統整合", "載入效能與結構優化"],
+          "網站是搜尋可見度與轉換的載體。我們開發載入快、結構清晰、手機優先的企業官網及功能型網站（形象網站 HK$8,000 起），原始碼及網域 100% 歸客戶擁有，分期驗收保障品質。",
+        features: ["度身 UI/UX 與響應式設計", "原始碼與網域 100% 歸客戶", "舊站改版 301 SEO 保護", "載入效能與轉換表單優化"],
         link: "/services/web",
+      },
+      {
+        id: "ecommerce",
+        title: "香港網店及電商網站開發",
+        icon: Globe,
+        content:
+          "Shopify 品牌網店或客製化電商網站（HK$30,000 起），全面支援 FPS、PayMe、AlipayHK、WeChat Pay、信用卡、順豐速運及實體店 POS 庫存同步，亦可配合 BUD「電商易」資助。",
+        features: ["Shopify／自建電商開發", "香港多元電子支付與順豐物流", "門市 POS／ERP 庫存同步", "GA4 及廣告電商轉換追蹤"],
+        link: "/services/ecommerce",
       },
     ],
   },

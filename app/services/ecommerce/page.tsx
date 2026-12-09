@@ -6,7 +6,7 @@ import { ECOMMERCE_FAQS } from "@/lib/service-faqs";
 import { ECOMMERCE_PAGE } from "@/lib/service-pages/ecommerce";
 
 const PATH = "/services/ecommerce/";
-const TITLE = "香港網店設計及電商網站開發｜Shopify・自建網店 HK$30,000 起";
+const TITLE = "香港網店設計及電商開發｜HK$30,000 起";
 const DESCRIPTION =
   "香港網店設計及電商網站開發：Shopify 品牌網店或客製化電商，支援 FPS／PayMe／信用卡收款、順豐物流、手機極速結帳、商品頁 SEO 及 GA4 轉換追蹤。電商網站 HK$30,000 起。";
 const IMAGE = ECOMMERCE_PAGE.heroImage.src;

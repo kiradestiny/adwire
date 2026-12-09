@@ -428,6 +428,21 @@ export default function ContactSection({
     if (Number.isFinite(storedCooldownUntil) && storedCooldownUntil > Date.now()) {
       setCooldownUntil(storedCooldownUntil);
     }
+
+    // 服務頁方案／組合 CTA 點擊時預填訊息（同頁事件，不讀 URL、不自動送出）
+    const onPrefillPlan = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ message?: unknown }>).detail;
+      if (!detail || typeof detail.message !== "string") return;
+      const clamped = detail.message.trim().slice(0, 400);
+      if (!clamped) return;
+      setValues(prev => ({ ...prev, message: clamped }));
+      setTimeout(() => {
+        const nameEl = document.getElementById("contact-name");
+        if (nameEl) nameEl.focus({ preventScroll: true });
+      }, 450);
+    };
+    window.addEventListener("adwire:prefill-plan", onPrefillPlan);
+    return () => window.removeEventListener("adwire:prefill-plan", onPrefillPlan);
   }, []);
 
   /* ── 問卷（/start/）交接：預填表單 ─────────────────────────────────────────

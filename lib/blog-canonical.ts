@@ -44,6 +44,7 @@ export function topicKey(slug: string): string {
  */
 const SLUG_ALIASES: Record<string, string> = {
   "hong-kong-web-design-pricing-2026": "hong-kong-web-design-pricing-guide",
+  "app-development-hong-kong-cost-process": "app-development-cost-guide-hong-kong",
 };
 
 export function resolveCanonicalSlug(slug: string, allSlugs: string[]): string {

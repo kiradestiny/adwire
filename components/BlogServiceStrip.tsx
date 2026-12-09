@@ -12,7 +12,7 @@
  * 全部數字都同服務頁公布嘅一致，不另設新價。
  */
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, FileText, MessageCircle, Sparkles } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/site-config";
 import type { BlogTopicId } from "@/lib/blog-topics";
 
@@ -23,50 +23,54 @@ interface StripSpec {
   price: string;
   /** 一句話講清適合邊種情況 */
   fit: string;
+  toolHref?: string;
+  toolLabel?: string;
 }
 
 const BY_TOPIC: Record<BlogTopicId, StripSpec> = {
   ai: {
     href: "/services/ai/",
     service: "企業 AI 應用開發",
-    price: "先做免費需求評估",
-    fit: "AI 客服、知識庫、文件處理、內部流程自動化",
+    price: "HK$50,000 起（支援 2 星期 POC 試點）",
+    fit: "AI 客服、RAG 知識庫、文件 OCR、私隱隔離及內部流程自動化",
   },
   system: {
     href: "/services/system/",
     service: "系統及 App 開發",
-    price: "先做免費需求評估",
-    fit: "CRM、ERP、會員、預約、報價單及內部系統",
+    price: "HK$50,000 起（先睇 Prototype・分期驗收）",
+    fit: "CRM、ERP、診所及會員系統、POS 整合，原始碼 100% 歸客戶",
   },
   seo: {
     href: "/services/seo/",
     service: "SEO／GEO 搜尋優化",
-    price: "HK$6,000／月起",
-    fit: "想喺 Google 排前，同時被 AI 搜尋引用",
+    price: "HK$6,000／月起（最短 3 個月・不綁長約）",
+    fit: "合規白帽 SEO＋AI 搜尋引用，一般 3 個月見初步進展、6 個月明顯上升",
+    toolHref: "/seo-geo-check/",
+    toolLabel: "免費 SEO／GEO 自檢",
   },
   web: {
     href: "/services/web/",
-    service: "網頁設計",
-    price: "HK$8,000 起",
-    fit: "形象網站、功能型網站、電商網站",
+    service: "網頁設計及電商網店",
+    price: "官網 HK$8,000 起・電商 HK$30,000 起",
+    fit: "度身企業官網、Shopify／自建網店（支援 FPS／PayMe／順豐／POS）",
   },
   marketing: {
     href: "/services/ads/",
     service: "成效廣告代操",
-    price: "HK$4,000／月起（廣告費另計）",
-    fit: "Meta、Google、YouTube 廣告投放及優化",
+    price: "HK$4,000／月起（最短 3 個月・帳戶歸客戶）",
+    fit: "Google、Meta、YouTube 廣告投放，支援與 SEO／社媒客製化組合",
   },
   china: {
     href: "/services/china-market/",
     service: "中國市場推廣",
-    price: "按平台數目報價，先免費評估",
-    fit: "小紅書、抖音、百度、微信公眾號",
+    price: "按平台數目彈性組合報價",
+    fit: "小紅書、微信、百度及跨境獲客策略",
   },
   other: {
     href: "/services/",
-    service: "ADWire 全線服務",
-    price: "軟件開發、AI、SEO／GEO、廣告及跨境推廣",
-    fit: "睇唔到啱用嘅服務？直接講你嘅情況，我們會指出由邊度開始",
+    service: "ADWire 全線數碼及開發服務",
+    price: "支援跨服務客製化組合套餐",
+    fit: "香港本地開發＋多年營銷團隊，服務初創、中小企以至上市公司",
   },
 };
 
@@ -77,11 +81,11 @@ export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
   return (
     <aside
       aria-label="相關服務"
-      className="mb-12 rounded-2xl border border-[#0f4c81]/15 bg-[#f6f9fc] p-5 md:p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+      className="mb-12 rounded-2xl border border-[#0f4c81]/15 bg-[#f6f9fc] p-5 md:p-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
     >
       <div className="min-w-0">
         <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#f5a623] mb-1.5">
-          這篇講嘅服務
+          對應服務與客製化方案
         </p>
         <p className="font-bold text-[#0f4c81] text-base md:text-lg leading-snug">
           {s.service}
@@ -90,19 +94,33 @@ export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
         <p className="text-sm text-gray-600 leading-relaxed mt-1">{s.fit}</p>
       </div>
       <div className="flex flex-wrap gap-2.5 flex-shrink-0">
+        <Link
+          href="/contact/"
+          className="inline-flex items-center gap-1.5 bg-[#0f4c81] text-white px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#0d3f6b] transition-colors"
+        >
+          <FileText size={15} /> 填表索取報價
+        </Link>
         <a
           href={getWhatsAppUrl(waMessage)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#ffb940] transition-colors"
         >
-          <MessageCircle size={15} /> WhatsApp 查詢
+          <MessageCircle size={15} /> WhatsApp
         </a>
+        {s.toolHref && s.toolLabel && (
+          <Link
+            href={s.toolHref}
+            className="inline-flex items-center gap-1.5 border border-[#f5a623] bg-amber-50 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-amber-100 transition-colors"
+          >
+            <Sparkles size={14} /> {s.toolLabel}
+          </Link>
+        )}
         <Link
           href={s.href}
           className="inline-flex items-center gap-1.5 border border-[#0f4c81]/30 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-white transition-colors"
         >
-          睇服務詳情 <ArrowRight size={15} />
+          服務詳情 <ArrowRight size={15} />
         </Link>
       </div>
     </aside>

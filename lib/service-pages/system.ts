@@ -181,6 +181,33 @@ export const SYSTEM_PAGE: ServicePageData = {
 
   faqs: SYSTEM_FAQS,
 
+  guarantees: [
+    { title: "原始碼與資料庫 100% 歸客戶", desc: "完整移交 Git 原始碼、資料庫結構與技術文件，公司完全自主，日後可自行維護或擴充" },
+    { title: "先出可點擊 Prototype・分期驗收", desc: "寫程式前先確認畫面流程與資料欄位，開發分階段 UAT 驗收付款，大幅降低爛尾風險" },
+    { title: "支援企業採購與 3-Quote 比價", desc: "提供清晰分項報價單、技術規格書（Scope）及時間表，方便中小企、上市公司、學校及 NGO 審批" },
+    { title: "香港本地開發團隊・跨行業實戰", desc: "涵蓋貿易 ERP、診所、會員、物業管理及企業 CRM，熟悉香港商業及合規流程" },
+  ],
+
+  customBundle: {
+    title: "系統開發＋營運增長彈性組合",
+    intro: "系統上線唔止係 IT 部門嘅事，往往要配合官網接單、AI 工具或後續推廣。我們可按企業需要客製化組合：",
+    combos: [
+      { name: "客製 CRM／ERP ＋ 企業官網／網店串接", scope: "官網詢價表單或網店訂單直接寫入自建 CRM／庫存系統，消除人手抄單錯漏。", benefit: "由獲客、報價、落單到財務對帳一條龍數據互通。" },
+      { name: "內部管理系統 ＋ AI 文件處理／知識庫", scope: "在訂造系統上疊加發票 OCR 自動入數、智能報價草稿或銷售數據問答助手。", benefit: "令系統不單止「記數」，更能主動減輕前線與後勤重複工序。" },
+      { name: "診所／會員系統 ＋ WhatsApp API 自動提醒", scope: "預約排程、療程套票／會員積分 ＋ WhatsApp 自動確認及回訪提醒。", benefit: "顯著降低爽約率並提升熟客回購，適合診所、醫美、零售及教育中心。" },
+    ],
+  },
+
+  leadMagnet: {
+    eyebrow: "Procurement-Friendly",
+    title: "需要正式分項報價單或技術規格書（RFP）作內部審批？",
+    desc: "無論係公司由 Excel 升級、接手舊系統，定係需要 3 份報價比較，填表留低大概業務場景，我們會安排技術團隊先開會釐清需求，再交出透明分項報價與開發時間表。",
+    primaryHref: "#contact",
+    primaryLabel: "填表索取正式分項報價單",
+    secondaryHref: "/services/crm-erp/",
+    secondaryLabel: "了解 CRM／ERP 系統方案",
+  },
+
   related: [
     { href: "/services/crm-erp/", title: "CRM／ERP 系統導入", desc: "現成軟件設定、訂造及整合、資料遷移。" },
     { href: "/services/web/", title: "網頁設計及開發", desc: "官網或網店與後台系統對接，查詢及訂單直接入系統。" },

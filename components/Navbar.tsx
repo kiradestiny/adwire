@@ -27,7 +27,8 @@ const serviceGroups: {
       { name: "POS 系統對接",       href: "/services/pos-system",  emoji: "🧾", badge: null },
       { name: "會員系統",           href: "/services/membership-system", emoji: "🎁", badge: null },
       { name: "物業管理系統",       href: "/services/property-management-system", emoji: "🏢", badge: null },
-      { name: "網頁設計及電商",     href: "/services/web",        emoji: "🎨", badge: null },
+      { name: "網頁設計及開發",     href: "/services/web",        emoji: "🎨", badge: null },
+      { name: "網店及電商開發",     href: "/services/ecommerce",  emoji: "🛒", badge: "NEW" },
       { name: "網頁設計收費",       href: "/services/web/#pricing", emoji: "💰", badge: null },
     ],
   },
@@ -43,7 +44,9 @@ const serviceGroups: {
   {
     group: "SEO & GEO",
     links: [
-      { name: "SEO 與 GEO 優化",    href: "/services/seo",        emoji: "🔍", badge: null },
+      { name: "SEO 搜尋引擎優化",   href: "/services/seo",        emoji: "🔍", badge: null },
+      { name: "GEO 生成式搜尋優化", href: "/services/geo",        emoji: "🤖", badge: "NEW" },
+      { name: "免費 SEO／GEO 自檢", href: "/seo-geo-check",       emoji: "✅", badge: "免費" },
     ],
   },
   {

@@ -12,8 +12,15 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight, Check, X, ChevronDown, MessageCircle, Sparkles, CheckCircle2,
-  AlertCircle, Compass, ExternalLink,
+  AlertCircle, Compass, ExternalLink, FileText, ShieldCheck, Layers, Download,
 } from "lucide-react";
+
+function prefillAndJumpToContact(message: string) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("adwire:prefill-plan", { detail: { message } }));
+  const el = document.getElementById("contact");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
@@ -87,7 +94,7 @@ function Hero({ d }: { d: ServicePageData }) {
               ))}
             </ul>
 
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3">
               <a
                 href={getWhatsAppUrl(d.whatsappMessage)}
                 target="_blank"
@@ -97,10 +104,18 @@ function Hero({ d }: { d: ServicePageData }) {
                 <MessageCircle size={18} /> WhatsApp 免費諮詢
               </a>
               <a
-                href="#fit"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold border border-white/30 hover:bg-white/10 transition-colors"
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold bg-white text-[#0f4c81] hover:bg-blue-50 transition-colors shadow-lg shadow-black/15"
               >
-                30 秒睇下適唔適合你 <ChevronDown size={18} />
+                <FileText size={17} /> 填表索取正式報價
+              </a>
+            </div>
+            <div className="mt-4">
+              <a
+                href="#fit"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-100 hover:text-[#f5a623] transition-colors"
+              >
+                未確定方向？30 秒睇下適唔適合你 <ChevronDown size={15} />
               </a>
             </div>
           </motion.div>
@@ -179,14 +194,22 @@ function SubNav({ whatsapp }: { whatsapp: string }) {
             </a>
           ))}
         </div>
-        <a
-          href={getWhatsAppUrl(whatsapp)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0f4c81] px-4 py-1.5 rounded-full text-sm font-bold hover:bg-[#ffb940] transition-colors flex-shrink-0"
-        >
-          <MessageCircle size={15} /> 免費諮詢
-        </a>
+        <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 border border-[#0f4c81]/30 text-[#0f4c81] px-3.5 py-1.5 rounded-full text-sm font-bold hover:bg-blue-50 transition-colors"
+          >
+            <FileText size={14} /> 索取報價
+          </a>
+          <a
+            href={getWhatsAppUrl(whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0f4c81] px-4 py-1.5 rounded-full text-sm font-bold hover:bg-[#ffb940] transition-colors"
+          >
+            <MessageCircle size={15} /> WhatsApp
+          </a>
+        </div>
       </div>
     </nav>
   );
@@ -278,8 +301,20 @@ function FitCheck({ d, extras }: { d: ServicePageData; extras?: ServiceExtras })
                         opt.verdict === "other" ? "border border-gray-200 text-gray-700 hover:bg-gray-50" : "bg-[#f5a623] text-[#0f4c81] hover:bg-[#ffb940]"
                       }`}
                     >
-                      <MessageCircle size={16} /> 將我的情況 WhatsApp 給你們
+                      <MessageCircle size={16} /> WhatsApp 傾下
                     </a>
+                    {opt.verdict !== "other" && (
+                      <a
+                        href="#contact"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          prefillAndJumpToContact(`我的情況：${opt.label}\n希望安排會議及索取正式報價方案：`);
+                        }}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold border border-[#0f4c81]/30 text-[#0f4c81] hover:bg-blue-50 transition-colors"
+                      >
+                        <FileText size={16} /> 填表約會議／報價
+                      </a>
+                    )}
                   </div>
                 </motion.div>
               ) : (
@@ -634,16 +669,30 @@ function Pricing({ d, whatsapp }: { d: ServicePageData; whatsapp: string }) {
                   ))}
                 </ul>
                 <p className={`text-xs mb-5 ${t.highlight ? "text-blue-100" : "text-gray-500"}`}>適合：{t.bestFor}</p>
-                <a
-                  href={getWhatsAppUrl(`${whatsapp}\n想查詢：${t.name}（${t.price}${t.unit ?? ""}）`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold transition-colors ${
-                    t.highlight ? "bg-[#f5a623] text-[#0f4c81] hover:bg-[#ffb940]" : "border border-[#0f4c81]/30 text-[#0f4c81] hover:bg-blue-50"
-                  }`}
-                >
-                  查詢此方案 <ArrowRight size={16} />
-                </a>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={getWhatsAppUrl(`${whatsapp}\n想查詢：${t.name}（${t.price}${t.unit ?? ""}）`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold transition-colors ${
+                      t.highlight ? "bg-[#f5a623] text-[#0f4c81] hover:bg-[#ffb940]" : "bg-[#0f4c81] text-white hover:bg-[#0d3f6b]"
+                    }`}
+                  >
+                    WhatsApp 查詢此方案 <ArrowRight size={16} />
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      prefillAndJumpToContact(`想索取「${t.name}（${t.price}${t.unit ?? ""}）」的正式報價單及安排會議了解更多：`);
+                    }}
+                    className={`inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                      t.highlight ? "border border-white/30 text-white hover:bg-white/10" : "border border-[#0f4c81]/25 text-[#0f4c81] hover:bg-blue-50"
+                    }`}
+                  >
+                    <FileText size={14} /> 填表索取正式報價單
+                  </a>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -943,19 +992,183 @@ function FinalCta({ d }: { d: ServicePageData }) {
 
 // ─── 組合 ────────────────────────────────────────────────────────────
 
+const DEFAULT_TRUST_ITEMS = [
+  { title: "原始碼及帳戶 100% 歸客戶", desc: "網域、系統原始碼及廣告帳戶全權移交客戶公司，絕不鎖死" },
+  { title: "分期驗收・報價透明", desc: "按階段交付驗收，分項報價無隱藏收費，支援公司採購比價" },
+  { title: "不綁長約・最短 3 個月", desc: "SEO、廣告及社媒月費毋須綁死一年，按實質進展彈性續約" },
+  { title: "香港本地團隊・初創至上市公司", desc: "本地開發結合多年營銷實戰，並支援跨服務彈性客製化組合套餐" },
+];
+
+function TrustBar({ d }: { d: ServicePageData }) {
+  const items = d.guarantees && d.guarantees.length > 0 ? d.guarantees : DEFAULT_TRUST_ITEMS;
+  return (
+    <section aria-label="合作保障與賣點" className="bg-[#f4f8fc] border-b border-gray-100 py-8 md:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {items.map((item) => (
+            <div key={item.title} className="flex items-start gap-3 rounded-2xl bg-white border border-gray-100 p-4 shadow-sm">
+              <ShieldCheck size={20} className="text-[#f5a623] mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-bold text-[#0f4c81] text-sm leading-snug">{item.title}</p>
+                <p className="text-xs text-gray-600 leading-relaxed mt-1">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function VisualSpotlight({ d }: { d: ServicePageData }) {
+  if (!d.visualSection) return null;
+  const v = d.visualSection;
+  return (
+    <section className="py-14 md:py-20 bg-white border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center rounded-3xl bg-[#f4f8fc] border border-[#0f4c81]/10 p-6 md:p-10">
+          <div>
+            <p className="text-xs font-bold tracking-[0.18em] uppercase mb-2.5 text-[#f5a623]">{v.eyebrow}</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-[#0f4c81] leading-tight mb-3">{v.title}</h2>
+            <p className="text-gray-600 leading-relaxed mb-5">{v.desc}</p>
+            <ul className="space-y-2.5">
+              {v.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                  <CheckCircle2 size={16} className="text-[#f5a623] mt-0.5 flex-shrink-0" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-md bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={v.src} alt={v.alt} loading="lazy" width={1200} height={675} className="w-full h-auto object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CustomBundleSection({ d }: { d: ServicePageData }) {
+  if (!d.customBundle) return null;
+  const cb = d.customBundle;
+  return (
+    <section className="py-14 md:py-20 bg-[#f4f8fc] border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead eyebrow="Flexible Packages" title={cb.title} intro={cb.intro} />
+        <div className="grid md:grid-cols-3 gap-5">
+          {cb.combos.map((c) => (
+            <div key={c.name} className="rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between shadow-sm">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f4c81] bg-blue-50 px-3 py-1 rounded-full mb-3">
+                  <Layers size={13} /> 客製化組合
+                </span>
+                <h3 className="font-bold text-lg text-[#0f4c81] mb-2">{c.name}</h3>
+                <p className="text-sm text-gray-700 leading-relaxed mb-3">{c.scope}</p>
+                <p className="text-xs text-gray-500 leading-relaxed mb-5">好處：{c.benefit}</p>
+              </div>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  prefillAndJumpToContact(`我想了解客製化組合套餐「${c.name}」的彈性報價及安排會議：`);
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-bold border border-[#0f4c81]/30 text-[#0f4c81] hover:bg-blue-50 transition-colors"
+              >
+                <FileText size={14} /> 索取組合報價
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LeadMagnetBanner({ d }: { d: ServicePageData }) {
+  if (!d.leadMagnet) return null;
+  const lm = d.leadMagnet;
+  return (
+    <section className="py-12 md:py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-r from-[#0f4c81] to-[#165e9c] text-white p-7 md:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-lg">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#f5a623] mb-2">{lm.eyebrow}</p>
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight mb-3">{lm.title}</h2>
+            <p className="text-blue-100 leading-relaxed">{lm.desc}</p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+            {lm.primaryDownload ? (
+              <a
+                href={lm.primaryHref}
+                download
+                className="inline-flex items-center justify-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3.5 rounded-full font-bold hover:bg-[#ffb940] transition-colors"
+              >
+                <Download size={17} /> {lm.primaryLabel}
+              </a>
+            ) : lm.primaryHref.startsWith("#") ? (
+              <a
+                href={lm.primaryHref}
+                onClick={(e) => {
+                  if (lm.primaryHref === "#contact") {
+                    e.preventDefault();
+                    prefillAndJumpToContact(`我想預約「${lm.title}」，請與我們安排會議：`);
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3.5 rounded-full font-bold hover:bg-[#ffb940] transition-colors"
+              >
+                <FileText size={17} /> {lm.primaryLabel}
+              </a>
+            ) : (
+              <Link
+                href={lm.primaryHref}
+                className="inline-flex items-center justify-center gap-2 bg-[#f5a623] text-[#0f4c81] px-6 py-3.5 rounded-full font-bold hover:bg-[#ffb940] transition-colors"
+              >
+                {lm.primaryLabel} <ArrowRight size={17} />
+              </Link>
+            )}
+            {lm.secondaryHref && lm.secondaryLabel && (
+              lm.secondaryHref.startsWith("#") ? (
+                <a
+                  href={lm.secondaryHref}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold border border-white/35 text-white hover:bg-white/10 transition-colors"
+                >
+                  {lm.secondaryLabel}
+                </a>
+              ) : (
+                <Link
+                  href={lm.secondaryHref}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold border border-white/35 text-white hover:bg-white/10 transition-colors"
+                >
+                  {lm.secondaryLabel}
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ServicePage({ data, afterPricing, deepDiveExtra, extras }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode; extras?: ServiceExtras }) {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
       <Hero d={data} />
+      <TrustBar d={data} />
       <SubNav whatsapp={data.whatsappMessage} />
       <FitCheck d={data} extras={extras} />
       <Problems d={data} />
       <HowItWorks d={data} />
+      <VisualSpotlight d={data} />
       <Capabilities d={data} />
       <Deliverables d={data} />
       <Compare d={data} />
       <Pricing d={data} whatsapp={data.whatsappMessage} />
+      <CustomBundleSection d={data} />
+      <LeadMagnetBanner d={data} />
       {afterPricing}
       <Proof d={data} />
       <Process d={data} />

@@ -68,7 +68,7 @@ export default function robots(): MetadataRoute.Robots {
       // 只控制 Gemini／AI Overviews 嘅額外使用。
       // ⚠️ 同樣不可加 '/_next/' —— 封鎖 CSS/JS 會令 AI 爬蟲無法完整解讀頁面。
       ...['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot',
-          'Claude-User', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot']
+          'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot']
         .map((userAgent) => ({
           userAgent,
           allow: '/',
