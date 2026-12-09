@@ -10,7 +10,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ServiceFaq } from "@/lib/service-faqs";
 
-export type ServicePageKey = "system" | "web" | "seo" | "ai" | "ai-agency" | "china-market" | "hong-kong-market" | "bud-fund" | "ai-video" | "whatsapp-api" | "crm-erp" | "pos-system" | "property-management-system" | "membership-system" | "automation" | "consulting" | "education" | "healthcare" | "ads" | "social" | "kol" | "video" | "production";
+export type ServicePageKey = "system" | "web" | "ecommerce" | "seo" | "geo" | "ai" | "ai-agency" | "china-market" | "hong-kong-market" | "bud-fund" | "ai-video" | "whatsapp-api" | "crm-erp" | "pos-system" | "property-management-system" | "membership-system" | "automation" | "consulting" | "education" | "healthcare" | "ads" | "social" | "kol" | "video" | "production";
 
 /** 自我檢查的答案：fit = 我哋直接做；maybe = 可以做但要先釐清；other = 建議睇另一頁 */
 export type FitVerdict = "fit" | "maybe" | "other";

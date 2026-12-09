@@ -1348,3 +1348,71 @@ export const EDUCATION_FAQS: ServiceFaq[] = [
         "關鍵是在開始前把需求分成三類：必須（影響日常運作）、應該（提升效率）、可以（錦上添花）。同時要指定一位能代表學校決定的對接人，否則每次會議都會出現新的需求。我們會在報價單列明範圍與變更機制，避免項目中途失焦。",
     },
 ];
+
+// ── 網店及電商網站開發 `/services/ecommerce/` ─────────────────────────────
+export const ECOMMERCE_FAQS: ServiceFaq[] = [
+  {
+    question: "香港開網店、做一個電商網站一般要幾錢？",
+    answer:
+      "以香港市場計，包含度身商品頁設計、手機購物車、FPS／PayMe／信用卡收款、物流設定、商品 SEO 及 GA4 追蹤的品牌電商網站一般 HK$30,000 起。若涉及多門市 POS 同步、ERP 對接、會員積分分級或舊平台大量資料遷移，則按功能清單逐項報價。",
+  },
+  {
+    question: "應該用 Shopify、SHOPLINE 定係自建網店？",
+    answer:
+      "如果 SKU 數量中等、希望 3–6 星期快速上線並配合 Meta／Google 廣告賣貨，Shopify 生態成熟、結帳穩定且設計彈性高；如果營業額較大、想長遠避免平台加價或抽成，或者需要深度接駁內部 ERP／POS／批發系統，客製化自建電商總持有成本往往更划算。我們會在報價前按你的營運規模列出 3 年成本比較。",
+  },
+  {
+    question: "網店可以接駁香港邊啲收款同物流方式？",
+    answer:
+      "可以按商戶申請審批結果，對接 Stripe、Visa／Mastercard、Apple Pay、Google Pay、FPS 轉數快、PayMe 及 AlipayHK 等主流收款；物流方面可配置順豐速運、智能櫃／自取點、滿額免運及地區運費規則，並自動發送電郵或 WhatsApp 訂單通知。",
+  },
+  {
+    question: "由 SHOPLINE 或 WooCommerce 搬去新網店，會唔會影響 SEO 排名？",
+    answer:
+      "只要正確處理搬站就不會。我們會於上線前匯出全部舊商品及分類網址，逐條設定 301 永久轉址對照表，保留原有標題結構及 Product Schema，並於上線後持續監察 Search Console 收錄情況。",
+  },
+  {
+    question: "開網店需要幾耐先可以正式收單？",
+    answer:
+      "標準 Shopify 品牌網店一般 3–6 星期可完成設計、開發、收款測試及上線；涉及多系統整合或客製化電商平台則一般需時 6–12 星期。金流商戶審批可以於開發初期同步申請，避免臨上線先等批核。",
+  },
+  {
+    question: "網店上線後，自己可唔可以改價錢、上新貨同出優惠碼？",
+    answer:
+      "可以。交付時會配置中文友善後台並提供操作培訓與錄影，你同同事可以隨時自行上架新商品、改庫存、設定限時折扣、優惠碼及免運門檻，唔需要每次搵工程師幫手。",
+  },
+];
+
+// ── GEO 生成式引擎優化 `/services/geo/` ───────────────────────────────────
+export const GEO_FAQS: ServiceFaq[] = [
+  {
+    question: "GEO 生成式引擎優化同傳統 SEO 有咩分別？",
+    answer:
+      "傳統 SEO 爭取網站在 Google、Bing 的搜尋結果排前；GEO（Generative Engine Optimization）則針對 ChatGPT、Perplexity、Google AI Overview 等 AI 搜尋引擎，透過清晰的實體資料、結構化 Schema、真實數據表格及問答結構，爭取 AI 在整理答案時直接引用並推薦你的品牌。兩者共用同一套技術與內容基礎，建議整合執行。",
+  },
+  {
+    question: "香港做 GEO 優化大概點收費？",
+    answer:
+      "ADWire 將 SEO 與 GEO 整合在同一月費方案內，毋須分開付兩份費用：Starter 方案 HK$6,000／月起（打好技術、關鍵字與 Schema 基礎）；Growth 方案 HK$9,800／月（30 個關鍵字＋每月 4 篇內容＋每月 GEO 可見度追蹤）；Premium 方案 HK$16,800／月（50 個關鍵字＋全面 SEO 與 GEO 部署）。",
+  },
+  {
+    question: "點樣知道我個品牌而家喺 ChatGPT 有冇被提到？",
+    answer:
+      "我們會整理香港目標客戶最常問 AI 的商業問題（例如「香港邊間 XX 公司好」「XX 收費幾多」），在 ChatGPT、Perplexity 及 Google AI Overview 進行基準抽樣測試，並記錄你與競爭對手的被提及率。你亦可以先用我們的免費 AI 品牌可見度檢查工具初步檢視。",
+  },
+  {
+    question: "做 GEO 要幾耐先見到效果？可唔可以保證一定會出現喺 AI 回答？",
+    answer:
+      "一般需時 3–6 個月隨技術修正、新內容被收錄及第三方品牌訊號累積而逐步見效。由於 AI 回答由各平台演算法動態生成，任何公司均不能保證百分百固定出現，但透過紮實的技術架構、真實數據與每月抽樣追蹤，可以持續提高被引用的機會。",
+  },
+  {
+    question: "網站已經做緊 SEO，仲洗唔洗特別做 GEO？",
+    answer:
+      "傳統 SEO 寫法往往偏重堆砌關鍵字而缺乏直接結論、公開比較表及微數據結構，即使排到 Google 首頁，AI 仍可能選擇引用結構更清晰的對手。為現有高價值服務頁補齊結構化資料 Schema、香港收費行情表及問答段落，係最快將現有 SEO 資產升級成 GEO 優勢的做法。",
+  },
+  {
+    question: "GEO 優化覆蓋邊幾個 AI 搜尋平台？",
+    answer:
+      "主要覆蓋香港用戶最常用的生成式搜尋入口，包括 Google AI Overview（AI 摘要）、ChatGPT Search（依賴 Bing 與網頁抓取）、Perplexity 及 Gemini。因此我們會同步優化 Google 與 Bing 的收錄及結構化資料。",
+  },
+];

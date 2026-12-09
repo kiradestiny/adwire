@@ -681,8 +681,10 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
     case "ai-agency":
       return <FlowDiagram columns={AGENCY_COLUMNS} active={active} />;
     case "web":
+    case "ecommerce":
       return <WebDiagram active={active} />;
     case "seo":
+    case "geo":
       return <SeoDiagram active={active} />;
     case "china-market":
       return <FlowDiagram columns={CHINA_COLUMNS} active={active} />;

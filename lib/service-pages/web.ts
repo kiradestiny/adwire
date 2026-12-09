@@ -230,6 +230,7 @@ export const WEB_PAGE: ServicePageData = {
   faqs: WEB_FAQS,
 
   related: [
+    { href: "/services/ecommerce/", title: "香港網店及電商網站開發", desc: "專為開網店而設：Shopify／自建電商、FPS 及 PayMe 收款、HK$30,000 起。" },
     { href: "/services/seo/", title: "SEO 及 GEO 優化", desc: "網站上線後，用內容及關鍵字策略持續提升搜尋排名。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "配合 Landing Page 做 Google、Meta 廣告，追蹤每一個查詢。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "需要會員、預約、報價或內部管理，可延伸成系統。" },

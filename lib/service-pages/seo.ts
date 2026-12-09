@@ -219,6 +219,8 @@ export const SEO_PAGE: ServicePageData = {
   faqs: SEO_FAQS,
 
   related: [
+    { href: "/services/geo/", title: "GEO 生成式引擎優化專頁", desc: "針對 ChatGPT、Perplexity 及 Google AI Overview 的專屬 AI 搜尋優化方案。" },
+    { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查", desc: "即場檢視你的網站在 AI 搜尋及結構化資料上的就緒程度。" },
     { href: "/services/web/", title: "網頁設計及開發", desc: "網站結構太舊的話，重做時一併規劃 SEO 架構。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "需要短期查詢時，用 Google 廣告配合 SEO。" },
     { href: "/services/ai-agency/", title: "AI Agency 服務", desc: "想 AI 及營銷一併規劃，先看如何揀合適的方案。" },

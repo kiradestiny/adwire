@@ -13,8 +13,10 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/consulting/': '2026-12-08',
   '/services/education/': '2026-12-08',
   '/services/healthcare/': '2026-12-08',
-  '/services/seo/':    '2026-10-25',
-  '/services/web/':    '2026-10-25',
+  '/services/seo/':    '2026-12-10',
+  '/services/geo/':    '2026-12-10',
+  '/services/web/':    '2026-12-10',
+  '/services/ecommerce/': '2026-12-10',
   '/services/ai/':     '2026-10-25',
   '/services/ai-agency/': '2026-10-25',
   '/services/china-market/':     '2026-11-01', // 2026-11-01 小紅書專業號、90 日路線圖、合作方式、新圖

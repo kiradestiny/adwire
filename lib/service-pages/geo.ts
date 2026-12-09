@@ -1,0 +1,223 @@
+import {
+  Bot, Search, FileText, Code2, BarChart3, Sparkles, CheckCircle2, Globe, TrendingUp,
+} from "lucide-react";
+import { GEO_FAQS } from "@/lib/service-faqs";
+import type { ServicePageData } from "./types";
+
+export const GEO_PAGE: ServicePageData = {
+  key: "geo",
+  crumb: "GEO 生成式引擎優化",
+  eyebrow: "GEO・AI 搜尋優化・ChatGPT／Perplexity／Google AI Overview",
+  h1: ["香港 GEO 生成式引擎優化", "讓 ChatGPT 及 AI 搜尋主動推薦你品牌"],
+  lead:
+    "越來越多香港客戶唔再逐條撳藍色連結，而係直接問 ChatGPT、Perplexity 同 Google AI Overview「香港邊間好？點收費？」。我們為你重整品牌實體訊號、結構化資料（Schema）及可引用內容，令 AI 搜尋讀得懂、信得過、優先引用你的品牌。SEO + GEO 方案 HK$6,000／月起。",
+  promises: [
+    "先做免費 AI 品牌可見度檢查，睇清 ChatGPT 及 Google AI 有冇提你",
+    "覆蓋 ChatGPT、Perplexity、Google AI Overview 及傳統搜尋排名",
+    "月費 HK$6,000 起（Growth HK$9,800 起含每月 GEO 可見度追蹤報告）",
+  ],
+  whatsappMessage: "Hello ADWire，我想預約免費 GEO / AI 搜尋品牌可見度檢查。",
+  contactService: "SEO/GEO 搜尋引擎優化",
+  heroImage: {
+    src: "https://assets.adwire.com.hk/services/seo-google-and-ai-search.jpg",
+    alt: "品牌在 Google 搜尋排名上升，並被 ChatGPT 及 Google AI Overview 引用推薦的示意圖",
+  },
+
+  fit: {
+    title: "30 秒自我檢查：你的品牌需唔需要做 GEO？",
+    intro: "揀一個最似你現況的描述，我們會講清楚 GEO 應該由邊一步開始。",
+    options: [
+      {
+        label: "問 ChatGPT 推介香港服務商，只見到對手、唔見自己",
+        verdict: "fit",
+        answer:
+          "這正是最典型的 GEO 缺口。AI 需要清晰的事實段落、公開收費範圍、真實案例及統一的品牌實體資料才會引用你。我們會先抽樣診斷你現時在各 AI 平台的提及率，再逐頁補齊引用訊號。",
+      },
+      {
+        label: "Google 搜尋排名前幾位，但點擊率跌咗（被 AI 摘要截流）",
+        verdict: "fit",
+        answer:
+          "Google AI Overview 會直接撮寫答案，排首頁但內容結構散亂仍可能唔被引用。透過重寫問題導向段落、真實數據表及 FAQ／Service Schema，可以爭取成為 AI 摘要的引用來源。",
+      },
+      {
+        label: "想先免費測試自己品牌喺 AI 搜尋有冇出現",
+        verdict: "fit",
+        answer:
+          "你可以直接用我們建立的 AI 品牌可見度檢查工具，或 WhatsApp 傳網址給我們做人工深度抽測。",
+        href: "/ai-visibility-check/",
+        hrefLabel: "免費檢查 AI 品牌可見度",
+      },
+      {
+        label: "網站連傳統 Google 搜尋都未收錄好",
+        verdict: "maybe",
+        answer:
+          "GEO 建基於良好的技術 SEO。如果 Google 同 Bing 根本未收錄你的服務頁，AI 搜尋亦難以抓取；我們會將 Technical SEO 與 GEO 一併規劃，唔使分開做兩套。",
+        href: "/services/seo/",
+        hrefLabel: "看 SEO + GEO 整合方案",
+      },
+      {
+        label: "想今個星期就有即時查詢",
+        verdict: "other",
+        answer:
+          "GEO 與 SEO 同屬中長期資產（一般 3–6 個月見明顯提升）。如需即時獲客，建議同時配合 Google 搜尋廣告。",
+        href: "/services/ads/",
+        hrefLabel: "看 Google 及 Meta 廣告代操",
+      },
+    ],
+  },
+
+  problems: {
+    title: "點解 AI 搜尋從來唔提你嘅品牌？",
+    intro: "我們幫香港企業做 AI 可見度診斷時，最常見以下 4 個盲點：",
+    items: [
+      { icon: Bot, problem: "「網站寫滿宣傳口號，AI 抽唔到具體事實。」", answer: "重寫成 AI 偏好的「結論先行＋明確收費範圍＋流程＋適用條件」可引用段落與 HTML 數據表格。" },
+      { icon: Code2, problem: "「缺乏結構化資料，AI 分唔清你賣乜同服務邊區。」", answer: "補齊 Organization、Service、FAQPage、Breadcrumb 等 JSON-LD Schema 及 llms.txt，建立清晰品牌實體。" },
+      { icon: Globe, problem: "「官網、Google 商家、媒體資料唔一致。」", answer: "統一品牌中英文名稱、地址、服務範圍及第三方引用來源，提升 AI 交叉核實時的可信度。" },
+      { icon: Search, problem: "「只做傳統堆字 SEO，冇覆蓋用戶問 AI 的長句問題。」", answer: "整理香港客人向 AI 提問的真實比較題與決策題（例如點揀、收費行情、優缺點），逐一建立對應內容。" },
+    ],
+  },
+
+  how: {
+    title: "ADWire GEO 優化四步工作法",
+    intro: "用同一套技術與內容基礎，同時拉升 Google 自然排名及 AI 回答引用率：",
+    steps: [
+      { title: "AI 可見度基準抽測", desc: "針對行業核心問題，實測 ChatGPT、Perplexity、Google AI Overview 現時點講你同對手。" },
+      { title: "實體與技術架構修正", desc: "確保 Googlebot、Bingbot 及 AI 爬蟲暢通抓取，部署完整 Schema 結構化資料。" },
+      { title: "可引用內容與數據表", desc: "打造高信息密度服務頁、香港行情對照表、實戰案例及微數據 FAQ。" },
+      { title: "每月追蹤與迭代", desc: "按月匯報 AI 提及變化、搜尋曝光與查詢轉換，持續搶佔高價值問題位。" },
+    ],
+  },
+
+  deliverables: {
+    title: "GEO 優化服務實際交付什麼",
+    intro: "每項優化都可在網站原始碼及月報逐項驗收，唔係空講概念。",
+    items: [
+      { icon: Sparkles, title: "AI 品牌可見度診斷報告", desc: "抽樣實測多個香港核心商業問題，對比品牌與主要競爭對手的 AI 引用情況。" },
+      { icon: Code2, title: "Schema 結構化資料部署", desc: "完整建立 Organization、LocalBusiness、Service、FAQPage 及 Article JSON-LD。" },
+      { icon: FileText, title: "AI 友善內容及行情表", desc: "撰寫高信息密度、具香港本地語境與真實比較框架的服務頁及深度指南。" },
+      { icon: Search, title: "Technical SEO 與收錄修正", desc: "修正 Bing／Google 索引、Sitemap、速度與內部連結，確保 AI 搜尋引擎順利抓取。" },
+      { icon: Bot, title: "llms.txt 與實體訊號對齊", desc: "整理網站給 AI 閱讀的索引摘要，並對齊各平台品牌實體描述。" },
+      { icon: BarChart3, title: "每月 AI 可見度與流量月報", desc: "追蹤 Search Console、GA4 及每月 AI 抽樣提及變化，清晰交代每一步進度。" },
+    ],
+  },
+
+  compare: {
+    title: "傳統 SEO vs GEO 生成式引擎優化",
+    intro: "兩者唔係二選一：SEO 決定搜尋引擎搵唔搵到你，GEO 決定 AI 整理答案時引唔引用你。",
+    columns: ["", "傳統 SEO", "GEO（AI 搜尋優化）"],
+    rows: [
+      { item: "主要流量入口", values: ["Google、Bing 自然搜尋結果", "ChatGPT、Perplexity、Google AI Overview、Gemini"] },
+      { item: "內容重點", values: ["關鍵字覆蓋、頁面權重、內外連結", "清晰事實陳述、數據表格、問答結構、來源可信度"] },
+      { item: "技術要求", values: ["收錄、速度、手機體驗、Meta 標籤", "JSON-LD 實體 Schema、微數據 FAQ、AI 爬蟲存取"] },
+      { item: "建議做法", values: ["打穩搜尋收錄基礎", "與 SEO 同步整合，一套內容同時吃兩邊流量"] },
+    ],
+    footnote: "所有 ADWire 的 Growth 及 Premium 方案均將 SEO 與 GEO 整合執行，無須分開支付兩份顧問費。",
+  },
+
+  pricing: {
+    title: "GEO 及 SEO 整合方案收費",
+    intro: "與 ADWire 公開 SEO／GEO 方案完全一致，3 個月起，按月預繳，工作量清晰透明。",
+    marketRates: {
+      title: "香港 GEO 及 SEO 月費參考（2026 年 12 月）",
+      intro: "香港市場上 GEO 往往與 SEO 整合報價。下表對照市場區間與 ADWire 三個公開方案：",
+      marketLabel: "香港市場參考價",
+      adwireLabel: "ADWire 方案",
+      rows: [
+        {
+          item: "入門 SEO＋基礎 GEO 架構",
+          note: "單一網站、聚焦核心服務",
+          market: "HK$5,000–9,000／月",
+          adwire: "HK$6,000／月（Starter，15 個關鍵字＋技術與 Schema 修正）",
+        },
+        {
+          item: "標準 SEO＋每月 GEO 可見度追蹤",
+          note: "最受香港中小企歡迎",
+          market: "HK$9,000–18,000／月",
+          adwire: "HK$9,800／月（Growth，30 個關鍵字＋每月 GEO 追蹤）",
+        },
+        {
+          item: "高競爭行業全面 SEO＋GEO 部署",
+          note: "多服務線／高單價 B2B",
+          market: "HK$18,000–40,000／月",
+          adwire: "HK$16,800／月（Premium，50 個關鍵字＋全面 GEO 部署）",
+        },
+      ],
+      disclaimer: "市場區間綜合香港公開資料整理；AI 回答輸出由各 AI 平台決定，任何公司均無法保證百分百出現，但我們會以每月抽樣實測及 Search Console 數據透明匯報進度。",
+      source: "綜合香港 SEO／GEO 服務商公開報價",
+      updated: "2026 年 12 月",
+    },
+    tiers: [
+      {
+        name: "Starter",
+        price: "HK$6,000",
+        unit: "／月",
+        summary: "打好搜尋與 AI 可讀技術基礎",
+        includes: ["15 個重點關鍵字及問題佈局", "每月 2 篇高信息密度內容", "每月 2 頁服務頁及 Schema 優化", "每月成效報告"],
+        bestFor: "剛開始佈局自然搜尋及 AI 可見度的中小企",
+      },
+      {
+        name: "Growth（GEO 主力推介）",
+        price: "HK$9,800",
+        unit: "／月",
+        summary: "SEO 排名＋AI 搜尋引用雙軌推進",
+        includes: ["30 個重點關鍵字及 AI 問題佈局", "每月 4 篇可引用深度內容", "每月 4 頁服務頁與結構化資料優化", "每月 ChatGPT／AI Overview 可見度追蹤", "月度策略檢視"],
+        bestFor: "想搶先對手佔領 ChatGPT 及 Google AI 摘要的品牌",
+        highlight: true,
+      },
+      {
+        name: "Premium",
+        price: "HK$16,800",
+        unit: "／月",
+        summary: "高競爭行業全面搶佔搜尋與 AI 入口",
+        includes: ["50 個重點關鍵字及多場景問答佈局", "每月 6 篇深度指南及比較頁", "每月 6 頁優化及進階技術支援", "全面 SEO + GEO 跨平台品牌訊號部署", "每月深度數據及對手追蹤報告"],
+        bestFor: "B2B 企業、專業服務、醫美、金融及多業務線公司",
+      },
+    ],
+    factors: [
+      { title: "網站技術底子", desc: "Google 及 Bing 收錄、速度與現有結構化資料完整度。" },
+      { title: "行業競爭程度", desc: "對手現時在搜尋及第三方權威媒體的曝光密度。" },
+      { title: "目標問題與頁數", desc: "需要覆蓋的產品線、地區及語言版本數量。" },
+      { title: "品牌既有聲量", desc: "第三方引用、案例與公開專業資料的豐富程度。" },
+    ],
+    note: "AI 平台輸出由演算法動態生成，無人能保證固定排名或必出引用；我們著重建立紮實的技術結構、可驗證事實與每月實測追蹤，讓品牌自然曝光穩步累積。",
+  },
+
+  proof: {
+    title: "真實 SEO 及 GEO 優化項目",
+    intro: "以下是已公開的香港客戶 SEO／GEO 優化實例。",
+    items: [
+      { href: "/portfolio/dr-beauty-local-seo/", title: "醫美診所 Local SEO／GEO", industry: "醫美診所", stat: "No.1", statLabel: "地區關鍵字排名", scope: "重整服務頁與結構化資料，搶佔地區搜尋與 AI 查詢入口。" },
+      { href: "/portfolio/seo-geo-ranking/", title: "美容及金融行業 SEO／GEO", industry: "美容／金融", stat: "+200%", statLabel: "自然搜尋流量", scope: "極速網站架構配合問題導向內容策略，打入 Google 首頁。" },
+      { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/deep-blue-cpa-website.jpg", title: "Deep Blue CPA 深藍會計師", industry: "會計師事務所", scope: "SEO、GEO 優化及專業服務內容架構重整。" },
+      { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "升級至極速 Astro 架構並全面部署 SEO、GEO 及結構化資料。" },
+    ],
+  },
+
+  process: {
+    title: "GEO 優化合作流程",
+    intro: "由免費抽樣檢查起步，睇清楚現況先決定點做。",
+    steps: [
+      { title: "免費 AI 可見度檢查", desc: "實測 ChatGPT 及 Google AI 現時有冇提你品牌，找出最大缺口。", duration: "約 3–5 日" },
+      { title: "問題詞庫與實體規劃", desc: "整理香港目標客戶會問 AI 的商業問題與對應頁面清單。", duration: "第 1 個月" },
+      { title: "技術及 Schema 升級", desc: "修復收錄、速度，部署完整 JSON-LD 及微數據 FAQ。", duration: "第 1–2 個月" },
+      { title: "可引用內容發佈", desc: "每月發佈高信息密度服務頁、比較表格及實戰指南。", duration: "每月" },
+      { title: "AI 提及率月度抽測", desc: "追蹤核心問題的 AI 引用變化，對比主要競爭對手。", duration: "每月" },
+      { title: "月報檢視與加碼", desc: "按 Search Console 與查詢數據持續調整重點題目。", duration: "每月／每季" },
+    ],
+  },
+
+  faqs: GEO_FAQS,
+
+  related: [
+    { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查工具", desc: "即場輸入你的公司名及網址，檢視網站的 AI 搜尋就緒程度。" },
+    { href: "/services/seo/", title: "香港 SEO 及 GEO 整合服務", desc: "了解傳統搜尋引擎優化如何與 GEO 協同運作。" },
+    { href: "/blog/seo-vs-geo/", title: "SEO 與 GEO 有乜分別？", desc: "深入拆解兩者分工、衡量指標及香港中小企優先次序。" },
+    { href: "/blog/aeo-answer-engine-optimization-hong-kong/", title: "AEO 解答引擎優化指南", desc: "了解 AEO／GEO 如何影響 Google AI Overview 與語音／AI 回答。" },
+    { href: "/blog/google-ai-mode-hong-kong-business-guide/", title: "Google AI Mode 香港商業應對指南", desc: "搜尋介面進入 AI 模式後，香港企業網站應該點改。" },
+  ],
+
+  finalCta: {
+    title: "想知道 ChatGPT 係點評價你嘅品牌？",
+    desc: "WhatsApp 傳你的公司名同網址給我們，免費幫你抽測行業核心問題嘅 AI 曝光情況，講清楚可以點搶位。",
+  },
+};
