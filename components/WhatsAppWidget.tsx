@@ -64,7 +64,7 @@ export default function WhatsAppWidget() {
   return (
     // 主容器：用 CSS transition 取代 framer-motion initial/animate
     <div
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 print:hidden"
       style={{
         opacity:        isVisible ? 1 : 0,
         transform:      isVisible ? "scale(1)" : "scale(0.5)",

@@ -4,30 +4,95 @@
  *
  * 原則：
  *   1. 100% 基於實時抓取嘅真實 HTML、robots.txt、sitemap.xml 與回應時間，絕不捏造事實。
- *   2. 聚焦快速且高準確度嘅站內技術 SEO 與 GEO 就緒度（速度、架構/CMS、Meta、H1、Schema、AI 爬蟲、SSR 可讀性、轉換追蹤）。
+ *   2. 聚焦快速且高準確度嘅站內技術 SEO、GEO 就緒度與 5 大行銷追蹤碼（GA4／GTM／Google Ads 轉換碼／Meta Pixel／CAPI 線索）。
  *   3. 偵測到 WordPress／Wix／重外掛架構時，明確提出升級至 Astro／Next.js 現代高速架構嘅專業評估。
+ *   4. 明確拆分「SEO 改善建議」與「GEO（AI 搜尋）改善建議」，方便企業管理層與跟進團隊直接執行。
  */
 
 export const SEOGEO_LIMITS = {
   website: 160,
-  contact: 120,
+  phone: 40,
+  email: 120,
   /** 同一網址快取 6 小時，平衡實時性與 API 成本 */
   domainCacheSeconds: 60 * 60 * 6,
-  /** 每 IP 每日最多 8 次新掃描（快取不計） */
-  perIpPerDay: 8,
-  /** 全站每日預設上限（可用 env SEOGEO_DAILY_CAP 調整，硬上限 300） */
-  defaultDailyCap: 80,
+  /** 相同「網址＋電話＋電郵」重複檢測攔截期：30 日 */
+  dedupSeconds: 60 * 60 * 24 * 30,
+  /** 每 IP 每日最多 5 次新掃描（防刷） */
+  perIpPerDay: 5,
+  /** 全站每日次數安全兜底（配合每日 US$1 預算硬上限） */
+  defaultDailyCap: 120,
   hardMaxDaily: 300,
+  /** 每日 OpenRouter API 費用硬上限（微美元：1,000,000 = US$1.00） */
+  defaultDailyBudgetMicroUsd: 1_000_000,
+  hardMaxDailyBudgetMicroUsd: 5_000_000,
   maxHtmlBytes: 1_500_000,
 } as const;
 
 export const DEFAULT_AUDIT_MODEL = "google/gemini-2.5-flash";
 export const FALLBACK_AUDIT_MODEL = "openai/gpt-4o-mini";
 
+/** 模型每 100 萬 tokens 保守估算費率（美元，含 20% 安全緩衝） */
+const MODEL_PRICING_PER_M: Record<string, { input: number; output: number }> = {
+  "google/gemini-2.5-flash": { input: 0.36, output: 3.0 },
+  "openai/gpt-4o-mini": { input: 0.18, output: 0.72 },
+  default: { input: 0.5, output: 3.0 },
+};
+
+export function estimateCallMicroUsd(
+  model: string,
+  usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number; total_cost?: number }
+): number {
+  const directCost =
+    typeof usage?.cost === "number" && Number.isFinite(usage.cost) && usage.cost > 0
+      ? usage.cost
+      : typeof usage?.total_cost === "number" && Number.isFinite(usage.total_cost) && usage.total_cost > 0
+        ? usage.total_cost
+        : null;
+  if (directCost !== null) {
+    // 加 10% 安全緩衝，並設每次至少 US$0.002（2,000 microUsd）保底
+    return Math.max(2_000, Math.ceil(directCost * 1_100_000));
+  }
+  const pricing = MODEL_PRICING_PER_M[model] || MODEL_PRICING_PER_M.default;
+  const promptTok =
+    typeof usage?.prompt_tokens === "number" && usage.prompt_tokens > 0 ? usage.prompt_tokens : 1_800;
+  const compTok =
+    typeof usage?.completion_tokens === "number" && usage.completion_tokens > 0 ? usage.completion_tokens : 1_400;
+  const usd = (promptTok / 1_000_000) * pricing.input + (compTok / 1_000_000) * pricing.output;
+  // 每次呼叫至少計 US$0.004（4,000 microUsd），避免估算偏低
+  return Math.max(4_000, Math.ceil(usd * 1_000_000));
+}
+
 export function cleanInput(v: unknown, max: number): string {
   if (typeof v !== "string") return "";
   // eslint-disable-next-line no-control-regex
   return v.replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+/** 驗證並正規化香港／國際 WhatsApp 電話（容許空格、-、+、括號） */
+export function normalisePhone(raw: string): { valid: boolean; display: string; key: string } {
+  const cleaned = cleanInput(raw, SEOGEO_LIMITS.phone);
+  if (!cleaned) return { valid: false, display: "", key: "" };
+  const digits = cleaned.replace(/\D/g, "");
+  if (digits.length < 8 || digits.length > 15) return { valid: false, display: cleaned, key: "" };
+  // 拒絕明顯假號碼（例如 00000000 / 11111111）
+  const localPart = digits.startsWith("852") && digits.length === 11 ? digits.slice(3) : digits;
+  if (/^(\d)\1{6,}$/.test(localPart)) return { valid: false, display: cleaned, key: "" };
+  // 香港 8 位數統一加上 852 作為比對鍵，避免 95861027 與 +852 9586 1027 當作不同號碼
+  const key = digits.length === 8 ? `852${digits}` : digits;
+  return { valid: true, display: cleaned, key };
+}
+
+/** 驗證並正規化電郵地址 */
+export function normaliseEmail(raw: string): { valid: boolean; display: string; key: string } {
+  const cleaned = cleanInput(raw, SEOGEO_LIMITS.email).toLowerCase();
+  if (!cleaned) return { valid: false, display: "", key: "" };
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleaned);
+  return { valid, display: cleaned, key: valid ? cleaned : "" };
+}
+
+/** 組合去重指紋原始字串（網址 + 正規化電話 + 正規化電郵） */
+export function buildDedupSignature(host: string, phoneKey: string, emailKey: string): string {
+  return `${host.toLowerCase().trim()}|${phoneKey}|${emailKey}`;
 }
 
 /** 嚴格驗證公開網域並阻擋 SSRF（私網 IP、localhost、.local、非 http/https） */
@@ -70,6 +135,20 @@ export interface BotCheckResult {
   bot: string;
   role: string;
   status: BotStatus;
+}
+
+export interface TrackingSignals {
+  hasGa4: boolean;
+  ga4Ids: string[];
+  hasGtm: boolean;
+  gtmIds: string[];
+  hasGoogleAdsConversion: boolean;
+  googleAdsIds: string[];
+  hasMetaPixel: boolean;
+  metaPixelIds: string[];
+  /** CAPI 屬伺服器端回傳；此欄位只記錄前端可觀測之 sGTM／Stape／eventID／外掛線索 */
+  hasMetaCapiSignals: boolean;
+  metaCapiHints: string[];
 }
 
 export interface RawCrawlData {
@@ -130,6 +209,7 @@ export interface SiteSignals {
   hasForm: boolean;
   hasWhatsApp: boolean;
   hasAnalyticsOrGtm: boolean;
+  tracking: TrackingSignals;
 }
 
 export interface AuditFinding {
@@ -170,6 +250,11 @@ export interface SeoGeoAuditReport {
   doneWell: AuditFinding[];
   criticalGaps: AuditFinding[];
   architectureUpgrade: ArchitectureUpgradeAdvice;
+  /** 分開列出的傳統 SEO 改善建議 */
+  seoRecommendations: AuditActionItem[];
+  /** 分開列出的 GEO（AI 搜尋）改善建議 */
+  geoRecommendations: AuditActionItem[];
+  /** 向下相容整合路線圖 */
   actionPlan: AuditActionItem[];
 }
 
@@ -193,7 +278,6 @@ export function parseRobotsForBots(robotsText: string, hasRobots: boolean): {
     };
   }
 
-  // Group rules by user-agent
   const groups: { agents: string[]; allow: string[]; disallow: string[] }[] = [];
   let cur: { agents: string[]; allow: string[]; disallow: string[] } | null = null;
   let lastWasDirective = false;
@@ -319,12 +403,84 @@ export function detectCms(html: string, serverHeader: string, xPoweredBy: string
   return { cms: "自建／其他網頁架構", hints, isLegacyOrHeavy: false };
 }
 
+/** 偵測 5 大行銷與轉換追蹤碼：GA4、GTM、Google Ads 轉換碼、Meta Pixel 及 CAPI 線索 */
+export function detectTrackingSignals(html: string): TrackingSignals {
+  const ga4Set = new Set<string>();
+  for (const m of html.matchAll(/(?:id=|['"`])(G-[A-Z0-9]{6,12})(?:['"`&\s)]|$)/g)) {
+    ga4Set.add(m[1]);
+  }
+  const hasGa4 =
+    ga4Set.size > 0 ||
+    /googletagmanager\.com\/gtag\/js\?id=G-/i.test(html) ||
+    /gtag\s*\(\s*['"]config['"]\s*,\s*['"]G-/i.test(html);
+
+  const gtmSet = new Set<string>();
+  for (const m of html.matchAll(/\b(GTM-[A-Z0-9]{5,10})\b/g)) {
+    gtmSet.add(m[1]);
+  }
+  const hasGtm =
+    gtmSet.size > 0 ||
+    /googletagmanager\.com\/gtm\.js/i.test(html) ||
+    /googletagmanager\.com\/ns\.html/i.test(html);
+
+  const awSet = new Set<string>();
+  for (const m of html.matchAll(/\b(AW-[0-9]{6,12})\b/g)) {
+    awSet.add(m[1]);
+  }
+  const hasGoogleAdsConversion =
+    awSet.size > 0 ||
+    /googleadservices\.com\/pagead\/conversion/i.test(html) ||
+    /gtag\s*\(\s*['"]event['"]\s*,\s*['"]conversion['"]/i.test(html);
+
+  const fbSet = new Set<string>();
+  for (const m of html.matchAll(/fbq\s*\(\s*['"]init['"]\s*,\s*['"]?(\d{10,18})['"]?/gi)) {
+    fbSet.add(m[1]);
+  }
+  for (const m of html.matchAll(/facebook\.com\/tr\?id=(\d{10,18})/gi)) {
+    fbSet.add(m[1]);
+  }
+  const hasMetaPixel =
+    fbSet.size > 0 ||
+    /connect\.facebook\.net\/[^"'\s]*fbevents\.js/i.test(html) ||
+    /\bfbq\s*\(\s*['"]track['"]/i.test(html);
+
+  // Meta Conversion API（伺服器端回傳無法單靠前端 HTML 100% 證實，但可偵測常見實作線索）
+  const capiHints: string[] = [];
+  if (/server_container_url|transport_url/i.test(html)) {
+    capiHints.push("Server-Side GTM（transport_url）");
+  }
+  if (/stape\.io|load\.sst\.|sgtm\./i.test(html)) {
+    capiHints.push("Server-Side 收集網域（sGTM／Stape）");
+  }
+  if (/pixelyoursite|pysOptions|facebook-for-wordpress|fb_capi|meta[_-]?capi|conversions[_-]?api/i.test(html)) {
+    capiHints.push("CAPI 整合外掛特徵");
+  }
+  if (/fbq\s*\([^)]*eventID|event_id["']?\s*[:=]/i.test(html) && hasMetaPixel) {
+    capiHints.push("Pixel Event ID 去重參數");
+  }
+  if (/capig\.|facebook-capi-gateway/i.test(html)) {
+    capiHints.push("Meta CAPI Gateway");
+  }
+
+  return {
+    hasGa4,
+    ga4Ids: Array.from(ga4Set).slice(0, 3),
+    hasGtm,
+    gtmIds: Array.from(gtmSet).slice(0, 3),
+    hasGoogleAdsConversion,
+    googleAdsIds: Array.from(awSet).slice(0, 3),
+    hasMetaPixel,
+    metaPixelIds: Array.from(fbSet).slice(0, 3),
+    hasMetaCapiSignals: capiHints.length > 0,
+    metaCapiHints: capiHints.slice(0, 3),
+  };
+}
+
 export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   const html = raw.html || "";
   const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
   const head = headMatch ? headMatch[1] : html.slice(0, 30000);
 
-  // Title inside <head> (avoids inline SVG <title>)
   const titleM = head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleM ? stripTags(titleM[1]) : "";
 
@@ -365,7 +521,6 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   }
   const webpRatioPct = imgTags.length > 0 ? Math.round((webpCount / imgTags.length) * 100) : 100;
 
-  // Visible text length (SSR readability check)
   const bodyM = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
   const bodyHtml = bodyM ? bodyM[1] : html;
   const visibleText = stripTags(
@@ -376,7 +531,6 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
       .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, " ")
   );
 
-  // Extract JSON-LD schema @type values
   const schemaSet = new Set<string>();
   const ldBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const collectTypes = (node: unknown) => {
@@ -413,7 +567,8 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   const hasLlmsTxt = raw.llmsStatus >= 200 && raw.llmsStatus < 300;
   const hasForm = /<form\b/i.test(bodyHtml);
   const hasWhatsApp = /wa\.me|api\.whatsapp\.com/i.test(bodyHtml);
-  const hasAnalyticsOrGtm = /googletagmanager\.com|gtag\(|G-[A-Z0-9]{6,}|GTM-[A-Z0-9]{4,}|AW-[0-9]{6,}/i.test(html);
+  const tracking = detectTrackingSignals(html);
+  const hasAnalyticsOrGtm = tracking.hasGa4 || tracking.hasGtm || tracking.hasGoogleAdsConversion;
 
   return {
     host: raw.host,
@@ -455,6 +610,7 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
     hasForm,
     hasWhatsApp,
     hasAnalyticsOrGtm,
+    tracking,
   };
 }
 
@@ -464,7 +620,8 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
   let geo = 100;
   const doneWell: AuditFinding[] = [];
   const criticalGaps: AuditFinding[] = [];
-  const actionPlan: AuditActionItem[] = [];
+  const seoRecommendations: AuditActionItem[] = [];
+  const geoRecommendations: AuditActionItem[] = [];
 
   // 1. HTTPS & Indexing
   if (signals.isHttps) {
@@ -597,7 +754,7 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
     doneWell.push({ title: `靜態／SSR 可讀文字充足（約 ${signals.visibleTextChars} 字元）`, detail: "無需執行複雜瀏覽器腳本，搜尋與 AI 爬蟲已能讀取核心內容。" });
   }
 
-  // 6. Images & Conversion Tracking
+  // 6. Images & 5 Marketing Tracking Checks
   if (signals.imageCount > 0 && signals.imagesMissingAlt > Math.max(2, Math.floor(signals.imageCount * 0.3))) {
     seo -= 6;
     criticalGaps.push({
@@ -616,11 +773,36 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
     });
   }
 
-  if (!signals.hasAnalyticsOrGtm) {
+  const t = signals.tracking;
+  if (!t.hasGa4 && !t.hasGtm) {
     seo -= 5;
-    criticalGaps.push({ title: "未偵測到 GA4／GTM 數據追蹤碼", detail: "無法準確量度自然搜尋、AI 來源或廣告點擊到底帶來幾多真實查詢。", impact: "medium" });
+    criticalGaps.push({ title: "未偵測到 GA4 或 GTM 數據追蹤碼", detail: "無法準確量度自然搜尋、AI 來源或廣告點擊到底帶來多少真實查詢。", impact: "medium" });
   } else {
-    doneWell.push({ title: "已安裝網站數據分析／追蹤標籤", detail: "具備基本流量量度條件，建議定期核對表單與 WhatsApp 轉換事件是否準確回傳。" });
+    const installed = [
+      t.hasGa4 ? "GA4" : "",
+      t.hasGtm ? "GTM" : "",
+      t.hasGoogleAdsConversion ? "Google Ads 轉換碼" : "",
+      t.hasMetaPixel ? "Meta Pixel" : "",
+      t.hasMetaCapiSignals ? "CAPI 線索" : "",
+    ].filter(Boolean);
+    doneWell.push({
+      title: `已偵測行銷追蹤碼（${installed.join("、")}）`,
+      detail: "具備基本流量量度條件，建議定期核對表單提交與 WhatsApp 轉換事件是否準確回傳。",
+    });
+  }
+
+  if (!t.hasMetaPixel) {
+    criticalGaps.push({
+      title: "未偵測到 Meta（Facebook）Pixel 追蹤碼",
+      detail: "投放 Facebook／Instagram 廣告時無法累積再行銷受眾，亦無法回傳瀏覽與查詢事件優化投放演算法。",
+      impact: "medium",
+    });
+  } else if (!t.hasMetaCapiSignals) {
+    criticalGaps.push({
+      title: "未見 Meta Conversion API（CAPI）伺服器端線索",
+      detail: "單靠瀏覽器 Pixel 易受 iOS 私隱限制與廣告攔截器影響導致漏單；建議配合伺服器端 CAPI 提升事件配對分數（實際後端回傳需於 Meta Events Manager 核實）。",
+      impact: "low",
+    });
   }
 
   // 7. Architecture Upgrade Advice (WordPress -> Astro / Next.js)
@@ -661,7 +843,7 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
       reasons: [
         "清理冗餘 App 並優化商品圖與結帳體驗，避免手機載入拖慢轉換",
         "補齊 Product、Offer、Breadcrumb 結構化資料與香港買家痛點選購指南",
-        "核對 GA4 與 Google／Meta 電商轉換追蹤，確保每張訂單準確歸因",
+        "核對 GA4 與 Google／Meta 電商轉換追蹤（含 CAPI），確保每張訂單準確歸因",
       ],
       ctaHref: "/services/ecommerce/",
       ctaLabel: "了解香港網店 SEO 與電商優化方案",
@@ -687,41 +869,122 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
   const grade: "A" | "B" | "C" | "D" =
     overallScore >= 85 ? "A" : overallScore >= 68 ? "B" : overallScore >= 48 ? "C" : "D";
 
-  // Default prioritized action plan
+  // ── 分離式：SEO 改善建議 ─────────────────────────────────────────
   if (architectureUpgrade.recommended) {
-    actionPlan.push({
+    seoRecommendations.push({
       priority: "P0",
-      title: `評估由 ${signals.cms} 升級至 Astro／Next.js 現代高速架構`,
-      detail: "從根本解決外掛膨脹、載入緩慢及維護成本問題，同時以完整 301 轉址保住現有搜尋流量。",
+      title: `解決 ${signals.cms} 效能瓶頸，評估升級至 Astro／Next.js`,
+      detail: `現時回應 ${signals.ttfbMs} ms 並載入 ${signals.scriptCount} 個 Script，直接拉低 Core Web Vitals 與手機體驗；升級現代靜態架構並配合完整 301 轉址，可從根本加速並保住原有排名。`,
       serviceHref: "/services/web/",
       serviceLabel: "了解網站升級方案",
     });
-  }
-  if (signals.schemaTypes.length < 2 || blockedBots.length > 0 || !signals.hasSitemap) {
-    actionPlan.push({
+  } else if (signals.ttfbMs > 600 || signals.scriptCount > 25 || signals.webpRatioPct < 60) {
+    seoRecommendations.push({
       priority: "P0",
-      title: "修復技術 SEO 與 AI 搜尋（GEO）基礎設施",
-      detail: "補齊完整 JSON-LD 結構化資料、XML Sitemap 及開放 OAI-SearchBot／PerplexityBot／Claude-SearchBot，打通 Google 與 AI 引擎收錄。",
+      title: "優化首屏速度（TTFB）、清理冗餘 Script 與全面轉用 WebP",
+      detail: `目前 TTFB 為 ${signals.ttfbMs} ms、WebP 圖片使用率 ${signals.webpRatioPct}%，壓縮圖片與精簡前端載入可顯著提升香港手機用戶體驗及自然排名。`,
+      serviceHref: "/services/web/",
+      serviceLabel: "了解網站效能優化",
+    });
+  }
+
+  if (!signals.hasSitemap || signals.h1Count !== 1 || !signals.hasCanonical || !signals.metaDescription) {
+    const missingSeo = [
+      !signals.hasSitemap ? "標準 XML Sitemap" : "",
+      signals.h1Count !== 1 ? `單一 H1 層級（現為 ${signals.h1Count} 個）` : "",
+      !signals.hasCanonical ? "Canonical 標準網址" : "",
+      !signals.metaDescription ? "Meta Description" : "",
+    ].filter(Boolean);
+    seoRecommendations.push({
+      priority: "P0",
+      title: `補齊站內技術 SEO 基礎（${missingSeo.slice(0, 3).join("、")}）`,
+      detail: "修復基本技術索引缺陷，避免頁面權重分散或新頁面遲遲未被 Google／Bing 收錄。",
+      serviceHref: "/services/seo/",
+      serviceLabel: "了解合規白帽 SEO 方案",
+    });
+  }
+
+  if (!t.hasGa4 || !t.hasGtm || !t.hasGoogleAdsConversion || !t.hasMetaPixel || !t.hasMetaCapiSignals) {
+    const missingTrack = [
+      !t.hasGa4 ? "GA4" : "",
+      !t.hasGtm ? "GTM" : "",
+      !t.hasGoogleAdsConversion ? "Google Ads 轉換碼" : "",
+      !t.hasMetaPixel ? "Meta Pixel" : "",
+      !t.hasMetaCapiSignals ? "Meta CAPI（伺服器端追蹤）" : "",
+    ].filter(Boolean);
+    seoRecommendations.push({
+      priority: "P1",
+      title: `完善轉換追蹤與歸因系統（待補／核實：${missingTrack.slice(0, 3).join("、")}）`,
+      detail: "將 GA4、GTM、Google Ads 轉換與 Meta Pixel／CAPI 串連表單及 WhatsApp 點擊，確保每一筆 SEO 與廣告查詢都可準確量化 ROI。",
+      serviceHref: "/services/ads/",
+      serviceLabel: "了解追蹤與廣告轉換優化",
+    });
+  }
+
+  seoRecommendations.push({
+    priority: "P1",
+    title: "重整核心服務頁關鍵字佈局與買家痛點內容",
+    detail: "針對香港高商業意圖搜尋詞重寫標題、方案比較表與客戶常見疑問；合規白帽 SEO 一般 3 個月可見初步排名進展，6 個月曝光與點擊明顯上升。",
+    serviceHref: "/services/seo/",
+    serviceLabel: "了解合規白帽 SEO 方案",
+  });
+
+  // ── 分離式：GEO（AI 搜尋）改善建議 ───────────────────────────────
+  if (blockedBots.length > 0 || explicitAllowedAiBots.length < 2) {
+    geoRecommendations.push({
+      priority: "P0",
+      title: blockedBots.length > 0
+        ? `解除 robots.txt 對 AI 搜尋爬蟲的封鎖（${blockedBots.map((b) => b.bot).join("、")}）`
+        : "於 robots.txt 明確開放主要 AI 搜尋爬蟲（OAI-SearchBot／PerplexityBot／Claude-SearchBot）",
+      detail: "明確允許搜尋型 AI 爬蟲讀取公開服務頁與知識文章，同時可同步建立 /llms.txt 索引清單，打通 ChatGPT、Perplexity 與 Claude 引用入口。",
       serviceHref: "/services/geo/",
       serviceLabel: "了解 GEO 生成式搜尋優化",
     });
   }
-  actionPlan.push({
+
+  if (signals.schemaTypes.length < 3) {
+    geoRecommendations.push({
+      priority: "P0",
+      title: "部署完整企業與服務 JSON-LD 結構化資料（Schema）",
+      detail: `目前僅偵測到 ${signals.schemaTypes.length} 種 Schema（${signals.schemaTypes.join("、") || "無"}）；建議補齊 Organization／LocalBusiness、Service、FAQPage 與 BreadcrumbList，令 AI 回答引擎準確識別公司背景與香港服務範圍。`,
+      serviceHref: "/services/geo/",
+      serviceLabel: "了解 GEO 結構化資料部署",
+    });
+  }
+
+  if (signals.visibleTextChars < 500) {
+    geoRecommendations.push({
+      priority: "P0",
+      title: "改用靜態輸出／SSR，確保 AI 爬蟲無需執行 JS 即可讀清正文",
+      detail: `目前原始 HTML 僅見約 ${signals.visibleTextChars} 字元，大量 AI 爬蟲不會執行複雜前端腳本，改用 SSR／靜態輸出可即時解決「AI 睇唔到內容」問題。`,
+      serviceHref: "/services/web/",
+      serviceLabel: "了解 Astro／Next.js 架構升級",
+    });
+  }
+
+  geoRecommendations.push({
     priority: "P1",
-    title: "重整核心服務頁內容結構與買家痛點問答",
-    detail: "在頁面首屏補齊清晰直答摘要、方案對比表與香港客戶常見問題，一般合規優化 3 個月可見初步進展、6 個月曝光與點擊明顯上升。",
-    serviceHref: "/services/seo/",
-    serviceLabel: "了解合規白帽 SEO 方案",
-  });
-  actionPlan.push({
-    priority: "P1",
-    title: "升級表單＋WhatsApp 雙軌轉換漏斗與追蹤核實",
-    detail: "確保公司客用桌面電腦或手機瀏覽時都能輕鬆索取正式報價，並完整追蹤每個自然與廣告查詢來源。",
-    serviceHref: "/contact/",
-    serviceLabel: "預約 30 分鐘免費專家解讀",
+    title: "在核心頁面加入 AI 友善「首屏直答塊＋比較表＋香港實測 Q&A」",
+    detail: "生成式搜尋偏好結構清晰、有具體香港數據、價格區間與對比結論的段落；重整服務頁與行業指南可大幅提高品牌在 AI 答案中被主動推薦的機率。",
+    serviceHref: "/services/geo/",
+    serviceLabel: "了解 GEO 內容架構優化",
   });
 
-  const executiveSummary = `經即時掃描 ${signals.host}（架構：${signals.cms}，伺服器回應 ${signals.ttfbMs} ms），貴站 SEO 技術得分為 ${seo}/100、GEO（AI 搜尋就緒度）為 ${geo}/100。我們共偵測到 ${criticalGaps.length} 項關鍵技術或結構缺口${signals.cms === "WordPress" ? "，加上現時採用 WordPress 架構容易受外掛與效能拖累" : ""}，若單靠零散修改較難從根本拉升自然排名與 AI 引用，建議由專業技術及 SEO 團隊按優先次序系統化處理。`;
+  if (!signals.hasLlmsTxt) {
+    geoRecommendations.push({
+      priority: "P2",
+      title: "建立標準 /llms.txt 企業知識地圖並同步優化 Bing 索引",
+      detail: "ChatGPT 與 Microsoft Copilot 高度依賴 Bing 索引及清晰頁面導覽；配合 /llms.txt 與 Bing Webmaster 提交可加快 AI 引擎掌握重點服務頁。",
+      serviceHref: "/services/geo/",
+      serviceLabel: "預約 GEO 專家顧問評估",
+    });
+  }
+
+  const finalSeoRecs = seoRecommendations.slice(0, 4);
+  const finalGeoRecs = geoRecommendations.slice(0, 4);
+  const actionPlan = [...finalSeoRecs.slice(0, 2), ...finalGeoRecs.slice(0, 2)];
+
+  const executiveSummary = `經即時掃描 ${signals.host}（架構：${signals.cms}，伺服器回應 ${signals.ttfbMs} ms），貴站 SEO 技術得分為 ${seo}/100、GEO（AI 搜尋就緒度）為 ${geo}/100。我們共偵測到 ${criticalGaps.length} 項關鍵技術、追蹤或 AI 搜尋缺口${signals.cms === "WordPress" ? "，加上現時採用 WordPress 架構容易受外掛與效能拖累" : ""}，若單靠零散修改較難從根本拉升自然排名與 AI 引用，建議按下方分開列出的 SEO 與 GEO 優先次序由專業團隊系統化處理。`;
 
   return {
     host: signals.host,
@@ -736,9 +999,11 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
     signals,
     executiveSummary,
     doneWell: doneWell.slice(0, 6),
-    criticalGaps: criticalGaps.slice(0, 7),
+    criticalGaps: criticalGaps.slice(0, 8),
     architectureUpgrade,
-    actionPlan: actionPlan.slice(0, 4),
+    seoRecommendations: finalSeoRecs,
+    geoRecommendations: finalGeoRecs,
+    actionPlan,
   };
 }
 
@@ -773,24 +1038,26 @@ export function buildAiAuditPrompt(baseline: SeoGeoAuditReport): { system: strin
     aiBots: s.aiBots,
     hasSitemap: s.hasSitemap,
     sitemapUrlCount: s.sitemapUrlCount,
+    hasLlmsTxt: s.hasLlmsTxt,
     hasForm: s.hasForm,
     hasWhatsApp: s.hasWhatsApp,
-    hasAnalyticsOrGtm: s.hasAnalyticsOrGtm,
+    tracking: s.tracking,
     baselineSeoScore: baseline.seoScore,
     baselineGeoScore: baseline.geoScore,
   };
 
-  const system = `你是香港資深網站技術架構師與 SEO／GEO 專家（代表 ADWire Agency）。
+  const system = `你是香港資深網站技術架構師、廣告追蹤專家與 SEO／GEO 顧問（代表 ADWire Agency）。
 請根據提供的【實測掃描事實 JSON】，為該網站撰寫一份專業、犀利、務實且極具說服力的香港繁體中文（書面語）診斷報告 JSON。
 
 嚴格規則：
 1. 只能引用 JSON 內實測到的真實數據與現象，絕對不可捏造未檢測的內容（例如不要編造外鏈數、Google 排名或本地商家資料）。
-2. 語氣專業務實，像資深香港顧問向公司老闆／市場總監匯報，讓對方看清「網站目前還有不少技術與 AI 搜尋缺口，單靠自己摸索很難從根本處理，值得交由專業團隊系統化優化」。
-3. 若 cms 為 "WordPress" 或 "Wix" 或載入偏慢／外掛繁重，必須在 architectureUpgrade 中具體說明為何建議升級至 Astro（或 Next.js）現代高速架構（速度、資安維護費、SEO／GEO 爬蟲可讀性、保留 301 轉址）。
-4. 不可作「保證排名第一」「保證被所有 AI 推薦」等不實承諾；SEO 見效節奏可如實提及一般合規優化 3 個月見初步進展、6 個月曝光與點擊明顯上升。
-5. 只輸出合法純 JSON（不要 markdown code fence），格式必須完全符合：
+2. 關於 Meta Conversion API（CAPI）：若 tracking.hasMetaCapiSignals 為 false，必須如實說明「前端未見 sGTM／event_id 等 CAPI 線索，完整核實需檢查 Meta Events Manager」，不可斷言對方 100% 沒有伺服器端回傳。
+3. 必須將優化建議清楚分開兩大陣列：「seoRecommendations」（傳統搜尋引擎排名、速度、站內結構與 GA4／GTM／轉換碼追蹤）及「geoRecommendations」（AI 搜尋引用、Schema 結構化資料、AI 爬蟲開放、SSR 可讀性與直答內容結構），每組輸出 3 至 4 條具體、清晰、按優先級排列的建議。
+4. 若 cms 為 "WordPress" 或 "Wix" 或載入偏慢／外掛繁重，必須在 architectureUpgrade 中具體說明為何建議升級至 Astro（或 Next.js）現代高速架構（速度、資安維護費、SEO／GEO 爬蟲可讀性、保留 301 轉址）。
+5. 不可作「保證排名第一」「保證被所有 AI 推薦」等不實承諾；SEO 見效節奏可如實提及一般合規優化 3 個月見初步進展、6 個月曝光與點擊明顯上升。
+6. 只輸出合法純 JSON（不要 markdown code fence），格式必須完全符合：
 {
-  "executiveSummary": "2至3句總結（含實測數據與商業影響）",
+  "executiveSummary": "2至3句總結（含實測數據、SEO／GEO 得分與商業影響）",
   "doneWell": [{"title": "短標題", "detail": "基於實測事實的一兩句說明"}],
   "criticalGaps": [{"title": "缺口短標題", "detail": "基於實測事實的具體影響及為何需要專業處理", "impact": "high|medium|low"}],
   "architectureUpgrade": {
@@ -799,7 +1066,8 @@ export function buildAiAuditPrompt(baseline: SeoGeoAuditReport): { system: strin
     "summary": "2至3句架構分析",
     "reasons": ["理由1", "理由2", "理由3"]
   },
-  "actionPlan": [{"priority": "P0|P1|P2", "title": "行動標題", "detail": "具體執行內容與商業價值", "serviceKey": "web|ecommerce|seo|geo|contact"}]
+  "seoRecommendations": [{"priority": "P0|P1|P2", "title": "SEO 改善標題", "detail": "具體實測依據＋執行方向與商業價值", "serviceKey": "web|ecommerce|seo|ads|contact"}],
+  "geoRecommendations": [{"priority": "P0|P1|P2", "title": "GEO（AI 搜尋）改善標題", "detail": "具體實測依據＋AI 引用優化方向與商業價值", "serviceKey": "geo|web|seo|contact"}]
 }`;
 
   const user = `以下為剛才實時抓取及分析所得的網站事實 JSON，請輸出診斷報告 JSON：\n${JSON.stringify(facts)}`;
@@ -811,8 +1079,31 @@ const SERVICE_MAP: Record<string, { href: string; label: string }> = {
   ecommerce: { href: "/services/ecommerce/", label: "了解香港網店及電商優化" },
   seo: { href: "/services/seo/", label: "了解合規白帽 SEO 方案" },
   geo: { href: "/services/geo/", label: "了解 GEO 生成式搜尋優化" },
+  ads: { href: "/services/ads/", label: "了解追蹤與廣告轉換優化" },
   contact: { href: "/contact/", label: "填表預約專家解讀報告" },
 };
+
+function parseActionList(arr: unknown, fallback: AuditActionItem[]): AuditActionItem[] {
+  if (!Array.isArray(arr) || arr.length === 0) return fallback;
+  const out: AuditActionItem[] = [];
+  for (const item of arr.slice(0, 4)) {
+    if (item && typeof item === "object") {
+      const o = item as Record<string, unknown>;
+      if (typeof o.title === "string" && typeof o.detail === "string" && o.title.trim() && o.detail.trim()) {
+        const prio: "P0" | "P1" | "P2" = o.priority === "P0" || o.priority === "P1" || o.priority === "P2" ? o.priority : "P1";
+        const sk = typeof o.serviceKey === "string" && SERVICE_MAP[o.serviceKey] ? SERVICE_MAP[o.serviceKey] : SERVICE_MAP.contact;
+        out.push({
+          priority: prio,
+          title: o.title.trim().slice(0, 120),
+          detail: o.detail.trim().slice(0, 340),
+          serviceHref: sk.href,
+          serviceLabel: sk.label,
+        });
+      }
+    }
+  }
+  return out.length > 0 ? out : fallback;
+}
 
 /** 安全合併 AI 回傳 JSON，任何欄位缺失或格式異常自動回退確定性結果 */
 export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string, model: string): SeoGeoAuditReport {
@@ -824,13 +1115,13 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
     const parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1)) as Record<string, unknown>;
 
     const execSum = typeof parsed.executiveSummary === "string" && parsed.executiveSummary.trim().length > 20
-      ? parsed.executiveSummary.trim().slice(0, 500)
+      ? parsed.executiveSummary.trim().slice(0, 520)
       : baseline.executiveSummary;
 
     const parseFindings = (arr: unknown, fallback: AuditFinding[]): AuditFinding[] => {
       if (!Array.isArray(arr) || arr.length === 0) return fallback;
       const out: AuditFinding[] = [];
-      for (const item of arr.slice(0, 7)) {
+      for (const item of arr.slice(0, 8)) {
         if (item && typeof item === "object") {
           const o = item as Record<string, unknown>;
           if (typeof o.title === "string" && typeof o.detail === "string" && o.title.trim() && o.detail.trim()) {
@@ -852,7 +1143,7 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
         arch = {
           recommended: typeof a.recommended === "boolean" ? a.recommended : arch.recommended,
           headline: a.headline.trim().slice(0, 120),
-          summary: a.summary.trim().slice(0, 450),
+          summary: a.summary.trim().slice(0, 480),
           reasons: reasons.length > 0 ? reasons : arch.reasons,
           ctaHref: arch.ctaHref,
           ctaLabel: arch.ctaLabel,
@@ -860,27 +1151,9 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
       }
     }
 
-    let plan = baseline.actionPlan;
-    if (Array.isArray(parsed.actionPlan) && parsed.actionPlan.length > 0) {
-      const out: AuditActionItem[] = [];
-      for (const item of parsed.actionPlan.slice(0, 5)) {
-        if (item && typeof item === "object") {
-          const o = item as Record<string, unknown>;
-          if (typeof o.title === "string" && typeof o.detail === "string" && o.title.trim() && o.detail.trim()) {
-            const prio: "P0" | "P1" | "P2" = o.priority === "P0" || o.priority === "P1" || o.priority === "P2" ? o.priority : "P1";
-            const sk = typeof o.serviceKey === "string" && SERVICE_MAP[o.serviceKey] ? SERVICE_MAP[o.serviceKey] : SERVICE_MAP.contact;
-            out.push({
-              priority: prio,
-              title: o.title.trim().slice(0, 120),
-              detail: o.detail.trim().slice(0, 320),
-              serviceHref: sk.href,
-              serviceLabel: sk.label,
-            });
-          }
-        }
-      }
-      if (out.length > 0) plan = out;
-    }
+    const seoRecommendations = parseActionList(parsed.seoRecommendations, baseline.seoRecommendations);
+    const geoRecommendations = parseActionList(parsed.geoRecommendations, baseline.geoRecommendations);
+    const actionPlan = [...seoRecommendations.slice(0, 2), ...geoRecommendations.slice(0, 2)];
 
     return {
       ...baseline,
@@ -890,9 +1163,124 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
       doneWell: parseFindings(parsed.doneWell, baseline.doneWell),
       criticalGaps: parseFindings(parsed.criticalGaps, baseline.criticalGaps),
       architectureUpgrade: arch,
-      actionPlan: plan,
+      seoRecommendations,
+      geoRecommendations,
+      actionPlan,
     };
   } catch {
     return baseline;
   }
+}
+
+/** 產生寄給 info@adwire.com.hk 的精美完整分析報告 HTML 電郵（內嵌完整數據＋SEO/GEO 分類建議） */
+export function buildNotificationEmailHtml(
+  report: SeoGeoAuditReport,
+  lead: { phoneDisplay: string; phoneKey: string; email: string; cached: boolean }
+): string {
+  const esc = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const s = report.signals;
+  const t = s.tracking;
+
+  const badge = (ok: boolean, yesText: string, noText: string) =>
+    ok
+      ? `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12px;">✓ ${esc(yesText)}</span>`
+      : `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;font-size:12px;">! ${esc(noText)}</span>`;
+
+  const renderRecs = (items: AuditActionItem[], color: string) =>
+    items
+      .map(
+        (it) => `
+      <div style="border-left:4px solid ${color};background:#f8fafc;padding:10px 14px;margin-bottom:8px;border-radius:0 8px 8px 0;">
+        <div style="font-weight:700;color:#0f4c81;font-size:14px;">[${esc(it.priority)}] ${esc(it.title)}</div>
+        <div style="color:#334155;font-size:13px;line-height:1.6;margin-top:4px;">${esc(it.detail)}</div>
+      </div>`
+      )
+      .join("");
+
+  const waHref = lead.phoneKey
+    ? `https://wa.me/${lead.phoneKey}?text=${encodeURIComponent(
+        `你好！見到你剛才在 ADWire 免費檢測工具掃描了 ${report.host}（SEO ${report.seoScore}/100、GEO ${report.geoScore}/100），我哋係 ADWire 團隊，有需要可以免費幫你解讀報告同分享改善方向。`
+      )}`
+    : "";
+
+  return `<!doctype html>
+<html lang="zh-HK">
+<head><meta charset="utf-8"><title>SEO／GEO 檢測報告：${esc(report.host)}</title></head>
+<body style="margin:0;padding:20px;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'PingFang HK','Microsoft JhengHei',sans-serif;color:#1e293b;">
+  <div style="max-width:720px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+    <div style="background:#0f4c81;color:#ffffff;padding:22px 26px;border-bottom:4px solid #f5a623;">
+      <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f5a623;font-weight:700;">ADWire 免費 SEO／GEO 檢測新線索通知</div>
+      <h1 style="margin:6px 0 4px;font-size:22px;">${esc(report.host)}（綜合等級 ${esc(report.grade)}）</h1>
+      <div style="font-size:13px;color:#dbeafe;">
+        掃描網址：${esc(report.finalUrl)} ｜ 架構：${esc(s.cms)} ｜ 回應：${s.ttfbMs} ms${lead.cached ? "（命中快取）" : ""}
+      </div>
+    </div>
+
+    <div style="padding:22px 26px;">
+      <!-- 聯絡資料卡片 -->
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 16px;margin-bottom:18px;">
+        <div style="font-weight:700;color:#0f4c81;font-size:15px;margin-bottom:8px;">客戶聯絡資料（立即跟進）</div>
+        <div style="font-size:14px;line-height:1.8;">
+          <div><strong>WhatsApp／電話：</strong>${lead.phoneDisplay ? esc(lead.phoneDisplay) : "未填寫"} ${waHref ? `<a href="${waHref}" style="display:inline-block;margin-left:8px;padding:2px 10px;background:#16a34a;color:#ffffff;text-decoration:none;border-radius:999px;font-size:12px;font-weight:700;">一鍵 WhatsApp 跟進 →</a>` : ""}</div>
+          <div><strong>電郵地址：</strong>${lead.email ? `<a href="mailto:${esc(lead.email)}" style="color:#0f4c81;">${esc(lead.email)}</a>` : "未填寫"}</div>
+          <div><strong>提交時間：</strong>${esc(new Date(report.scannedAt).toLocaleString("zh-HK", { timeZone: "Asia/Hong_Kong" }))}</div>
+        </div>
+      </div>
+
+      <!-- 核心得分 -->
+      <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:18px;border-collapse:separate;border-spacing:10px 0;">
+        <tr>
+          <td width="33%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center;">
+            <div style="font-size:12px;color:#64748b;font-weight:700;">站內 SEO 分數</div>
+            <div style="font-size:28px;font-weight:800;color:#0f4c81;margin-top:4px;">${report.seoScore}<span style="font-size:13px;color:#94a3b8;">/100</span></div>
+          </td>
+          <td width="33%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center;">
+            <div style="font-size:12px;color:#64748b;font-weight:700;">GEO（AI 搜尋）分數</div>
+            <div style="font-size:28px;font-weight:800;color:#0f4c81;margin-top:4px;">${report.geoScore}<span style="font-size:13px;color:#94a3b8;">/100</span></div>
+          </td>
+          <td width="33%" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center;">
+            <div style="font-size:12px;color:#64748b;font-weight:700;">網站架構 / 缺口數</div>
+            <div style="font-size:18px;font-weight:800;color:#0f4c81;margin-top:8px;">${esc(s.cms)}</div>
+            <div style="font-size:12px;color:#dc2626;font-weight:700;">${report.criticalGaps.length} 項關鍵缺口</div>
+          </td>
+        </tr>
+      </table>
+
+      <p style="font-size:14px;line-height:1.7;background:#f8fafc;padding:12px 14px;border-radius:8px;margin:0 0 18px;">${esc(report.executiveSummary)}</p>
+
+      <!-- 5 大追蹤碼偵測 -->
+      <h2 style="font-size:16px;color:#0f4c81;margin:18px 0 10px;border-bottom:2px solid #f5a623;padding-bottom:4px;">五大行銷與轉換追蹤碼偵測</h2>
+      <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid #e2e8f0;">
+        <tr style="background:#f8fafc;"><td style="border-bottom:1px solid #e2e8f0;"><strong>GA4</strong></td><td style="border-bottom:1px solid #e2e8f0;">${badge(t.hasGa4, t.ga4Ids.join(", ") || "已偵測", "未偵測到")}</td></tr>
+        <tr><td style="border-bottom:1px solid #e2e8f0;"><strong>Google Tag Manager (GTM)</strong></td><td style="border-bottom:1px solid #e2e8f0;">${badge(t.hasGtm, t.gtmIds.join(", ") || "已偵測", "未偵測到")}</td></tr>
+        <tr style="background:#f8fafc;"><td style="border-bottom:1px solid #e2e8f0;"><strong>Google Ads 轉換代碼</strong></td><td style="border-bottom:1px solid #e2e8f0;">${badge(t.hasGoogleAdsConversion, t.googleAdsIds.join(", ") || "已偵測", t.hasGtm ? "HTML 未見（可能於 GTM 內）" : "未偵測到")}</td></tr>
+        <tr><td style="border-bottom:1px solid #e2e8f0;"><strong>Meta (Facebook) Pixel</strong></td><td style="border-bottom:1px solid #e2e8f0;">${badge(t.hasMetaPixel, t.metaPixelIds.length ? `Pixel ${t.metaPixelIds[0]}` : "已偵測", "未偵測到")}</td></tr>
+        <tr style="background:#f8fafc;"><td><strong>Meta Conversion API (CAPI)</strong></td><td>${badge(t.hasMetaCapiSignals, t.metaCapiHints.join("、") || "偵測到伺服器端線索", "未見前端線索（需核實 Events Manager）")}</td></tr>
+      </table>
+
+      <!-- SEO 改善建議 -->
+      <h2 style="font-size:16px;color:#0f4c81;margin:18px 0 10px;border-bottom:2px solid #0f4c81;padding-bottom:4px;">一、SEO（傳統搜尋排名）改善建議</h2>
+      ${renderRecs(report.seoRecommendations, "#0f4c81")}
+
+      <!-- GEO 改善建議 -->
+      <h2 style="font-size:16px;color:#0f4c81;margin:18px 0 10px;border-bottom:2px solid #f5a623;padding-bottom:4px;">二、GEO（AI 搜尋與引用）改善建議</h2>
+      ${renderRecs(report.geoRecommendations, "#f5a623")}
+
+      <!-- 架構升級建議 -->
+      <h2 style="font-size:16px;color:#0f4c81;margin:18px 0 10px;border-bottom:2px solid #e2e8f0;padding-bottom:4px;">三、架構升級評估</h2>
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:14px;">
+        <div style="font-weight:700;color:#0f4c81;font-size:14px;">${esc(report.architectureUpgrade.headline)}</div>
+        <p style="font-size:13px;line-height:1.65;color:#334155;margin:6px 0 0;">${esc(report.architectureUpgrade.summary)}</p>
+      </div>
+
+      <!-- 關鍵缺口清單 -->
+      <h2 style="font-size:16px;color:#0f4c81;margin:18px 0 10px;border-bottom:2px solid #e2e8f0;padding-bottom:4px;">四、實測關鍵缺口明細（${report.criticalGaps.length} 項）</h2>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#334155;">
+        ${report.criticalGaps.map((g) => `<li style="margin-bottom:6px;"><strong>${esc(g.title)}</strong>：${esc(g.detail)}</li>`).join("")}
+      </ul>
+    </div>
+  </div>
+</body>
+</html>`;
 }

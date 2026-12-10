@@ -78,7 +78,7 @@ export default function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie 及私隱選擇"
-      className="fixed bottom-0 left-0 right-0 z-[120] p-4 sm:p-5"
+      className="fixed bottom-0 left-0 right-0 z-[120] p-4 sm:p-5 print:hidden"
     >
       <div className="max-w-4xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-2xl p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
