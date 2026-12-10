@@ -2,7 +2,8 @@
   "version": 1,
   "include": [
     "/send-mail.php",
-    "/inbox"
+    "/inbox",
+    "/api/*"
   ],
   "exclude": []
 }
