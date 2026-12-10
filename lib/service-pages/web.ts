@@ -104,24 +104,54 @@ export const WEB_PAGE: ServicePageData = {
     items: [
       { icon: LayoutTemplate, title: "網站結構及內容規劃", desc: "按你的服務和客人的搜尋習慣，規劃頁面和內容次序。" },
       { icon: Palette, title: "度身版面設計", desc: "手機、平板、桌面三種版面，配合品牌風格。" },
-      { icon: Code2, title: "網站開發", desc: "按需要選用 WordPress、Shopify、Astro 或 Next.js 等方案，並說明取捨。" },
-      { icon: Search, title: "技術 SEO", desc: "標題、描述、sitemap、結構化資料，舊站搬遷做 301 轉址。" },
-      { icon: BarChart3, title: "GA4 及轉換追蹤", desc: "追蹤 WhatsApp、電話、表單等查詢來源。" },
-      { icon: KeyRound, title: "交付及培訓", desc: "原始碼、帳戶權限、後台操作說明一併移交。" },
+      { icon: Code2, title: "網站開發（Astro／Next.js／WordPress）", desc: "按你的業務規模及長遠維護成本，客觀選用最合適架構並說明取捨。" },
+      { icon: Search, title: "技術 SEO 與 AI 搜尋就緒", desc: "標題、描述、sitemap、JSON-LD 結構化資料、AI 爬蟲開放及舊站 301 轉址。" },
+      { icon: BarChart3, title: "GA4 及轉換追蹤", desc: "追蹤表單提交與 WhatsApp 等查詢來源，方便計算廣告與 SEO 回報。" },
+      { icon: KeyRound, title: "交付及培訓", desc: "原始碼、網域、帳戶權限與操作說明一併移交，100% 歸客戶擁有。" },
     ],
   },
 
-  compare: {
-    title: "套版網站，還是度身設計？",
-    intro: "兩種都有適合的情況，關鍵是網站在你生意中的角色。",
-    columns: ["", "套版網站", "度身設計網站"],
-    rows: [
-      { item: "價錢", values: ["較低", "較高，按頁數及功能報價"] },
-      { item: "上線時間", values: ["快", "形象網站一般 4–6 星期"] },
-      { item: "版式彈性", values: ["受現成主題限制，大改容易牽一髮動全身", "按品牌及流程設計，日後擴充自由"] },
-      { item: "適合", values: ["需求簡單、預算有限、短期使用", "網站是主要獲客渠道，需要長期優化"] },
+  capabilities: {
+    title: "明明已經有 WordPress，點解管理層仲會揀升級去 Astro 或 Next.js？",
+    intro: "很多香港企業都有舊 WordPress 網站，但愈用愈慢、外掛年年要付費更新兼怕中招。以下是三種主流網站架構的核心定位，助管理層一分鐘睇清分別：",
+    items: [
+      {
+        icon: Gauge,
+        title: "Astro（現代極速靜態／內容型架構）",
+        desc: "專為企業官網、服務頁、高轉換 Landing Page 與 SEO／GEO 內容站而設。預設輸出近乎零多餘 JavaScript 的純靜態 HTML，手機載入極快、無資料庫被入侵風險、AI 與 Google 爬蟲直接讀清全文，非常適合由舊 WordPress 或 Wix 升級（如 PEKO Beauty、AllAboutBeaut 案例）。",
+        href: "/blog/wordpress-to-astro-website-upgrade-guide/",
+        tags: ["WordPress 升級首選", "Core Web Vitals 極佳", "低維護成本"],
+      },
+      {
+        icon: Code2,
+        title: "Next.js（企業級互動及系統整合架構）",
+        desc: "適合需要複雜互動工具、多語系、自訂會員後台、即時計算機、API 串接 CRM／ERP 或大型內容庫的企業官網（ADWire 官網本身亦以 Next.js 建構）。兼顧靜態速度、伺服器端功能與長遠系統擴充彈性。",
+        href: "/blog/nextjs-vs-wordpress-hong-kong/",
+        tags: ["互動工具／系統整合", "高擴充性", "前後端統一"],
+      },
+      {
+        icon: Settings,
+        title: "WordPress（傳統外掛生態 CMS）",
+        desc: "適合需要大量現成第三方外掛、或內部團隊已非常熟悉 WordPress 後台操作的中小型內容站。但需預留持續的主機效能優化、外掛年費與安全更新維護預算，避免外掛膨脹拖慢網站速度與 SEO 排名。",
+        href: "/blog/wordpress-web-design-hong-kong-2026-guide/",
+        tags: ["外掛生態豐富", "需定期安全更新", "留意速度膨脹"],
+      },
     ],
-    footnote: "如果你的需求用現成主題已可完整表達，我們會建議套版，慳錢又快。",
+    footnote: "我們不盲目推銷單一框架：如果現有 WordPress 只需清減外掛與換主機就能解決問題，我們會如實講；若長期被速度、安全漏洞與高昂維護費困擾，升級至 Astro 或 Next.js 在 2–3 年總成本往往更抵。",
+  },
+
+  compare: {
+    title: "管理層選型對比：WordPress vs Astro vs Next.js",
+    intro: "決策前直接對照速度、安全維護、SEO／GEO 表現與適用場景，睇清邊個框架最切合公司未來 3 年發展：",
+    columns: ["比較項目", "WordPress", "Astro（現代靜態架構）", "Next.js（全棧企業架構）"],
+    rows: [
+      { item: "手機載入速度與 Core Web Vitals", values: ["易受主題與外掛拖慢，需額外快取調校", "預設輸出輕量靜態 HTML，速度表現極佳", "高速靜態＋按需渲染，適合高流量與互動頁"] },
+      { item: "資安風險與日常維護費", values: ["外掛及 PHP 需頻繁更新，常見被掛馬風險", "無傳統資料庫暴露面，幾乎零安全補丁負擔", "現代雲端邊緣部署，維護結構清晰安全"] },
+      { item: "SEO 及 AI 搜尋（GEO）友好度", values: ["依賴 SEO 外掛，多層嵌套 HTML 較臃腫", "極簡乾淨語意 HTML，Google 與 AI 爬蟲易讀", "完整 Metadata、JSON-LD 與靜態輸出，高度可控"] },
+      { item: "適合業務與網站類型", values: ["極度依賴特定現成外掛的傳統內容站", "重視廣告轉換、SEO／GEO 排名的品牌官網與 LP", "含互動檢測工具、會員、CRM／API 串接的企業站"] },
+      { item: "舊站升級與轉換痛點", values: ["多年累積技術債後，改動版面常牽一髮動全身", "保留原有網址做 301 遷移，一勞永逸解決慢與重", "一次打通官網與內部系統，長遠擴充無天花板"] },
+    ],
+    footnote: "想即刻測試你現有網站是否仍用舊式重插件架構或速度過慢？可使用我們的免費即時網站 SEO／GEO 檢測工具。",
   },
 
   pricing: {
@@ -247,11 +277,11 @@ export const WEB_PAGE: ServicePageData = {
   },
 
   leadMagnet: {
-    eyebrow: "Free Website Check",
-    title: "免費檢測你的現有網站 SEO 與 AI 可見度",
-    desc: "改版前先用我們的免費快速自檢工具，3 分鐘找出影響網站載入速度、Google 收錄與詢盤轉換的最大缺口，或直接填表預約 30 分鐘免費技術評估。",
+    eyebrow: "Free Live Website Audit",
+    title: "免費即時檢測你的網站架構、速度與 SEO／GEO 評分",
+    desc: "輸入你的網址，30 秒即時掃描載入速度、結構化資料、AI 爬蟲開放度及是否屬舊式 WordPress 架構，由 AI 即場生成專屬診斷報告。",
     primaryHref: "/seo-geo-check/",
-    primaryLabel: "立即免費自檢網站",
+    primaryLabel: "立即免費快速檢測網站",
     secondaryHref: "#contact",
     secondaryLabel: "填表索取正式報價單",
   },

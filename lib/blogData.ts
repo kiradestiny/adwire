@@ -17,6 +17,237 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  // ─── free-seo-geo-website-checker-hong-kong ───
+  {
+    id: 81,
+    slug: "free-seo-geo-website-checker-hong-kong",
+    title: "免費網站 SEO 及 GEO 即時檢測工具：30 秒掃描與架構評估",
+    excerpt:
+      "介紹 ADWire 免費網站 SEO 及 GEO 即時檢測工具：輸入網址約 30 秒實時掃描 TTFB 速度、Meta 標籤、JSON-LD 結構化資料、robots.txt AI 爬蟲開放度及 CMS 技術架構，協助香港企業判斷舊 WordPress 應否升級至 Astro 或 Next.js。",
+    date: "2026-12-10",
+    updatedAt: "2026-12-10",
+    category: "SEO & AI",
+    readTime: "10 min read",
+    imageColor: "from-[#0f4c81] to-indigo-900",
+    image: "/blog/free-seo-geo-website-checker-hong-kong.webp",
+    tags: ["免費 SEO 檢測工具", "GEO AI 搜尋檢測", "網站速度測試", "TTFB 優化", "JSON-LD Schema", "AI 爬蟲 robots.txt", "WordPress 升級 Astro", "香港網頁設計"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">當香港買家開始同時使用 Google 傳統搜尋、Google AI 模式、ChatGPT 搜尋及 Perplexity 尋找供應商時，企業網站能否被準確抓取、快速載入並清晰識別品牌實體，直接影響自然查詢與轉換效率。為協助本地中小企及品牌先看清現況再作投資決策，ADWire 推出全新免費實時網站檢測工具 <a href="/seo-geo-check/" class="text-[#0f4c81] underline font-semibold">SEO 及 GEO 即時掃描器</a>：只需輸入網址，約 30 秒即可完成速度、結構化資料、AI 爬蟲權限及底層 CMS 架構的實時體檢。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">輸入網址 30 秒免費掃描速度、Schema、AI 爬蟲與 CMS 架構；後續優化方案由 HK$6,000 起。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、為何香港企業需要即時 SEO 及 GEO 檢測工具？單看傳統測速為何不足？</h2>
+
+        <p>過去不少香港公司評估網站健康度，習慣只跑一次一般測速工具，看到分數尚可便以為沒有問題。然而在傳統搜尋引擎與生成式 AI 搜尋並行的環境下，單靠載入評分已遠遠不足以反映網站的真實獲客能力。</p>
+
+        <p>我們在審計香港企業與網店時，常見三類隱蔽失分：伺服器首字節回應時間（TTFB）超過一秒，拖慢手機瀏覽與爬蟲抓取；<code>robots.txt</code> 或防火牆誤封 AI 搜尋爬蟲，令品牌錯失生成式搜尋候選資格；頁面欠缺 JSON-LD 結構化資料或核心文案只靠前端 JavaScript 渲染，令檢索器只讀到空白框架。</p>
+
+        <p>有見及此，ADWire 推出免費 <a href="/seo-geo-check/" class="text-[#0f4c81] underline font-semibold">網站 SEO 及 GEO 即時檢測工具</a>，毋須註冊或安裝外掛，輸入網址後約 30 秒即可取得實時技術診斷報告。</p>
+
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/free-seo-geo-website-checker-hong-kong-chart.webp" alt="圖一：ADWire 免費網站 SEO 及 GEO 即時體檢工具四步掃描運作流程。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：ADWire 免費網站 SEO 及 GEO 即時體檢工具四步掃描運作流程。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、輸入網址 30 秒實時掃描哪五大核心維度？指標基準一覽</h2>
+
+        <p>與單純靠人手勾選的問卷不同，這套實時檢測工具會直接讀取網站的 HTTP 回應標頭、原始 HTML 結構、<code>robots.txt</code> 規則與前端資源特徵，從以下五大維度逐項核驗：</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">1. TTFB 伺服器回應速度與 HTML 傳輸效能</h3>
+
+        <p>TTFB（Time to First Byte）量度收到伺服器首個回應位元組的時間。共享主機或頻繁查詢資料庫的舊網站常超過 1,000 毫秒，既拖慢 Core Web Vitals 的 LCP，亦降低抓取效率。詳情可參閱<a href="/blog/core-web-vitals-website-speed-guide/" class="text-[#0f4c81] underline font-semibold">網站速度與 Core Web Vitals 優化指南</a>。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">2. Meta 標籤、標題層級與基礎索引訊號</h3>
+
+        <p>工具會核驗 Title 長度、Meta Description 是否重複或留空、單一 <code>H1</code> 結構、Canonical 規範網址及 Open Graph 標籤，避免搜尋摘要遭截斷，或因帶參數廣告連結分薄頁面權重。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">3. JSON-LD 結構化資料與品牌實體識別</h3>
+
+        <p>搜尋引擎與 AI 模型依賴結構化資料核實品牌定位、香港地區與服務範圍。工具會自動解析頁面 JSON-LD，識別 <code>Organization</code>、<code>LocalBusiness</code>、<code>Service</code>、<code>Article</code>、<code>FAQPage</code> 及 <code>BreadcrumbList</code> 等標記，並提示缺漏或格式錯誤欄位。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">4. robots.txt 與 AI 搜尋爬蟲開放度</h3>
+
+        <p>舊有安全外掛或主機規則常在不自覺間阻擋 AI 檢索器。工具會實時解析 <code>robots.txt</code>，核查是否開放 <code>OAI-SearchBot</code>、<code>GPTBot</code>、<code>PerplexityBot</code>、<code>Claude-SearchBot</code>、<code>ClaudeBot</code> 及傳統搜尋爬蟲，並確認未誤封 CSS、JS 或主力目錄。SEO 與 GEO 分工可參考<a href="/blog/seo-vs-geo/" class="text-[#0f4c81] underline font-semibold">SEO 與 GEO 分別及決策解析</a>。</p>
+
+        <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">5. CMS 技術架構偵測與現代化評估</h3>
+
+        <p>工具透過 HTTP 標頭與 HTML 資源特徵，自動辨識 WordPress、WooCommerce、Shopify、Wix、Squarespace、傳統 PHP，或 Astro、Next.js 等現代框架。如發現舊版 CMS 疊加過多外掛與頁面建構器，報告會同步標示潛在效能與維護瓶頸。</p>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">ADWire 免費網站 SEO 及 GEO 即時檢測工具五大核心維度與健康基準對照表</caption>
+            <thead class="bg-[#0f4c81] text-white">
+              <tr>
+                <th class="px-4 py-3 font-semibold">檢測維度</th>
+                <th class="px-4 py-3 font-semibold">實時掃描重點</th>
+                <th class="px-4 py-3 font-semibold">健康參考基準</th>
+                <th class="px-4 py-3 font-semibold">香港企業常見失分原因</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 bg-white">
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">TTFB 與回應效能</th>
+                <td class="px-4 py-3 text-gray-700">首字節回應毫秒數、HTTP 狀態、壓縮與轉址鏈</td>
+                <td class="px-4 py-3 text-gray-700">理想 600 毫秒以內，避免超過 800 毫秒及多層轉址</td>
+                <td class="px-4 py-3 text-gray-700">廉價共享主機、未設快取、外掛拖慢資料庫查詢</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">Meta 與語意結構</th>
+                <td class="px-4 py-3 text-gray-700">Title、Meta Description、H1/H2 層級、Canonical、OG 標籤</td>
+                <td class="px-4 py-3 text-gray-700">Title 控制於 60 字元內、每頁唯一 H1 且具清晰規範網址</td>
+                <td class="px-4 py-3 text-gray-700">全站套用同一標題、以圖片取代文字標題、遺漏 Canonical</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">JSON-LD 結構化資料</th>
+                <td class="px-4 py-3 text-gray-700">解析頁面內嵌 Schema 類型、語法完整度與實體欄位</td>
+                <td class="px-4 py-3 text-gray-700">至少涵蓋機構／本地商家、服務或文章及常見問題標記</td>
+                <td class="px-4 py-3 text-gray-700">完全沒有 Schema，或多個 SEO 外掛輸出互相矛盾的重複腳本</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">AI 爬蟲與 GEO 可讀性</th>
+                <td class="px-4 py-3 text-gray-700">robots.txt 規則、AI 檢索爬蟲權限、HTML 正文可讀比例</td>
+                <td class="px-4 py-3 text-gray-700">不誤封搜尋及 AI 檢索器，核心文案直接存在於原始 HTML</td>
+                <td class="px-4 py-3 text-gray-700">防火牆一律阻擋未知爬蟲，或純前端腳本渲染令原文空白</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">CMS 技術架構偵測</th>
+                <td class="px-4 py-3 text-gray-700">識別 CMS／框架類型、資源膨脹跡象與舊式架構負荷</td>
+                <td class="px-4 py-3 text-gray-700">輸出精簡 HTML、低外掛依賴、易於維護及安全可控</td>
+                <td class="px-4 py-3 text-gray-700">多年前建置的舊 WordPress 積累數十個過時外掛與佈景主題</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、工具如何自動評估舊 WordPress 網站是否值得升級至 Astro 或 Next.js？</h2>
+
+        <p>許多香港企業主看到網站變慢，最困擾的問題往往是：「現有 WordPress 網站應該繼續付費調校，還是趁改版一次過升級至現代前端框架？」這正是免費即時掃描工具最具實用價值的判斷模組之一。</p>
+
+        <p>我們堅持客觀務實的工程立場：<strong>並非所有 WordPress 網站都必須推倒重來。</strong> 如果檢測結果顯示你的 WordPress 網站核心結構清晰、外掛數量受控，且團隊高度依賴 WooCommerce 或特定會員外掛，那麼透過升級主機、啟用頁面快取、圖片全面轉為 WebP 及清理冗餘外掛，往往已能有效改善表現。詳細的成本與風險對比，可參閱<a href="/blog/wordpress-web-design-hong-kong-2026-guide/" class="text-[#0f4c81] underline font-semibold">WordPress 網頁設計維護成本與現代框架實務分析</a>。</p>
+
+        <p>相反，當即時掃描同時偵測到以下三個以上訊號時，報告便會明確提示企業評估升級至 <strong>Astro</strong> 或 <strong>Next.js</strong> 架構：</p>
+
+        <ul class="list-disc pl-6 space-y-2.5 text-gray-700 my-4">
+          <li><strong>TTFB 長期高企且前端資源臃腫</strong>：舊版可視化頁面建構器（Page Builder）在每個頁面載入大量未使用的 CSS 與 JavaScript，即使反覆加裝快取外掛，手機版表現仍未見起色。</li>
+          <li><strong>結構化資料與程式碼難以精準掌控</strong>：多個外掛自動注入重複或過時的 Schema 與標籤，每次系統更新都有機會令版面跑位或令關鍵追蹤碼失效。</li>
+          <li><strong>長期安全修補與維護成本偏高</strong>：以品牌形象、B2B 獲客及內容行銷為主的企業官網，其實並不需要龐大的動態資料庫與數十個第三方外掛，卻要每年承擔外掛授權費、版本相容維修及漏洞入侵風險。</li>
+        </ul>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">舊 WordPress 網站留用優化與升級 Astro 或 Next.js 決策比較表</caption>
+            <thead class="bg-[#0f4c81] text-white">
+              <tr>
+                <th class="px-4 py-3 font-semibold">評估面向</th>
+                <th class="px-4 py-3 font-semibold">留用並優化現有 WordPress</th>
+                <th class="px-4 py-3 font-semibold">升級至 Astro／Next.js 現代架構</th>
+                <th class="px-4 py-3 font-semibold">SEO 與 GEO 實際影響</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 bg-white">
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">適用網站類型</th>
+                <td class="px-4 py-3 text-gray-700">深度依賴 WooCommerce 或大量現成 WP 外掛流程</td>
+                <td class="px-4 py-3 text-gray-700">企業官網、B2B 服務頁、高轉換落地頁、內容及 SEO 樞紐</td>
+                <td class="px-4 py-3 text-gray-700">內容型與獲客型網站改用靜態／SSR 輸出效益最顯著</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">首屏與 TTFB 表現</th>
+                <td class="px-4 py-3 text-gray-700">依賴伺服器效能、資料庫優化及快取外掛設定</td>
+                <td class="px-4 py-3 text-gray-700">預先生成靜態頁面或邊緣快取，TTFB 普遍更穩定快捷</td>
+                <td class="px-4 py-3 text-gray-700">改善 Core Web Vitals，減少高意向手機訪客流失</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">AI 爬蟲與 Schema 控制</th>
+                <td class="px-4 py-3 text-gray-700">受限於佈景主題與 SEO 外掛預設輸出，客製較繁瑣</td>
+                <td class="px-4 py-3 text-gray-700">語意化 HTML 與 JSON-LD 由原始碼直接精準控制</td>
+                <td class="px-4 py-3 text-gray-700">避免矛盾 Schema，讓搜尋引擎與 AI 系統更準確解析</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">長期維護與安全風險</th>
+                <td class="px-4 py-3 text-gray-700">須持續更新核心、主題及外掛，提防過時外掛漏洞</td>
+                <td class="px-4 py-3 text-gray-700">無傳統外掛膨脹與暴露後台風險，維護成本較低且可預期</td>
+                <td class="px-4 py-3 text-gray-700">減少網站異常停機或遭掛馬導致的搜尋索引受損</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>如果檢測報告建議你考慮現代化改版，歡迎先了解 <a href="/services/web/" class="text-[#0f4c81] underline font-semibold">ADWire 香港網頁設計及高速架構升級服務</a>。我們提供清晰公開的起跳門檻：形象／內容網站由 <strong>HK$8,000 起</strong>，功能型網站約 <strong>HK$10,000 起</strong>，電商網店由 <strong>HK$30,000 起</strong>；所有項目均堅持原始碼及帳戶 100% 歸客戶擁有、分期驗收、報價透明無隱藏收費，並於遷移過程妥善規劃 301 重定向，保護原有自然搜尋權重。</p>
+
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/free-seo-geo-website-checker-hong-kong-scene.webp" alt="圖二：香港技術開發人員檢測網站速度表現與架構升級空間的實務畫面。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港技術開發人員檢測網站速度表現與架構升級空間的實務畫面。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、為何報告揭示的結構性技術缺口，往往需要專業團隊跟進？</h2>
+
+        <p>免費即時檢測工具的最大價值，是讓企業主與市場部在 30 秒內拿到客觀證據，看清楚網站的真實起點，而不必再聽信空泛推銷。拿到報告後，你可以把待改善項目清晰分為「內部可自修的基礎項」與「需要專業團隊介入的結構性缺口」兩大類。</p>
+
+        <p>若是個別頁面的 Title 過長、欠缺 Meta Description、圖片檔案過大，或在 <code>robots.txt</code> 補充允許合規 AI 搜尋爬蟲的規則，只要企業內部有熟悉後台的同事，通常數日內便可先行修正。然而，真正長期拉開自然搜尋與 AI 引用差距的，往往是報告背後暴露的四大結構性缺口：</p>
+
+        <ul class="list-disc pl-6 space-y-2.5 text-gray-700 my-4">
+          <li><strong>底層架構與渲染模式瓶頸</strong>：若網站因舊框架或純客戶端 JavaScript 渲染而令爬蟲讀取不全，單靠更換圖片或微調文案無法治本，必須由前端工程師重構輸出層或安排無損權重的架構遷移。</li>
+          <li><strong>全站主題架構與 Schema 實體對齊</strong>：單頁補上一小段 JSON-LD 並不足夠。要讓 Google AI 模式、Bing Copilot 與 ChatGPT 準確理解企業定位，必須把首頁、核心服務頁、案例頁及知識文章串聯成一致的實體與內鏈網絡，同時清除重複搶分的舊頁面。</li>
+          <li><strong>GEO 高密度內容與站外權威佈局</strong>：技術掃描只能驗證「爬蟲能否讀到內容」，卻無法代替企業寫出針對香港買家痛點的頭 30% 直答摘要、成本比較表與專屬 FAQ，亦無法自動建立 Google 商家檔案及站外可信提及。具體落地方法可參考<a href="/blog/google-ai-mode-hong-kong-seo-geo-playbook/" class="text-[#0f4c81] underline font-semibold">Google AI 模式與香港 GEO 實戰手冊</a>。</li>
+          <li><strong>流量與商業查詢的轉換銜接（CRO）</strong>：即使技術分數提升，若落地頁缺乏清晰報價區間、雙軌聯絡入口（即時通訊與正式報價表單）及準確的 GA4 轉換追蹤，增加的曝光仍難以轉化為實際生意。</li>
+        </ul>
+
+        <p>針對這些跨技術、內容與商業轉換的系統性工作，ADWire 由香港本地開發團隊與資深營銷顧問協作落實。我們的合規白帽 <a href="/services/seo/" class="text-[#0f4c81] underline font-semibold">SEO 搜尋引擎優化服務</a> 及 <a href="/services/geo/" class="text-[#0f4c81] underline font-semibold">GEO 生成式引擎優化方案</a> 設有三檔透明月費：Starter <strong>HK$6,000／月起</strong>、Growth <strong>HK$9,800／月</strong> 及 Premium <strong>HK$16,800／月</strong>，毋須綁長約（最短合約期 3 個月），並支援因應企業階段客製化組合（例如高速網站改版配搭 SEO／GEO 優化）。按照合規白帽節奏，一般約 3 個月可見初步明顯進展，6 個月整體自然曝光與點擊明顯上升。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、香港企業使用免費即時檢測工具的 3 步實戰流程</h2>
+
+        <p>如果你正準備檢視公司官網表現、規劃年度數碼預算，或懷疑舊有網站拖累廣告與自然搜尋回報，建議立即按以下三個步驟展開體檢：</p>
+
+        <ol class="list-decimal pl-6 space-y-2.5 text-gray-700 my-4">
+          <li><strong>第 1 步：實時掃描首頁與 2 個主力服務頁</strong>——前往 <a href="/seo-geo-check/" class="text-[#0f4c81] underline font-semibold">ADWire 免費網站 SEO 及 GEO 即時檢測工具</a>，分別輸入公司首頁及兩個最想帶來查詢的服務頁網址，約 30 秒內取得 TTFB、Meta、Schema、AI 爬蟲開放度及 CMS 架構報告。</li>
+          <li><strong>第 2 步：按優先次序區分「即修項」與「架構項」</strong>——先處理直接阻礙收錄的紅燈警告（例如誤封爬蟲、異常轉址、缺少核心 Meta 及 Schema），同時配合 <a href="/ai-visibility-check/" class="text-[#0f4c81] underline font-semibold">AI 搜尋能見度檢測</a> 抽查品牌在生成式搜尋中的實際呈現。</li>
+          <li><strong>第 3 步：針對結構缺口預約專業深度評估</strong>——若報告顯示舊 WordPress 負荷過重、TTFB 長期偏慢，或團隊缺乏人力持續落實技術 SEO 與 GEO 內容建設，可直接透過 <a href="/contact/" class="text-[#0f4c81] underline font-semibold">ADWire 聯絡表單提交網址</a>，我們會先作人工深入檢視，再提供務實的優化次序與透明報價，絕無硬銷。</li>
+        </ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">使用 ADWire 免費網站 SEO 及 GEO 即時檢測工具需要註冊或安裝外掛嗎？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">不需要。工具完全免費且毋須登入帳戶或安裝任何網站外掛，只需輸入公開可存取的網址，系統便會在約 30 秒內進行實時抓取與分析，不會改動你的網站原始碼或後台設定，適合香港中小企、市場部及管理層隨時快速體檢。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">工具偵測到 WordPress 速度偏慢，是否一定需要升級至 Astro 或 Next.js？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">不一定。若網站高度依賴 WooCommerce 或特定外掛生態，且慢速僅源於未設快取或圖片未壓縮，先行優化主機與精簡外掛已是合理選擇。但若屬於企業形象、B2B 獲客或內容行銷網站，且長期受外掛衝突、TTFB 高企及安全修補困擾，升級至 Astro 或 Next.js 通常在速度、AI 爬蟲可讀性及長期維護成本上更具優勢。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">在 robots.txt 開放 AI 搜尋爬蟲（如 OAI-SearchBot、PerplexityBot）會影響私隱嗎？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">只要權限規劃得宜並不會構成私隱風險。<code>robots.txt</code> 應只針對公開宣傳頁面（例如首頁、服務介紹、公開指南文章）開放搜尋檢索爬蟲，而客戶登入區、後台路徑、內部資料及私密表單一律應配合伺服器存取驗證與禁止索引規則加以保護，把「公開獲客內容」與「內部敏感資料」嚴格分隔。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">即時檢測報告分數偏高，是否代表網站一定會排上搜尋首頁或獲 AI 引用？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">不是。技術檢測達標代表網站已清除抓取、速度、Schema 與爬蟲權限等入場門檻，但搜尋排名與生成式 AI 引用由演算法綜合評估，無人能保證特定排名或固定引用結果。企業仍需持續累積高資訊密度的原創內容、本地商業信譽、站外品牌提及及良好用戶體驗，才能穩步提升能見度。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">若檢測後發現多項技術與架構缺口，交由香港團隊跟進的收費與週期大概是多少？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">視乎需要修補的範圍而定：如屬高速網站改版或架構升級，形象／內容網站由 HK$8,000 起、功能型網站約 HK$10,000 起、電商網店由 HK$30,000 起，原始碼 100% 歸客戶擁有並設分期驗收；如屬持續技術修復與內容增長，ADWire 的 SEO／GEO 月費方案由 HK$6,000／月起（最短合約期 3 個月），一般約 3 個月見初步明顯進展，6 個月曝光與點擊明顯上升。</p>
+          </div>
+        </div>
+
+    `,
+  },
+
   // ─── Article 69：BUD 專項基金「電商易」及「申請易」實戰攻略 ───
   {
     id: 69,
@@ -99,7 +330,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>從實務角度看，若你的目標市場集中在中國內地或東盟十國，且預算重點在於建立網上銷售渠道、流動應用程式及數碼廣告投放，選擇「電商易」會較聚焦；若屬於單一小型項目（例如總預算約港幣 30 至 60 萬元的網店升級加上 12 個月內完成的數碼推廣），希望加快批核節奏，則可評估「申請易」。如果目標市場為澳洲、英國、日本、歐盟成員國或中東等東盟以外地區，則應走「一般申請」軌道，切勿誤交「電商易」。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、企業申請資格與項目用途如何分清？未有境外業務能否申請？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/bud-fund-ecommerce-easy-application-guide-chart.webp" alt="圖一：BUD 專項基金一般申請、電商易與申請易配對比例及資助上限一覽。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：BUD 專項基金一般申請、電商易與申請易配對比例及資助上限一覽。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、企業申請資格與項目用途如何分清？未有境外業務能否申請？</h2>
 
         <p>不少本地零售或批發商誤以為「未曾在內地或東南亞開公司，就沒有資格申請 BUD」。這其實是把「申請企業資格」與「項目執行用途」混為一談。根據官方資格準則，申請企業只需符合三個基本條件：在香港按照《商業登記條例》註冊、屬於非上市公司，以及在香港有實質業務運作（即非空殼公司，須能出示本地營運證明、財務報表、強積金供款記錄或採購銷售單據）。</p>
 
@@ -163,7 +399,12 @@ export const blogPosts: BlogPost[] = [
           </table>
         </div>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、報價單與採購程序避坑：五個最常被補件的原因</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/bud-fund-ecommerce-easy-application-guide-scene.webp" alt="圖二：香港中小企管理層規劃跨境網店擴展與審計報價文件對照場景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港中小企管理層規劃跨境網店擴展與審計報價文件對照場景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、報價單與採購程序避坑：五個最常被補件的原因</h2>
 
         <p>BUD 專項基金對採購合規要求相當嚴謹，核心原則是公開、公平及具競爭性。不少企業明明項目合理，卻因供應商報價單細節出錯而反覆被要求補件，甚至在項目完結後有部分開支不獲發還資助。以下五個採購重點必須在開工前確認妥當：</p>
 
@@ -298,7 +539,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>至於市場上任何聲稱「穩佔搜尋榜首」或「必獲 AI 點名推薦」的承諾，企業主務必保持戒心。AI 生成答案會隨對話上下文、用戶所在地區與模型更新動態變化，任何代理商都無法控制演算法輸出，合規做法唯有透過紮實的技術架構與高密度原創資訊，持續提高被選作參考來源的機率。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、為何首頁 SEO 與技術基礎依然是 AI 引用的入場券？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-ai-mode-hong-kong-seo-geo-playbook-chart.webp" alt="圖一：Google AI Mode 與生成式搜尋引用四層架構（技術底座、直答塊、表格與站外實體）。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：Google AI Mode 與生成式搜尋引用四層架構（技術底座、直答塊、表格與站外實體）。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、為何首頁 SEO 與技術基礎依然是 AI 引用的入場券？</h2>
 
         <p>在查詢扇出架構下，搜尋引擎首先篩選的是「可順利抓取、語意清晰、具備本地商業信譽」的候選頁面。我們在審計香港企業網站時，經常發現三個直接令網站錯失 AI 引用的技術盲點：</p>
 
@@ -330,7 +576,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>將前線銷售團隊每星期重複被問到的真實問題，直接轉化為 H2 標題與帶 <code>schema.org/Question</code> microdata 的常見問題區。關於 SEO 與 GEO 在內容策略上的分工與協同，可進一步參考<a href="/blog/seo-vs-geo/" class="text-[#0f4c81] underline font-semibold">SEO 與 GEO 分別及決策指南</a>及<a href="/blog/geo-generative-engine-optimization-guide/" class="text-[#0f4c81] underline font-semibold">GEO 生成式引擎優化完整解析</a>。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、站外品牌提及與實體訊號：不能只靠自己網站自說自話</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-ai-mode-hong-kong-seo-geo-playbook-scene.webp" alt="圖二：香港市場團隊檢視自然搜尋數據與 AI 引用策略的工作實景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港市場團隊檢視自然搜尋數據與 AI 引用策略的工作實景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、站外品牌提及與實體訊號：不能只靠自己網站自說自話</h2>
 
         <p>AI 模型判斷「香港哪間公司擅長某項服務」時，並不會只聽信企業官網的一面之詞，還會交叉比對全網的「品牌實體提及（Brand Mentions）」。即使站外文章沒有加上超連結，只要多個可信來源在討論同一行業主題時，反覆且一致地提及你的品牌名稱、專業範疇與香港地區屬性，系統便更容易在知識圖譜中建立穩固關聯。</p>
 
@@ -503,7 +754,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>在決定投入月費前，建議同時評估 3 年總持有成本。如你的業務屬於餐飲、高頻零售或對本地會計軟件及會員儲分有深度訂造要求，可先參閱<a href="/blog/pos-system-hong-kong-total-cost/" class="text-[#0f4c81] underline font-semibold">香港 POS 收銀系統月費與買斷 3 年總成本比較</a>，再按分店數目作判斷。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、多地點庫存同步實務：如何避免「門市已售出、網店仍可下單」？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/shopify-pos-hong-kong-o2o-integration-guide-chart.webp" alt="圖一：香港品牌網店與實體門市 O2O 同步藍圖（多元電子收款、庫存同步與順豐物流）。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港品牌網店與實體門市 O2O 同步藍圖（多元電子收款、庫存同步與順豐物流）。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、多地點庫存同步實務：如何避免「門市已售出、網店仍可下單」？</h2>
 
         <p>線上線下整合最直接的商業價值，是讓網店與每間實體分店共用同一套商品主檔與即時庫存數字。如果門市剛賣出最後一件熱門尺碼，網店卻在半小時後仍接受顧客付款，品牌便要承擔缺貨致歉、退款手續費與信譽受損。</p>
 
@@ -564,7 +820,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>對帳實務上，切忌在 Shopify POS 只設一個籠統的「其他付款（Custom Payment）」按鈕把 PayMe、FPS、AlipayHK 及八達通混在一起。正確做法是按每種收款通道建立獨立自訂付款名稱，每晚交更時將 POS 分類總數與卡機批結單及銀行即時入帳紀錄逐項核對，月底交給會計團隊或匯入 Xero／會計系統時才能事半功倍。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、順豐物流與退換貨流程設計：打通線上線下售後體驗</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/shopify-pos-hong-kong-o2o-integration-guide-scene.webp" alt="圖二：香港零售門市櫃枱整合 POS 平板與網店訂單出貨流程實景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港零售門市櫃枱整合 POS 平板與網店訂單出貨流程實景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、順豐物流與退換貨流程設計：打通線上線下售後體驗</h2>
 
         <p>在香港電商場景中，超過半數顧客習慣使用順豐自取點或順豐智能櫃收件，而非寄送住宅地址。如果 Shopify 結帳頁只提供標準英文地址欄，顧客往往要把自取點代碼硬填在街道欄位中，不僅容易出錯，更會大幅增加倉庫人手輸入運單的時間。</p>
 
@@ -705,7 +966,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>從這張 3 年帳本可以清楚看出：如果團隊只想在一個月內快速用標準商機漏斗（Deal Pipeline）管理 5 至 10 位銷售，HubSpot Starter 級別確是阻力最小的起點；但只要團隊規模擴展至 20 人以上，又需要自動化工作流、客製審批與本地系統整合，SaaS 按席位跳級收費的累積開支很快會反超度身訂造系統。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、Microsoft Dynamics 365 實施週期與預算拆解：為何常比預期久？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-sme-crm-50-staff-dynamics-365-budget-guide-chart.webp" alt="圖一：50 人以下香港公司三種 CRM 路線對比（上線週期、人頭授權費與客製化彈性）。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：50 人以下香港公司三種 CRM 路線對比（上線週期、人頭授權費與客製化彈性）。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、Microsoft Dynamics 365 實施週期與預算拆解：為何常比預期久？</h2>
 
         <p>許多香港 B2B 公司因為日常已經全面採用 Microsoft 365（Outlook、Teams、SharePoint、Excel），自然會優先考慮 Microsoft Dynamics 365 Sales。微軟生態的原生整合度確實出色——銷售同事在 Outlook 收發電郵時可直接把對話同步至客戶檔案，管理層亦能接通 Power BI 製作即時報表。</p>
 
@@ -725,7 +991,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>但 50 人以下公司在簽約前，必須先看清三個香港實務上的隱藏門檻：第一，<strong>跳級加價幅度極大</strong>——由 Starter（約 US$15 至 $20／席位）升級至具備進階自動化工作流與自訂報表的 Professional（約 US$90 至 $100／席位），單人月費瞬間躍升約 5 倍，另須繳交一次性強制上線費 US$1,500；第二，<strong>本地化報價單與香港審批流程有限</strong>——香港貿易、工程、教育或專業服務公司常見的多幣別分期報價單、按金發票、中英文 PDF 排版及香港式佣金拆分，往往難以在原生 HubSpot 直接滿足；第三，<strong>WhatsApp Business 對話整合</strong>大多需要另購第三方外掛及按對話量計費，進一步墊高經常性月費。想橫向對照更多主流平台，亦可參考我們的<a href="/blog/crm-system-selection-guide-hong-kong/" class="text-[#0f4c81] underline font-semibold">香港五大 CRM 系統比較指南</a>。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、甚麼情況應該選擇度身訂造 CRM？香港中小企選型決策矩陣</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-sme-crm-50-staff-dynamics-365-budget-guide-scene.webp" alt="圖二：中小企銷售與營運團隊於會議室對齊客戶跟進流程與預算規劃。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：中小企銷售與營運團隊於會議室對齊客戶跟進流程與預算規劃。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、甚麼情況應該選擇度身訂造 CRM？香港中小企選型決策矩陣</h2>
 
         <p>過去不少中小企對「訂造系統」卻步，擔心開發期長或預算失控。但隨著現代化全端開發框架成熟，針對 50 人以下公司的模組化訂造 CRM（起步價一般由 <strong>HK$50,000 起</strong>），已不再動輒花費數十萬或耗時一年。只要把核心需求聚焦在最影響營業額的流程，往往比把企業流程硬塞進外國 SaaS 模板更易落地。</p>
 
@@ -860,7 +1131,12 @@ export const blogPosts: BlogPost[] = [
         </ul>
         <p>正因這些業務規則高度貼近本地營運，挑選實施商時不能只看軟件介面是否美觀，更要驗證對方能否把上述流程準確轉化為穩定的系統邏輯。如想進一步了解整體模組架構，可先參考我們整理的<a href="/blog/erp-system-hong-kong-guide/" class="text-[#0f4c81] underline hover:text-[#f5a623]">香港 ERP 系統完整指南</a>。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港三大類 ERP 供應商比較：套裝代理、雲端 SaaS 還是本地客製化？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-trading-wholesale-erp-vendor-selection-guide-chart.webp" alt="圖一：香港貿易及批發企業挑選 ERP 實施商的四大核心評分維度。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港貿易及批發企業挑選 ERP 實施商的四大核心評分維度。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港三大類 ERP 供應商比較：套裝代理、雲端 SaaS 還是本地客製化？</h2>
         <p>香港市場上的 ERP 實施商大致分為三類，各自的成本結構、二次開發彈性及後續控制權差異甚大。企業在發出詢價邀請前，先按自身規模與業務複雜度鎖定路線，可避免把時間浪費在完全不匹配的供應商身上。</p>
 
         <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
@@ -968,7 +1244,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>如想深入檢查技術開發報價單的細節拆項，亦可同時參考<a href="/blog/hong-kong-system-development-quote-guide/" class="text-[#0f4c81] underline hover:text-[#f5a623]">香港系統開發報價拆解指南</a>，逐條比對開發人日與保養條款。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">分期 UAT 驗收實戰：如何防止 ERP 上線後變成「無人敢用」的擺設？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-trading-wholesale-erp-vendor-selection-guide-scene.webp" alt="圖二：香港貿易及物流倉儲營運管理與實時庫存盤點實景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港貿易及物流倉儲營運管理與實時庫存盤點實景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">分期 UAT 驗收實戰：如何防止 ERP 上線後變成「無人敢用」的擺設？</h2>
         <p>ERP 實施失敗的頭號原因，往往不是程式寫不出來，而是供應商閉門造車三個月後一次過交付，結果前線倉務及會計在最後一星期才發現單據欄位不合用、打印格式對不齊，最終被迫延期甚至放棄使用。穩健的做法是把整個實施拆分為四個設有明確驗收閘門的階段。</p>
 
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">階段零：兩星期 POC 試點或互動 Prototype 驗證</h3>
@@ -1096,7 +1377,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>要特別提醒的是，表格中的「製作周期」是假設客戶能夠按進度提供公司資料、產品圖片及於指定日數內確認設計稿。香港不少網頁項目延期，十有八九源於動工後才開始撰寫公司簡介、反覆改動網站地圖（Sitemap），或等候第三方金流商批核商戶帳戶。如希望進一步比較香港市場不同設計公司的細項定價邏輯，可參閱<a href="/blog/hong-kong-web-design-pricing-guide/" class="text-[#0f4c81] underline hover:text-[#f5a623]">香港網頁設計收費詳細拆解</a>。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">拆解香港網頁報價單：五個最容易被忽略的隱藏陷阱</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-web-design-package-rfq-checklist-guide-chart.webp" alt="圖一：香港網頁設計三大級別起步價、工期與現代前端架構對照。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港網頁設計三大級別起步價、工期與現代前端架構對照。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">拆解香港網頁報價單：五個最容易被忽略的隱藏陷阱</h2>
         <p>兩份同樣報價 HK$18,000 的企業網站報價單，實際交付價值可以相差數倍。審核報價單時，請務必對照以下五個細節逐條提問：</p>
         <ol class="list-decimal pl-6 space-y-3 my-4">
           <li><strong>原始碼與域名是否 100% 歸客戶所有：</strong>部分廉價套餐會把域名登記在設計公司名下，或採用封閉式自家後台，並規定一旦停止繳付高昂年費即關閉網站。合規透明的合約必須白紙黑字列明：結清項目款項後，網站原始碼、資料庫、設計檔案及域名管理權 100% 歸客戶所有。</li>
@@ -1117,7 +1403,12 @@ export const blogPosts: BlogPost[] = [
         </ul>
         <p>因此，與其在網站變慢後再花錢補救，不如在建站報價階段便把 <strong>PageSpeed Insights 手機及桌面端速度驗收基準、圖片自動 WebP 化及香港／亞洲節點主機架構</strong>列為明確交付條件。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">舊站改版必備：301 SEO 搬站保護為何不能省？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-web-design-package-rfq-checklist-guide-scene.webp" alt="圖二：網頁設計專案前期規劃網站結構線框圖（Wireframe）與分項報價清單。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：網頁設計專案前期規劃網站結構線框圖（Wireframe）與分項報價清單。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">舊站改版必備：301 SEO 搬站保護為何不能省？</h2>
         <p>如果你的公司本身已有舊網站，並且已經累積了一定的 Google 搜尋排名、外鏈或舊客書籤，改版時最致命的錯誤就是「直接換上新網址結構，卻沒有做 301 永久轉址」。一旦舊網址全數變成 404 找不到頁面，多年累積的搜尋權重會在數星期內大幅流失，廣告到達頁亦會即時失效。</p>
         <p>一份負責任的網站改版方案，必須在上線前後落實完整的 <strong>301 SEO 搬站保護</strong>：</p>
         <ul class="list-disc pl-6 space-y-2 my-4">
@@ -1279,7 +1570,12 @@ export const blogPosts: BlogPost[] = [
 
         <p>實務上效果最理想的往往是「企業提供核心專業知識＋專業 SEO 團隊負責技術、架構與撰寫」的協作模式：公司老闆或業務主管每月只需花一小時分享常見客戶查詢與最新產品賣點，其餘的關鍵字意圖研究、技術修復、長文撰寫、結構化數據及數據覆盤全部由專業團隊推進，既保留行業真實深度，又毋須自養整個跨職能團隊。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 SEO 收費模式與「SEO 文章一篇多少錢」實況拆解</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/seo-diy-vs-agency-hong-kong-cost-roi-guide-chart.webp" alt="圖一：香港合規白帽 SEO 一般 3 至 6 個月成效爬坡節奏示意圖。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港合規白帽 SEO 一般 3 至 6 個月成效爬坡節奏示意圖。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 SEO 收費模式與「SEO 文章一篇多少錢」實況拆解</h2>
         <p>了解是否外判後，下一個關鍵問題便是預算配置。香港市場的 SEO 服務主要分為「月費代操（Retainer）」與「單次技術審計（One-off Audit）」兩大類；部分客戶亦會單獨詢問「SEO 文章一篇多少錢」。不同價位背後的工序差別極大，以下表格助你一眼分辨：</p>
 
         <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
@@ -1336,7 +1632,12 @@ export const blogPosts: BlogPost[] = [
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">第 4 至 6 個月：內容集群深化與曝光點擊加速（明顯上升期）</h3>
         <p>進入第二季後，系統會依據前三個月累積的真實搜尋查詢數據（哪些字有曝光但點擊率低、哪些頁有流量但查詢少）進行精準疊代：微調標題與摘要吸引點擊、補強高價值專題形成權重集群、優化表單及行動呼籲位置。在合規白帽持續推進下，一般於 <strong>第 6 個月左右可見自然曝光量與點擊次數明顯上升</strong>，並逐步轉化為可追蹤的業務查詢。這亦解釋了為何設定 3 個月作最短起步合約期最為務實——既讓企業有足夠數據驗證團隊實力，又毋須盲目綁定一年長約。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">「點揀香港 SEO 團隊？」簽約前必檢的五條準則</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/seo-diy-vs-agency-hong-kong-cost-roi-guide-scene.webp" alt="圖二：透過即時網站 SEO 與 GEO 檢測工具檢視技術得分與待優化項目。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：透過即時網站 SEO 與 GEO 檢測工具檢視技術得分與待優化項目。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">「點揀香港 SEO 團隊？」簽約前必檢的五條準則</h2>
         <p>挑選合作夥伴時，建議跳出華麗簡報，直接用以下五個客觀問題檢驗候選團隊的真功夫（更深入的評審清單亦可參考<a href="/blog/how-to-choose-seo-company-hong-kong/" class="text-[#0f4c81] underline hover:text-[#f5a623]">如何挑選香港 SEO 公司指南</a>）：</p>
         <ol class="list-decimal pl-6 space-y-3 my-4">
           <li><strong>是否堅持合規白帽，並拒絕「保證排名」話術：</strong>負責任的顧問會如實說明行業競爭度、網站現況與合理見效時間，而不是靠誇張承諾促成簽約。</li>
@@ -1414,7 +1715,12 @@ export const blogPosts: BlogPost[] = [
         </ul>
         <p>然而，WordPress 的最大雙面刃亦正在於「外掛生態過於自由」——如果建站初期缺乏工程規範，上線後又長期無人維護，這個原本好用的系統便會在一年半載內演變成速度緩慢、漏洞頻生的技術負擔。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">客觀對比：WordPress vs Astro／Next.js 適用場景與長期表現</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/wordpress-web-design-hong-kong-2026-guide-chart.webp" alt="圖一：WordPress、Astro 與 Next.js 三種架構於速度、資安維護及 SEO／GEO 表現對比。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：WordPress、Astro 與 Next.js 三種架構於速度、資安維護及 SEO／GEO 表現對比。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">客觀對比：WordPress vs Astro／Next.js 適用場景與長期表現</h2>
         <p>為了讓管理層更直觀地判斷路線，下表從建站起步預算、載入速度、安全更新負擔、編輯體驗及 SEO／GEO 可控度五個面向，客觀比較傳統 WordPress 與現代靜態／混合前端架構（Astro／Next.js）：</p>
 
         <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
@@ -1469,7 +1775,12 @@ export const blogPosts: BlogPost[] = [
         </ol>
         <p>關於長期累積技術負債如何拖累自然搜尋表現，可進一步參考<a href="/blog/website-technical-debt-core-web-vitals/" class="text-[#0f4c81] underline hover:text-[#f5a623]">網站技術負債與 Core Web Vitals 影響分析</a>。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港企業 WordPress 每年維護費預算應如何規劃？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/wordpress-web-design-hong-kong-2026-guide-scene.webp" alt="圖二：香港網頁開發與管理團隊檢視網站改版架構與手機載入體驗。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港網頁開發與管理團隊檢視網站改版架構與手機載入體驗。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港企業 WordPress 每年維護費預算應如何規劃？</h2>
         <p>很多企業誤以為網站交貨付清尾款後便「零後續開支」，這是導致日後疏於保養的根源。選用 WordPress 時，財務預算必須預先納入每年固定營運及維護成本，下表列出香港企業常見的年度開支項目作參考：</p>
 
         <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
@@ -1585,7 +1896,12 @@ export const blogPosts: BlogPost[] = [
         <p class="text-gray-700 leading-relaxed mb-4">第二部分是<strong>代操管理費</strong>，即支付予廣告代理或顧問團隊的策略規劃、關鍵字研究、廣告文案撰寫、排除字詞維護、轉化追蹤校準及每週優化費用。如果企業內部已有專責數碼營銷人員，可以自行操作；若希望節省摸索成本並避免設定失誤，則可委託本地團隊代操。</p>
         <p class="text-gray-700 leading-relaxed mb-6">以 ADWire 的透明收費為例，<a href="/services/ads/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">廣告代操服務</a>管理費由 <strong>HK$4,000／月起</strong>，媒體費全數實報實銷直付平台，帳戶 100% 歸客戶擁有，最短合約期為 3 個月，毋須被一年以上長約綁死；若業務同時需要自然流量累積或社交媒體配合，亦可配搭 <a href="/services/seo/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">SEO 搜尋優化</a> 或 <a href="/services/social/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">社交媒體管理</a> 組成彈性客製化套餐。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 B2B 與本地服務業的 CPC 為何差距懸殊？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-ads-hong-kong-cost-cpc-budget-guide-chart.webp" alt="圖一：Google Ads 預算止血與高轉換四步漏斗（排字、時段、落地頁與雙軌追蹤）。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：Google Ads 預算止血與高轉換四步漏斗（排字、時段、落地頁與雙軌追蹤）。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 B2B 與本地服務業的 CPC 為何差距懸殊？</h2>
         <p class="text-gray-700 leading-relaxed mb-4">很多負責人會問：「香港 Google 廣告每次點擊大約多少錢？」事實上，Google Ads 屬於即時競價系統，並沒有統一的定價表。同一個香港市場內，不同行業甚至同一行業的不同關鍵字，單次點擊成本可以相差十倍以上。決定香港 CPC 高低的核心因素主要有四個：</p>
         <ul class="list-disc pl-6 space-y-2 my-4 text-gray-700 leading-relaxed">
           <li><strong>行業客單價與競爭密度：</strong>金融信貸、企業軟件、專業會計法律、醫美療程及緊急維修等高客單價或高即時需求行業，因同行出價進取，單次點擊成本自然較高；相反，利基批發或小眾消費品競爭較緩，點擊門檻相對親民。</li>
@@ -1677,7 +1993,12 @@ export const blogPosts: BlogPost[] = [
         <p class="text-gray-700 leading-relaxed mb-4">Google Ads 帳戶經過數月投放後，所累積的轉化紀錄、排除關鍵字清單、受眾名單及出價模型學習資料，本質上是企業花真金白銀換回來的數碼資產。若帳戶開在代理公司名下，一旦將來決定自行接手或更換團隊，一切數據便會清零重來，重新經歷演算法冷啟動期。</p>
         <p class="text-gray-700 leading-relaxed mb-6">簽約前務必確認三件事：第一，帳戶由貴公司電郵建立並持有最高管理員權限（Admin），代理只透過 MCC 經理帳戶連結協助操作；第二，付款方式直接綁定貴公司信用卡或 Google 月結帳戶；第三，所有報表均能直接登入 Google Ads 與 GA4 原生後台交叉核對，不依賴無法驗證的手動截圖。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">為何落了 Google 廣告「有點擊、無查詢」？五大常見斷層</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-ads-hong-kong-cost-cpc-budget-guide-scene.webp" alt="圖二：數碼營銷團隊日常監控廣告點擊成本與查詢轉換成效的工作環境。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：數碼營銷團隊日常監控廣告點擊成本與查詢轉換成效的工作環境。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">為何落了 Google 廣告「有點擊、無查詢」？五大常見斷層</h2>
         <p class="text-gray-700 leading-relaxed mb-4">許多香港企業在轉投其他方案前，都會抱怨「已經燒了幾萬元，後台點擊率看來不錯，但為何完全沒有客查詢？」我們在檢視過往接手優化的帳戶時，發現問題絕大部分並非「行業不適合做 Google Ads」，而是以下五個設定或頁面斷層所致。您亦可配合閱讀 <a href="/blog/stop-wasting-ad-budget/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">停止浪費廣告預算的實戰分析</a> 深入了解。</p>
 
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">1. 全程使用廣泛比對，卻沒有維護排除關鍵字</h3>
@@ -1770,7 +2091,12 @@ export const blogPosts: BlogPost[] = [
         <p class="text-gray-700 leading-relaxed mb-4">這種未經授權的「影子 AI」行為，會即時帶來三大管治漏洞：第一，部分消費級免費版本的預設條款允許供應商將用戶輸入內容用於改進或訓練公有模型；第二，公司無法得知哪些同事上載了甚麼敏感檔案，亦沒有審計日誌（Audit Log）可供追查；第三，員工離職後，曾經輸入的商業資料仍殘留在其個人帳號內，完全脫離企業掌控。</p>
         <p class="text-gray-700 leading-relaxed mb-6">因此，香港企業面對 AI 合規的正確解法不是「一刀切禁用」，而是「以受控的企業方案取代不受控的個人工具」，將法律要求轉化為具體的技術隔離與內部指引。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 PDPO 與 PCPD 最新 AI 指引：老闆與 IT 主管必須掌握的重點</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-enterprise-ai-privacy-pdpo-governance-guide-chart.webp" alt="圖一：香港企業導入 AI 的四層私隱隔離與 PDPO 合規治理架構。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港企業導入 AI 的四層私隱隔離與 PDPO 合規治理架構。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 PDPO 與 PCPD 最新 AI 指引：老闆與 IT 主管必須掌握的重點</h2>
         <p class="text-gray-700 leading-relaxed mb-4">在香港營運的機構，只要在 AI 系統的訓練、檢索、提示詞輸入或自動化流程中涉及可辨識個人身份的資料，即受香港法例第 486 章《個人資料（私隱）條例》（PDPO）及當中六項保障資料原則（DPP1 至 DPP6）規管。香港個人資料私隱專員公署（PCPD）於 2024 年至 2026 年間，先後發布了《人工智能：個人資料保障模範框架》（2024 年 6 月）、《僱員使用生成式 AI 的指引清單》（2025 年 3 月），以及針對自主執行任務系統的《使用代理式 AI 保障個人資料私隱指引》（2026 年 8 月）。</p>
         <p class="text-gray-700 leading-relaxed mb-4">將法例與最新公署指引轉化為企業落地操作，必須重點落實以下五項原則：</p>
         <ul class="list-disc pl-6 space-y-2 my-4 text-gray-700 leading-relaxed">
@@ -1820,7 +2146,12 @@ export const blogPosts: BlogPost[] = [
 
         <p class="text-gray-700 leading-relaxed mb-6">需要強調的是，市場上偶爾有供應商以誇張口號標榜絕對零風險，但從資訊安全工程角度，任何系統都不應只依賴單一宣稱，而應採取「縱深防禦（Defense in Depth）」。企業採用受合約保障的企業級 API（例如支援指定地區端點及零留存設定的雲端平台），配合自建 <a href="/blog/rag-ai-knowledge-base-hong-kong-guide/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">RAG 企業知識庫</a> 與權限隔離，既能享受前沿推理能力，又能將敏感資料暴露面壓縮至極低水平。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">企業級 AI 落地的四道技術與治理防線</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-enterprise-ai-privacy-pdpo-governance-guide-scene.webp" alt="圖二：企業跨部門團隊討論內部 AI 權限分級與人工覆核流程實景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：企業跨部門團隊討論內部 AI 權限分級與人工覆核流程實景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">企業級 AI 落地的四道技術與治理防線</h2>
         <p class="text-gray-700 leading-relaxed mb-4">在為香港企業規劃 <a href="/services/ai/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">企業 AI 應用方案</a> 及 <a href="/services/system/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">專屬系統開發</a> 時，我們通常會從架構底層嵌入以下四道防線，而不是等系統上線後才補寫紙面守則：</p>
 
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">防線一：API 不留存設定與輸入前 PII 脫敏閘道</h3>
@@ -1945,7 +2276,12 @@ export const blogPosts: BlogPost[] = [
           <li><strong>痛點三：多間分店跨店預約與儀器資源撞期。</strong>當品牌擴展至銅鑼灣、尖沙咀及沙田等多個據點，客人可能在甲店購買套票，卻臨時想改到乙店做療程。若系統無法同步各分店的醫師更表、診室狀態與特定儀器可用時段，前檯只能靠內部群組來回問人，既拖慢回覆速度，又容易出現雙重預約撞期。</li>
         </ul>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">整合式數碼系統如何打通「預約、提醒、核銷」閉環？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-clinic-medspa-digital-system-whatsapp-guide-chart.webp" alt="圖一：香港診所及醫美中心數碼化運作閉環（預約、WhatsApp 提醒與療程套票核數）。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：香港診所及醫美中心數碼化運作閉環（預約、WhatsApp 提醒與療程套票核數）。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">整合式數碼系統如何打通「預約、提醒、核銷」閉環？</h2>
         <p class="text-gray-700 leading-relaxed mb-4">一套真正適合香港診所及醫美運作的 <a href="/services/healthcare/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">醫療與健康數碼方案</a>，不應只是把紙本表格搬上網頁，而是要讓顧客端、前檯端、治療師端與管理層共享同一套即時資料庫，並圍繞三大核心模組緊密協作：</p>
 
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">1. 三重資源鎖定的網上預約與跨分店排期引擎</h3>
@@ -2042,7 +2378,12 @@ export const blogPosts: BlogPost[] = [
 
         <p class="text-gray-700 leading-relaxed mb-6">如果屬單人工作室或極簡單預約需求，現成工具足以應付初期運作；但只要機構擁有多於一位治療師、涉及多元療程套票或計劃拓展分店，客製化系統在貼合香港營運流程、控制跨店核數誤差及保障客戶資料自主權方面，長遠優勢會愈趨明顯。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">成功落地不翻車：導入前必備的四項合規與過渡準備</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/hk-clinic-medspa-digital-system-whatsapp-guide-scene.webp" alt="圖二：現代化香港醫美及診所接待前台透過平板管理預約與客戶紀錄實景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：現代化香港醫美及診所接待前台透過平板管理預約與客戶紀錄實景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">成功落地不翻車：導入前必備的四項合規與過渡準備</h2>
         <p class="text-gray-700 leading-relaxed mb-4">很多診所及醫美中心怕換系統，並非嫌功能不夠，而是擔心「上線當日前檯大亂、舊客套票數目對不上」。只要在項目規劃期做好以下四步準備，即可平穩過渡：</p>
         <ol class="list-decimal pl-6 space-y-3 my-4 text-gray-700 leading-relaxed">
           <li><strong>先清點並統一舊客套票期初餘額：</strong>在資料匯入前兩星期，整理各分店現行有效套票清單、剩餘次數與到期日，並安排專責人員核對異常記錄；切勿把混亂的舊試算表原封不動倒進新系統。</li>
@@ -2115,7 +2456,12 @@ export const blogPosts: BlogPost[] = [
         <p class="text-gray-700 leading-relaxed mb-4">「距離」由搜尋者當下身處的香港地區決定，商戶無法改變；但「相關性」與「知名度」則完全取決於您對 GBP 檔案的完整度、持續活躍度、真實評價質素，以及官網與站外訊號的一致性。換言之，把 GBP 當成靜態名片只會浪費曝光，將其當作持續運作的本地商戶門戶經營，才能穩定把搜尋者轉化為路線導航、網站點擊與直接查詢。</p>
         <p class="text-gray-700 leading-relaxed mb-6">此外，隨着 AI 搜尋工具普及，大型語言模型及搜尋引擎的 AI 摘要在回答「香港哪區有可靠的某某服務？」時，同樣會交叉參考 GBP 的實體資料、服務描述、評價語義與官網權威內容。這代表做好 GBP 同時是在為本地 <a href="/services/geo/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">GEO 生成式引擎優化</a> 鋪設最紮實的真實商戶基礎。</p>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 GBP 基礎設定三大關鍵：NAP 一致性、主副類別與服務清單</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-business-profile-hk-local-seo-guide-chart.webp" alt="圖一：Google 商家檔案（GBP）本地地圖曝光四大核心訊號圖解。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖一：Google 商家檔案（GBP）本地地圖曝光四大核心訊號圖解。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">香港 GBP 基礎設定三大關鍵：NAP 一致性、主副類別與服務清單</h2>
         <p class="text-gray-700 leading-relaxed mb-4">在開始更新貼文與收集評價之前，必須先確保檔案底層資料完全準確且符合 Google 政策，否則很容易影響歸類，甚至觸發帳號停權審查。</p>
 
         <h3 class="text-xl font-bold text-[#0f4c81] mt-8 mb-3">1. NAP 一致性與香港中英文地址規範</h3>
@@ -2216,7 +2562,12 @@ export const blogPosts: BlogPost[] = [
           </table>
         </div>
 
-        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">GBP 如何連同官網 SEO 與 GEO，提升地圖及 AI 本地推薦機會？</h2>
+        
+<figure class="my-8 rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+  <img src="/blog/figures/google-business-profile-hk-local-seo-guide-scene.webp" alt="圖二：香港實體零售門市結合線上查詢與到店服務的日常運作場景。" loading="lazy" width="1200" height="675" class="w-full h-auto block" />
+  <figcaption class="px-4 py-3 text-xs text-gray-500 bg-gray-50 border-t border-gray-100">圖二：香港實體零售門市結合線上查詢與到店服務的日常運作場景。</figcaption>
+</figure>
+<h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">GBP 如何連同官網 SEO 與 GEO，提升地圖及 AI 本地推薦機會？</h2>
         <p class="text-gray-700 leading-relaxed mb-4">單靠維護 Google 商家檔案，雖然有助改善近距離搜尋曝光，但當競爭對手同樣擁有數十個好評時，勝負關鍵往往落在<strong>官網的本地 SEO 與 GEO 權威度</strong>。搜尋引擎與 AI 系統（包括 Google AI 摘要、ChatGPT 及 Perplexity 等）會把您的 GBP 檔案與官方網站視為互為印證的實體資料：</p>
         <ul class="list-disc pl-6 space-y-2 my-4 text-gray-700 leading-relaxed">
           <li><strong>官網建立專屬服務頁與地區落地內容：</strong>不要只把 GBP 連結指向內容單薄的首頁。如果機構設有多間分店或針對不同核心服務，官網應設有清晰對應的服務介紹頁，並在頁內完整部署 <code>LocalBusiness</code> 與 <code>FAQPage</code> 結構化資料（Schema Markup），讓搜尋引擎與 AI 準確擷取地址、服務範圍、收費架構與專業資歷。</li>

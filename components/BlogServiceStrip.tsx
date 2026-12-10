@@ -81,22 +81,26 @@ export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
   return (
     <aside
       aria-label="相關服務"
-      className="mb-12 rounded-2xl border border-[#0f4c81]/15 bg-[#f6f9fc] p-5 md:p-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
+      className="mb-12 rounded-2xl border border-[#0f4c81]/15 bg-[#f6f9fc] p-5 md:p-6 flex flex-col gap-4"
     >
       <div className="min-w-0">
-        <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#f5a623] mb-1.5">
-          對應服務與客製化方案
-        </p>
-        <p className="font-bold text-[#0f4c81] text-base md:text-lg leading-snug">
+        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+          <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#f5a623]">
+            對應服務與客製化方案
+          </span>
+          <span className="inline-block rounded-full bg-white border border-[#0f4c81]/15 px-2.5 py-0.5 text-xs font-semibold text-[#0f4c81]">
+            {s.price}
+          </span>
+        </div>
+        <p className="font-bold text-[#0f4c81] text-lg md:text-xl leading-snug">
           {s.service}
-          <span className="ml-2 text-sm font-semibold text-gray-700">{s.price}</span>
         </p>
-        <p className="text-sm text-gray-600 leading-relaxed mt-1">{s.fit}</p>
+        <p className="text-sm text-gray-600 leading-relaxed mt-1.5">{s.fit}</p>
       </div>
-      <div className="flex flex-wrap gap-2.5 flex-shrink-0">
+      <div className="flex flex-wrap items-center gap-2.5 pt-1 border-t border-[#0f4c81]/10">
         <Link
           href="/contact/"
-          className="inline-flex items-center gap-1.5 bg-[#0f4c81] text-white px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#0d3f6b] transition-colors"
+          className="inline-flex items-center gap-1.5 bg-[#0f4c81] text-white px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#0d3f6b] transition-colors whitespace-nowrap"
         >
           <FileText size={15} /> 填表索取報價
         </Link>
@@ -104,21 +108,21 @@ export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
           href={getWhatsAppUrl(waMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#ffb940] transition-colors"
+          className="inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-[#ffb940] transition-colors whitespace-nowrap"
         >
           <MessageCircle size={15} /> WhatsApp
         </a>
         {s.toolHref && s.toolLabel && (
           <Link
             href={s.toolHref}
-            className="inline-flex items-center gap-1.5 border border-[#f5a623] bg-amber-50 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-amber-100 transition-colors"
+            className="inline-flex items-center gap-1.5 border border-[#f5a623] bg-amber-50 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-amber-100 transition-colors whitespace-nowrap"
           >
             <Sparkles size={14} /> {s.toolLabel}
           </Link>
         )}
         <Link
           href={s.href}
-          className="inline-flex items-center gap-1.5 border border-[#0f4c81]/30 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-white transition-colors"
+          className="inline-flex items-center gap-1.5 border border-[#0f4c81]/30 text-[#0f4c81] px-4 py-2.5 rounded-full text-sm font-bold hover:bg-white transition-colors whitespace-nowrap"
         >
           服務詳情 <ArrowRight size={15} />
         </Link>

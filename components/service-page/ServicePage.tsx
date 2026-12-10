@@ -224,8 +224,8 @@ const VERDICT_STYLE: Record<FitOption["verdict"], { label: string; icon: typeof 
 };
 
 function FitCheck({ d, extras }: { d: ServicePageData; extras?: ServiceExtras }) {
-  const [picked, setPicked] = useState<number | null>(null);
-  const opt = picked === null ? null : d.fit.options[picked];
+  const [picked, setPicked] = useState<number>(0);
+  const opt = d.fit.options[picked] ?? d.fit.options[0] ?? null;
   const fitList = extras?.fit;
 
   return (
@@ -326,7 +326,7 @@ function FitCheck({ d, extras }: { d: ServicePageData; extras?: ServiceExtras })
                   className="rounded-3xl border-2 border-dashed border-gray-200 p-8 text-center text-gray-500"
                 >
                   <Sparkles className="mx-auto mb-3 text-[#f5a623]" />
-                  揀左邊最似你嘅情況，呢度會即刻顯示我們會點做。
+                  點選最貼近你現況的項目，即刻查看我們的建議做法。
                 </motion.div>
               )}
             </AnimatePresence>

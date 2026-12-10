@@ -713,9 +713,12 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* ── 可捲動導航區 ── */}
-        <div className="flex-1 overflow-y-auto overscroll-contain">
-          <div className="px-4 pt-4 pb-6 space-y-1">
+        {/* ── 可捲動導航區（min-h-0 防止 flex 子項在 iOS/Android 鎖死捲動）── */}
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
+          <div className="px-4 pt-4 pb-8 space-y-1">
 
             {/* ── 服務手風琴 ── */}
             <div className="rounded-2xl overflow-hidden border border-gray-100">
@@ -740,13 +743,14 @@ export default function Navbar() {
                 id="nav-mobile-services-panel"
                 ref={accordionPanelRef}
                 inert={!mobileServicesOpen}
-                className={`overflow-hidden transition-[max-height,opacity] duration-[400ms] ease-in-out ${
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
                   mobileServicesOpen
-                    ? "max-h-[800px] opacity-100"
-                    : "max-h-0 opacity-0"
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
                 }`}
               >
-                <div className="pb-2 px-2 border-t border-gray-100 pt-2 space-y-2">
+                <div className="overflow-hidden">
+                <div className="pb-2 px-2 border-t border-gray-100 pt-2 space-y-2.5">
                   {serviceGroups.map((group, gi) => (
                     <div key={group.group}>
                       <span className="px-1 pb-1 block text-[10px] font-bold tracking-wider uppercase text-gray-400">
@@ -791,6 +795,7 @@ export default function Navbar() {
                   查看所有服務
                   <ChevronRight size={14} />
                 </Link>
+                </div>
               </div>
             </div>
 

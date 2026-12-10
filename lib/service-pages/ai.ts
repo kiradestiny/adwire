@@ -104,6 +104,56 @@ export const AI_PAGE: ServicePageData = {
     ],
   },
 
+  capabilities: {
+    title: "按香港企業部門劃分：邊啲真實場景最快見到省人手效果？",
+    intro: "管理層唔需要買一個空泛的「AI 概念」，而係解決具體部門的瓶頸。以下係我們最常為初創、中小企以至上市公司落地的 6 大實戰場景：",
+    items: [
+      {
+        icon: Headset,
+        title: "客服與銷售部：AI 查詢分流與報價草稿",
+        desc: "接入 WhatsApp Business API、官網表單及產品價目表，自動整理客戶需求、起草精準回覆並附內部條款來源，由同事確認後發出，大幅縮短回覆時間。",
+        href: "/services/whatsapp-api/",
+        tags: ["WhatsApp 客服", "報價草稿", "人工覆核"],
+      },
+      {
+        icon: FileText,
+        title: "財務與會計部：發票、收據與單據 AI OCR",
+        desc: "自動識別中英文供應商發票、報關單、送貨單及銀行月結單欄位，核對金額異常後批次匯入會計或 ERP 系統，減少人手重複抄數出錯。",
+        href: "/blog/ai-ocr-document-automation-hong-kong-guide/",
+        tags: ["發票 OCR", "對帳異常提醒", "減少人手抄單"],
+      },
+      {
+        icon: FolderSearch,
+        title: "營運與人事部：企業內部 RAG 知識庫",
+        desc: "將散落於 PDF、Word、Google Drive 及舊電郵的 SOP、員工手冊、合約範本與產品規格整合成受權限保護的問答庫，答案必附原文件出處頁碼。",
+        href: "/blog/rag-ai-knowledge-base-hong-kong-guide/",
+        tags: ["內部 SOP 搜尋", "權限分級 RBAC", "附原文出處"],
+      },
+      {
+        icon: Database,
+        title: "管理層與採購部：跨系統營運日報與異常預警",
+        desc: "連接 CRM、庫存及銷售資料庫，每日定時自動匯總關鍵異常（如滯銷 SKU、超期未跟進報價、廣告異常花費），免卻同事每週人手砌 Excel 報告。",
+        href: "/services/crm-erp/",
+        tags: ["管理層日報", "CRM／ERP 整合", "異常預警"],
+      },
+      {
+        icon: Workflow,
+        title: "跨部門審批與文件自動化（AI ＋ RPA 混合）",
+        desc: "固定規則交由穩定低成本的規則式自動化執行，非結構化文字審閱與摘要交由 AI 處理，按任務風險分配技術路線，避免過度設計。",
+        href: "/services/automation/",
+        tags: ["AI＋RPA 混合", "審批流程", "成本可控"],
+      },
+      {
+        icon: ShieldAlert,
+        title: "合規與企業培訓：私隱治理與團隊實戰導入",
+        desc: "協助建立企業內部 AI 使用規範（符合香港 PDPO 私隱原則）、API 不訓練設定，並提供團隊工作坊，確保系統上線後同事真正用得順手。",
+        href: "/blog/hk-enterprise-ai-privacy-pdpo-governance-guide/",
+        tags: ["PDPO 私隱意識", "操作日誌", "同事培訓"],
+      },
+    ],
+    footnote: "所有場景均可先從單一部門的 2 星期試點（POC）開始，用真實公司文件量度準確度，見效才擴展。",
+  },
+
   compare: {
     title: "部署方式：資料會去哪裡？",
     intro: "不同企業適合不同做法，我們會按資料敏感度建議，不會假設所有項目都需要私有化部署。",
@@ -118,8 +168,51 @@ export const AI_PAGE: ServicePageData = {
   },
 
   pricing: {
-    title: "AI 項目收費點計？",
-    intro: "AI 項目費用分兩部分：一次性開發費，以及持續的模型用量和平台費用。我們會先做流程盤點，再按範圍報價。",
+    title: "AI 項目收費與分階段導入參考",
+    intro: "AI 項目費用分兩部分：一次性開發與導入費，以及持續的模型 API 用量（由客戶自有帳戶實報實銷）。我們建議按成熟度分階段投入，先驗證再擴展：",
+    tiers: [
+      {
+        name: "階段一：AI 流程盤點與 POC 試點",
+        price: "按範圍報價",
+        unit: "（約 2 星期驗證）",
+        summary: "先用低風險原型驗證單一核心工序",
+        includes: [
+          "盤點 1–2 條最耗人手工序與資料質素",
+          "用貴公司真實樣本建立可運作試點原型",
+          "量度準確度、錯誤邊界與人工覆核設計",
+          "交付清晰正式開發規格與分項報價單",
+        ],
+        bestFor: "想先見到真實準確度先決定全面投資的企業",
+      },
+      {
+        name: "階段二：單一部門 AI 系統上線",
+        price: "HK$50,000",
+        unit: " 起",
+        summary: "把驗證成功的 AI 工具正式投入日常營運",
+        includes: [
+          "度身開發網頁操作介面／RAG 知識庫／OCR 工具",
+          "企業 API 不作訓練設定與 RBAC 角色權限控管",
+          "對接現有 1–2 個系統（如 WhatsApp／CRM／電郵）",
+          "完整操作日誌、分期 UAT 驗收及同事培訓",
+          "原始碼及知識庫 100% 歸客戶公司擁有",
+        ],
+        bestFor: "客服、財務單據、銷售報價或內部 SOP 升級",
+        highlight: true,
+      },
+      {
+        name: "階段三：全公司多系統 AI 平台",
+        price: "專案分期報價",
+        unit: "（按整合深度）",
+        summary: "多部門 AI Agent 協作與深層系統串接",
+        includes: [
+          "多部門權限隔離與跨系統 ERP／CRM 深度整合",
+          "支援混合部署或企業指定雲端資料駐留架構",
+          "自動化異常預警、管理層數據摘要與稽核報表",
+          "支援採購 RFP 規格文件及長期技術支援選項",
+        ],
+        bestFor: "中大型企業、多分支機構及上市公司數碼轉型",
+      },
+    ],
     factors: [
       { title: "使用場景數量", desc: "先做一個試點流程，成本最可控。" },
       { title: "資料準備", desc: "文件數量、格式及整理程度。" },
