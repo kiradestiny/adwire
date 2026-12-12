@@ -672,6 +672,26 @@ const PRODUCTION_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+// Threads 打手／真人 Seeding：話題雷達 → 策略及人選 → 開 topic → 留言分享及報告
+const THREADS_COLUMNS: FlowColumn[] = [
+  { title: "話題雷達", nodes: [
+    { icon: Search, label: "每日熱話" },
+    { icon: Target, label: "品牌 topic" },
+  ]},
+  { title: "策略及人選", nodes: [
+    { icon: ClipboardList, label: "內容角度" },
+    { icon: Users, label: "KOC・素人" },
+  ]},
+  { title: "開 topic", nodes: [
+    { icon: MessageCircle, label: "真人出 post" },
+    { icon: Send, label: "按時鋪排" },
+  ]},
+  { title: "互動及報告", nodes: [
+    { icon: Heart, label: "留言・share" },
+    { icon: BarChart3, label: "觸及報告" },
+  ]},
+];
+
 export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey; active: number }) {
   switch (kind) {
     case "system":
@@ -718,6 +738,8 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={SOCIAL_COLUMNS} active={active} />;
     case "kol":
       return <FlowDiagram columns={KOL_COLUMNS} active={active} />;
+    case "threads-seeding":
+      return <FlowDiagram columns={THREADS_COLUMNS} active={active} />;
     case "video":
       return <FlowDiagram columns={VIDEO_COLUMNS} active={active} />;
     case "production":

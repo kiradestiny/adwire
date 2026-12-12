@@ -134,6 +134,7 @@ export const SERVICE_LINES: ServiceLine[] = [
       { name: "短片製作", href: "/services/video/" },
       { name: "AI 影片製作", href: "/services/ai-video/" },
       { name: "KOL 網紅營銷", href: "/services/kol/" },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding/" },
       { name: "商業攝影", href: "/services/production/" },
     ],
   },

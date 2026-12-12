@@ -4,10 +4,11 @@
  * 2026-12-08：9 個舊服務頁轉統一模板；2026-10-25：PR #6 五個服務頁改版。
  */
 export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
-  '/services/ads/': '2026-12-10',
-  '/services/social/': '2026-12-08',
+  '/services/ads/': '2026-12-13',
+  '/services/social/': '2026-12-13',
   '/services/video/': '2026-12-08',
-  '/services/kol/': '2026-12-08',
+  '/services/kol/': '2026-12-13',
+  '/services/threads-seeding/': '2026-12-13', // 2026-12-13 新增 Threads 打手／真人 Seeding 頁
   '/services/production/': '2026-12-08',
   '/services/automation/': '2026-12-08',
   '/services/consulting/': '2026-12-08',

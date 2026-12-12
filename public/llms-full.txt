@@ -640,6 +640,7 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 
 ### 服務頁面 (Service Pages)
 - **KOL 網紅營銷：** https://adwire.com.hk/services/kol/
+- **Threads 打手及真人 Seeding：** https://adwire.com.hk/services/threads-seeding/
 - **短視頻製作：** https://adwire.com.hk/services/video/
 - **商業攝影：** https://adwire.com.hk/services/production/
 - **社交媒體管理：** https://adwire.com.hk/services/social/

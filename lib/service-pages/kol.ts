@@ -162,6 +162,7 @@ export const KOL_PAGE: ServicePageData = {
   faqs: KOL_FAQS,
 
   related: [
+    { href: "/services/threads-seeding/", title: "Threads 打手及真人 Seeding", desc: "KOL 出 post 前後加素人討論，令話題延續。" },
     { href: "/services/social/", title: "社交媒體代管", desc: "KOL 內容與品牌帳號配合。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "把 KOL 內容授權做廣告素材放大。" },
     { href: "/services/china-market/", title: "小紅書及中國市場推廣", desc: "小紅書 KOL 種草及專業號。" },

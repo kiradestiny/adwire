@@ -78,6 +78,7 @@ const serviceGroups: {
       { name: "短片製作",         href: "/services/video",      emoji: "🎬", badge: null },
       { name: "AI 影片製作",        href: "/services/ai-video",   emoji: "✨", badge: null },
       { name: "KOL 網紅營銷",       href: "/services/kol",        emoji: "🌟", badge: null },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", emoji: "🧵", badge: "NEW" },
       { name: "商業攝影",           href: "/services/production", emoji: "📷", badge: null },
     ],
   },

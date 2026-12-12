@@ -371,6 +371,22 @@ export const SERVICE_FIT: Record<string, ServiceFit> = {
     ],
   },
 
+  "threads-seeding": {
+    headline: "最適合：有新品、新店或想建立口碑，希望目標客群自己討論品牌的企業。",
+    suitable: [
+      "新品上市或開店，想短時間多人討論",
+      "官方帳號出 post 觸及低",
+      "已有 KOL 計劃，想令話題延續",
+      "願意講清楚公司及產品細節",
+    ],
+    notSuitable: [
+      "只想買 followers 或 like",
+      "唔肯透露公司或產品資料",
+      "產品聲稱冇根據",
+      "每月預算少於 HK$15,000 又想長期做（可先做一次性項目）",
+    ],
+  },
+
   production: {
     headline: "最適合：需要可直接用於電商與廣告的產品／空間影像，而非純紀錄拍攝。",
     suitable: [
