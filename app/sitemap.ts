@@ -94,6 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. 服務子頁面 (Service Pages) — 高優先級
   const serviceRoutes: RouteConfig[] = [
     { url: '/services/kol/',        lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/threads-seeding/', lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/video/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/production/', lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/social/',     lastModified: SERVICE_LAST_UPDATED },

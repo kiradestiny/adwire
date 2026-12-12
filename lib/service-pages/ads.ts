@@ -209,6 +209,7 @@ export const ADS_PAGE: ServicePageData = {
   },
 
   related: [
+    { href: "/services/threads-seeding/", title: "Threads 打手及真人 Seeding", desc: "Threads 廣告以外，用真人討論建立口碑。" },
     { href: "/services/seo/", title: "SEO 及 GEO", desc: "自然搜尋排名，長期穩定流量。" },
     { href: "/services/web/", title: "高轉換 Landing Page", desc: "廣告流量要有一個會轉換的落點。" },
     { href: "/services/ai-video/", title: "AI 影片及廣告素材", desc: "大量素材版本，加快 A/B 測試。" },

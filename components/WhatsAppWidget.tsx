@@ -31,6 +31,7 @@ export default function WhatsAppWidget() {
   const phoneNumber = WHATSAPP_NUMBER;
 
   const getWhatsAppMessage = (path: string): string => {
+    if (path.includes("/services/threads-seeding")) return "Hello ADWire, 我想了解 Threads 打手／真人 Seeding 推廣！";
     if (path.includes("/services/kol"))        return "Hello ADWire, 我想了解更多關於 KOL 網紅營銷的服務！";
     if (path.includes("/services/ads"))        return "Hello ADWire, 我想了解更多關於成效廣告投放的服務！";
     if (path.includes("/services/video"))      return "Hello ADWire, 我想了解更多關於短片製作的服務！";

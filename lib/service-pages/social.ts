@@ -154,6 +154,7 @@ export const SOCIAL_PAGE: ServicePageData = {
   faqs: SOCIAL_FAQS,
 
   related: [
+    { href: "/services/threads-seeding/", title: "Threads 打手及真人 Seeding", desc: "官方帳號以外，由真人帳號開 topic 及留言。" },
     { href: "/services/kol/", title: "KOL 網紅營銷", desc: "配對合適 KOL，擴大口碑。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "把表現好的帖文用廣告放大。" },
     { href: "/services/ai-video/", title: "AI 影片製作", desc: "AI 剪片、配音及廣告素材，增加 Reels 數量。" },

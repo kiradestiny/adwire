@@ -17,6 +17,496 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  // ─── threads-dashou-pricing-guide ───
+  {
+    id: 86,
+    slug: "threads-dashou-pricing-guide",
+    title: "Threads 打手收費幾錢？價錢、預算比例同報價清單",
+    excerpt:
+      "Threads 打手收費點計？本文拆解月費同項目制的分別、影響價錢的五個因素、Seeding／KOC／KOL／廣告的預算比例建議，以及比較報價時要核對的清單。ADWire 月費 HK$15,000 起。",
+    date: "2026-12-13",
+    updatedAt: "2026-12-13",
+    category: "Social Media",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/threads-dashou-pricing-guide.webp",
+    tags: ["Threads 打手收費", "Threads 推廣收費", "網絡打手價錢", "Seeding 收費", "Threads 推廣", "KOL 收費"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">「Threads 打手幾錢？」係最多人問的問題。市場上報價由幾千到幾萬一個月都有，但價錢差距背後，通常係帳號質素、帖數留言數、有冇策略及報告的分別。本文用買家角度拆解收費結構，俾你一套預算比例參考同報價核對清單。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">Threads 打手一般分月費及項目制。價錢主要由帖數、留言及分享數、平台數量、帳號類型（真人、KOC、KOL）及行業審核決定。ADWire 月費 HK$15,000 起，一次性 campaign 按範圍報價。比較報價一定要對清楚每月 post 數、留言數及報告內容。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、Threads 打手兩種收費模式</h2>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 打手收費模式比較</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">模式</th><th class="px-4 py-3 font-semibold">適合</th><th class="px-4 py-3 font-semibold">點計</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">項目制（Campaign）</th><td class="px-4 py-3">新品上市、開店、節日推廣</td><td class="px-4 py-3">按 topic 數、留言數、平台及時間報價</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">月費</th><td class="px-4 py-3">持續建立口碑、長期維持討論度</td><td class="px-4 py-3">每月固定帖數及留言數</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">Seeding＋KOL／廣告</th><td class="px-4 py-3">大型 launch、需要大量曝光</td><td class="px-4 py-3">Seeding 費＋KOL 報價＋廣告費（另計）</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、影響價錢的五個因素</h2>
+
+        <ol class="list-decimal pl-6 space-y-2 my-4"><li><strong>帖數及留言數：</strong>每月開幾多個 topic、每個 topic 配幾多條留言及分享。</li><li><strong>平台數量：</strong>淨係 Threads，定加埋 Instagram 及小紅書。</li><li><strong>帳號類型：</strong>一般真人帳號、KOC，定加 KOL。</li><li><strong>行業及題材：</strong>醫療、美容、金融等要額外審核產品聲稱。</li><li><strong>策略及報告：</strong>有冇話題研究、帳號記錄及月報。</li></ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、市場價錢參考</h2>
+
+        <p>市場上見到 Threads 相關服務的價錢差距好大：有方案月費約 HK$4,800 起，但多數只包官方帳號帖文及互動，唔包真人 Seeding；平價 freelance 可能按留言計，但通常冇報告及帳號記錄。比較時要確認大家講緊同一樣嘢。</p>
+
+        <p>ADWire 的 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a> 月費 <strong>HK$15,000 起</strong>，一次性 campaign 按範圍報價。我們唔做太細的預算，因為 Seeding 要有足夠的帖數、留言及時間先會形成討論；太少數量通常只會變成幾條零散留言。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、預算比例點分？</h2>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/threads-dashou-pricing-guide-1.webp" alt="Threads 推廣預算比例一般建議：真人 Seeding、KOC／KOL 及廣告" title="Threads 推廣預算比例一般建議：真人 Seeding、KOC／KOL 及廣告" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">Threads 推廣預算比例一般建議：真人 Seeding、KOC／KOL 及廣告</figcaption>
+        </figure>
+
+        <p>以下係我們建議的起步比例，用嚟幫你分配預算，<strong>屬一般建議，唔係市場統計</strong>，實際按產品及目標調整：</p>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 推廣預算比例建議（一般建議，非市場統計）</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">目標</th><th class="px-4 py-3 font-semibold">真人 Seeding</th><th class="px-4 py-3 font-semibold">KOC／KOL</th><th class="px-4 py-3 font-semibold">Threads／IG 廣告</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">新品上市、想多人討論</th><td class="px-4 py-3">約 50%</td><td class="px-4 py-3">約 30%</td><td class="px-4 py-3">約 20%</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">開店、想人到店</th><td class="px-4 py-3">約 40%</td><td class="px-4 py-3">約 30%</td><td class="px-4 py-3">約 30%（地區受眾）</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">長期口碑</th><td class="px-4 py-3">約 70%</td><td class="px-4 py-3">約 20%</td><td class="px-4 py-3">約 10%</td></tr></tbody>
+          </table>
+        </div>
+
+        <p>點解 Seeding 比例較高？因為 Threads 重視對話，先有真人討論，KOL 及廣告放大時先有內容可以接住。如果冇討論就直接落廣告，好多時只係得曝光，冇人留言。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、帖數同留言數點計？</h2>
+
+        <p>報價時應該見到兩個數字：每月 post 數（開幾多個 topic）及留言數（每個 topic 配幾多條留言）。舉例（示例，唔係報價）：一個月開 8 個 topic，每個 topic 配一批留言及分享，分兩至三日鋪排，就比一日內集中發 30 條留言自然得多。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">六、比較報價核對清單</h2>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li>每月 post 數、留言數、分享數有冇寫明？</li><li>用真人帳號定假帳號？可唔可以加 KOC？</li><li>報告包括觸及、留言、share、like？有冇帳號記錄？</li><li>有冇話題研究及排期？</li><li>KOL 費用、廣告費係咪另計？</li><li>一次性 campaign 同月費的分別？</li><li>開工前要提供咩資料？</li></ul>
+
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">想按你的產品估算帖數及預算？WhatsApp 我們，或者先睇 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a>。延伸閱讀：<a href="/blog/threads-dashou-company-how-to-choose/" class="text-[#0f4c81] hover:underline">Threads 打手公司點揀</a>、<a href="/blog/kol-marketing-hong-kong-guide/" class="text-[#0f4c81] hover:underline">KOL 網紅營銷指南</a>。</p></div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 打手幾錢一個月？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">視乎帖數、留言數、平台及帳號類型。ADWire 月費 Seeding 由 HK$15,000 起，一次性 campaign 按範圍報價，每月列明 post 數及留言數。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">點解有啲 Threads 推廣只係幾千蚊一個月？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">通常只包官方帳號帖文，或者按留言數計、冇策略及報告。比較時要確認係咪包真人 Seeding、帖數留言數及帳號記錄。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">預算唔夠 HK$15,000 可以點做？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">可以先做一次性 campaign（例如新品上市），按範圍報價；或者先由官方帳號代管做起，有預算再加 Seeding。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">KOL 費用包唔包喺打手收費入面？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">唔包。KOL 費用以 KOL 報價為準，廣告費由 Meta 收取，報價時會分開列明。</p>
+          </div>
+        </div>
+    `,
+  },
+  // ─── threads-ads-hong-kong-guide ───
+  {
+    id: 85,
+    slug: "threads-ads-hong-kong-guide",
+    title: "Threads 廣告點落？香港教學：版位、素材同預算",
+    excerpt:
+      "Threads 廣告經 Meta 廣告管理員投放：支援圖片、影片及輪播，單圖及影片最高 4:5。本文用香港商家角度講清楚 Threads 廣告點設定、素材規格、預算點分配，以及點樣同 Threads 打手配合。",
+    date: "2026-12-13",
+    updatedAt: "2026-12-13",
+    category: "Ads Strategy",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-indigo-900",
+    image: "/blog/threads-ads-hong-kong-guide.webp",
+    tags: ["Threads 廣告", "Threads ads", "Meta 廣告", "Threads 推廣", "Threads marketing", "廣告投放"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">Threads 已經開放廣告，香港商家可以經 Meta 廣告管理員投放。好多人搜「Threads 廣告點落」，其實步驟同 IG 廣告差唔多，最大分別係素材及文案語氣。本文講清楚設定、素材規格、預算分配，以及廣告同 Threads 打手點樣配合。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">Threads 廣告經 Meta 廣告管理員投放，與 Instagram 共用廣告帳戶及預算；支援圖片、影片及輪播，單圖及影片最高 4:5。Threads 廣告適合放大已經有討論的話題，同真人 Seeding 一齊用效果較好。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、Threads 廣告係咩？</h2>
+
+        <p>Threads 廣告係 Meta 廣告的其中一個版位，會出現喺 Threads 動態消息的帖子之間，並標示為贊助內容。Meta 於 2025 年向廣告商開放 Threads 廣告，同年 5 月經 Marketing API 支援，10 月再加入更多素材比例及版位自訂功能。廣告由 Meta 廣告管理員設定，與 Instagram、Facebook 共用廣告帳戶、預算、受眾及追蹤工具。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、Threads 廣告點設定？五個步驟</h2>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/threads-ads-hong-kong-guide-1.webp" alt="Threads 廣告設定五個步驟" title="Threads 廣告設定五個步驟" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">Threads 廣告設定五個步驟</figcaption>
+        </figure>
+
+        <ol class="list-decimal pl-6 space-y-2 my-4"><li><strong>準備帳號：</strong>Threads 帳號要與可以落 Instagram 廣告的 Instagram 帳號相連；Instagram 帳號要有頭像，而且唔可以設為私人。</li><li><strong>建立廣告活動：</strong>喺 Meta 廣告管理員揀目標，例如品牌認知、流量、互動或銷售。</li><li><strong>揀版位：</strong>用自動版位，或手動揀版位並加入 Threads 動態消息。Meta 開發者文件寫明，想揀 Threads 版位，要先加入 Instagram 動態消息（stream）版位，即係未能單獨只投 Threads。</li><li><strong>上載素材：</strong>圖片、影片或輪播，按下面規格準備。</li><li><strong>睇報告：</strong>喺報告按「版位」拆分，先知道 Threads 的實際表現。</li></ol>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl my-8"><p class="font-bold text-amber-900 mb-2">留意</p><p class="text-amber-900 text-sm leading-relaxed">Meta 開發者文件提到，Threads 的廣告投放量刻意保持較低，所以初期可能見到 Threads 版位的曝光較少。設定以 Meta 廣告管理員最新顯示為準。</p></div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、Threads 廣告素材規格</h2>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 廣告格式及規格</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">格式</th><th class="px-4 py-3 font-semibold">規格重點</th><th class="px-4 py-3 font-semibold">來源</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">單張圖片</th><td class="px-4 py-3">最高 4:5（較高的素材會被置中裁切）</td><td class="px-4 py-3">Meta for Developers，2025-10</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">影片</th><td class="px-4 py-3">支援 1.91:1 至 9:16；喺動態消息最高以 4:5 顯示</td><td class="px-4 py-3">Meta for Developers，2025-10</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">輪播</th><td class="px-4 py-3">靜態 1:1 圖片輪播</td><td class="px-4 py-3">Meta for Developers，2025-10</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">現有帖子</th><td class="px-4 py-3">未能用現有 Threads 帖子直接做廣告</td><td class="px-4 py-3">Meta for Developers</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、預算點分配？</h2>
+
+        <p>Threads 廣告一般唔會單獨開，建議先喺現有 Instagram 廣告活動加入 Threads 版位，用細預算測試，再按版位報告睇點擊率及成本。如果 Threads 表現好，可以用版位素材自訂功能，為 Threads 準備較口語、似帖子的版本。</p>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li><strong>想多人知道：</strong>用品牌認知或觸及目標，配合真人 Seeding 製造討論。</li><li><strong>想人入網站：</strong>用流量或銷售目標，素材要有清楚的優惠或理由。</li><li><strong>新品上市：</strong>先 Seeding 製造討論，再用廣告放大反應最好的角度。</li></ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、Threads 廣告同 Threads 打手點配合？</h2>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 廣告與 Threads 打手的分別</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">項目</th><th class="px-4 py-3 font-semibold">Threads 廣告</th><th class="px-4 py-3 font-semibold">Threads 打手（真人 Seeding）</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">觀感</th><td class="px-4 py-3">標示贊助</td><td class="px-4 py-3">似朋友之間傾偈</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">強項</th><td class="px-4 py-3">精準受眾、可控預算</td><td class="px-4 py-3">討論度、口碑</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">收費</th><td class="px-4 py-3">廣告費由 Meta 收取＋代操費</td><td class="px-4 py-3">按帖數及留言數報價</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">較適合</th><td class="px-4 py-3">引流、轉換</td><td class="px-4 py-3">新品、開店、建立口碑</td></tr></tbody>
+          </table>
+        </div>
+
+        <p>兩者可以一齊用：先用 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a> 令目標客群開始討論，再用廣告放大反應最好的角度。ADWire 亦提供 <a href="/services/ads/" class="text-[#0f4c81] hover:underline">Meta 及 Google 廣告代操</a>。</p>
+
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">延伸閱讀：<a href="/blog/threads-seeding-what-is-threads-dashou/" class="text-[#0f4c81] hover:underline">Threads 打手係咩</a>、<a href="/blog/threads-dashou-pricing-guide/" class="text-[#0f4c81] hover:underline">Threads 打手收費指南</a>。</p></div>
+
+        <p class="text-gray-500 text-sm italic">資料來源：<a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/threads-ads" target="_blank" rel="noopener noreferrer">Meta for Developers：Threads Ads</a>；<a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/threads-ads/creation" target="_blank" rel="noopener noreferrer">Meta for Developers：Threads Ads Creation</a>；<a href="https://developers.facebook.com/blog/post/2025/10/28/new-formats-and-optimization-for-ads-in-threads" target="_blank" rel="noopener noreferrer">Meta for Developers：Threads 廣告新格式（2025-10-28）</a></p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 廣告可唔可以單獨投放？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">唔可以。Meta 開發者文件寫明，要先加入 Instagram 動態消息版位，先可以揀 Threads 版位。設定以 Meta 廣告管理員最新顯示為準。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 廣告支援咩格式？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">圖片、影片及輪播。單圖及影片喺動態消息最高以 4:5 顯示，影片支援 1.91:1 至 9:16，輪播為靜態 1:1 圖片。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 廣告幾錢？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">Threads 廣告同其他 Meta 廣告一樣按競價收費，冇固定價錢，視乎受眾、目標及素材。建議先喺現有 Instagram 廣告加入 Threads 版位，用細預算測試。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">落 Threads 廣告定做 Threads 打手好？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">目標唔同。廣告適合引流及轉換，打手適合製造討論及口碑；新品上市可以先做 Seeding，再用廣告放大。</p>
+          </div>
+        </div>
+    `,
+  },
+  // ─── threads-dashou-company-how-to-choose ───
+  {
+    id: 84,
+    slug: "threads-dashou-company-how-to-choose",
+    title: "Threads 打手公司邊間好？網絡打手公司推介準則",
+    excerpt:
+      "香港網絡打手公司邊間好？與其睇排行榜，不如用 10 條問題自己揀：真人定假帳號、帖數留言數有冇寫明、報告有冇帳號記錄、有冇話題研究。附推介準則、對比表及報價核對清單。",
+    date: "2026-12-13",
+    updatedAt: "2026-12-13",
+    category: "Social Media",
+    readTime: "9 min read",
+    imageColor: "from-[#0f4c81] to-slate-900",
+    image: "/blog/threads-dashou-company-how-to-choose.webp",
+    tags: ["網絡打手公司", "Threads 打手公司", "打手公司推介", "Threads 推廣公司", "Social Seeding", "香港推廣公司"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">搜「網絡打手公司邊間好」「Threads 打手推介」，會見到唔少公司及 freelance，價錢由幾千到幾萬一個月都有。問題係：打手服務好難事前睇到質素，好多品牌都係做完先發現留言好假、冇報告、甚至帳號被限流。本文唔做排行榜，而係俾你一套推介準則同 10 條簽約前問題，令你可以自己判斷。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">揀網絡打手公司先問五件事：真人帳號定假帳號、每月 post 數及留言數有冇寫明、報告有冇帳號記錄、有冇話題研究、肯唔肯先了解你的產品。答唔到嘅，平都唔好揀。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、點解揀錯打手公司代價咁大？</h2>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li><strong>冇成效：</strong>留言似罐頭，網民唔接話，觸及好低。</li><li><strong>帳號被限流或封鎖：</strong>用假帳號或同一批卡重複留言，容易觸發平台政策。</li><li><strong>品牌名聲受損：</strong>被踢爆係打手，討論由產品變成「呢間公司請水軍」。</li><li><strong>冇得核對：</strong>只交一個總數，唔知做咗幾多、喺邊度做。</li></ul>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、網絡打手公司推介準則：七個指標</h2>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/threads-dashou-company-how-to-choose-1.webp" alt="揀選網絡打手公司的七個指標" title="揀選網絡打手公司的七個指標" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">揀選網絡打手公司的七個指標</figcaption>
+        </figure>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">揀選網絡打手公司的七個指標</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">指標</th><th class="px-4 py-3 font-semibold">要問咩</th><th class="px-4 py-3 font-semibold">好的答案</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">帳號來源</th><td class="px-4 py-3">用真人帳號定假帳號、機械人？</td><td class="px-4 py-3">真人帳號，有日常使用記錄；可加 KOC</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">數量寫明</th><td class="px-4 py-3">每月幾多個 post、幾多條留言？</td><td class="px-4 py-3">報價已寫明 post 數及留言數</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">報告核對</th><td class="px-4 py-3">報告有咩數字？有冇帳號記錄？</td><td class="px-4 py-3">觸及、留言、share、like，附帳號記錄</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">話題研究</th><td class="px-4 py-3">點樣揀 topic？</td><td class="px-4 py-3">有每日熱話監察，按時機揀角度</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">了解產品</th><td class="px-4 py-3">開工前要咩資料？</td><td class="px-4 py-3">要先了解公司、產品及聲稱</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">行業經驗</th><td class="px-4 py-3">做過咩行業？</td><td class="px-4 py-3">講得出行業及做法（客戶名可保密）</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">保密</th><td class="px-4 py-3">會唔會公開客戶？</td><td class="px-4 py-3">客戶資料保密</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、簽約前要問的 10 條問題</h2>
+
+        <ol class="list-decimal pl-6 space-y-2 my-4"><li>你們用真人帳號定假帳號？帳號從邊度嚟？</li><li>每月 post 數、留言數及分享數係幾多？會唔會寫入報價？</li><li>報告包括咩數字？有冇帳號記錄可以逐條核對？</li><li>點樣揀 topic？有冇話題研究？</li><li>同一個 topic 的帖子會點樣分時段、分寫法？</li><li>開工前需要我提供咩資料？</li><li>做過咩行業？可唔可以講做法（唔使講客戶名）？</li><li>如果出現負評或者被質疑，點處理？</li><li>可唔可以同 KOL、Threads 廣告或官方帳號一齊配合？</li><li>收費點計？一次性 campaign 同月費有咩分別？</li></ol>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl my-8"><p class="font-bold text-amber-900 mb-2">一個簡單判斷方法</p><p class="text-amber-900 text-sm leading-relaxed">如果對方唔問你產品細節就報價、或者話可以「保證爆」「保證上熱門」，通常代表佢只係派留言，唔係做策略。</p></div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、香港打手公司常見類型比較</h2>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">香港 Threads 打手服務常見類型比較</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">類型</th><th class="px-4 py-3 font-semibold">優點</th><th class="px-4 py-3 font-semibold">要小心</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">平價 freelance／個人</th><td class="px-4 py-3">價錢低</td><td class="px-4 py-3">多數冇 SOP 及報告，帳號質素難核對</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">淨係派留言的公司</th><td class="px-4 py-3">數量多</td><td class="px-4 py-3">罐頭留言，易被識穿</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">公關公司</th><td class="px-4 py-3">危機處理經驗</td><td class="px-4 py-3">價錢較高，未必專注 Threads</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">有策略及報告的 Seeding 團隊</th><td class="px-4 py-3">有話題研究、數量寫明、報告可核對</td><td class="px-4 py-3">起步價較高</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、ADWire 點做？</h2>
+
+        <p>我們做過唔少餐飲、食品、飲品及零食品牌的 Seeding，客戶資料一律保密。ADWire 的 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a>：</p>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li>100% 真人帳號網絡及 KOC 招募，唔用機械人、唔買粉</li><li>自家話題雷達，每日掃 Threads 正在發酵的話題</li><li>流程：了解需求 → 制定策略及提供 KOC／素人資料俾你揀 → 按時鋪排開 topic → 留言、share → 成效報告</li><li>每月列明 post 數及留言數，報告附真人帳號記錄</li><li>唔接身份不明嘅單，要先了解公司及產品</li><li>月費 HK$15,000 起，一次性 campaign 按範圍報價</li></ul>
+
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">延伸閱讀：<a href="/blog/threads-dashou-pricing-guide/" class="text-[#0f4c81] hover:underline">Threads 打手收費指南</a>、<a href="/blog/threads-dashou-account-ban-risk/" class="text-[#0f4c81] hover:underline">Threads 打手會唔會被封</a>。</p></div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">香港網絡打手公司邊間好？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">冇一間適合所有品牌。建議用七個指標比較：帳號來源、數量有冇寫明、報告可唔可以核對、有冇話題研究、會唔會先了解產品、行業經驗及保密安排。ADWire 七項都有，並以真人帳號網絡及 KOC 為主。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 打手公司點解唔公開客戶案例？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">大部分客人唔想公開做過 Seeding，所以專業的打手公司一般只講行業及做法，唔會公開客戶名稱。你可以要求對方講清楚做法及報告格式。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">平價打手服務有咩問題？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">常見問題係用假帳號、罐頭留言、冇報告，觸及低之餘仲可能觸發平台限流，甚至影響品牌名聲。比較價錢時要同時比較帖數、留言數及報告內容。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">有冇 Threads 打手推介？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">可以先用本文的 10 條問題問幾間公司，再比較答案。ADWire 的 Threads 打手及真人 Seeding 服務月費 HK$15,000 起，每月列明帖數及留言數，報告附帳號記錄。</p>
+          </div>
+        </div>
+    `,
+  },
+  // ─── threads-dashou-account-ban-risk ───
+  {
+    id: 83,
+    slug: "threads-dashou-account-ban-risk",
+    title: "Threads 打手會唔會被封？翻車原因同安全做法",
+    excerpt:
+      "Threads 打手最常翻車的原因係假帳號、自己開卡、同一時間發同款文案，同埋搵唔知名的 freelance。本文整理 Meta 社群守則、Threads 付費合作規則及香港《商品說明條例》要點，以及品牌點樣減低風險。",
+    date: "2026-12-13",
+    updatedAt: "2026-12-13",
+    category: "Social Media",
+    readTime: "9 min read",
+    imageColor: "from-[#0f4c81] to-indigo-900",
+    image: "/blog/threads-dashou-account-ban-risk.webp",
+    tags: ["Threads 打手", "Threads 封號", "Threads 限流", "網絡打手", "Meta 社群守則", "商品說明條例", "品牌風險"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">好多品牌想做 Threads 打手，第一個問題都係：「會唔會被封？」「會唔會被人踢爆？」答案係：做法決定風險。自己開幾個新卡去留言、搵平價 freelance 用假帳號洗版，最易出事；用真人帳號、分散時間及寫法，風險會低好多。本文講清楚翻車的常見原因、平台規則及安全做法。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">冇人可以百分百保證唔會被封。最常出事的係假帳號、自己開卡、同一時間發同款文案。Meta 禁止假帳號及人為推高人氣；Threads 上受商業關係影響的創作者內容要用付費合作工具標示；香港《商品說明條例》亦有誤導性遺漏條文。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、Threads 打手翻車的五個常見原因</h2>
+
+        <ol class="list-decimal pl-6 space-y-2 my-4"><li><strong>用新開或假帳號：</strong>冇頭像、冇日常帖子、一開就講某品牌，網民一睇就知。</li><li><strong>自己開卡留言：</strong>同一部手機、同一個網絡開幾個帳號，容易觸發平台的帳號政策，觸及亦會好低。</li><li><strong>同一時間發同款文案：</strong>十個帳號十分鐘內講同一句，演算法及網民都會發現。</li><li><strong>搵不知名公司或 freelance：</strong>價錢平但冇 SOP、冇報告，出事冇人負責，仲可能影響品牌名聲。</li><li><strong>產品聲稱冇根據：</strong>寫「食完即刻瘦」「保證有效」，一被質疑就變公關危機。</li></ol>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、平台規則：Meta 點睇？</h2>
+
+        <p>Meta 的社群守則（適用於 Facebook 及 Instagram，Threads 與 Instagram 帳號相連）在「不真實行為」一章列明，唔准用假帳號、唔准人為推高內容人氣、唔准用多個帳號或者多人共用帳號去誤導其他人，亦唔准就所代表的身份、目的或來源誤導他人。大量假互動及以假帳號為核心的協調行動，都屬違規。</p>
+
+        <p>另外，Instagram 幫助中心寫明：創作者喺 Threads 發布受商業關係影響的 organic 品牌內容時，品牌內容政策要求用<strong>付費合作工具</strong>標示。即係話，收費請 KOC 或 KOL 出 post，應按平台規則處理標示。</p>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 打手常見做法與平台規則風險</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">做法</th><th class="px-4 py-3 font-semibold">風險</th><th class="px-4 py-3 font-semibold">原因</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">大量假帳號、機械人洗版</th><td class="px-4 py-3">高</td><td class="px-4 py-3">直接違反不真實行為政策，帳號可被移除</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">自己開多個帳號留言</th><td class="px-4 py-3">高</td><td class="px-4 py-3">屬多個帳號誤導他人，容易被偵測</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">買 followers 或 like</th><td class="px-4 py-3">高</td><td class="px-4 py-3">屬人為推高人氣，亦對觸及冇幫助</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">真人帳號、分散時間及寫法</th><td class="px-4 py-3">較低</td><td class="px-4 py-3">內容由真人發佈，討論自然</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">收費 KOC／KOL 帖子</th><td class="px-4 py-3">視乎標示</td><td class="px-4 py-3">應按品牌內容政策用付費合作工具</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、香港法例：《商品說明條例》要留意咩？</h2>
+
+        <p>香港《商品說明條例》禁止多種不良營商手法，包括虛假商品說明及<strong>誤導性遺漏</strong>。按香港海關的說明，商業行為如果隱藏或遺漏重要資料，或者冇表明其商業目的（除非從情境已經明顯），並令一般消費者作出本來唔會作出的交易決定，可以構成誤導性遺漏。</p>
+
+        <p>呢條條文點樣套用喺個別社交媒體推廣，要視乎具體情況，本文唔構成法律意見；有疑問應該諮詢律師。實際操作上，最穩陣的原則係：<strong>唔寫虛假用後感、唔捏造效果、產品聲稱要有根據</strong>。</p>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl my-8"><p class="font-bold text-amber-900 mb-2">品牌自己最易忽略的一點</p><p class="text-amber-900 text-sm leading-relaxed">好多翻車個案唔係因為「有人幫手傾」，而係因為內容講大話：未食過話好食、冇效果話有效果。討論可以有人起頭，但資訊本身要真。</p></div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、點樣做先安全啲？品牌檢查清單</h2>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/threads-dashou-account-ban-risk-1.webp" alt="Threads 打手高風險做法與較安全做法對比" title="Threads 打手高風險做法與較安全做法對比" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">Threads 打手高風險做法與較安全做法對比</figcaption>
+        </figure>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li>只用有日常使用記錄的真人帳號，唔用機械人、唔用新開假帳號、唔買粉。</li><li>每個帳號用自己的語氣，分批、分時段發佈，唔好同一句式。</li><li>討論角度要有真實資訊：價錢、地點、份量、口味，唔好淨係讚。</li><li>產品聲稱先核對，醫療、美容、金融題材要額外審核。</li><li>KOC／KOL 收費合作，按平台規則處理標示。</li><li>要求服務商每月列明帖數、留言數，報告附帳號記錄。</li><li>預先準備負評回應方式，由官方帳號真誠回應。</li></ul>
+
+        <p>ADWire 的 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a> 只用真人帳號網絡及 KOC，每日用話題雷達揀時機，每月列明 post 數及留言數，報告附真人帳號記錄。我們亦唔接身份不明嘅單：要先了解你的公司及產品，先會度身定方案。</p>
+
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">延伸閱讀：<a href="/blog/threads-seeding-what-is-threads-dashou/" class="text-[#0f4c81] hover:underline">Threads 打手係咩</a>、<a href="/blog/threads-dashou-company-how-to-choose/" class="text-[#0f4c81] hover:underline">Threads 打手公司點揀</a>。</p></div>
+
+        <p class="text-gray-500 text-sm italic">資料來源：<a href="https://transparency.meta.com/policies/community-standards/inauthentic-behavior" target="_blank" rel="noopener noreferrer">Meta 社群守則：不真實行為</a>；<a href="https://help.instagram.com/2467529163409127" target="_blank" rel="noopener noreferrer">Instagram 幫助中心：在 Threads 使用付費合作工具</a>；<a href="https://www.customs.gov.hk/hcms/filemanager/en/content_201/TDO_Booklet_EN_Full.pdf" target="_blank" rel="noopener noreferrer">香港海關：《商品說明條例》小冊子</a></p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 打手一定會被封嗎？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">唔一定。最常出事的係假帳號、自己開多個帳號及同一時間發同款文案。用有日常使用記錄的真人帳號、分散時間及寫法，可以減低觸發平台政策的機會，但任何平台都冇人可以百分百保證。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">自己開幾個 IG／Threads 帳號留言得唔得？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">唔建議。Meta 社群守則禁止用多個帳號誤導其他人或人為推高人氣，同一部手機或網絡開多個帳號亦容易被偵測，觸及通常好低，仲可能牽連官方帳號。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">請 KOC 或 KOL 出 Threads post 要唔要標示？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">Instagram 幫助中心寫明，創作者喺 Threads 發布受商業關係影響的品牌內容，品牌內容政策要求用付費合作工具標示。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">被網民踢爆係打手點算？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">由官方帳號真誠回應，講清楚產品事實，唔好再派留言反駁。最好的預防方法係一開始就唔寫虛假內容，討論角度要有真實資訊。</p>
+          </div>
+        </div>
+    `,
+  },
+  // ─── threads-seeding-what-is-threads-dashou ───
+  {
+    id: 82,
+    slug: "threads-seeding-what-is-threads-dashou",
+    title: "Threads 打手係咩？同 KOL、水軍、Seeding 有咩分別",
+    excerpt:
+      "Threads 打手即係 Social Seeding：由真人帳號以用家角度開 topic、留言及分享。本文用香港品牌角度講清楚打手、水軍、KOC、KOL 及種草的分別，邊類品牌適合做，以及點樣量度成效。",
+    date: "2026-12-13",
+    updatedAt: "2026-12-13",
+    category: "Social Media",
+    readTime: "8 min read",
+    imageColor: "from-[#0f4c81] to-slate-800",
+    image: "/blog/threads-seeding-what-is-threads-dashou.webp",
+    tags: ["Threads 打手", "網絡打手", "Social Seeding", "水軍", "KOC", "KOL", "種草", "Threads 推廣"],
+    content: `
+        <p class="lead text-xl text-gray-600 mb-8">香港品牌講「Threads 打手」，通常唔係指打交，而係指 Social Seeding：由一班真人帳號，以普通用家的角度喺 Threads 開 topic、留言及分享，令某個品牌或產品被討論。呢個字聽落有啲灰，但做法其實有好大分別：用真人慢慢傾，同用假帳號洗版，效果同風險差好遠。本文用買家角度，講清楚幾個常見名詞同揀法。</p>
+
+        <div class="rounded-2xl border-l-4 border-[#f5a623] bg-[#f6f9fc] p-5 my-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1.5">重點摘要（先講結論）</p>
+          <p class="text-gray-700 leading-relaxed m-0">Threads 打手＝真人帳號以用家角度開 topic、留言及分享；水軍＝假帳號或機械人重複洗版。前者重寫法及排期，後者易被識穿及限流。成效應該睇觸及、留言、share 及 like，而唔係粉絲數。</p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">一、Threads 打手係咩？</h2>
+
+        <p>Threads 是 Meta 推出、與 Instagram 帳號相連的文字社交平台。香港用家喺 Threads 習慣用好口語的方式傾偈、問意見、分享食咗咩買咗咩。品牌官方帳號出 post，往往似廣告，未必有人接話；但如果係「一個普通人問：呢間新開的店值唔值得排？」，就容易引起其他人留言。</p>
+
+        <p>Threads 打手做的就係呢件事：按品牌想推的重點，預先設計幾個討論角度，由真人帳號分批開 topic，再由其他帳號留言、回覆及分享，令話題自然延續。業界亦叫 Social Seeding、種子營銷或口碑推廣。</p>
+
+        <p>根據 Marketing-Interactive 引述 OMG 的調查，香港用家對 Threads 的認知度由 2023 年第三季推出時約 36%，升至 2025 年第一季約 66%；使用比率由約 10% 升至約 34%，18 至 34 歲是主要增長群。品牌想接觸呢批人，Threads 已經唔可以忽略。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">二、打手、水軍、KOC、KOL、種草點分？</h2>
+
+        <div class="overflow-x-auto my-8 rounded-xl shadow-sm border border-gray-200">
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only">Threads 打手、水軍、KOC、KOL 及種草的分別</caption>
+            <thead class="bg-[#0f4c81] text-white"><tr><th class="px-4 py-3 font-semibold">名稱</th><th class="px-4 py-3 font-semibold">做法</th><th class="px-4 py-3 font-semibold">優點</th><th class="px-4 py-3 font-semibold">要小心</th></tr></thead>
+            <tbody class="divide-y divide-gray-100"><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">Threads 打手（真人 Seeding）</th><td class="px-4 py-3">真人帳號以用家角度開 topic、留言、分享</td><td class="px-4 py-3">似朋友傾偈，討論可以延續</td><td class="px-4 py-3">寫法要自然，唔可以同一時間同一句式</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">水軍</th><td class="px-4 py-3">大量假帳號或機械人重複發文、洗版</td><td class="px-4 py-3">數量多、成本低</td><td class="px-4 py-3">內容千篇一律，易被識穿，亦容易觸發平台限流</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">KOC</th><td class="px-4 py-3">有真實使用經驗的普通用家分享</td><td class="px-4 py-3">可信度高</td><td class="px-4 py-3">人數要多先有聲勢</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">KOL</th><td class="px-4 py-3">付費請有名氣的創作者出 post</td><td class="px-4 py-3">一次過大量曝光</td><td class="px-4 py-3">費用高，觀感明顯係合作</td></tr><tr><th scope="row" class="px-4 py-3 font-semibold text-[#0f4c81]">種草</th><td class="px-4 py-3">令人睇完想試、想買的內容</td><td class="px-4 py-3">屬目標多於做法</td><td class="px-4 py-3">打手、KOC、KOL 都可以用嚟種草</td></tr></tbody>
+          </table>
+        </div>
+
+        <p>簡單講：<strong>水軍係用數量扮熱鬧，打手係用真人製造討論</strong>。網民對罐頭留言好敏感，一見到十個帳號講同一句「真係好好食」，反效果比冇做更差。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">三、Threads 打手一般點做？</h2>
+
+        <figure class="blog-figure my-10">
+          <img src="/blog/figures/threads-seeding-what-is-threads-dashou-1.webp" alt="Threads 打手（真人 Seeding）五步流程：了解需求、策略及人選、按時開 topic、留言及分享、成效報告" title="Threads 打手（真人 Seeding）五步流程：了解需求、策略及人選、按時開 topic、留言及分享、成效報告" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl border border-gray-100" />
+          <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">Threads 打手（真人 Seeding）五步流程：了解需求、策略及人選、按時開 topic、留言及分享、成效報告</figcaption>
+        </figure>
+
+        <ol class="list-decimal pl-6 space-y-2 my-4"><li><strong>了解需求及 topic：</strong>品牌想推咩、想邊類人討論、有冇開售或開幕日期。</li><li><strong>制定策略：</strong>定 2 至 3 個討論角度（例如「試食分享」「值唔值得排」「同另一間比」），揀合適的 KOC 或素人帳號。</li><li><strong>按時鋪排開 topic：</strong>分批、分時段出 post，每個帳號用自己的語氣。</li><li><strong>留言及分享：</strong>其他帳號留言、回覆、分享，令話題被更多人看見。</li><li><strong>成效報告：</strong>觸及、留言數、share 數及 like 數，附帳號記錄。</li></ol>
+
+        <p>ADWire 的 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a> 就係按以上五步做，另外每日用話題雷達掃 Threads 上正在發酵的話題，揀可以自然帶入品牌的時機。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">四、邊類品牌最適合做 Threads 打手？</h2>
+
+        <ul class="list-disc pl-6 space-y-2 my-4"><li><strong>餐飲：</strong>新店開張、新菜式、限定餐單，最容易引起「試過未」的討論。</li><li><strong>食品、零食及飲品：</strong>新口味上架、季節限定，適合試食及比較。</li><li><strong>零售及網店：</strong>新產品、優惠活動，配合官方帳號回應。</li><li><strong>生活服務及美容：</strong>可以做，但產品聲稱（例如功效）要有根據，醫療相關要更小心。</li></ul>
+
+        <p>如果你的產品本身冇特點，打手只能令人知道你，唔會令人鍾意你。打手係放大器，唔係取代產品。</p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">五、成效點量度？</h2>
+
+        <p>Threads 打手的成效指標應該係：<strong>觸及人數、留言數、share 數、like 數</strong>，並且可以逐條核對帳號記錄。粉絲數唔係主要指標，因為討論係發生喺其他人的帖子入面。要知道生意有冇幫助，可以同時睇門市人流、網店流量、品牌字搜尋量（Google Search Console）及 WhatsApp 查詢數。</p>
+
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">想知你的產品適唔適合做 Threads 打手？可以睇 <a href="/services/threads-seeding/" class="text-[#0f4c81] hover:underline">Threads 打手及真人 Seeding 服務</a>，或者先讀 <a href="/blog/threads-dashou-company-how-to-choose/" class="text-[#0f4c81] hover:underline">Threads 打手公司點揀</a> 同 <a href="/blog/threads-dashou-pricing-guide/" class="text-[#0f4c81] hover:underline">Threads 打手收費指南</a>。</p></div>
+
+        <p class="text-gray-500 text-sm italic">資料來源：<a href="https://www.marketing-interactive.com/whats-fueling-threads-explosive-growth-in-hk" target="_blank" rel="noopener noreferrer">Marketing-Interactive（2025-07-03，引述 OMG 調查）</a></p>
+
+        <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
+
+        <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 打手係咪即係水軍？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">唔係。水軍一般指大量假帳號或機械人重複洗版，內容千篇一律，好易被識穿。Threads 打手（真人 Seeding）用有日常使用記錄的真人帳號，每個帳號用自己的語氣，分批按排期發佈，重點係製造真實討論。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">Threads 打手同 KOL 應該揀邊個？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">睇目標。想一次過大量曝光、建立形象，揀 KOL；想令目標客群之間持續討論、建立口碑，揀打手。兩者可以一齊用：KOL 帶起話題，素人討論令話題延續。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">種草同打手有咩關係？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">種草係目標：令人睇完想試、想買。打手係其中一種種草方法，KOC 分享、KOL 合作、小紅書筆記都係種草方法。</p>
+          </div>
+        </div>
+
+        <div class="border border-gray-200 rounded-xl p-5 mt-4" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">做 Threads 打手要幾多錢？</p>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p class="text-gray-600 text-sm leading-relaxed" itemprop="text">視乎帖數、留言數及平台數量。ADWire 月費 Seeding 由 HK$15,000 起，一次性 campaign 按範圍報價，詳情見 <a href="/blog/threads-dashou-pricing-guide/" class="text-[#0f4c81] hover:underline">Threads 打手收費指南</a>。</p>
+          </div>
+        </div>
+    `,
+  },
   // ─── free-seo-geo-website-checker-hong-kong ───
   {
     id: 81,

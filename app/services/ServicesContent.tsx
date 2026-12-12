@@ -188,6 +188,15 @@ const pillars = [
         link: "/services/kol",
       },
       {
+        id: "threads-seeding",
+        title: "Threads 打手及真人 Seeding",
+        icon: Megaphone,
+        content:
+          "以真人帳號網絡及 KOC，在 Threads、Instagram 及小紅書按排期開 topic、留言及分享。每日話題雷達，每月列明帖數及留言數，報告附帳號記錄。",
+        features: ["話題雷達及 Seeding 策略", "KOC／素人人選", "開 topic、留言及分享", "觸及、留言、share 報告"],
+        link: "/services/threads-seeding",
+      },
+      {
         id: "production",
         title: "商業攝影與影片製作",
         icon: Target,
@@ -216,6 +225,7 @@ const allServices = [
   { name: "社交媒體管理與代管", outcome: "內容企劃、視覺設計、社群互動與月報", link: "/services/social/", group: "marketing", best: "沒有內部內容團隊" },
   { name: "短片製作", outcome: "直式短片的策劃、拍攝、剪輯與交付", link: "/services/video/", group: "marketing", best: "需要穩定產出短片素材" },
   { name: "KOL 與網紅營銷", outcome: "KOL 篩選、議價、簡報與成效歸因", link: "/services/kol/", group: "marketing", best: "需要第三方口碑與曝光" },
+  { name: "Threads 打手及真人 Seeding", outcome: "真人帳號開 topic、留言及分享，附帳號記錄報告", link: "/services/threads-seeding/", group: "marketing", best: "新品上市、開店或想建立口碑" },
   { name: "商業攝影與影片製作", outcome: "產品攝影、企業影片、活動攝錄與後期", link: "/services/production/", group: "marketing", best: "需要品牌影像素材" },
   { name: "中國市場推廣", outcome: "小紅書、抖音、微信、百度等渠道與內地 GEO", link: "/services/china-market/", group: "cross", best: "香港品牌要進入內地市場" },
   { name: "香港市場在地化推廣", outcome: "為內地及海外品牌做香港落實與本地化內容", link: "/services/hong-kong-market/", group: "cross", best: "內地或海外品牌要進入香港" },
