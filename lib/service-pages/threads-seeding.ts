@@ -28,7 +28,7 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
   eyebrow: "Threads・Instagram・小紅書｜真人帳號",
   h1: ["Threads 打手及真人 Seeding 推廣", "令目標客群自己講起你個品牌"],
   lead:
-    "ADWire 是香港葵芳的營銷及 AI 公司。我們用真人帳號網絡及 KOC，在 Threads、Instagram 及小紅書按計劃開 topic、留言及分享，令品牌喺目標客群之間被討論。每日用話題雷達睇住正在發酵的話題，每月列明帖數及留言數，報告附真人帳號記錄。做過唔少餐飲、食品及飲品品牌，客戶資料一律保密。",
+    "我們用真人帳號網絡及 KOC，在 Threads、Instagram 及小紅書按計劃開 topic、留言及分享，令品牌喺目標客群之間被討論。每日用話題雷達睇住正在發酵的話題，每月列明帖數及留言數，報告附真人帳號記錄。做過唔少餐飲、食品及飲品品牌，客戶資料一律保密。",
   promises: [
     "100% 真人帳號，唔用機械人、唔買粉",
     "每月列明 post 數、留言數，報告附帳號記錄",
