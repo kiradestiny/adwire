@@ -145,10 +145,11 @@ export const ADS_PAGE: ServicePageData = {
 
   proof: {
     title: "真實廣告成效（個別案例，非平均值）",
-    intro: "以下是已公開的項目，可以點入看做法和結果。",
+    intro: "以下是已公開的項目，部分可以點入看做法和結果。",
     items: [
       { href: "/portfolio/beauty-ads-roas/", title: "美妝新品發佈廣告（Meta，8 週）", industry: "美妝", stat: "8x", statLabel: "ROAS（由 2.1x）", scope: "50+ 組素材 A/B 測試、三層漏斗，獲客成本由 HK$380 降至 HK$95。" },
-      { href: "/portfolio/xiaohongshu-paid-ads/", title: "小紅書資訊流廣告優化", industry: "健康食品", stat: "4.3x", statLabel: "ROAS（由 1.8x）", scope: "30+ 組種草式素材測試，CPL 降低 66%。" },
+      // 2026-12-14 負責人確認：樂天為直接客戶，可寫服務範圍；不寫 GMV 等成效數字
+      { title: "Rakuten 樂天（直接客戶）", industry: "網購平台", stat: "直接客戶", statLabel: "Google 及 Meta 廣告", scope: "Google 搜尋、YouTube、GDN 廣告，配合 Meta 品牌認知及銷售廣告。" },
       { href: "/portfolio/global-trade-b2b-ads/", title: "Global Trade B2B LinkedIn 廣告", industry: "國際貿易", stat: "15+", statLabel: "合格詢盤／月", scope: "LinkedIn 廣告配合 Landing Page 及電郵培育序列。" },
     ],
   },

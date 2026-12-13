@@ -818,6 +818,69 @@ function Process({ d }: { d: ServicePageData }) {
   );
 }
 
+// ─── 10b. 採購同 IT 部門常問（2026-12-14）────────────────────────────
+// 大機構揀系統／AI 供應商，最關心爛尾、私隱、保養同綁死。相關專頁本來只喺 footer，
+// 呢度喺系統、網站、AI 類服務頁嘅主要閱讀路線直接連過去。
+const PROCUREMENT_KEYS = new Set<ServicePageData["key"]>([
+  "system", "crm-erp", "pos-system", "membership-system", "property-management-system",
+  "web", "ecommerce", "ai", "ai-agency", "automation", "whatsapp-api", "bud-fund", "education", "consulting", "dtspp", "ngo-system", "ai-training", "enterprise",
+]);
+
+const PROCUREMENT_ITEMS = [
+  { href: "/delivery/", title: "做到一半會唔會爛尾？", desc: "七個階段、每階段交付文件、UAT 驗收，付款同交付物掛鈎。" },
+  { href: "/security/", title: "客戶資料放喺邊？點符合 PDPO？", desc: "資料存放地、存取權限、加密、備份及外洩通報流程。" },
+  { href: "/warranty/", title: "上線之後邊個跟？會唔會被綁死？", desc: "保固範圍、三種保養模式及 SLA；原始碼同帳戶歸你，換供應商有交接。" },
+  { href: "/vendor-info/", title: "開新供應商要填嘅資料", desc: "公司資料、團隊分工、合作模式，以及可提供嘅採購文件。" },
+  { href: "/ai-governance/", title: "AI 用邊個模型？法務點審？", desc: "模型選擇、資料處理地點、人手覆核及 AI 輸出處理。" },
+  { href: "/contact/", title: "要 2 至 5 份報價比較？", desc: "分項報價、SOW 草稿，按需要簽廉潔及反圍標確認書。" },
+];
+
+function ProcurementBlock({ d }: { d: ServicePageData }) {
+  if (!PROCUREMENT_KEYS.has(d.key)) return null;
+  return (
+    <section id="procurement" aria-label="採購同 IT 部門常問" className="scroll-mt-32 py-16 md:py-20 bg-[#f4f8fc] border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHead
+          eyebrow="For Procurement & IT"
+          title="採購、IT 同法務部門通常會問"
+          intro="公司、學校、NGO 開新供應商時最常問嘅問題，答案都寫咗喺專頁，方便你直接轉交同事審閱。"
+        />
+        {/* 2026-12-14：付費需求診斷（負責人確認：按範圍報價，落單可豁免或扣減） */}
+        <div className="mb-6 rounded-2xl bg-[#0f4c81] text-white p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5">
+          <div className="flex-1">
+            <p className="font-bold text-lg">範圍未定？可以先做需求診斷</p>
+            <p className="text-sm text-white/80 leading-relaxed mt-1.5">
+              按診斷範圍報價（業務流程、網站或 SEO／GEO）。交付需求清單、流程圖，以及基本、建議、完整三個方案的報價，
+              方便你內部比較同審批。決定落單，診斷費可豁免或在項目費中扣減。
+            </p>
+          </div>
+          <a href="#contact" className="inline-flex items-center justify-center gap-2 bg-[#f5a623] text-white font-bold px-6 py-3 rounded-xl hover:bg-[#e09210] transition-colors whitespace-nowrap">
+            查詢需求診斷 <ArrowRight size={16} />
+          </a>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {PROCUREMENT_ITEMS.map((it) => (
+            <Link
+              key={it.href}
+              href={it.href}
+              className="group rounded-2xl bg-white border border-gray-100 p-5 shadow-sm hover:border-[#0f4c81]/40 hover:shadow-md transition-all"
+            >
+              <p className="font-bold text-[#0f4c81] leading-snug flex items-start gap-2">
+                <ShieldCheck size={18} className="text-[#f5a623] mt-0.5 flex-shrink-0" />
+                {it.title}
+              </p>
+              <p className="text-sm text-gray-600 leading-relaxed mt-2">{it.desc}</p>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f4c81] mt-3 group-hover:gap-2 transition-all">
+                了解詳情 <ArrowRight size={13} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── 11. 深入了解（深度內容 + 技術規格，摺疊）──────────────────────────
 
 function DeepDive({ extra, extras }: { extra?: ReactNode; extras?: ServiceExtras }) {
@@ -1183,6 +1246,7 @@ export default function ServicePage({ data, afterProblems, afterHow, afterPricin
       {afterPricing}
       <Proof d={data} />
       <Process d={data} />
+      <ProcurementBlock d={data} />
       <Faq d={data} />
       <DeepDive extra={deepDiveExtra} extras={extras} />
       <Related d={data} />

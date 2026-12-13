@@ -71,7 +71,7 @@ const coreServices = [
 
 /* 配套服務（2026-12-13 更新：補返 Threads、AI 影片、CRM／ERP、POS、物管、會員、
    WhatsApp API、網店、BUD 及顧問；四組按客人會點揀排）。
-   badge 只標 2026-11 之後新開的服務頁。 */
+   badge 目前不使用（2026-12-14 負責人要求移除所有 NEW 標籤：服務一直都有做）。 */
 type OtherService = {
   icon: typeof Search;
   title: string;
@@ -85,19 +85,19 @@ type OtherService = {
 
 const otherServices: OtherService[] = [
   // 數碼營銷
-  { icon: MessagesSquare, title: "Threads 打手及真人 Seeding", desc: "真人帳號及 KOC 喺 Threads、IG、小紅書開 topic、留言同分享，每月列明帖數及留言數。", link: "/services/threads-seeding", group: "marketing", color: "text-gray-900", bg: "bg-gray-100", badge: "NEW" },
+  { icon: MessagesSquare, title: "Threads 打手及真人 Seeding", desc: "真人帳號及 KOC 喺 Threads、IG、小紅書開 topic、留言同分享，每月列明帖數及留言數。", link: "/services/threads-seeding", group: "marketing", color: "text-gray-900", bg: "bg-gray-100" },
   { icon: Megaphone, title: "KOL 網紅營銷", desc: "按品牌定位及預算配對 KOL 層級，由篩選、內容監修到成效追蹤。", link: "/services/kol", group: "marketing", color: "text-orange-600", bg: "bg-orange-100" },
   { icon: BarChart3, title: "成效廣告投放", desc: "Google、Meta、YouTube 及 LinkedIn 廣告策略與持續優化，服務費與媒體預算分開計算。", link: "/services/ads", group: "marketing", color: "text-green-600", bg: "bg-green-100" },
   { icon: Share2, title: "社交媒體管理", desc: "IG／FB 專頁代營運，內容創作、排程發佈、粉絲互動一站式管理。", link: "/services/social", group: "marketing", color: "text-pink-600", bg: "bg-pink-100" },
-  { icon: Clapperboard, title: "AI 影片製作", desc: "AI 剪片、廣東話 AI 配音、字幕及動態圖解，將現有素材變成 Reels 同廣告片。", link: "/services/ai-video", group: "marketing", color: "text-violet-600", bg: "bg-violet-100", badge: "NEW" },
+  { icon: Clapperboard, title: "AI 影片製作", desc: "AI 剪片、廣東話 AI 配音、字幕及動態圖解，將現有素材變成 Reels 同廣告片。", link: "/services/ai-video", group: "marketing", color: "text-violet-600", bg: "bg-violet-100" },
   { icon: Smartphone, title: "短片製作", desc: "劇本、拍攝及剪輯；列明腳本、拍攝日數、剪輯版本、字幕及交片時間。", link: "/services/video", group: "marketing", color: "text-blue-600", bg: "bg-blue-100" },
   { icon: Camera, title: "商業攝影", desc: "企業宣傳片、活動錄影及產品攝影，列明拍攝時數、成品數量及使用權。", link: "/services/production", group: "marketing", color: "text-rose-600", bg: "bg-rose-100" },
   // 系統及自動化
-  { icon: Database, title: "CRM／ERP 導入及整合", desc: "Odoo、HubSpot、Zoho 等現成系統設定，或者訂造，再同現有軟件 API 對接。", link: "/services/crm-erp", group: "system", color: "text-sky-700", bg: "bg-sky-100", badge: "NEW" },
-  { icon: CreditCard, title: "POS 收銀系統", desc: "揀合適 POS，再同網店、會員、庫存及會計接通；做唔到的流程可以訂造。", link: "/services/pos-system", group: "system", color: "text-emerald-700", bg: "bg-emerald-100", badge: "NEW" },
-  { icon: Building, title: "物業管理系統", desc: "住戶資料、管理費收款、維修報告、通告、訪客及設施預約集中管理。", link: "/services/property-management-system", group: "system", color: "text-amber-700", bg: "bg-amber-100", badge: "NEW" },
-  { icon: Users, title: "會員系統", desc: "會員資料、積分、儲值、續期及活動報名，門市、網店同手機用同一個會員編號。", link: "/services/membership-system", group: "system", color: "text-fuchsia-700", bg: "bg-fuchsia-100", badge: "NEW" },
-  { icon: MessageCircle, title: "WhatsApp Business API", desc: "多人共用一個號碼、自動回覆及分流、預約提醒，同 CRM 或網店對接。", link: "/services/whatsapp-api", group: "system", color: "text-green-700", bg: "bg-green-100", badge: "NEW" },
+  { icon: Database, title: "CRM／ERP 導入及整合", desc: "Odoo、HubSpot、Zoho 等現成系統設定，或者訂造，再同現有軟件 API 對接。", link: "/services/crm-erp", group: "system", color: "text-sky-700", bg: "bg-sky-100" },
+  { icon: CreditCard, title: "POS 收銀系統", desc: "揀合適 POS，再同網店、會員、庫存及會計接通；做唔到的流程可以訂造。", link: "/services/pos-system", group: "system", color: "text-emerald-700", bg: "bg-emerald-100" },
+  { icon: Building, title: "物業管理系統", desc: "住戶資料、管理費收款、維修報告、通告、訪客及設施預約集中管理。", link: "/services/property-management-system", group: "system", color: "text-amber-700", bg: "bg-amber-100" },
+  { icon: Users, title: "會員系統", desc: "會員資料、積分、儲值、續期及活動報名，門市、網店同手機用同一個會員編號。", link: "/services/membership-system", group: "system", color: "text-fuchsia-700", bg: "bg-fuchsia-100" },
+  { icon: MessageCircle, title: "WhatsApp Business API", desc: "多人共用一個號碼、自動回覆及分流、預約提醒，同 CRM 或網店對接。", link: "/services/whatsapp-api", group: "system", color: "text-green-700", bg: "bg-green-100" },
   { icon: Bot, title: "企業流程自動化", desc: "將重複工序自動化並連接現有系統，包含人工覆核、失敗重試及錯誤通知。", link: "/services/automation", group: "system", color: "text-purple-600", bg: "bg-purple-100" },
   // 網站及電商
   { icon: Globe, title: "網頁設計及開發", desc: "企業官網及 Landing Page，按項目評估 WordPress、Astro 或 Next.js。", link: "/services/web", group: "web", color: "text-indigo-600", bg: "bg-indigo-100" },

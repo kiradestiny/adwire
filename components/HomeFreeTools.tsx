@@ -23,7 +23,7 @@ const TOOLS = [
     time: "約 1 分鐘・唔使登記",
     href: "/threads-post-check/",
     cta: "檢查我份草稿",
-    badge: "NEW",
+    badge: "免費",
   },
   {
     icon: Calculator,
@@ -32,7 +32,7 @@ const TOOLS = [
     time: "約 1 分鐘・唔使登記",
     href: "/threads-budget-calculator/",
     cta: "計推廣預算",
-    badge: "NEW",
+    badge: "免費",
   },
   {
     icon: ClipboardCheck,
@@ -41,7 +41,7 @@ const TOOLS = [
     time: "約 2 分鐘",
     href: "/threads-checklist/",
     cta: "開始檢查",
-    badge: "NEW",
+    badge: "免費",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function HomeFreeTools() {
                 <div className="w-12 h-12 rounded-2xl bg-[#0f4c81] text-white flex items-center justify-center">
                   <t.icon size={24} />
                 </div>
-                <span className={`text-[11px] font-bold rounded-full px-2.5 py-1 ${t.badge === "NEW" ? "bg-[#f5a623] text-white" : "bg-[#0f4c81]/10 text-[#0f4c81]"}`}>
+                <span className={`text-[11px] font-bold rounded-full px-2.5 py-1 bg-[#0f4c81]/10 text-[#0f4c81]`}>
                   {t.badge}
                 </span>
               </div>

@@ -139,11 +139,12 @@ export const KOL_PAGE: ServicePageData = {
 
   proof: {
     title: "真實 KOL 項目（個別案例，非平均值）",
-    intro: "以下是已公開的項目，可以點入看做法和結果。",
+    intro: "以下是已公開的項目，部分可以點入看做法和結果。",
     items: [
       { href: "/portfolio/cafe-reels-viral/", title: "隱世啡客爆紅實錄", industry: "餐飲", stat: "30+", statLabel: "新增客源（桌／週）", scope: "3 條劇情式 Reels 配合 5 位微網紅同步探店。" },
       { href: "/portfolio/xiaohongshu-seeding/", title: "小紅書品牌種草計劃", industry: "美妝／消費品", stat: "500萬+", statLabel: "筆記總曝光量", scope: "三層種草矩陣，品牌小紅書搜尋量增長 312%。" },
-      { href: "/portfolio/yummy-food-reels/", title: "食品品牌爆款短片", industry: "食品", stat: "100K+", statLabel: "平均觀看／條", scope: "15 秒美食短片，吸引年輕族群轉發。" },
+      // 2026-12-14 負責人確認 AVS 同意公開（約 2025 年 11 月）；數字來自項目報告
+      { title: "義務工作發展局（AVS）義工招募", industry: "非牟利機構", stat: "300+", statLabel: "新增義工", scope: "KOL 推廣義工平台及義工獎項，合共 20 篇圖片帖及 IG Reels，總曝光約 20 至 30 萬。" },
     ],
   },
 

@@ -28,7 +28,7 @@ const serviceGroups: {
       { name: "會員系統",           href: "/services/membership-system", emoji: "🎁", badge: null },
       { name: "物業管理系統",       href: "/services/property-management-system", emoji: "🏢", badge: null },
       { name: "網頁設計及開發",     href: "/services/web",        emoji: "🎨", badge: null },
-      { name: "網店及電商開發",     href: "/services/ecommerce",  emoji: "🛒", badge: "NEW" },
+      { name: "網店及電商開發",     href: "/services/ecommerce",  emoji: "🛒", badge: null },
       { name: "網頁設計收費",       href: "/services/web/#pricing", emoji: "💰", badge: null },
     ],
   },
@@ -45,7 +45,7 @@ const serviceGroups: {
     group: "SEO & GEO",
     links: [
       { name: "SEO 搜尋引擎優化",   href: "/services/seo",        emoji: "🔍", badge: null },
-      { name: "GEO 生成式搜尋優化", href: "/services/geo",        emoji: "🤖", badge: "NEW" },
+      { name: "GEO 生成式搜尋優化", href: "/services/geo",        emoji: "🤖", badge: null },
       { name: "免費 SEO／GEO 自檢", href: "/seo-geo-check",       emoji: "✅", badge: "免費" },
     ],
   },
@@ -54,13 +54,18 @@ const serviceGroups: {
     links: [
       { name: "企業顧問服務",       href: "/services/consulting", emoji: "🧭", badge: null },
       { name: "BUD 專項基金供應商", href: "/services/bud-fund",   emoji: "🏛️", badge: null },
+      { name: "機構資助總覽",       href: "/funding",             emoji: "📋", badge: null },
+      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp", emoji: "🧩", badge: null },
+      { name: "企業 AI 培訓",       href: "/services/ai-training", emoji: "🎓", badge: null },
     ],
   },
   {
     group: "Industry Solutions",
     links: [
+      { name: "企業及集團",         href: "/services/enterprise", emoji: "🏢", badge: null },
       { name: "學校及教育機構",     href: "/services/education",  emoji: "🏫", badge: null },
       { name: "診所及醫療機構",     href: "/services/healthcare", emoji: "🏥", badge: null },
+      { name: "NGO 及社福機構",     href: "/services/ngo-system", emoji: "🤝", badge: null },
     ],
   },
   {
@@ -78,7 +83,7 @@ const serviceGroups: {
       { name: "短片製作",         href: "/services/video",      emoji: "🎬", badge: null },
       { name: "AI 影片製作",        href: "/services/ai-video",   emoji: "✨", badge: null },
       { name: "KOL 網紅營銷",       href: "/services/kol",        emoji: "🌟", badge: null },
-      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", emoji: "🧵", badge: "NEW" },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", emoji: "🧵", badge: null },
       { name: "免費 Threads 帖文健檢", href: "/threads-post-check", emoji: "🩺", badge: "免費" },
       { name: "商業攝影",           href: "/services/production", emoji: "📷", badge: null },
     ],

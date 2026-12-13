@@ -69,7 +69,7 @@ function FundingSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
             <FundingCard
               icon={Landmark}
               badge="優質教育基金"
@@ -103,7 +103,25 @@ function FundingSection() {
                 "全年接受申請，直至 2027/28 學年（截止申請日期：2028 年 8 月 31 日）。",
               ]}
             />
+            {/* 2026-12-14 新增：CITG 屬每年經常性撥款，學校日常 IT 支援及軟件訂閱多數由此支付 */}
+            <FundingCard
+              icon={Wallet}
+              badge="教育局"
+              title="綜合資訊科技津貼（CITG）"
+              amount="每年撥款，按學校類別及班數計"
+              rows={[
+                "屬學校每年的經常性撥款，2026/27 學年繼續發放。",
+                "可用於技術支援服務、軟件及授權訂閱、網域、網絡保安，以及資訊科技設施保養及更新。",
+                "適合支付學校網站保養、系統訂閱及技術支援合約等持續開支。",
+              ]}
+            />
         </div>
+
+        <p className="text-sm text-gray-600 leading-relaxed mb-8 max-w-4xl mx-auto text-center">
+          採購方面，按教育局《資助學校採購程序指引》（2024），5,000 元以上至 5 萬元須取得最少 2 個口頭報價，
+          5 萬元以上至 20 萬元須最少 5 個書面報價，20 萬元以上須最少 5 份標書。我們的報價單按這類程序準備，
+          並可按學校要求簽署廉潔條款。
+        </p>
 
         <div className="bg-white border border-gray-100 rounded-2xl p-7 shadow-sm">
           <h3 className="text-lg font-bold text-[#0f4c81] mb-4 flex items-center gap-2">
