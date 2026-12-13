@@ -264,6 +264,25 @@ const AI_TRAINING_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+const ENTERPRISE_COLUMNS: FlowColumn[] = [
+  { title: "盤點", nodes: [
+    { icon: Database, label: "現有 ERP／CRM" },
+    { icon: ClipboardList, label: "最花人手的工序" },
+  ]},
+  { title: "方案及報價", nodes: [
+    { icon: FileText, label: "三個方案", sub: "基本／建議／完整" },
+    { icon: Receipt, label: "分項報價及 SOW" },
+  ]},
+  { title: "分階段交付", nodes: [
+    { icon: Workflow, label: "整合及自動化" },
+    { icon: CheckCircle2, label: "逐階段 UAT" },
+  ]},
+  { title: "上線及優化", nodes: [
+    { icon: Rocket, label: "交接及培訓" },
+    { icon: TrendingUp, label: "保養及營銷配套" },
+  ]},
+];
+
 // AI 影片：素材 → 腳本 → AI 剪輯／配音 → 人手審核 → 多版本出街
 const AI_VIDEO_COLUMNS: FlowColumn[] = [
   { title: "素材", nodes: [
@@ -808,6 +827,8 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={NGO_COLUMNS} active={active} />;
     case "ai-training":
       return <FlowDiagram columns={AI_TRAINING_COLUMNS} active={active} />;
+    case "enterprise":
+      return <FlowDiagram columns={ENTERPRISE_COLUMNS} active={active} />;
     default:
       return null;
   }

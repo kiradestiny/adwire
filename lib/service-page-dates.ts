@@ -16,6 +16,7 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/dtspp/':       '2026-12-14', // 2026-12-14 新增
   '/services/ngo-system/':  '2026-12-14', // 2026-12-14 新增
   '/services/ai-training/': '2026-12-14', // 2026-12-14 新增
+  '/services/enterprise/':  '2026-12-14', // 2026-12-14 新增
   '/services/healthcare/': '2026-12-08',
   '/services/seo/':    '2026-12-10',
   '/services/geo/':    '2026-12-10',

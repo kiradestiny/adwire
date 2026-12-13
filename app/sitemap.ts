@@ -131,6 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/dtspp/',             lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/ngo-system/',        lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/ai-training/',       lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/enterprise/',        lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/ai-video/',          lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/whatsapp-api/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/crm-erp/',           lastModified: SERVICE_LAST_UPDATED },
@@ -155,6 +156,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/warranty/',   lastModified: TRUST_PAGES_ADDED },
     { url: '/vendor-info/', lastModified: '2026-12-14' },
     { url: '/funding/',     lastModified: '2026-12-14' },
+    { url: '/ai-governance/', lastModified: '2026-12-14' },
   ].map((route) => ({
     ...route,
     changeFrequency: 'monthly' as RouteConfig['changeFrequency'],

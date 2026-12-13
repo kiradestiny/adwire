@@ -98,6 +98,15 @@ const LINKS = [
   { href: "/security/", title: "資訊安全、PDPO 與資料處理", icon: ShieldCheck },
   { href: "/warranty/", title: "保固、保養方案與 SLA", icon: Wrench },
   { href: "/tech-stack/", title: "技術棧與選型原則", icon: Server },
+  { href: "/ai-governance/", title: "AI 管治及私隱", icon: ShieldCheck },
+];
+
+const WHY = [
+  { t: "合規做法寫清楚", d: "資料存放、權限、備份、外洩通報及 AI 資料處理都有書面做法，方便法務及 IT 審閱。" },
+  { t: "月費服務最短 3 個月", d: "毋須簽 12 個月，試做後再決定是否續約。" },
+  { t: "原始碼及帳戶歸你", d: "唔綁死一間供應商；轉換供應商時提供交接文件及會議。" },
+  { t: "系統同營銷一隊做晒", d: "系統、AI、網站、SEO／GEO、廣告由同一團隊負責，查詢可直接入系統。" },
+  { t: "先用現成平台，唔夠先訂造", d: "Dynamics 365、Odoo、HubSpot、Zoho、n8n 等先整合，減低風險及成本。" },
 ];
 
 const BRANDS = ["Rakuten", "7-Eleven", "The Ritz-Carlton", "Kerry Hotel", "Hotel ICON", "Kirin Ichiban", "Mister Donut", "Matsuya", "Miki House"];
@@ -129,6 +138,20 @@ export default function VendorInfoPage() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        <section className="py-16 bg-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8">點解機構會揀 ADWire</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {WHY.map((w) => (
+                <div key={w.t} className="rounded-2xl border border-gray-200 p-5">
+                  <h3 className="font-bold text-[#0f4c81] mb-1.5">{w.t}</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{w.d}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

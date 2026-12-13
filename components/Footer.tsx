@@ -153,6 +153,7 @@ export default function Footer() {
             <li><FooterLink href="/delivery">交付流程與文件</FooterLink></li>
             <li><FooterLink href="/security">安全與合規</FooterLink></li>
             <li><FooterLink href="/warranty">保固與保養</FooterLink></li>
+            <li><FooterLink href="/ai-governance">AI 管治及私隱</FooterLink></li>
             <li><FooterLink href="/vendor-info">供應商資料一覽</FooterLink></li>
             <li>
               {/* AI Info：改為低調文字連結（見檔頭註解第 5 點） */}

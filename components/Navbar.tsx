@@ -62,6 +62,7 @@ const serviceGroups: {
   {
     group: "Industry Solutions",
     links: [
+      { name: "企業及集團",         href: "/services/enterprise", emoji: "🏢", badge: null },
       { name: "學校及教育機構",     href: "/services/education",  emoji: "🏫", badge: null },
       { name: "診所及醫療機構",     href: "/services/healthcare", emoji: "🏥", badge: null },
       { name: "NGO 及社福機構",     href: "/services/ngo-system", emoji: "🤝", badge: null },

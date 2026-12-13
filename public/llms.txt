@@ -32,6 +32,7 @@
 - [資訊安全及 PDPO 資料處理](https://adwire.com.hk/security/)
 - [保固期、保養方案與 SLA](https://adwire.com.hk/warranty/)
 - [供應商資料一覽（公司資料、團隊、合作模式、採購文件）](https://adwire.com.hk/vendor-info/)
+- [AI 管治及私隱（模型、資料存放、人手覆核，對應私隱專員公署 AI 模範框架）](https://adwire.com.hk/ai-governance/)
 - [完整知識庫 llms-full.txt](https://adwire.com.hk/llms-full.txt)
 - [XML Sitemap](https://adwire.com.hk/sitemap.xml)
 
@@ -67,6 +68,7 @@
 - [數碼轉型支援先導計劃 2.0](https://adwire.com.hk/services/dtspp/)：2.0 籌備中（截至 2026 年 12 月未公布開始日期），ADWire 未登記為方案供應商；提供工序盤點及 AI 試點（SOP 轉 AI 助手 HK$1,500 起）。
 - [NGO 及社福機構系統開發](https://adwire.com.hk/services/ngo-system/)：會員、義工、活動報名及內部管理系統，協助社署專項基金 IT 項目技術部分及報價，配合 SRAA 及 PIA。
 - [企業 AI 培訓及 Copilot 導入](https://adwire.com.hk/services/ai-training/)：按部門設計的 AI 工作坊及公司 AI 使用守則；可提供 NITTP 申請所需課程資料，是否獲資助由秘書處審批。
+- [企業及集團系統整合及 AI 導入](https://adwire.com.hk/services/enterprise/)：為已有 ERP、CRM 或 Microsoft 365 的企業做系統整合（Dynamics 365、Odoo、HubSpot、Zoho）、自動化、AI 應用及 Copilot 導入；分階段交付、分項報價及 SOW；需求診斷落單可豁免或扣減。
 - [Threads 打手及真人 Seeding](https://adwire.com.hk/services/threads-seeding/)：以真人帳號網絡及 KOC 在 Threads、Instagram 及小紅書開話題、留言及分享（不使用機械人或假帳號）；每日話題雷達；每月列明帖數及留言數，報告列出觸及、留言、分享及讚好數字並附帳號紀錄。月費 HK$15,000 起，一次性項目按範圍報價；客戶名稱保密，較多為餐飲、食品及飲品品牌。
   - 免費 Threads 工具（無需登記）：[Threads 帖文健檢](https://adwire.com.hk/threads-post-check/)（按「鉤・料・位・接」四項評分，提示廣告字眼、engagement bait、誇大聲稱及 500 字元上限，並提供改寫方向）；[Threads 推廣預算計算器](https://adwire.com.hk/threads-budget-calculator/)（按目標、行業、平台及時間建議 topic 數、留言數及真人帳號數）；[開始前 20 項檢查清單](https://adwire.com.hk/threads-checklist/)。
 - [短視頻製作](https://adwire.com.hk/services/video/)、[KOL 網紅營銷](https://adwire.com.hk/services/kol/)、[商業攝影與影片製作](https://adwire.com.hk/services/production/)。
