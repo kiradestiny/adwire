@@ -6,6 +6,7 @@ import { WHATSAPP_E164 } from "@/lib/site-config";
 
 const Services = dynamic(() => import("@/components/Services"));
 const OfferStrip = dynamic(() => import("@/components/OfferStrip"));
+const HomeFreeTools = dynamic(() => import("@/components/HomeFreeTools"));
 const LogoWall = dynamic(() => import("@/components/LogoWall"));
 const Partners = dynamic(() => import("@/components/Partners"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
@@ -53,7 +54,7 @@ const faqs = [
   {
     question: "ADWire Agency 提供哪些數碼營銷服務？",
     answer:
-      "ADWire 提供五條主要服務線：Software Development（企業網站、Web App、CRM／ERP 相關系統、手機 App、MVP 及 API 整合）、AI & Automation（AI 應用、企業知識庫、工作流程自動化、系統整合）、SEO & GEO（技術 SEO、內容與關鍵字規劃、AI 搜尋能見度及成效量度）、Digital Marketing（Google／Meta 廣告、社交媒體代管、短片製作、KOL 網紅營銷及商業攝影），以及 Cross-border Marketing（香港品牌進入內地市場，或內地及海外品牌進入香港市場）。可先到服務範疇頁按需求查看對應服務。",
+      "ADWire 提供五條主要服務線：Software Development（企業網站、網店、Web App、CRM／ERP 導入及整合、POS 收銀、物業管理及會員系統、手機 App 及 API 整合）、AI & Automation（AI 應用、企業知識庫、WhatsApp Business API、工作流程自動化）、SEO & GEO（技術 SEO、內容與關鍵字規劃、AI 搜尋能見度及成效量度）、Digital Marketing（Google／Meta 廣告、社交媒體代管、Threads 真人 Seeding、KOL 網紅營銷、短片及 AI 影片製作、商業攝影），以及 Cross-border Marketing（香港品牌進入內地市場、內地及海外品牌進入香港市場，以及 BUD 專項基金項目）。可先到服務範疇頁按需求查看對應服務，或者先用免費的 SEO／GEO 網站檢測及 Threads 帖文健檢。",
   },
   {
     question: "什麼是 GEO (Generative Engine Optimization)？與 SEO 有何分別？",
@@ -64,6 +65,11 @@ const faqs = [
     question: "如何開始與 ADWire 合作？流程是怎樣的？",
     answer:
       `與 ADWire 合作非常簡單，只需四個步驟：①通過 WhatsApp (${WHATSAPP_E164}) 或網站聯絡表格與我們聯繫；②我們的同事會先了解你的業務情況與目標，這階段不收費亦沒有銷售壓力；③根據分析結果安排合適的服務方向並確認合作細節；④正式執行，全程提供進度與成效說明。我們會由專人跟進，並盡快回覆你的查詢。`,
+  },
+  {
+    question: "未決定合作之前，有冇免費工具可以先試？",
+    answer:
+      "有。免費 SEO／GEO 網站檢測（/seo-geo-check/）輸入網址約 30 秒，就會列出網站速度、追蹤碼、結構化資料及 AI 搜尋爬蟲權限的問題；Threads 帖文健檢（/threads-post-check/）貼上草稿即時評分，並逐項講點改；Threads 推廣預算計算器（/threads-budget-calculator/）按目標及時間建議 topic 數及真人帳號數；另有 Threads 推廣開始前 20 項檢查清單（/threads-checklist/）。全部免費；SEO／GEO 檢測需要留 WhatsApp 或電郵接收報告，Threads 工具的基本結果唔使登記。",
   },
   {
     question: "KOL 網紅營銷如何運作？怎樣確保找到適合的 KOL？",
@@ -159,6 +165,9 @@ export default async function Home() {
 
       {/* ── 服務介紹 ── */}
       <Services />
+
+      {/* ── 免費工具（2026-12-13：未準備好傾的客人先用工具）── */}
+      <HomeFreeTools />
 
       {/* ── 入門方案／起步價（promotion，只用已公開價錢）── */}
       <OfferStrip />
