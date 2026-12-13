@@ -235,7 +235,7 @@ function DesktopServicesPanel({ dark }: { dark: boolean }) {
           role="tablist"
           aria-orientation="vertical"
           aria-label="服務分類"
-          className={`p-3 flex flex-col gap-1 border-r ${dark ? "border-white/10 bg-white/[0.03]" : "border-[#0f4c81]/10 bg-[#0f4c81]/[0.03]"}`}
+          className={`p-3 flex flex-col gap-1 border-r rounded-tl-2xl ${dark ? "border-white/10 bg-white/[0.03]" : "border-[#0f4c81]/10 bg-[#0f4c81]/[0.03]"}`}
           onMouseLeave={cancelHover}
         >
           {serviceGroups.map((g) => {
@@ -367,6 +367,8 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
   const servicesPanelRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLAnchorElement>(null);
   const servicesPanelId = useId();
+  const closeTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (closeTimer.current) window.clearTimeout(closeTimer.current); }, []);
 
   useEffect(() => {
     if (servicesPanelRef.current) {
@@ -414,8 +416,15 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
         {/* 服務下拉 */}
         <div
           className="relative group h-full flex items-center"
-          onMouseEnter={() => setServicesOpen(true)}
-          onMouseLeave={() => setServicesOpen(false)}
+          onMouseEnter={() => {
+            if (closeTimer.current) window.clearTimeout(closeTimer.current);
+            setServicesOpen(true);
+          }}
+          onMouseLeave={() => {
+            // 延遲 200ms 先收起：滑鼠稍為行出面板邊界都唔會即刻消失
+            if (closeTimer.current) window.clearTimeout(closeTimer.current);
+            closeTimer.current = window.setTimeout(() => setServicesOpen(false), 200);
+          }}
           onFocusCapture={() => setServicesOpen(true)}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
@@ -460,7 +469,7 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
             ref={servicesPanelRef}
             id={servicesPanelId}
             inert={!servicesOpen}
-            className={`absolute top-full left-1/2 -translate-x-1/2 w-[min(880px,calc(100vw-48px))] rounded-2xl mt-2 overflow-hidden
+            className={`absolute top-full left-1/2 -translate-x-1/2 w-[min(880px,calc(100vw-48px))] rounded-2xl mt-2
               ${
                 servicesOpen
                   ? "opacity-100 pointer-events-auto translate-y-0"
@@ -477,7 +486,9 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
                 : "linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 248, 252, 0.99) 100%)",
             }}
           >
-            <div className="absolute -top-3 left-0 w-full h-3 bg-transparent" aria-hidden="true" />
+            {/* 橋接區：覆蓋觸發連結同面板之間嘅空隙，滑鼠向下移時唔會觸發 mouseleave。
+                面板唔可以 overflow-hidden，否則呢個橋接區會被裁走（2026-12-14 hover bug 成因）。 */}
+            <div className="absolute -top-4 left-0 w-full h-4 bg-transparent" aria-hidden="true" />
             <DesktopServicesPanel dark={dark} />
           </div>
         </div>
