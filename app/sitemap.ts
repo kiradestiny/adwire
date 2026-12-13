@@ -89,6 +89,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: '/threads-post-check/',      // 免費 Threads 帖文健檢（2026-12-13）
+      lastModified: '2026-12-13',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: '/threads-budget-calculator/', // Threads 推廣預算計算器（2026-12-13）
+      lastModified: '2026-12-13',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: '/threads-checklist/',       // 第一次做 Threads 推廣 20 項檢查（2026-12-13）
+      lastModified: '2026-12-13',
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
   ]
 
   // 2. 服務子頁面 (Service Pages) — 高優先級

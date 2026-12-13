@@ -1152,7 +1152,16 @@ function LeadMagnetBanner({ d }: { d: ServicePageData }) {
   );
 }
 
-export default function ServicePage({ data, afterPricing, deepDiveExtra, extras }: { data: ServicePageData; afterPricing?: ReactNode; deepDiveExtra?: ReactNode; extras?: ServiceExtras }) {
+export default function ServicePage({ data, afterProblems, afterHow, afterPricing, deepDiveExtra, extras }: {
+  data: ServicePageData;
+  /** 可選：常見問題之後的頁專屬區塊（例如 Threads「點解要做」） */
+  afterProblems?: ReactNode;
+  /** 可選：做法圖解之後的頁專屬區塊（例如 campaign 時間表） */
+  afterHow?: ReactNode;
+  afterPricing?: ReactNode;
+  deepDiveExtra?: ReactNode;
+  extras?: ServiceExtras;
+}) {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -1161,7 +1170,9 @@ export default function ServicePage({ data, afterPricing, deepDiveExtra, extras 
       <SubNav whatsapp={data.whatsappMessage} />
       <FitCheck d={data} extras={extras} />
       <Problems d={data} />
+      {afterProblems}
       <HowItWorks d={data} />
+      {afterHow}
       <VisualSpotlight d={data} />
       <Capabilities d={data} />
       <Deliverables d={data} />

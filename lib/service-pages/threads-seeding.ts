@@ -20,6 +20,8 @@ import type { ServicePageData } from "./types";
  * - 月費 HK$15,000 起；項目制／試水按 campaign 報價
  * - 自家話題雷達，每日掃發酵中話題
  * - 唔接身份不明嘅單：客戶要講清楚公司及產品
+ * - 2026-12-13 補充：過往成效例子（分享 2,000+、留言 300+、讚好約 3,000、觸及 5–6 萬，部分 10 萬+）可公開，
+ *   但客戶名稱及真實報告不可公開；內部最低價不可公開（只寫 HK$15,000 起）
  * 必守：唔寫客戶名、唔寫未核實數字、唔寫「保證唔會封」或「保證爆」。
  */
 export const THREADS_SEEDING_PAGE: ServicePageData = {
@@ -135,11 +137,11 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
     intro: "收費按 campaign 範圍而定。每月或每個項目都會列明帖數及留言數，唔會得一個總數。",
     tiers: [
       {
-        name: "項目制 Campaign",
+        name: "首次試水／項目制",
         price: "按範圍報價",
-        summary: "一次性話題，例如新品上市、開店、節日推廣。",
+        summary: "第一次做 Threads？可以先揀一個產品做一次 campaign，睇到效果再決定做唔做月費。",
         includes: ["需求了解及 topic 角度", "KOC／素人人選", "排期開 topic、留言及分享", "完結報告附帳號記錄"],
-        bestFor: "想先試效果，或者有明確 launch 日期",
+        bestFor: "第一次做、想先試效果，或者有明確 launch 日期",
       },
       {
         name: "月費 Seeding",
@@ -166,6 +168,16 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
       { title: "時間長短", desc: "一次性 campaign 定持續月費。" },
     ],
     note: "我們唔接身份不明嘅單：開始前你要講清楚公司做咩、產品及服務細節，我們先度身定方案。產品聲稱要有根據。",
+  },
+
+  leadMagnet: {
+    eyebrow: "免費工具・唔使登記",
+    title: "未決定？先用免費工具試吓",
+    desc: "貼上草稿，即時知道第一句夠唔夠吸引、似唔似廣告、點改；或者揀目標同時間，睇要開幾多 topic、幾多個真人帳號。",
+    primaryHref: "/threads-post-check/",
+    primaryLabel: "免費 Threads 帖文健檢",
+    secondaryHref: "/threads-budget-calculator/",
+    secondaryLabel: "計推廣預算",
   },
 
   guarantees: [
