@@ -10,9 +10,9 @@ import { AI_VIDEO_PAGE } from "@/lib/service-pages/ai-video";
  * Title 對準 ai 影片、ai剪片、ai配音、ai 配音 廣東話（合共約 2,600／月）。
  */
 const PATH = "/services/ai-video/";
-const TITLE = "AI 影片製作｜AI 剪片、廣東話 AI 配音及廣告素材";
+const TITLE = "AI 影片製作公司｜AI 廣告片、AI 微電影、剪片及配音";
 const DESCRIPTION =
-  "香港 AI 影片製作：AI 剪片、廣東話 AI 配音、infographic 動畫、AI 廣告素材及 YouTube 經營。用現有素材出多個版本做廣告測試，每條片人手審核。傳參考片即建議做法。";
+  "香港 AI 影片製作：用官方 AI 影片工具及模型生成高質感廣告片、AI 微電影及品牌短片，另有 AI 剪片、廣東話 AI 配音及多版本廣告素材。每條片人手審核，WhatsApp 索取參考作品。";
 const IMAGE = `https://adwire.com.hk${AI_VIDEO_PAGE.heroImage.src}`;
 
 const SHARE_IMAGE = {

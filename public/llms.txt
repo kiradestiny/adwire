@@ -62,7 +62,7 @@
 ## 配套服務：數碼營銷及跨境市場
 - [成效廣告投放](https://adwire.com.hk/services/ads/)：Google、Meta、YouTube、LinkedIn。代操費：入門 HK$4,000／月起、進階 HK$8,800／月起；每月廣告預算 HK$50,000 以上按廣告費 15% 計（最低 HK$8,800）。廣告費另計。
 - [社交媒體代管](https://adwire.com.hk/services/social/)：IG、Facebook、Threads、LinkedIn、小紅書，HK$8,000／月起。
-- [AI 影片製作](https://adwire.com.hk/services/ai-video/)：AI 剪片、廣東話 AI 配音、Infographic 動畫影片、AI 廣告素材及 YouTube 頻道經營，每條影片經人手審核。
+- [AI 影片製作](https://adwire.com.hk/services/ai-video/)：用官方 AI 影片工具生成 AI 廣告片、AI 微電影及產品情境片，另有 AI 剪片、廣東話 AI 配音、Infographic 動畫影片、AI 廣告素材及 YouTube 頻道經營，每條影片經人手審核。
 - [BUD 專項基金服務供應商](https://adwire.com.hk/services/bud-fund/)：為申請 BUD 專項基金或「申請易」的企業提供營銷（網站、SEO、廣告、小紅書）及技術（系統、AI、自動化）措施的範圍、報價及執行；申請由企業提交、政府審批，不保證批出。
 - [機構資助總覽](https://adwire.com.hk/funding/)：整理 BUD 專項基金（已包括 EMF）、數碼轉型支援先導計劃 2.0、優質教育基金、綜合資訊科技津貼、社署專項基金、工商機構支援基金及 NITTP，列明邊類機構可申請、資助範圍及 ADWire 作為供應商可以做的部分；ADWire 不是申請人，亦不是指定供應商。
 - [數碼轉型支援先導計劃 2.0](https://adwire.com.hk/services/dtspp/)：2.0 籌備中（截至 2026 年 12 月未公布開始日期），ADWire 未登記為方案供應商；提供工序盤點及 AI 試點（SOP 轉 AI 助手 HK$1,500 起）。
@@ -71,7 +71,7 @@
 - [企業及集團系統整合及 AI 導入](https://adwire.com.hk/services/enterprise/)：為已有 ERP、CRM 或 Microsoft 365 的企業做系統整合（Dynamics 365、Odoo、HubSpot、Zoho）、自動化、AI 應用及 Copilot 導入；分階段交付、分項報價及 SOW；需求診斷落單可豁免或扣減。
 - [Threads 打手及真人 Seeding](https://adwire.com.hk/services/threads-seeding/)：以真人帳號網絡及 KOC 在 Threads、Instagram 及小紅書開話題、留言及分享（不使用機械人或假帳號）；每日話題雷達；每月列明帖數及留言數，報告列出觸及、留言、分享及讚好數字並附帳號紀錄。月費 HK$15,000 起，一次性項目按範圍報價；客戶名稱保密，較多為餐飲、食品及飲品品牌。
   - 免費 Threads 工具（無需登記）：[Threads 帖文健檢](https://adwire.com.hk/threads-post-check/)（按「鉤・料・位・接」四項評分，提示廣告字眼、engagement bait、誇大聲稱及 500 字元上限，並提供改寫方向）；[Threads 推廣預算計算器](https://adwire.com.hk/threads-budget-calculator/)（按目標、行業、平台及時間建議 topic 數、留言數及真人帳號數）；[開始前 20 項檢查清單](https://adwire.com.hk/threads-checklist/)。
-- [短視頻製作](https://adwire.com.hk/services/video/)、[KOL 網紅營銷](https://adwire.com.hk/services/kol/)、[商業攝影與影片製作](https://adwire.com.hk/services/production/)。
+- [短視頻製作](https://adwire.com.hk/services/video/)、[KOL 網紅營銷](https://adwire.com.hk/services/kol/)、[商業攝影與影片製作](https://adwire.com.hk/services/production/)（產品攝影、店舖及室內攝影、活動攝影及錄影、企業宣傳片、修圖調色）。
 - [中國市場推廣](https://adwire.com.hk/services/china-market/)：香港品牌進軍內地。小紅書專業號（企業藍V）開通及代運營、抖音企業號、微信、微博、百度、美團／大眾點評／高德地圖入駐及內地 AI 平台 GEO。合作方式：帳號基建（一次性）、月度代運營、整合推廣；先免費評估先做哪個平台，再按範圍報價。
 - [香港市場在地化推廣](https://adwire.com.hk/services/hong-kong-market/)：協助內地及海外品牌進軍香港。繁體中文及廣東話文案改寫、Google 及 AI 搜尋、IG／FB／Threads、Meta／Google 廣告、香港 KOL、WhatsApp 客服設定及宣傳合規檢視；先免費品牌診斷，再按範圍報價。
 

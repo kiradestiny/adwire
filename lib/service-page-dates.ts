@@ -9,7 +9,7 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/video/': '2026-12-08',
   '/services/kol/': '2026-12-13',
   '/services/threads-seeding/': '2026-12-13', // 2026-12-13 新增 Threads 打手／真人 Seeding 頁
-  '/services/production/': '2026-12-08',
+  '/services/production/': '2026-12-14',
   '/services/automation/': '2026-12-08',
   '/services/consulting/': '2026-12-08',
   '/services/education/': '2026-12-14', // 2026-12-14 加 CITG 及學校採購門檻
@@ -26,7 +26,7 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/ai-agency/': '2026-10-25',
   '/services/china-market/':     '2026-11-01', // 2026-11-01 小紅書專業號、90 日路線圖、合作方式、新圖
   '/services/bud-fund/':         '2026-12-07', // 2026-12-07 新增 BUD 專項基金供應商頁
-  '/services/ai-video/':         '2026-12-07', // 2026-12-07 新增 AI 影片製作頁
+  '/services/ai-video/':         '2026-12-14', // 2026-12-07 新增；2026-12-14 加 AI 廣告片及 AI 微電影
   '/services/crm-erp/':          '2026-12-07', // 2026-12-07 新增 CRM／ERP 系統導入頁
   '/services/whatsapp-api/':     '2026-12-07', // 2026-12-07 新增 WhatsApp Business API 頁
   '/services/system/':           '2026-12-10', // 2026-12-10 全面升級 CRO 保障、客製化組合及 FAQ

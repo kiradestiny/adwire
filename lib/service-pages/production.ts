@@ -1,6 +1,6 @@
 import {
   Palette, Video, Gem, Camera, Building2, PartyPopper, Mic, Scissors, Plane, ClipboardList,
-  PenTool, Film, Image as ImageIcon,
+  PenTool, Film, Image as ImageIcon, Store, Package, SunMedium, Users,
 } from "lucide-react";
 import { PRODUCTION_FAQS } from "@/lib/service-faqs";
 import type { ServicePageData } from "./types";
@@ -12,14 +12,14 @@ import type { ServicePageData } from "./types";
 export const PRODUCTION_PAGE: ServicePageData = {
   key: "production",
   crumb: "商業攝影與影片製作",
-  eyebrow: "企業宣傳片・產品攝影・活動攝錄・訪談",
-  h1: ["影片製作公司", "企業影片製作報價、流程與交付"],
+  eyebrow: "產品攝影・店舖及室內攝影・活動攝影・企業宣傳片",
+  h1: ["商業攝影及影片製作公司", "產品、店舖、活動攝影及宣傳片"],
   lead:
-    "企業宣傳片、產品攝影、活動攝錄、人物訪談及空間攝影，由前期策劃、腳本分鏡、拍攝到剪接調色一手包辦，並按用途輸出 16:9 及 9:16 版本。",
+    "產品攝影、店舖及室內攝影、活動拍照及錄影、企業宣傳片同人物訪談，由拍攝方案、燈光佈景、專業拍攝到修圖調色一手包辦。相片按網店、官網、社交平台及印刷用途輸出，影片按需要出 16:9 及 9:16 版本。",
   promises: [
-    "先了解品牌目標、受眾與預算，再定拍攝方案",
-    "導演帶領團隊拍攝，現場即時檢視畫面",
-    "交付物逐項列明：成品、字幕、版本及修圖數量",
+    "先了解用途、品牌風格與預算，再定拍攝方案及鏡頭清單",
+    "現場用專業燈光及器材拍攝，即時檢視畫面",
+    "交付物逐項列明：相片數量、修圖程度、影片版本及字幕",
   ],
   whatsappMessage: "Hello ADWire，我想查詢企業影片製作及商業攝影。",
   contactService: "商業攝影與錄影",
@@ -45,9 +45,14 @@ export const PRODUCTION_PAGE: ServicePageData = {
         hrefLabel: "看珠寶攝影案例",
       },
       {
-        label: "發佈會、週年晚宴要拍攝",
+        label: "新店開張／裝修完，要拍店舖及室內相",
         verdict: "fit",
-        answer: "活動攝錄可交付精華片段、完整紀錄及社交媒體短片版本，亦可即日剪片（SDE）或直播。",
+        answer: "店舖及室內攝影會先睇場、定好拍攝角度同時間，可以安排喺營業時間前後拍，交付闊景、細節及 Google 商家資料尺寸版本。",
+      },
+      {
+        label: "發佈會、週年晚宴要拍相同錄影",
+        verdict: "fit",
+        answer: "活動攝影及錄影可以同一隊人負責，交付已揀選修圖嘅活動相、精華片段及社交媒體短片版本，亦可即日剪片（SDE）或直播。",
       },
       {
         label: "主要想要 IG／TikTok 短片",
@@ -89,19 +94,22 @@ export const PRODUCTION_PAGE: ServicePageData = {
       { icon: Camera, title: "拍攝團隊及器材", desc: "燈光、穩定器、專業收音，需要時可航拍。" },
       { icon: Scissors, title: "剪接、調色及混音", desc: "DaVinci 調色、動態字幕及音效。" },
       { icon: Film, title: "多版本輸出", desc: "16:9、9:16 及社交媒體短片版本。" },
-      { icon: ImageIcon, title: "已修圖相片", desc: "產品、人物及空間攝影的修圖成品。" },
+      { icon: ImageIcon, title: "已修圖相片", desc: "去塵、去瑕疵、校色及統一光暗，按用途輸出唔同尺寸。" },
     ],
   },
 
   capabilities: {
-    title: "全場景製作服務",
-    intro: "無論是動態還是靜態，我們都能處理。",
+    title: "商業攝影及影片製作服務",
+    intro: "相片同影片可以分開委託，亦可以同一次拍攝一齊做，減少重複安排場地同人手。",
     items: [
-      { icon: Building2, title: "企業宣傳片", desc: "訪問 CEO、拍攝辦公室環境，講好品牌故事。", tags: ["Corporate Video"] },
-      { icon: PartyPopper, title: "活動錄影", desc: "週年晚宴、發佈會、講座，剪成精華片；可即日剪片或直播。", tags: ["Event Highlight", "SDE", "直播"] },
-      { icon: Camera, title: "商業攝影", desc: "白底圖、Lifestyle 場景圖及專業人像。", href: "/portfolio/luxe-jewelry-photography/", tags: ["產品攝影", "人像"] },
+      { icon: Package, title: "產品攝影", desc: "白底圖、情境圖、細節特寫及組合圖，適合網店上架、產品頁及廣告素材。", href: "/portfolio/luxe-jewelry-photography/", tags: ["白底圖", "情境圖", "電商產品相"] },
+      { icon: Store, title: "店舖及室內攝影", desc: "餐廳、零售店、診所、美容院及辦公室的環境及細節相，可配合 Google 商家資料及官網。", tags: ["店舖攝影", "室內攝影"] },
+      { icon: PartyPopper, title: "活動攝影及錄影", desc: "發佈會、週年晚宴、開幕禮、講座。拍相及錄影可同一隊負責，可即日剪片或直播。", tags: ["活動攝影", "Event Highlight", "SDE"] },
+      { icon: Building2, title: "企業宣傳片", desc: "訪問管理層、拍攝工作環境及流程，講清楚公司做咩同點解揀你。", tags: ["Corporate Video"] },
+      { icon: Users, title: "人像及團隊形象照", desc: "管理層、專業人員及團隊相，適合官網、LinkedIn 及年報。", tags: ["Headshot", "團隊相"] },
+      { icon: SunMedium, title: "修圖及調色", desc: "相片去塵、去瑕疵、校色及統一風格；影片 DaVinci 調色，令唔同場景色調一致。", tags: ["Retouch", "Colour Grading"] },
       { icon: Mic, title: "訪問與 Podcast", desc: "專業收音及三點打燈，適合訪談及 YouTube 知識內容。", tags: ["Podcast", "訪談"] },
-      { icon: Scissors, title: "後期製作", desc: "剪接、調色、混音及動態字幕。", tags: ["DaVinci 調色", "Motion Graphics"] },
+      { icon: Scissors, title: "剪接及後期", desc: "剪接、混音、動態字幕及多比例輸出。", tags: ["Motion Graphics", "字幕"] },
       { icon: Plane, title: "航拍服務", desc: "地產項目、戶外活動或廠房的高空視角。", tags: ["Drone"] },
     ],
   },
@@ -115,7 +123,8 @@ export const PRODUCTION_PAGE: ServicePageData = {
       { item: "企業宣傳片", values: ["官網首頁、公司簡介、展會循環播放", "腳本與分鏡、完成影片、字幕檔、16:9／9:16 版本"] },
       { item: "活動攝錄", values: ["發佈會、週年晚宴、研討會、開幕禮", "精華片段、完整紀錄（如需要）、社交媒體短片版本"] },
       { item: "人物及訪談拍攝", values: ["團隊介紹、專業形象照、Podcast 影片", "已修圖照片、多機位影片、字幕與分段"] },
-      { item: "空間及店舖攝影", values: ["餐飲、零售、美容、辦公室", "環境照、細節照、Google 商家資料尺寸版本"] },
+      { item: "店舖及室內攝影", values: ["餐飲、零售、診所、美容、辦公室", "闊景、細節照、Google 商家資料尺寸版本"] },
+      { item: "修圖及調色", values: ["已有相片或影片想統一風格", "去塵去瑕疵、校色、DaVinci 調色、統一色調"] },
     ],
   },
 
@@ -127,7 +136,8 @@ export const PRODUCTION_PAGE: ServicePageData = {
       { title: "團隊及器材", desc: "攝影師、燈光、收音、航拍及多機位。" },
       { title: "地點及場地", desc: "Studio、客戶辦公室或外景。" },
       { title: "演員及化妝", desc: "是否需要演員、模特兒及化妝師。" },
-      { title: "後期要求", desc: "剪接長度、調色、動畫及字幕。" },
+      { title: "後期要求", desc: "修圖張數及程度、剪接長度、調色、動畫及字幕。" },
+      { title: "相片數量", desc: "產品款數、每款角度數目及情境圖數量。" },
       { title: "交付版本", desc: "比例、語言及社交媒體版本數量。" },
     ],
   },

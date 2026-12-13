@@ -285,21 +285,21 @@ const ENTERPRISE_COLUMNS: FlowColumn[] = [
 
 // AI 影片：素材 → 腳本 → AI 剪輯／配音 → 人手審核 → 多版本出街
 const AI_VIDEO_COLUMNS: FlowColumn[] = [
-  { title: "素材", nodes: [
-    { icon: Video, label: "現有片段／相片" },
-    { icon: FileText, label: "產品資料" },
+  { title: "Brief", nodes: [
+    { icon: FileText, label: "產品及品牌資料" },
+    { icon: Quote, label: "腳本・Hook" },
   ]},
-  { title: "腳本", nodes: [
-    { icon: Quote, label: "首 3 秒 Hook" },
-    { icon: Languages, label: "廣東話／英文" },
+  { title: "分鏡", nodes: [
+    { icon: PenTool, label: "分鏡" },
+    { icon: ImageIcon, label: "風格參考圖" },
   ]},
-  { title: "AI 製作", nodes: [
-    { icon: Sparkles, label: "AI 剪片・字幕" },
-    { icon: MessageCircle, label: "AI 配音" },
+  { title: "AI 生成", nodes: [
+    { icon: Sparkles, label: "逐個鏡頭生成" },
+    { icon: Film, label: "揀最好版本" },
   ]},
-  { title: "審核及出街", nodes: [
+  { title: "後期及交付", nodes: [
+    { icon: Scissors, label: "剪接・配音・調色" },
     { icon: UserCheck, label: "人手審核" },
-    { icon: BarChart3, label: "多版本測試" },
   ]},
 ];
 

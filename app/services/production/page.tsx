@@ -14,8 +14,8 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "影片製作公司｜企業影片製作報價、流程與交付",
-  description: "企業影片製作公司：宣傳片、產品片、活動錄影、訪問及 Podcast 製作。列明報價區間、拍攝日數、交付版本、修改輪數及使用權範圍。",
+  title: "商業攝影及影片製作公司｜產品、店舖、活動攝影及宣傳片",
+  description: "香港商業攝影及影片製作：產品攝影（白底圖、情境圖）、店舖及室內攝影、活動拍照及錄影、企業宣傳片、修圖調色。逐項列明相片數量、影片版本及使用權。",
   alternates: {
     canonical: "/services/production/",
   },
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     locale: "zh_HK",
     type: "website",
     title: "商業攝影與影片製作",
-    description: "企業宣傳片、活動錄影、商業攝影及後期製作，交付內容及使用權清晰列明。",
+    description: "產品攝影、店舖及室內攝影、活動攝影及錄影、企業宣傳片、修圖調色，交付內容及使用權清晰列明。",
     images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "商業攝影與影片製作",
-    description: "企業宣傳片、活動錄影、商業攝影及後期製作，交付內容及使用權清晰列明。",
+    description: "產品攝影、店舖及室內攝影、活動攝影及錄影、企業宣傳片、修圖調色，交付內容及使用權清晰列明。",
     images: [SHARE_IMAGE.url],
   },
 };
@@ -42,7 +42,7 @@ export default function ProductionServicePage() {
       <ServicePageJsonLd
         path="/services/production/"
         name="商業攝影與影片製作"
-        description="企業影片製作公司：宣傳片、產品片、活動錄影、訪問及 Podcast 製作。列明報價區間、拍攝日數、交付版本、修改輪數及使用權範圍。"
+        description="香港商業攝影及影片製作：產品攝影（白底圖、情境圖）、店舖及室內攝影、活動拍照及錄影、企業宣傳片、修圖調色。逐項列明相片數量、影片版本及使用權。"
         serviceType="Corporate Video Production and Commercial Photography"
         image={`https://adwire.com.hk${PRODUCTION_PAGE.heroImage.src}`}
         crumb={PRODUCTION_PAGE.crumb}
