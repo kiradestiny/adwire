@@ -39,7 +39,13 @@ export interface StepItem {
   desc: string;
 }
 
+export interface ServiceIllustration {
+  src: string;
+  alt: string;
+}
+
 export interface DeliverableItem {
+  illustration?: ServiceIllustration;
   icon: LucideIcon;
   title: string;
   desc: string;
@@ -153,7 +159,7 @@ export interface ServicePageData {
   capabilities?: {
     title: string;
     intro: string;
-    items: { icon: LucideIcon; title: string; desc: string; href?: string; tags?: string[] }[];
+    items: { icon: LucideIcon; title: string; desc: string; href?: string; tags?: string[]; illustration?: ServiceIllustration }[];
     footnote?: string;
   };
 

@@ -27,7 +27,7 @@ import ContactSection from "@/components/ContactSection";
 import ServiceDiagram from "@/components/service-page/diagrams";
 import { getWhatsAppUrl } from "@/lib/site-config";
 import type { ServiceExtras } from "@/lib/service-extras";
-import type { FitOption, MarketRates, ServicePageData } from "@/lib/service-pages/types";
+import type { FitOption, MarketRates, ServicePageData, ServiceIllustration } from "@/lib/service-pages/types";
 
 const NAVY = "#0f4c81";
 const GOLD = "#f5a623";
@@ -467,11 +467,29 @@ function HowItWorks({ d }: { d: ServicePageData }) {
 
 // ─── 6. 交付 ─────────────────────────────────────────────────────────
 
+function ServiceThumbnail({ photo }: { photo: ServiceIllustration }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      width={640}
+      height={360}
+      loading="lazy"
+      decoding="async"
+      className="mb-4 w-full aspect-video rounded-xl object-cover"
+    />
+  );
+}
+
 function Deliverables({ d }: { d: ServicePageData }) {
   return (
     <section id="deliverables" className="scroll-mt-32 py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHead eyebrow="What you get" title={d.deliverables.title} intro={d.deliverables.intro} />
+        {d.deliverables.items.some(it => it.illustration) && (
+          <p className="-mt-5 mb-5 text-sm text-gray-500">以下為 AI 生成示意圖，供了解各項服務用途。</p>
+        )}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {d.deliverables.items.map((it, i) => (
             <motion.div
@@ -481,7 +499,11 @@ function Deliverables({ d }: { d: ServicePageData }) {
               data-mobile-visible="true"
               className="rounded-2xl border border-gray-100 bg-gray-50/60 p-6 hover:bg-white hover:shadow-lg transition-all"
             >
-              <it.icon size={26} className="text-[#f5a623] mb-4" />
+              {it.illustration ? (
+                <ServiceThumbnail photo={it.illustration} />
+              ) : (
+                <it.icon size={26} className="text-[#f5a623] mb-4" />
+              )}
               <h3 className="font-bold text-[#0f4c81] text-lg mb-2">{it.title}</h3>
               <p className="text-sm text-gray-600 leading-relaxed">{it.desc}</p>
             </motion.div>
@@ -500,11 +522,15 @@ function Capabilities({ d }: { d: ServicePageData }) {
   return (
     <section id="capabilities" className="scroll-mt-32 py-16 md:py-24 bg-[#f4f8fc]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHead eyebrow="Systems we build" title={c.title} intro={c.intro} />
+        <SectionHead eyebrow={d.key === "production" ? "Photography & Video" : "Systems we build"} title={c.title} intro={c.intro} />
+        {c.items.some(it => it.illustration) && (
+          <p className="-mt-5 mb-5 text-sm text-gray-500">以下為 AI 生成示意圖，實拍作品請參閱成功案例。</p>
+        )}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {c.items.map((it, i) => {
             const inner = (
               <>
+                {it.illustration && <ServiceThumbnail photo={it.illustration} />}
                 <div className="flex items-start gap-4">
                   <span className="flex-shrink-0 w-11 h-11 rounded-xl bg-[#0f4c81] flex items-center justify-center">
                     <it.icon size={22} className="text-[#f5a623]" />

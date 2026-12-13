@@ -1,3 +1,4 @@
+import { fundingEditorial } from "./funding-editorial";
 import type { BlogPost } from "./blogData";
 
 type Photo = { heading: string; src: string; alt: string; caption: string };
@@ -223,8 +224,13 @@ export const threadsEditorial: Record<string, Feature> = {
   }
 };
 
+export const articleEditorial: Record<string, Feature> = {
+  ...threadsEditorial,
+  ...fundingEditorial,
+};
+
 export function withEditorialPhotos(post: BlogPost): BlogPost {
-  const feature = threadsEditorial[post.slug];
+  const feature = articleEditorial[post.slug];
   if (!feature?.figures) return post;
   let content = post.content;
   for (const { heading, src, alt, caption } of feature.figures) {

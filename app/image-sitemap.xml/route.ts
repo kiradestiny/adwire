@@ -1,4 +1,4 @@
-import { threadsEditorial } from '@/lib/threads-editorial'
+import { articleEditorial } from '@/lib/threads-editorial'
 import { clientShowcase, clientImageSrc } from '@/lib/clientShowcase'
 
 export const dynamic = 'force-static'
@@ -27,10 +27,32 @@ export async function GET() {
     )
     .join('\n')
 
-  const features: [string, string[]][] = Object.entries(threadsEditorial).map(([slug, feature]) =>
+  const features: [string, string[]][] = Object.entries(articleEditorial).map(([slug, feature]) =>
     [`/blog/${slug}/`, [feature.cover, ...feature.figures.map(f => f.src)]]
   )
   features.push(
+    ['/services/production/', [
+      '/editorial/services/production/ring-studio.webp',
+      '/editorial/services/production/cafe-interior.webp',
+      '/editorial/services/production/event-coverage.webp',
+      '/editorial/services/production/corporate-interview.webp',
+      '/editorial/services/production/team-portrait.webp',
+      '/editorial/services/production/colour-grading.webp',
+      '/editorial/services/production/podcast-studio.webp',
+      '/editorial/services/production/post-production.webp',
+      '/editorial/services/production/aerial-coast.webp',
+    ]],
+    ['/services/ai-video/', [
+      '/editorial/services/ai-video/sneaker-commercial.webp',
+      '/editorial/services/ai-video/short-film.webp',
+      '/editorial/services/ai-video/product-scene.webp',
+      '/editorial/services/ai-video/video-reframing.webp',
+      '/editorial/services/ai-video/voiceover.webp',
+      '/editorial/services/ai-video/animated-charts.webp',
+      '/editorial/services/ai-video/creative-variants.webp',
+      '/editorial/services/ai-video/channel-production.webp',
+      '/editorial/services/ai-video/rights-review.webp',
+    ]],
     ['/services/threads-seeding/', ['/editorial/services/threads-seeding/creator-discussion.webp', '/editorial/services/threads-seeding/campaign-planning.webp']],
     ['/threads-post-check/', ['/editorial/threads-post-check/review-notes.webp']]
   )
