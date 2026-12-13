@@ -4,7 +4,9 @@ import { motion } from "framer-motion";
 import {
   Megaphone, Smartphone, BarChart3, Bot, Globe,
   Search, Code, Camera, Share2, ArrowRight, ChevronDown,
-  Cpu, MapPin, Building2, Sparkles
+  Cpu, MapPin, Building2, Sparkles, MessagesSquare, Clapperboard,
+  Database, CreditCard, Building, Users, MessageCircle, ShoppingCart,
+  Landmark, Compass
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -67,95 +69,51 @@ const coreServices = [
   }
 ];
 
-/* Digital Marketing 及原有服務（全部保留） */
-const otherServices = [
-  {
-    icon: Megaphone,
-    title: "KOL 網紅營銷",
-    desc: "按品牌定位及預算配對 KOL 層級，由篩選、內容監修到成效追蹤。",
-    link: "/services/kol",
-    group: "marketing",
-    color: "text-orange-600",
-    bg: "bg-orange-100"
-  },
-  {
-    icon: Smartphone,
-    title: "短片製作",
-    desc: "劇本、拍攝及剪輯；列明腳本、拍攝日數、剪輯版本、字幕及交片時間。",
-    link: "/services/video",
-    group: "marketing",
-    color: "text-blue-600",
-    bg: "bg-blue-100"
-  },
-  {
-    icon: BarChart3,
-    title: "成效廣告投放",
-    desc: "Google、Meta、YouTube 及 LinkedIn 廣告策略與持續優化，服務費與媒體預算分開計算。",
-    link: "/services/ads",
-    group: "marketing",
-    color: "text-green-600",
-    bg: "bg-green-100"
-  },
-  {
-    icon: Share2,
-    title: "社交媒體管理",
-    desc: "IG / FB 專頁代營運，內容創作、排程發佈、粉絲互動一站式管理。",
-    link: "/services/social",
-    group: "marketing",
-    color: "text-pink-600",
-    bg: "bg-pink-100"
-  },
-  {
-    icon: Bot,
-    title: "企業流程自動化",
-    desc: "將重複工序自動化並連接現有系統，包含人工覆核、失敗重試及錯誤通知。",
-    link: "/services/automation",
-    group: "web",
-    color: "text-purple-600",
-    bg: "bg-purple-100"
-  },
-  {
-    icon: Globe,
-    title: "網頁設計及電商",
-    desc: "企業官網、電商網站及 Landing Page，按項目評估 CMS、WordPress／Shopify 或 Next.js／React。",
-    link: "/services/web",
-    group: "web",
-    color: "text-indigo-600",
-    bg: "bg-indigo-100"
-  },
-  {
-    icon: Camera,
-    title: "商業攝影",
-    desc: "企業宣傳片、活動錄影及產品攝影，列明拍攝時數、成品數量及使用權。",
-    link: "/services/production",
-    group: "marketing",
-    color: "text-rose-600",
-    bg: "bg-rose-100"
-  },
-  {
-    icon: MapPin,
-    title: "中國市場推廣",
-    desc: "香港品牌進入內地：小紅書、抖音、微信、微博、百度，以及美團／大眾點評／高德地圖與內地 AI 平台（DeepSeek、豆包、Kimi）的可見度。",
-    link: "/services/china-market",
-    group: "cross",
-    color: "text-red-600",
-    bg: "bg-red-100"
-  },
-  {
-    icon: Building2,
-    title: "香港市場在地化推廣",
-    desc: "內地及海外品牌來港：由用語轉換、內容重寫到媒體與 KOL 選擇，用香港的語言與文化落實，而不是把原有文案直接搬過來。",
-    link: "/services/hong-kong-market",
-    group: "cross",
-    color: "text-teal-600",
-    bg: "bg-teal-100"
-  }
+/* 配套服務（2026-12-13 更新：補返 Threads、AI 影片、CRM／ERP、POS、物管、會員、
+   WhatsApp API、網店、BUD 及顧問；四組按客人會點揀排）。
+   badge 只標 2026-11 之後新開的服務頁。 */
+type OtherService = {
+  icon: typeof Search;
+  title: string;
+  desc: string;
+  link: string;
+  group: "marketing" | "system" | "web" | "cross";
+  color: string;
+  bg: string;
+  badge?: string;
+};
+
+const otherServices: OtherService[] = [
+  // 數碼營銷
+  { icon: MessagesSquare, title: "Threads 打手及真人 Seeding", desc: "真人帳號及 KOC 喺 Threads、IG、小紅書開 topic、留言同分享，每月列明帖數及留言數。", link: "/services/threads-seeding", group: "marketing", color: "text-gray-900", bg: "bg-gray-100", badge: "NEW" },
+  { icon: Megaphone, title: "KOL 網紅營銷", desc: "按品牌定位及預算配對 KOL 層級，由篩選、內容監修到成效追蹤。", link: "/services/kol", group: "marketing", color: "text-orange-600", bg: "bg-orange-100" },
+  { icon: BarChart3, title: "成效廣告投放", desc: "Google、Meta、YouTube 及 LinkedIn 廣告策略與持續優化，服務費與媒體預算分開計算。", link: "/services/ads", group: "marketing", color: "text-green-600", bg: "bg-green-100" },
+  { icon: Share2, title: "社交媒體管理", desc: "IG／FB 專頁代營運，內容創作、排程發佈、粉絲互動一站式管理。", link: "/services/social", group: "marketing", color: "text-pink-600", bg: "bg-pink-100" },
+  { icon: Clapperboard, title: "AI 影片製作", desc: "AI 剪片、廣東話 AI 配音、字幕及動態圖解，將現有素材變成 Reels 同廣告片。", link: "/services/ai-video", group: "marketing", color: "text-violet-600", bg: "bg-violet-100", badge: "NEW" },
+  { icon: Smartphone, title: "短片製作", desc: "劇本、拍攝及剪輯；列明腳本、拍攝日數、剪輯版本、字幕及交片時間。", link: "/services/video", group: "marketing", color: "text-blue-600", bg: "bg-blue-100" },
+  { icon: Camera, title: "商業攝影", desc: "企業宣傳片、活動錄影及產品攝影，列明拍攝時數、成品數量及使用權。", link: "/services/production", group: "marketing", color: "text-rose-600", bg: "bg-rose-100" },
+  // 系統及自動化
+  { icon: Database, title: "CRM／ERP 導入及整合", desc: "Odoo、HubSpot、Zoho 等現成系統設定，或者訂造，再同現有軟件 API 對接。", link: "/services/crm-erp", group: "system", color: "text-sky-700", bg: "bg-sky-100", badge: "NEW" },
+  { icon: CreditCard, title: "POS 收銀系統", desc: "揀合適 POS，再同網店、會員、庫存及會計接通；做唔到的流程可以訂造。", link: "/services/pos-system", group: "system", color: "text-emerald-700", bg: "bg-emerald-100", badge: "NEW" },
+  { icon: Building, title: "物業管理系統", desc: "住戶資料、管理費收款、維修報告、通告、訪客及設施預約集中管理。", link: "/services/property-management-system", group: "system", color: "text-amber-700", bg: "bg-amber-100", badge: "NEW" },
+  { icon: Users, title: "會員系統", desc: "會員資料、積分、儲值、續期及活動報名，門市、網店同手機用同一個會員編號。", link: "/services/membership-system", group: "system", color: "text-fuchsia-700", bg: "bg-fuchsia-100", badge: "NEW" },
+  { icon: MessageCircle, title: "WhatsApp Business API", desc: "多人共用一個號碼、自動回覆及分流、預約提醒，同 CRM 或網店對接。", link: "/services/whatsapp-api", group: "system", color: "text-green-700", bg: "bg-green-100", badge: "NEW" },
+  { icon: Bot, title: "企業流程自動化", desc: "將重複工序自動化並連接現有系統，包含人工覆核、失敗重試及錯誤通知。", link: "/services/automation", group: "system", color: "text-purple-600", bg: "bg-purple-100" },
+  // 網站及電商
+  { icon: Globe, title: "網頁設計及開發", desc: "企業官網及 Landing Page，按項目評估 WordPress、Astro 或 Next.js。", link: "/services/web", group: "web", color: "text-indigo-600", bg: "bg-indigo-100" },
+  { icon: ShoppingCart, title: "網店及電商開發", desc: "Shopify 或自建網店，支援 FPS／PayMe／信用卡收款、順豐物流及 GA4 轉換追蹤。", link: "/services/ecommerce", group: "web", color: "text-cyan-700", bg: "bg-cyan-100" },
+  // 跨境、資助及顧問
+  { icon: MapPin, title: "中國市場推廣", desc: "香港品牌進入內地：小紅書專業號、抖音、微信、百度及內地 AI 平台可見度。", link: "/services/china-market", group: "cross", color: "text-red-600", bg: "bg-red-100" },
+  { icon: Building2, title: "香港市場在地化推廣", desc: "內地及海外品牌來港：用語轉換、內容重寫到媒體與 KOL 選擇。", link: "/services/hong-kong-market", group: "cross", color: "text-teal-600", bg: "bg-teal-100" },
+  { icon: Landmark, title: "BUD 專項基金供應商", desc: "用 BUD 或「申請易」拓展內地及海外市場，可做營銷或技術供應商。", link: "/services/bud-fund", group: "cross", color: "text-yellow-700", bg: "bg-yellow-100" },
+  { icon: Compass, title: "企業顧問服務", desc: "工序盤點、選型比較、需求文件到 PoC，幫你決定做 AI 定系統先。", link: "/services/consulting", group: "cross", color: "text-slate-700", bg: "bg-slate-100" },
 ];
 
 const groups = [
-  { key: "marketing", title: "數碼營銷", desc: "廣告、內容及社交媒體，帶來曝光同查詢。" },
-  { key: "web", title: "網站及自動化", desc: "網站做門面，自動化減少重複工序。" },
-  { key: "cross", title: "跨境市場", desc: "香港品牌北上，或內地及海外品牌來港。" },
+  { key: "marketing", title: "數碼營銷", desc: "Threads、KOL、廣告、內容及社交媒體，帶來曝光同查詢。" },
+  { key: "system", title: "系統及自動化", desc: "CRM、POS、物管、會員同 WhatsApp，令數據同流程接通。" },
+  { key: "web", title: "網站及電商", desc: "官網做門面，網店負責收款同訂單。" },
+  { key: "cross", title: "跨境、資助及顧問", desc: "北上、來港、BUD 資助，或者未決定做咩先傾。" },
 ];
 
 const container = {
@@ -285,7 +243,7 @@ export default function Services() {
           // Desktop 永遠顯示，Mobile 根據 showAll 狀態
           className="grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-hidden md:!h-auto md:!opacity-100"
         >
-          {[groups.slice(0, 1), groups.slice(1)].map((col, ci) => (
+          {[[groups[0], groups[2]], [groups[1], groups[3]]].map((col, ci) => (
             <div key={ci} className="flex flex-col gap-6">
               {col.map((g) => (
                 <div key={g.key} className="rounded-3xl bg-gray-50 border border-gray-100 p-5 md:p-6">
@@ -301,7 +259,12 @@ export default function Services() {
                             <service.icon size={22} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-gray-800 group-hover:text-[#0f4c81] transition-colors">{service.title}</h4>
+                            <h4 className="font-bold text-gray-800 group-hover:text-[#0f4c81] transition-colors">
+                              {service.title}
+                              {service.badge && (
+                                <span className="ml-2 align-middle text-[10px] font-bold tracking-wide rounded-full bg-[#f5a623] text-white px-2 py-0.5">{service.badge}</span>
+                              )}
+                            </h4>
                             <p className="text-sm text-gray-500 leading-relaxed">{service.desc}</p>
                           </div>
                           <ArrowRight size={16} className="mt-1 shrink-0 text-gray-300 group-hover:text-[#f5a623] group-hover:translate-x-0.5 transition-all" />
