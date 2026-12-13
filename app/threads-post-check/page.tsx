@@ -14,7 +14,7 @@ const TITLE = "免費 Threads 帖文健檢｜貼草稿即知點改";
 const DESCRIPTION =
   "貼上 Threads 草稿，即時按「鉤・料・位・接」四項評分，指出廣告感、engagement bait、誇大字眼同 500 字上限，再教你第一句點改。免費、唔使登記，香港廣東話適用。";
 
-const IMAGE = "/threads-post-check/threads-post-check-hk-og.webp";
+const IMAGE = "/editorial/threads-post-check/threads-post-check-hk-og.webp";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -75,7 +75,7 @@ export default function ThreadsPostCheckPage() {
               <p className="text-gray-600 leading-relaxed">改好草稿，可以俾同事睇一次，問佢第一句令佢諗起咩、睇完又想點覆。再按目標揀合適嘅推廣方法。</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/threads-post-check/review-notes.webp" width={960} height={540}
+            <img src="/editorial/threads-post-check/review-notes.webp" width={960} height={540}
               alt="編輯喺手提電腦旁用筆修改帖文草稿" loading="lazy" decoding="async" className="w-full h-auto rounded-2xl" />
           </div>
           <div className="grid md:grid-cols-3 gap-4">

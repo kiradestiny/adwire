@@ -31,8 +31,8 @@ export async function GET() {
     [`/blog/${slug}/`, [feature.cover, ...feature.figures.map(f => f.src)]]
   )
   features.push(
-    ['/services/threads-seeding/', ['/services/threads-seeding/creator-discussion.webp', '/services/threads-seeding/campaign-planning.webp']],
-    ['/threads-post-check/', ['/threads-post-check/review-notes.webp']]
+    ['/services/threads-seeding/', ['/editorial/services/threads-seeding/creator-discussion.webp', '/editorial/services/threads-seeding/campaign-planning.webp']],
+    ['/threads-post-check/', ['/editorial/threads-post-check/review-notes.webp']]
   )
   const editorial = features.map(([page, images]) => `  <url>
     <loc>${baseUrl}${page}</loc>

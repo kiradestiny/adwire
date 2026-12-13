@@ -88,7 +88,7 @@ export function ThreadsCampaignWaves() {
             />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/services/threads-seeding/campaign-planning.webp" width={960} height={540}
+          <img src="/editorial/services/threads-seeding/campaign-planning.webp" width={960} height={540}
             alt="推廣團隊以產品相片同便條規劃 Threads 話題及發帖次序"
             loading="lazy" decoding="async" className="w-full h-auto rounded-3xl" />
         </div>
