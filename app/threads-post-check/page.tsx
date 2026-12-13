@@ -14,11 +14,16 @@ const TITLE = "免費 Threads 帖文健檢｜貼草稿即知點改";
 const DESCRIPTION =
   "貼上 Threads 草稿，即時按「鉤・料・位・接」四項評分，指出廣告感、engagement bait、誇大字眼同 500 字上限，再教你第一句點改。免費、唔使登記，香港廣東話適用。";
 
+const IMAGE = "/threads-post-check/threads-post-check-hk-og.webp";
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://adwire.com.hk${PATH}`, siteName: "ADWire Agency", type: "website", locale: "zh_HK" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `https://adwire.com.hk${PATH}`, siteName: "ADWire Agency", type: "website", locale: "zh_HK",
+    images: [{ url: IMAGE, width: 1200, height: 630, type: "image/webp", alt: "ADWire 免費 Threads 帖文健檢" }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
 };
 
 const FAQS = [
@@ -64,7 +69,15 @@ export default function ThreadsPostCheckPage() {
         </section>
 
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#0f4c81] mb-4">準備開始做 Threads 推廣？</h2>
+          <div className="grid gap-6 md:grid-cols-2 items-center mb-7">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold text-[#0f4c81] mb-4">準備開始做 Threads 推廣？</h2>
+              <p className="text-gray-600 leading-relaxed">改好草稿，可以俾同事睇一次，問佢第一句令佢諗起咩、睇完又想點覆。再按目標揀合適嘅推廣方法。</p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/threads-post-check/review-notes.webp" width={960} height={540}
+              alt="編輯喺手提電腦旁用筆修改帖文草稿" loading="lazy" decoding="async" className="w-full h-auto rounded-2xl" />
+          </div>
           <div className="grid md:grid-cols-3 gap-4">
             <Link href="/threads-checklist/" className="rounded-2xl bg-white border border-gray-200 p-5 hover:border-[#0f4c81] transition-colors">
               <p className="font-bold text-[#0f4c81]">開始前 20 項檢查</p>

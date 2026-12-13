@@ -79,11 +79,19 @@ export function ThreadsCampaignWaves() {
   return (
     <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Head
-          eyebrow="Campaign Timeline"
-          title="一個 1 個月 campaign 實際點行"
-          intro="唔係一次過出晒，而係分波鋪排，似一個話題自然發酵。時間按你的開售或開幕日期倒數調整。"
-        />
+        <div className="grid md:grid-cols-2 gap-6 items-center mb-8">
+          <div>
+            <Head
+              eyebrow="Campaign Timeline"
+              title="一個 1 個月 campaign 實際點行"
+              intro="唔係一次過出晒，而係分波鋪排，似一個話題自然發酵。時間按你的開售或開幕日期倒數調整。"
+            />
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/services/threads-seeding/campaign-planning.webp" width={960} height={540}
+            alt="推廣團隊以產品相片同便條規劃 Threads 話題及發帖次序"
+            loading="lazy" decoding="async" className="w-full h-auto rounded-3xl" />
+        </div>
         <ol className="grid md:grid-cols-5 gap-4">
           {waves.map((w, i) => (
             <li key={w.tag} className="relative rounded-3xl bg-[#f4f8fc] border border-[#0f4c81]/10 p-5">

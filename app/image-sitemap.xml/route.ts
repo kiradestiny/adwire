@@ -1,3 +1,4 @@
+import { threadsEditorial } from '@/lib/threads-editorial'
 import { clientShowcase, clientImageSrc } from '@/lib/clientShowcase'
 
 export const dynamic = 'force-static'
@@ -26,10 +27,23 @@ export async function GET() {
     )
     .join('\n')
 
+  const features: [string, string[]][] = Object.entries(threadsEditorial).map(([slug, feature]) =>
+    [`/blog/${slug}/`, [feature.cover, ...feature.figures.map(f => f.src)]]
+  )
+  features.push(
+    ['/services/threads-seeding/', ['/services/threads-seeding/creator-discussion.webp', '/services/threads-seeding/campaign-planning.webp']],
+    ['/threads-post-check/', ['/threads-post-check/review-notes.webp']]
+  )
+  const editorial = features.map(([page, images]) => `  <url>
+    <loc>${baseUrl}${page}</loc>
+    ${images.map(src => `<image:image><image:loc>${baseUrl}${src}</image:loc></image:image>`).join('\n    ')}
+  </url>`).join('\n')
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${items}
+${editorial}
 </urlset>
 `
 

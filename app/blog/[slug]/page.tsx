@@ -11,6 +11,7 @@ import ShareButton from "@/components/ShareButton";
 import BlogServiceStrip from "@/components/BlogServiceStrip";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { threadsEditorial } from "@/lib/threads-editorial";
 import { buildSrcSet } from "@/lib/imageVariants";
 import { resolveCanonicalSlug } from "@/lib/blog-canonical";
 import { getWhatsAppUrl } from "@/lib/site-config";
@@ -87,7 +88,7 @@ export async function generateMetadata({
       section: post.category,
       tags: post.tags,
       images: post.image
-        ? [{ url: post.image, width: 1200, height: 630, alt: post.title }]
+        ? [{ url: post.image, width: 1200, height: 630, alt: threadsEditorial[post.slug]?.alt ?? post.title }]
         : undefined,
     },
     twitter: {
@@ -500,7 +501,9 @@ export default async function BlogPost({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt={threadsEditorial[post.slug]?.alt ?? post.title}
+                    width={threadsEditorial[post.slug] ? 1200 : undefined}
+                    height={threadsEditorial[post.slug] ? 630 : undefined}
                     fetchPriority="high"
                     decoding="async"
                     sizes="(max-width: 1024px) 100vw, 800px"

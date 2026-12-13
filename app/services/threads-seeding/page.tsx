@@ -14,7 +14,7 @@ const PATH = "/services/threads-seeding/";
 const TITLE = "Threads 打手推廣｜網絡打手公司・真人 Seeding";
 const DESCRIPTION =
   "香港 Threads 打手及真人 Seeding：100% 真人帳號及 KOC，每日話題雷達，按排期開 topic、留言及分享，延伸 IG 及小紅書。每月列明帖數及留言數，報告附帳號記錄。月費 HK$15,000 起。";
-const IMAGE = THREADS_SEEDING_PAGE.heroImage.src;
+const IMAGE = "/services/threads-seeding/threads-seeding-hk-og.webp";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: THREADS_SEEDING_PAGE.heroImage.alt }],
+    images: [{ url: IMAGE, width: 1200, height: 630, type: "image/webp", alt: "ADWire 香港 Threads 真人 Seeding 推廣" }],
     type: "website",
     locale: "zh_HK",
   },
@@ -44,7 +44,7 @@ export default function ThreadsSeedingPage() {
         name="Threads 打手及真人 Seeding 推廣"
         description={DESCRIPTION}
         serviceType="Social Media Seeding"
-        image={`https://adwire.com.hk${IMAGE}`}
+        image={`https://adwire.com.hk${THREADS_SEEDING_PAGE.heroImage.src}`}
         crumb={THREADS_SEEDING_PAGE.crumb}
         faqs={THREADS_SEEDING_FAQS}
         offers={[{ name: "月費 Seeding", description: "Threads 真人 Seeding 月費方案，每月列明帖數及留言數。", price: "15000", unitText: "月" }]}

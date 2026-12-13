@@ -17,6 +17,7 @@
  * 唔會令現有內容「被消失」。
  */
 
+import { withEditorialPhotos } from "./threads-editorial";
 import { fetchBrands, fetchBlogPosts, fetchPortfolioCases } from './api-client';
 import { blogPosts as fallbackBlogPosts, type BlogPost } from './blogData';
 import { portfolioCases as fallbackPortfolioCases, type PortfolioCase } from './portfolioData';
@@ -109,7 +110,7 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
   const apiPosts = await fetchBlogPosts();
 
   if (!apiPosts || apiPosts.length === 0) {
-    cachedBlogPosts = fallbackBlogPosts;
+    cachedBlogPosts = fallbackBlogPosts.map(withEditorialPhotos);
     return cachedBlogPosts;
   }
 
@@ -140,7 +141,7 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
     .filter((p) => !repoSlugs.has(p.slug))
     .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
 
-  cachedBlogPosts = [...added, ...merged];
+  cachedBlogPosts = [...added, ...merged].map(withEditorialPhotos);
   return cachedBlogPosts;
 }
 
