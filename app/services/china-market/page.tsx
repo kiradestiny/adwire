@@ -16,6 +16,14 @@ const DESCRIPTION =
   "香港品牌進軍內地：小紅書專業號（藍V）開通及代運營、抖音企業號、KOC 種草、大眾點評／美團入駐、微信及內地 AI 平台。先免費評估你的產品應該先做哪個平台，再按範圍報價。";
 const IMAGE = CHINA_MARKET_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/china-market.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire 小紅書 內地市場推廣｜由開通專業號到品牌種草",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -29,11 +37,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: CHINA_MARKET_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function ChinaMarketPage() {

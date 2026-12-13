@@ -11,6 +11,14 @@ const DESCRIPTION =
   "不肯定應該做 AI、自動化、SEO 還是廣告？ADWire 由業務問題出發，同一隊人負責 AI 開發及數碼營銷，說明與傳統廣告公司、技術供應商的分別。AI 系統項目 HK$50,000 起，按需求報價。";
 const IMAGE = "https://assets.adwire.com.hk/services/ai-agency-choose-path.jpg";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/ai-agency.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire AI Agency AI 開發與營銷｜同一個團隊，由策劃做到執行",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -21,7 +29,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: AI_AGENCY_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -29,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
+    images: [SHARE_IMAGE.url],
   },
 };
 

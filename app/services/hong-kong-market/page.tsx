@@ -21,6 +21,14 @@ const OFFERS: ServiceOffer[] = [
   { name: "社交媒體代管", description: "Instagram／Facebook 每月內容規劃、文案設計及社群互動。", price: "8000", unitText: "月" },
 ];
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/hong-kong-market.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Hong Kong 香港市場推廣｜為內地品牌策劃本地宣傳",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -34,11 +42,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: HONG_KONG_MARKET_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function HongKongMarketPage() {

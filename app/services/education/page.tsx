@@ -5,6 +5,14 @@ import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { EDUCATION_FAQS } from "@/lib/service-faqs";
 import { EDUCATION_PAGE } from "@/lib/service-pages/education";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/education.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Education 學校系統開發｜校務數碼化及資助申請支援",
+};
+
 export const metadata: Metadata = {
   title: "香港學校系統開發及資助申請支援",
   description:
@@ -30,17 +38,12 @@ export const metadata: Metadata = {
     canonical: "/services/education/",
   },
   openGraph: {
+    url: "https://adwire.com.hk/services/education/",
+    siteName: "ADWire Agency",
     title: "學校系統開發及資助申請支援｜香港中小學一站式數碼夥伴",
     description:
       "由資助申請、系統開發到上線後的保養跟進，一隊人跟到底。學校網站、校務系統、家校通訊 App、AI 教學工具整合及採購報價支援。",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "香港學校系統開發及資助申請支援 - ADWire Agency",
-      },
-    ],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -49,7 +52,7 @@ export const metadata: Metadata = {
     title: "學校系統開發及資助申請支援｜香港中小學數碼夥伴",
     description:
       "學校網站、校務系統、家校通訊 App、AI 教學工具整合及資助計劃申請支援，一隊人跟到底。",
-    images: ["/og-image.png"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

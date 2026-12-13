@@ -15,6 +15,14 @@ const DESCRIPTION =
   "打算用 BUD 專項基金或申請易（Easy BUD）拓展內地及海外市場？ADWire 做營銷及技術供應商：網站、SEO、廣告、小紅書、系統及 AI。逐項列明範圍及報價，AI 系統項目 HK$50,000 起。";
 const IMAGE = BUD_FUND_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/bud-fund.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire BUD 專項基金項目｜數碼營銷及 AI 系統服務供應商",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -28,11 +36,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: BUD_FUND_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function BudFundPage() {

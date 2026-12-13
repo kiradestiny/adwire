@@ -15,6 +15,14 @@ const DESCRIPTION =
   "香港 AI 影片製作：AI 剪片、廣東話 AI 配音、infographic 動畫、AI 廣告素材及 YouTube 經營。用現有素材出多個版本做廣告測試，每條片人手審核。傳參考片即建議做法。";
 const IMAGE = `https://adwire.com.hk${AI_VIDEO_PAGE.heroImage.src}`;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/ai-video.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire AI Video AI 影片製作｜AI 剪片・廣東話配音・廣告素材",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -28,11 +36,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: AI_VIDEO_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function AiVideoPage() {

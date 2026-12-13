@@ -12,6 +12,14 @@ const DESCRIPTION =
   "為香港物業管理公司、法團及商場訂造物業管理系統：住戶及單位資料、管理費收款及催繳、維修報告、通告、訪客及設施預約，可配自家品牌住戶 App。系統項目 HK$50,000 起。";
 const IMAGE = `https://adwire.com.hk${PROPERTY_MANAGEMENT_SYSTEM_PAGE.heroImage.src}`;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/property-management-system.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Property 物業管理系統｜管理費、維修單同住戶 App",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -22,11 +30,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: PROPERTY_MANAGEMENT_SYSTEM_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function PropertyManagementSystemPage() {

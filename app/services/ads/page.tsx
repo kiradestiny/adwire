@@ -5,6 +5,14 @@ import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/
 import { ADS_PAGE } from "@/lib/service-pages/ads";
 import { ADS_FAQS } from "@/lib/service-faqs";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/ads.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Google & Meta 成效廣告投放｜追蹤查詢成本同廣告轉換",
+};
+
 export const metadata: Metadata = {
   title: "香港 Google 及 Meta 廣告公司｜月費 HK$4,000 起",
   description:
@@ -39,14 +47,7 @@ export const metadata: Metadata = {
     description: "Google、Meta、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。服務費與媒體預算分開計算。",
     url: "https://adwire.com.hk/services/ads/",
     siteName: "ADWire Agency",
-    images: [
-      {
-        url: "/portfolio/global-trade-ads.webp",
-        width: 1200,
-        height: 630,
-        alt: "ADWire Agency 成效廣告投放服務香港",
-      },
-    ],
+    images: [SHARE_IMAGE],
     locale: "zh_HK",
     type: "website",
   },
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "廣告公司 | ADWire Agency 香港",
     description: "香港成效廣告代操：Google / Meta / YouTube。真實案例：美妝新品 ROAS 由 2.1 升至 8 倍。代操費 HK$4,000/月起。",
-    images: ["/portfolio/global-trade-ads.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

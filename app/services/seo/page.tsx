@@ -17,6 +17,14 @@ const OFFERS: ServiceOffer[] = [
   { name: "Premium", description: "50 個重點關鍵字、每月 6 篇內容、每月 6 頁優化、較深入技術支援及更全面 SEO + GEO 部署。", price: "16800", unitText: "月" },
 ];
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/seo.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire SEO 搜尋引擎優化｜由關鍵字研究到網站技術優化",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -27,7 +35,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: SEO_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
+    images: [SHARE_IMAGE.url],
   },
 };
 

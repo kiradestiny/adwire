@@ -12,6 +12,14 @@ const DESCRIPTION =
   "香港 POS／收銀系統選型及對接：按店型揀 POS，再接通網店庫存、會員積分、會計及 WhatsApp；現成 POS 做不到的流程可訂造。不收 POS 佣金，系統項目 HK$50,000 起。";
 const IMAGE = `https://adwire.com.hk${POS_SYSTEM_PAGE.heroImage.src}`;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/pos-system.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire POS 門市收銀系統｜同步門市、網店同會員資料",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -22,11 +30,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: POS_SYSTEM_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function PosSystemPage() {

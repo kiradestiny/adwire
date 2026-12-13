@@ -12,6 +12,14 @@ const DESCRIPTION =
   "為香港品牌、NGO、商會及協會訂造會員系統：電子會員卡、積分、儲值、套票、會籍續期、活動報名及捐款紀錄，可接 POS、網店及 WhatsApp。系統項目 HK$50,000 起。";
 const IMAGE = `https://adwire.com.hk${MEMBERSHIP_SYSTEM_PAGE.heroImage.src}`;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/membership-system.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Membership 會員系統開發｜管理會籍、積分同儲值",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -22,11 +30,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: MEMBERSHIP_SYSTEM_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function MembershipSystemPage() {

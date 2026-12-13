@@ -5,6 +5,14 @@ import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { HEALTHCARE_FAQS } from "@/lib/service-faqs";
 import { HEALTHCARE_PAGE } from "@/lib/service-pages/healthcare";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/healthcare.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Healthcare 診所管理系統｜預約、病歷同收費一站管理",
+};
+
 export const metadata: Metadata = {
   title: "診所管理系統｜預約、病歷、收費與合規",
   description:
@@ -29,17 +37,12 @@ export const metadata: Metadata = {
     canonical: "/services/healthcare/",
   },
   openGraph: {
+    url: "https://adwire.com.hk/services/healthcare/",
+    siteName: "ADWire Agency",
     title: "診所管理系統｜預約、病歷、收費與合規",
     description:
       "診所預約、電子病歷、收費對賬、診所網站及系統整合。範圍與交付清晰列明，協助診所履行相關法規要求。",
-    images: [
-      {
-        url: "/system/book_app.webp",
-        width: 1200,
-        height: 630,
-        alt: "香港診所管理系統 - 預約、病歷、收費 - ADWire Agency",
-      },
-    ],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "診所管理系統｜預約、病歷、收費與合規",
     description: "診所預約、電子病歷、收費對賬及系統整合，交付範圍清晰。",
-    images: ["/system/book_app.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

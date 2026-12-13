@@ -5,6 +5,14 @@ import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { VIDEO_PAGE } from "@/lib/service-pages/video";
 import { VIDEO_FAQS } from "@/lib/service-faqs";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/video.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Reels 短片製作｜直式短片策劃、拍攝同剪輯",
+};
+
 export const metadata: Metadata = {
   // 2026-11-26：與 /services/production/ 同時以「影片製作公司」為 Title，兩頁自我競爭。
   // 短片（直式、社交平台、短秒數）歸此頁，企業影片／商業攝影歸 /services/production/。
@@ -15,16 +23,19 @@ export const metadata: Metadata = {
     canonical: "/services/video/",
   },
   openGraph: {
+    url: "https://adwire.com.hk/services/video/",
+    siteName: "ADWire Agency",
+    locale: "zh_HK",
+    type: "website",
     title: "短片製作",
     description: "短片、企業宣傳片、產品廣告及活動紀錄的策劃、拍攝及後期製作。",
-    images: [
-      {
-        url: "/portfolio/cafe-reels.webp",
-        width: 1200,
-        height: 630,
-        alt: "專業短片製作",
-      },
-    ],
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "短片製作",
+    description: "短片、企業宣傳片、產品廣告及活動紀錄的策劃、拍攝及後期製作。",
+    images: [SHARE_IMAGE.url],
   },
 };
 

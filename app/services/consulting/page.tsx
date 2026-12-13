@@ -5,6 +5,14 @@ import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { CONSULTING_FAQS } from "@/lib/service-faqs";
 import { CONSULTING_PAGE } from "@/lib/service-pages/consulting";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/consulting.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Consulting 企業顧問服務｜規劃 AI 應用同系統導入",
+};
+
 export const metadata: Metadata = {
   title: "AI 與系統導入顧問｜企業落實實施夥伴",
   description:
@@ -34,14 +42,7 @@ export const metadata: Metadata = {
       "由診斷、選型、整合到交付，ADWire 以開發顧問及 AI 顧問身分，協助香港企業把 AI 與系統真正落實。",
     url: "https://adwire.com.hk/services/consulting/",
     siteName: "ADWire Agency",
-    images: [
-      {
-        url: "/services/services-overview-diagnosis-workflow.webp",
-        width: 1200,
-        height: 630,
-        alt: "香港企業 AI 與系統導入顧問服務 - ADWire Agency",
-      },
-    ],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     title: "AI 與系統導入顧問服務｜企業落實實施夥伴",
     description:
       "由診斷、選型、整合到交付，協助香港企業把 AI 與系統真正落實。",
-    images: ["/services/services-overview-diagnosis-workflow.webp"],
+    images: [SHARE_IMAGE.url],
   },
   robots: {
     index: true,

@@ -5,6 +5,14 @@ import ServicePageJsonLd from "@/components/service-page/ServicePageJsonLd";
 import { KOL_PAGE } from "@/lib/service-pages/kol";
 import { KOL_FAQS } from "@/lib/service-faqs";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/kol.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire KOL 網紅營銷｜創作者配對・合作策劃",
+};
+
 export const metadata: Metadata = {
   title: "KOL 推廣收費｜網紅營銷服務費與配對流程",
   description:
@@ -35,14 +43,7 @@ export const metadata: Metadata = {
     description: "按品牌定位、受眾及預算配對 KOL 層級，由篩選、內容監修到成效追蹤。",
     url: "https://adwire.com.hk/services/kol/",
     siteName: "ADWire Agency",
-    images: [
-      {
-        url: "/services/kol/product.webp",
-        width: 1200,
-        height: 630,
-        alt: "ADWire Agency KOL 網紅營銷服務香港",
-      },
-    ],
+    images: [SHARE_IMAGE],
     locale: "zh_HK",
     type: "website",
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KOL 網紅營銷服務 | ADWire Agency 香港",
     description: "香港一站式 KOL 配對與內容監修，涵蓋 IG、Facebook、小紅書及 Threads。以數據追蹤受眾真偽、觸及及轉化表現。",
-    images: ["/services/kol/product.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

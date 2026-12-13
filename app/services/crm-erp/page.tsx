@@ -15,6 +15,14 @@ const DESCRIPTION =
   "香港 CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho）設定、訂造模組、會計／網店／WhatsApp 整合、舊 Excel 資料遷移及培訓。系統項目 HK$50,000 起。";
 const IMAGE = CRM_ERP_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/crm-erp.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire CRM / ERP 客戶與營運管理｜整合客戶資料、訂單同庫存",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -28,11 +36,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: CRM_ERP_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function CrmErpPage() {

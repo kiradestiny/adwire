@@ -11,6 +11,14 @@ const DESCRIPTION =
   "ADWire 為香港企業訂造 CRM 客戶管理系統、會員系統、POS 對接、物業管理、預約、進銷存及 HR 系統：先整理流程及 Prototype，再開發、測試及上線，原始碼歸你所有。系統項目 HK$50,000 起。";
 const IMAGE = "https://assets.adwire.com.hk/services/system-messy-to-system.jpg";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/system.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Software 系統及 App 開發｜將日常工序整合到同一套系統",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -21,7 +29,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: SYSTEM_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -29,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
+    images: [SHARE_IMAGE.url],
   },
 };
 

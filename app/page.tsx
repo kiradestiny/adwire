@@ -23,6 +23,14 @@ import FAQJsonLd from "@/components/FAQJsonLd";
 import type { Metadata } from "next";
 import { getBrands, getBlogPosts, getSerializablePortfolioCases } from "@/lib/data-resolver";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/home.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire 香港數碼營銷公司｜AI 自動化・系統開發・SEO",
+};
+
 export const metadata: Metadata = {
   title: { absolute: "香港 AI 自動化・系統開發・SEO 公司｜ADWire Agency" },
   description:
@@ -45,6 +53,21 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "香港 AI 自動化・系統開發・SEO 公司｜ADWire Agency",
+    description: "ADWire 提供企業網站及系統開發、AI 應用與工作流程自動化，以及 SEO／GEO 搜尋優化。由需求分析、開發部署到持續改善，協助香港企業處理實際營運與增長問題。",
+    url: "https://adwire.com.hk/",
+    siteName: "ADWire Agency",
+    locale: "zh_HK",
+    type: "website",
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "香港 AI 自動化・系統開發・SEO 公司｜ADWire Agency",
+    description: "ADWire 提供企業網站及系統開發、AI 應用與工作流程自動化，以及 SEO／GEO 搜尋優化。由需求分析、開發部署到持續改善，協助香港企業處理實際營運與增長問題。",
+    images: [SHARE_IMAGE.url],
   },
 };
 

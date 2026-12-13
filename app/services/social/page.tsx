@@ -5,6 +5,14 @@ import ServicePageJsonLd, { type ServiceOffer } from "@/components/service-page/
 import { SOCIAL_PAGE } from "@/lib/service-pages/social";
 import { SOCIAL_FAQS } from "@/lib/service-faqs";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/social.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Social Media 社交媒體代管｜內容策劃・製作・發布",
+};
+
 export const metadata: Metadata = {
   title: "社交媒體代管服務｜IG・FB・小紅書",
   description:
@@ -35,14 +43,7 @@ export const metadata: Metadata = {
     description: "內容企劃、視覺設計、社群互動及數據分析，覆蓋 IG、Facebook、LinkedIn、小紅書及 Threads。",
     url: "https://adwire.com.hk/services/social/",
     siteName: "ADWire Agency",
-    images: [
-      {
-        url: "/services/kol/threads.webp",
-        width: 1200,
-        height: 630,
-        alt: "ADWire Agency 社交媒體代管服務香港",
-      },
-    ],
+    images: [SHARE_IMAGE],
     locale: "zh_HK",
     type: "website",
   },
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     title: "社交媒體代管服務 | ADWire Agency 香港",
     description:
       "香港一站式社交媒體代管：IG / FB / 小紅書代營運，基礎方案 HK$8,000/月起。",
-    images: ["/services/kol/threads.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

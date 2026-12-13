@@ -4,6 +4,14 @@ import { getSerializablePortfolioCases } from "@/lib/data-resolver";
 import { clientShowcase } from "@/lib/clientShowcase";
 
 // ─── SEO Metadata ─────────────────────────────────────────────
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/portfolio.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Portfolio 成功案例｜系統開發・AI 應用・數碼營銷",
+};
+
 export const metadata: Metadata = {
   title: "成功案例｜系統・AI・SEO 實戰項目",
   description:
@@ -24,24 +32,19 @@ export const metadata: Metadata = {
     canonical: "/portfolio/",
   },
   openGraph: {
+    siteName: "ADWire Agency",
+    locale: "zh_HK",
     title: "成功案例｜系統・AI・SEO 實戰項目",
     description: "精選案例涵蓋系統及 CRM 開發、AI 與自動化、SEO／GEO 及整合數碼增長項目，列明實際工作範圍及成效。",
     url: "https://adwire.com.hk/portfolio/",
     type: "website",
-    images: [
-      {
-        url: "/portfolio/beauty-ads.webp",
-        width: 1200,
-        height: 630,
-        alt: "ADWire Agency 成功案例 Portfolio — 香港數碼營銷",
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "成功案例 Portfolio | ADWire Agency",
     description: `${clientShowcase.length} 個已確認合作品牌／項目，涵蓋網站開發、Meta 及 Google 廣告、社交媒體管理、影片製作與 SEO／GEO。每個項目列明 ADWire 的實際服務範圍。`,
-    images: ["/portfolio/beauty-ads.webp"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

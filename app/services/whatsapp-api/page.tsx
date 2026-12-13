@@ -15,6 +15,14 @@ const DESCRIPTION =
   "香港 WhatsApp Business API 設定：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤。先按你的訊息量估算費用。";
 const IMAGE = WHATSAPP_API_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/whatsapp-api.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire WhatsApp Business API｜自動回覆・團隊共用收件箱",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -28,11 +36,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: WHATSAPP_API_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function WhatsAppApiPage() {

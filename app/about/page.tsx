@@ -23,6 +23,14 @@ const TITLE = "關於 ADWire｜香港軟件開發與 AI 自動化團隊";
 const DESCRIPTION =
   "ADWire Agency Limited 是香港軟件開發及 AI 自動化團隊，提供企業網站、Web App、CRM／ERP 系統、AI 應用與工作流程自動化、SEO／GEO 搜尋優化，以及成效廣告、社交媒體、短片及 KOL 營銷服務。已服務 52 個香港品牌，辦公室位於葵芳。";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/about.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire About Us 關於我們｜認識 ADWire 嘅技術同營銷團隊",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -51,14 +59,7 @@ export const metadata: Metadata = {
       "ADWire Agency Limited 提供軟件開發、AI 與工作流程自動化、SEO／GEO 及數碼營銷服務，已服務 52 個香港品牌。",
     url: `${SITE_URL}/about/`,
     siteName: "ADWire Agency",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "ADWire Agency — 香港軟件開發、AI 自動化與數碼增長團隊",
-      },
-    ],
+    images: [SHARE_IMAGE],
     locale: "zh_HK",
     type: "website",
   },
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     title: "關於 ADWire｜香港軟件開發與 AI 自動化團隊",
     description:
       "ADWire Agency Limited 結合軟件開發、AI 自動化與 SEO／GEO，為香港企業提供可運作的數碼方案。",
-    images: ["/og-image.png"],
+    images: [SHARE_IMAGE.url],
   },
 };
 

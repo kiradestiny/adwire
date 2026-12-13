@@ -11,6 +11,14 @@ const DESCRIPTION =
   "香港 GEO 生成式引擎優化及 AI 搜尋優化服務：部署結構化資料 Schema、可引用內容與品牌實體訊號，爭取 ChatGPT、Perplexity 及 Google AI Overview 引用推薦。方案 HK$6,000／月起。";
 const IMAGE = GEO_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/geo.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire GEO 生成式搜尋優化｜提升品牌喺 AI 搜尋嘅能見度",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -24,11 +32,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: GEO_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function GeoPage() {

@@ -17,6 +17,14 @@ const OFFERS: ServiceOffer[] = [
   { name: "電商網站", description: "購物車、結帳、訂單及庫存管理、本地收款。HK$30,000 以上。", price: "30000" },
 ];
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/web.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire Web Design 網頁設計｜由網站規劃到查詢表格",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -27,7 +35,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: WEB_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -35,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
+    images: [SHARE_IMAGE.url],
   },
 };
 

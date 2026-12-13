@@ -11,6 +11,14 @@ const DESCRIPTION =
   "香港網店設計及電商網站開發：Shopify 品牌網店或客製化電商，支援 FPS／PayMe／信用卡收款、順豐物流、手機極速結帳、商品頁 SEO 及 GA4 轉換追蹤。電商網站 HK$30,000 起。";
 const IMAGE = ECOMMERCE_PAGE.heroImage.src;
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/ecommerce.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire E-commerce 網店開發｜整合落單、收款同出貨流程",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -24,11 +32,11 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: ECOMMERCE_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
 };
 
 export default function EcommercePage() {

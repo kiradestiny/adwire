@@ -11,6 +11,14 @@ const DESCRIPTION =
   "客服每日答同一批問題、同事花大量時間找文件和抄資料？ADWire 為香港企業開發 AI 客服輔助、RAG 知識庫及文件處理，接入現有系統並保留人工覆核。先做流程盤點，再試點；AI 系統項目 HK$50,000 起。";
 const IMAGE = "https://assets.adwire.com.hk/services/ai-knowledge-base-review.jpg";
 
+const SHARE_IMAGE = {
+  url: "https://adwire.com.hk/social/20261213/ai.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "ADWire AI Agent 企業 AI 應用｜建立知識庫，方便團隊查資料",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -21,7 +29,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `https://adwire.com.hk${PATH}`,
     siteName: "ADWire Agency",
-    images: [{ url: IMAGE, alt: AI_PAGE.heroImage.alt }],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "zh_HK",
   },
@@ -29,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [IMAGE],
+    images: [SHARE_IMAGE.url],
   },
 };
 
