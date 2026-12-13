@@ -12,7 +12,12 @@ for (const file of files) {
       image.readUInt32LE(4) + 8 !== image.length) {
     throw new Error("Invalid WebP image " + file);
   }
-  const dest = join("public", file.slice(0, -4));
-  mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, image);
+  // Keep earlier links working while giving the new photos fresh cache keys.
+  const parts = file.slice(0, -4).split(/[\\/]/);
+  const legacy = join("public", ...parts);
+  parts.splice(parts[0] === "_img" ? 1 : 0, 0, "editorial");
+  for (const dest of [legacy, join("public", ...parts)]) {
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, image);
+  }
 }

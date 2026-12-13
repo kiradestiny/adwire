@@ -14,7 +14,7 @@ const PATH = "/services/threads-seeding/";
 const TITLE = "Threads 打手推廣｜網絡打手公司・真人 Seeding";
 const DESCRIPTION =
   "香港 Threads 打手及真人 Seeding：100% 真人帳號及 KOC，每日話題雷達，按排期開 topic、留言及分享，延伸 IG 及小紅書。每月列明帖數及留言數，報告附帳號記錄。月費 HK$15,000 起。";
-const IMAGE = "/services/threads-seeding/threads-seeding-hk-og.webp";
+const IMAGE = "/editorial/services/threads-seeding/threads-seeding-hk-og.webp";
 
 export const metadata: Metadata = {
   title: TITLE,
