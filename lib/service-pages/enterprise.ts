@@ -1,5 +1,5 @@
 import {
-  Database, Workflow, Bot, Users, ShieldCheck, FileText, Split, Clock3, Lock, Megaphone, GraduationCap, Layers,
+  Database, Workflow, Bot, Users, ShieldCheck, FileText, Split, Clock3, Lock, GraduationCap, Layers, KeyRound,
 } from "lucide-react";
 import { ENTERPRISE_FAQS } from "@/lib/service-faqs";
 import type { ServicePageData } from "./types";
@@ -88,12 +88,12 @@ export const ENTERPRISE_PAGE: ServicePageData = {
     title: "我們可以為企業做的部分",
     intro: "可以只做其中一項，亦可以分階段組合：",
     items: [
-      { icon: Database, title: "ERP／CRM 整合", desc: "Dynamics 365、Odoo、HubSpot、Zoho 等，資料對接及自動化。" },
+      { icon: Database, title: "ERP／CRM 整合", desc: "Dynamics 365、Odoo、HubSpot、Zoho 等，資料對接及自動化；網站、WhatsApp 及廣告查詢直接入 CRM。" },
       { icon: Workflow, title: "流程自動化", desc: "n8n、Make、Zapier 或訂造程式，處理重複工序。" },
       { icon: Bot, title: "AI 應用", desc: "知識庫、文件處理、AI 客服；可按資料敏感程度選用模型。" },
       { icon: GraduationCap, title: "Copilot 導入及培訓", desc: "按部門設計例子，訂好公司 AI 使用守則。" },
       { icon: Layers, title: "訂造系統及內部工具", desc: "現成軟件做唔到的流程，按需要訂造。" },
-      { icon: Megaphone, title: "營銷配套", desc: "SEO、GEO、廣告及社交媒體，查詢直接入 CRM。" },
+      { icon: KeyRound, title: "SSO 單一登入", desc: "新系統可接 Microsoft Entra ID 等 SSO，同事用公司帳戶登入，離職停用帳戶即時生效。" },
     ],
   },
 

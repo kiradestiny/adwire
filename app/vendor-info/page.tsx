@@ -91,6 +91,7 @@ const SECURITY = [
   "資料存放於香港本地伺服器或亞洲區（如新加坡、馬來西亞），可按你的要求指定地區",
   "AI 功能以 API 方式接入 OpenAI、Gemini，或 DeepSeek、Kimi、GLM 等模型，按項目要求及資料敏感程度選用",
   "原始碼、雲端帳戶、網域及第三方帳號登記在客戶名下，轉換供應商時提供交接",
+  "可整合 SSO 單一登入，包括 Microsoft Entra ID（前稱 Azure AD），由貴司 IT 集中管理帳戶及權限",
 ];
 
 const LINKS = [
