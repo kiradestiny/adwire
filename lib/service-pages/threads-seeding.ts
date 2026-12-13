@@ -39,8 +39,8 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
   whatsappMessage: "Hello ADWire，我想了解 Threads 打手／真人 Seeding 推廣。",
   contactService: "Threads 打手及 Seeding",
   heroImage: {
-    src: "/services/threads-seeding/hero.webp",
-    alt: "多個真人帳號圍繞同一個品牌話題對話及分享的示意圖",
+    src: "/services/threads-seeding/creator-discussion.webp",
+    alt: "兩位香港創作者一齊用手機討論 Threads 帖文內容",
   },
 
   fit: {

@@ -1,0 +1,242 @@
+import type { BlogPost } from "./blogData";
+
+type Photo = { heading: string; src: string; alt: string; caption: string };
+type Feature = { cover: string; alt: string; figures: Photo[] };
+
+// Apply the same photos to the static and CMS copies of these articles.
+export const threadsEditorial: Record<string, Feature> = {
+  "threads-vs-instagram-vs-xiaohongshu": {
+    "cover": "/blog/threads-vs-instagram-vs-xiaohongshu-hk.webp",
+    "alt": "三位朋友喺香港街頭用手機比較社交平台內容",
+    "figures": [
+      {
+        "heading": "三、按行業點揀？",
+        "src": "/blog/figures/hk-cafe-food-content.webp",
+        "alt": "攝影師喺茶餐廳拍攝菠蘿包同奶茶",
+        "caption": "同一個菠蘿包，IG 可以影酥皮層次，Threads 可以問大家鍾意熱食定夾凍牛油。"
+      },
+      {
+        "heading": "四、三個平台點配合？",
+        "src": "/blog/figures/beauty-product-comparison.webp",
+        "alt": "護膚品店員向顧客介紹產品",
+        "caption": "客人喺店內最常問嘅問題，可以用嚟開 Threads 話題，再整理成小紅書比較筆記。"
+      }
+    ]
+  },
+  "threads-negative-comments-crisis-sop": {
+    "cover": "/blog/threads-negative-comments-crisis-sop-hk.webp",
+    "alt": "咖啡店負責人喺櫃枱查看手機上嘅顧客留言",
+    "figures": [
+      {
+        "heading": "三、第二步：分級",
+        "src": "/blog/figures/customer-feedback-triage.webp",
+        "alt": "客服人員戴住耳機，喺電腦前跟進顧客意見",
+        "caption": "先分清楚係一般查詢、個別投訴，定係需要即時升級處理嘅事件。"
+      },
+      {
+        "heading": "六、第五步：檢討",
+        "src": "/blog/figures/cafe-order-review.webp",
+        "alt": "咖啡店團隊喺吧枱核對外賣訂單",
+        "caption": "回覆負評之後，記低邊個環節出錯，以及下次點樣避免。"
+      }
+    ]
+  },
+  "zhongcao-meaning-threads-xiaohongshu": {
+    "cover": "/blog/zhongcao-meaning-threads-xiaohongshu-hk.webp",
+    "alt": "兩位顧客喺香水店分享試香體驗",
+    "figures": [
+      {
+        "heading": "二、種草係點樣發生？",
+        "src": "/blog/figures/skincare-texture-trial.webp",
+        "alt": "創作者對住手機鏡頭示範護膚品用法",
+        "caption": "「搽完幾耐先吸收？」一個親身試過先答到嘅問題，往往比一句「好好用」更有參考價值。"
+      },
+      {
+        "heading": "四、香港品牌種草的三個做法",
+        "src": "/blog/figures/local-noodle-review.webp",
+        "alt": "美食創作者用手機拍攝剛上枱嘅熱麵",
+        "caption": "餐飲分享可以寫埋等位時間、分量同口感，方便讀者判斷啱唔啱自己。"
+      }
+    ]
+  },
+  "ai-social-listening-hong-kong-guide": {
+    "cover": "/blog/ai-social-listening-hong-kong-guide-hk.webp",
+    "alt": "分析員查看社交媒體話題走勢圖",
+    "figures": [
+      {
+        "heading": "二、香港品牌應該監察咩？",
+        "src": "/blog/figures/customer-questions-bakery.webp",
+        "alt": "餅店職員喺蛋撻櫃前聆聽顧客提問",
+        "caption": "由門市常見問題開始，收集客人真正會講嘅字眼，連廣東話俗稱都記低。"
+      },
+      {
+        "heading": "四、ADWire 話題雷達點用？",
+        "src": "/blog/figures/social-listening-topic-review.webp",
+        "alt": "團隊用便條同圖表將社交討論分類",
+        "caption": "睇到討論量升，就抽幾則原帖讀埋上文下理，先決定品牌應唔應該回應。"
+      }
+    ]
+  },
+  "buy-threads-followers-worth-it": {
+    "cover": "/blog/buy-threads-followers-worth-it-hk.webp",
+    "alt": "服裝店店主一邊講電話，一邊查看另一部手機",
+    "figures": [
+      {
+        "heading": "三、點樣分辨假粉？",
+        "src": "/blog/figures/follower-profile-review.webp",
+        "alt": "分析員喺手提電腦抽查多個追蹤者帳號",
+        "caption": "抽查帳號活動同留言內容，單靠頭像或者一個數字，好難判斷係咪假粉。"
+      },
+      {
+        "heading": "四、三個代替方法",
+        "src": "/blog/figures/pop-up-customer-feedback.webp",
+        "alt": "兩位顧客喺市集討論外套嘅款式",
+        "caption": "將客人試衫時問嘅尺寸同剪裁問題寫成帖文，吸引真正對產品有興趣嘅人。"
+      }
+    ]
+  },
+  "threads-algorithm-traffic-guide": {
+    "cover": "/blog/threads-algorithm-traffic-guide-hk.webp",
+    "alt": "香港電車上嘅乘客用手機瀏覽動態消息",
+    "figures": [
+      {
+        "heading": "二、由訊號推返實戰做法",
+        "src": "/blog/figures/ceramics-creator-demo.webp",
+        "alt": "陶藝創作者對住手機展示手製杯",
+        "caption": "展示製作過程，再問讀者平時點揀杯，回覆就有具體內容可以傾。"
+      },
+      {
+        "heading": "四、真人 Seeding 點樣幫到流量？",
+        "src": "/blog/figures/basketball-community-discussion.webp",
+        "alt": "兩位球友喺籃球場邊坐低傾偈",
+        "caption": "運動用品要引起討論，可以由球友實際遇到嘅場地、天氣同使用感受入手。"
+      }
+    ]
+  },
+  "threads-new-brand-30-day-plan": {
+    "cover": "/blog/threads-new-brand-30-day-plan-hk.webp",
+    "alt": "初創品牌店主喺工作室用手機拍攝新款布袋",
+    "figures": [
+      {
+        "heading": "三、第 1 週：帳號同內容方向",
+        "src": "/blog/figures/monthly-post-calendar.webp",
+        "alt": "用月曆同便條規劃新品牌嘅發帖時間",
+        "caption": "第一週先排好幾個可以持續寫嘅主題，記得預留時間回覆留言。"
+      },
+      {
+        "heading": "六、第 4 週：睇數字，決定下一步",
+        "src": "/blog/figures/brand-monthly-report.webp",
+        "alt": "網店店主喺包裝工作枱前檢視走勢圖",
+        "caption": "月底揀出帶來有用回覆同查詢嘅帖文，決定下個月延續邊個話題。"
+      }
+    ]
+  },
+  "threads-dashou-pricing-guide": {
+    "cover": "/blog/threads-dashou-pricing-guide-hk.webp",
+    "alt": "報價單、計數機同筆放喺工作枱上",
+    "figures": [
+      {
+        "heading": "二、影響價錢的五個因素",
+        "src": "/blog/figures/campaign-production-cost.webp",
+        "alt": "拍攝團隊為服裝產品調整燈光",
+        "caption": "報價有冇包試用、拍攝同修改？先對齊交付範圍，再比較單價。"
+      },
+      {
+        "heading": "六、比較報價核對清單",
+        "src": "/blog/figures/seeding-quote-review.webp",
+        "alt": "用筆逐項核對兩份推廣報價",
+        "caption": "將原帖、留言、參與帳號數同報告要求分開列明，兩份報價先比較得到。"
+      }
+    ]
+  },
+  "threads-ads-hong-kong-guide": {
+    "cover": "/blog/threads-ads-hong-kong-guide-hk.webp",
+    "alt": "創作人用手機同燈光拍攝罐裝飲品廣告",
+    "figures": [
+      {
+        "heading": "三、Threads 廣告素材規格",
+        "src": "/blog/figures/drink-ad-creative-variants.webp",
+        "alt": "設計師喺螢幕比較兩款飲品廣告構圖",
+        "caption": "試唔同構圖時，先用手機預覽，確認產品同重點喺細畫面都睇得清。"
+      },
+      {
+        "heading": "四、預算點分配？",
+        "src": "/blog/figures/social-ad-budget-review.webp",
+        "alt": "廣告人員喺手提電腦查閱廣告走勢",
+        "caption": "加預算前，先按版位比較相同目標嘅成效，避免只睇曝光量。"
+      }
+    ]
+  },
+  "threads-dashou-company-how-to-choose": {
+    "cover": "/blog/threads-dashou-company-how-to-choose-hk.webp",
+    "alt": "品牌代表同顧問喺會議室審閱推廣作品集",
+    "figures": [
+      {
+        "heading": "三、簽約前要問的 10 條問題",
+        "src": "/blog/figures/agency-briefing-meeting.webp",
+        "alt": "品牌負責人喺會議上向顧問提問",
+        "caption": "簽約前問清楚邊個負責審稿、跟進留言，同埋遇到爭議時由邊個決定暫停。"
+      },
+      {
+        "heading": "五、ADWire 點做？",
+        "src": "/blog/figures/agency-case-study-review.webp",
+        "alt": "顧問向客戶展示有實例嘅作品冊",
+        "caption": "睇案例時，要求對方解釋揀人準則、帖文角度，同埋點核對成效。"
+      }
+    ]
+  },
+  "threads-dashou-account-ban-risk": {
+    "cover": "/blog/threads-dashou-account-ban-risk-hk.webp",
+    "alt": "戴眼鏡嘅品牌負責人神情認真，查看手機通知",
+    "figures": [
+      {
+        "heading": "三、香港法例：《商品說明條例》要留意咩？",
+        "src": "/blog/figures/product-claims-check.webp",
+        "alt": "店主對照產品標籤同供應商文件",
+        "caption": "發帖前逐項核對產品描述，保留可以支持相關說法嘅資料。"
+      },
+      {
+        "heading": "四、點樣做先安全啲？品牌檢查清單",
+        "src": "/blog/figures/creator-collaboration-review.webp",
+        "alt": "兩位創作者喺拍攝前用平板核對合作內容",
+        "caption": "合作前講清楚點披露商業關係，亦要留空間俾創作者講真實體驗。"
+      }
+    ]
+  },
+  "threads-seeding-what-is-threads-dashou": {
+    "cover": "/blog/threads-seeding-what-is-threads-dashou-hk.webp",
+    "alt": "三位朋友喺香港餐廳邊食點心邊傾偈",
+    "figures": [
+      {
+        "heading": "三、Threads 打手一般點做？",
+        "src": "/blog/figures/coffee-tasting-creator.webp",
+        "alt": "咖啡師向創作者介紹咖啡豆同試飲感受",
+        "caption": "以咖啡店為例，先試飲，再由創作者用自己嘅說話形容風味。"
+      },
+      {
+        "heading": "五、成效點量度？",
+        "src": "/blog/figures/bookshop-customer-visit.webp",
+        "alt": "書店店主將購物袋交俾手持電話嘅顧客",
+        "caption": "如果目標係帶動到店，可以配合專屬優惠碼，記錄有幾多人實際使用。"
+      }
+    ]
+  }
+};
+
+export function withEditorialPhotos(post: BlogPost): BlogPost {
+  const feature = threadsEditorial[post.slug];
+  if (!feature?.figures) return post;
+  let content = post.content;
+  for (const { heading, src, alt, caption } of feature.figures) {
+    if (content.includes(src)) continue;
+    // Keep figures attached to their own section even if the CMS reorders it.
+    content = content.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (tag, title: string) =>
+      title.trim() !== heading ? tag : tag + `
+        <figure class="blog-figure my-10">
+          <img src="${src}" width="960" height="540" loading="lazy" decoding="async" alt="${alt}" />
+          <figcaption>${caption}</figcaption>
+        </figure>`
+    );
+  }
+  return { ...post, image: feature.cover, content };
+}
