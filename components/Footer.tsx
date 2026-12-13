@@ -75,6 +75,8 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
       { name: "AI 影片製作", href: "/services/ai-video" },
       { name: "KOL 網紅營銷", href: "/services/kol" },
       { name: "Threads 打手及 Seeding", href: "/services/threads-seeding" },
+      { name: "免費 Threads 帖文健檢", href: "/threads-post-check" },
+      { name: "Threads 推廣預算計算器", href: "/threads-budget-calculator" },
       { name: "商業攝影", href: "/services/production" },
     ],
   },
