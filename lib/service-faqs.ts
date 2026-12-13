@@ -1685,7 +1685,7 @@ export const AI_TRAINING_FAQS: ServiceFaq[] = [
 
 // ── 企業及集團 `/services/enterprise/`（2026-12-14 新增）─────────────────
 // 只寫負責人確認的能力：Dynamics 365、Odoo／HubSpot／Zoho、n8n／Make／Zapier、Copilot 導入、API 整合；
-// 資料存放香港／亞洲可指定；月費服務最短 3 個月；診斷費落單可豁免或扣減。未確認 SSO／Entra ID 經驗前不寫。
+// 資料存放香港／亞洲可指定；月費服務最短 3 個月；診斷費落單可豁免或扣減。SSO／Microsoft Entra ID 登入整合：負責人 2026-12-14 確認做過。
 export const ENTERPRISE_FAQS: ServiceFaq[] = [
   {
     question: "我哋已經用緊 Microsoft Dynamics 365 或其他 ERP，你哋會叫我哋換系統嗎？",
@@ -1701,6 +1701,11 @@ export const ENTERPRISE_FAQS: ServiceFaq[] = [
     question: "唔確定範圍，可以先做一個細啲的項目嗎？",
     answer:
       "可以先做需求診斷，按範圍報價（例如業務流程、網站、SEO／GEO）。診斷交付需求清單、流程圖及三個方案的報價（基本、建議、完整）；如決定落單，診斷費可豁免或在項目費中扣減。",
+  },
+  {
+    question: "新系統可以用公司 Microsoft 帳戶登入（SSO）嗎？",
+    answer:
+      "可以。我們做過 SSO 及 Microsoft Entra ID（前稱 Azure AD）登入整合，同事用公司帳戶登入新系統，IT 部門可以集中管理權限，員工離職停用帳戶後即時失去存取權。具體做法要視乎你現有的 Microsoft 365 設定及系統架構。",
   },
   {
     question: "資料可以放喺香港嗎？",
