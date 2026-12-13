@@ -31,6 +31,7 @@
 - [交付流程、文件與驗收標準](https://adwire.com.hk/delivery/)
 - [資訊安全及 PDPO 資料處理](https://adwire.com.hk/security/)
 - [保固期、保養方案與 SLA](https://adwire.com.hk/warranty/)
+- [供應商資料一覽（公司資料、團隊、合作模式、採購文件）](https://adwire.com.hk/vendor-info/)
 - [完整知識庫 llms-full.txt](https://adwire.com.hk/llms-full.txt)
 - [XML Sitemap](https://adwire.com.hk/sitemap.xml)
 

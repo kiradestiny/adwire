@@ -150,6 +150,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/delivery/',   lastModified: TRUST_PAGES_ADDED },
     { url: '/security/',   lastModified: TRUST_PAGES_ADDED },
     { url: '/warranty/',   lastModified: TRUST_PAGES_ADDED },
+    { url: '/vendor-info/', lastModified: '2026-12-14' },
   ].map((route) => ({
     ...route,
     changeFrequency: 'monthly' as RouteConfig['changeFrequency'],
