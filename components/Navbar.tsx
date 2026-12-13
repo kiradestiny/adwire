@@ -5,95 +5,96 @@ import Image from "next/image";
 import { useState, useEffect, useRef, useId } from "react";
 import { usePathname } from "next/navigation";
 import {
-  Menu, X, ChevronDown, ChevronRight,
-  Facebook, Instagram, Linkedin, Send,
-  Users, Star, TrendingUp, Zap,
+  Menu, X, ChevronDown, ChevronRight, ArrowLeft,
+  Facebook, Instagram, Linkedin, Send, Zap,
+  Cpu, Database, Receipt, Gift, Building, MonitorSmartphone, ShoppingCart,
+  Sparkles, Handshake, Workflow, MessageCircle, GraduationCap,
+  Search, BrainCircuit, TrendingUp, Smartphone, AtSign, Star, Clapperboard, Film, Camera, Globe, MapPin,
+  Building2, School, Stethoscope, HeartHandshake, Landmark, Banknote, Puzzle, Compass,
+  ScanSearch, ClipboardCheck, Calculator, Layers, Bot, Megaphone,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/site-config";
 
 /* ─────────────────────────────────────────────
    靜態資料（模組作用域，避免每次 render 重建）
 ───────────────────────────────────────────── */
-/* 四大產品線分組（保留全部原有服務 URL，一個都沒有刪除） */
-const serviceGroups: {
-  group: string;
-  links: { name: string; href: string; emoji: string; badge: string | null }[];
-}[] = [
+/* 服務選單分組（2026-12-14 重整）
+   以客人「想解決咩問題」分 6 組，中文組名 + 一句說明；每項服務有一句描述，
+   令客人唔使逐個撳入去先知係咩。所有服務 URL 保留（/services/web/#pricing 由網頁設計頁進入）。 */
+type NavService = { name: string; href: string; desc: string; icon: LucideIcon };
+type NavGroup = { id: string; label: string; desc: string; icon: LucideIcon; links: NavService[] };
+
+const serviceGroups: NavGroup[] = [
   {
-    group: "Software Development",
+    id: "system", label: "系統及網站開發", desc: "系統、App、網站、網店", icon: Layers,
     links: [
-      { name: "系統及 App 開發",   href: "/services/system",     emoji: "⚙️",  badge: null },
-      { name: "CRM／ERP 系統導入", href: "/services/crm-erp",    emoji: "🗂️", badge: null },
-      { name: "POS 系統對接",       href: "/services/pos-system",  emoji: "🧾", badge: null },
-      { name: "會員系統",           href: "/services/membership-system", emoji: "🎁", badge: null },
-      { name: "物業管理系統",       href: "/services/property-management-system", emoji: "🏢", badge: null },
-      { name: "網頁設計及開發",     href: "/services/web",        emoji: "🎨", badge: null },
-      { name: "網店及電商開發",     href: "/services/ecommerce",  emoji: "🛒", badge: null },
-      { name: "網頁設計收費",       href: "/services/web/#pricing", emoji: "💰", badge: null },
+      { name: "系統及 App 開發",   href: "/services/system",     desc: "訂造內部系統及手機 App", icon: Cpu },
+      { name: "CRM／ERP 系統導入", href: "/services/crm-erp",    desc: "Odoo、HubSpot、Dynamics 365", icon: Database },
+      { name: "POS 系統對接",       href: "/services/pos-system", desc: "收銀、庫存及網店同步", icon: Receipt },
+      { name: "會員系統",           href: "/services/membership-system", desc: "積分、優惠券、會員分級", icon: Gift },
+      { name: "物業管理系統",       href: "/services/property-management-system", desc: "管理費、維修、住戶通知", icon: Building },
+      { name: "網頁設計及開發",     href: "/services/web",        desc: "企業官網及收費方案", icon: MonitorSmartphone },
+      { name: "網店及電商開發",     href: "/services/ecommerce",  desc: "Shopify 及訂造網店", icon: ShoppingCart },
     ],
   },
   {
-    group: "AI & Automation",
+    id: "ai", label: "AI 及自動化", desc: "AI 工具、自動化、培訓", icon: Bot,
     links: [
-      { name: "AI 解決方案",        href: "/services/ai",         emoji: "✨", badge: null },
-      { name: "AI Agency 服務",     href: "/services/ai-agency",  emoji: "🤝", badge: null },
-      { name: "企業流程自動化",     href: "/services/automation", emoji: "🤖", badge: null },
-      { name: "WhatsApp Business API", href: "/services/whatsapp-api", emoji: "💬", badge: null },
+      { name: "AI 解決方案",        href: "/services/ai",           desc: "AI 助手、知識庫、文件處理", icon: Sparkles },
+      { name: "AI Agency 服務",     href: "/services/ai-agency",    desc: "長期 AI 導入夥伴", icon: Handshake },
+      { name: "企業流程自動化",     href: "/services/automation",   desc: "n8n、Make、減少重複工序", icon: Workflow },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api", desc: "自動回覆、分流、接 CRM", icon: MessageCircle },
+      { name: "企業 AI 培訓",       href: "/services/ai-training",  desc: "Copilot 及 AI 工作坊", icon: GraduationCap },
     ],
   },
   {
-    group: "SEO & GEO",
+    id: "search", label: "SEO 及 GEO", desc: "Google 及 AI 搜尋曝光", icon: Search,
     links: [
-      { name: "SEO 搜尋引擎優化",   href: "/services/seo",        emoji: "🔍", badge: null },
-      { name: "GEO 生成式搜尋優化", href: "/services/geo",        emoji: "🤖", badge: null },
-      { name: "免費 SEO／GEO 自檢", href: "/seo-geo-check",       emoji: "✅", badge: "免費" },
+      { name: "SEO 搜尋引擎優化",   href: "/services/seo", desc: "Google 自然排名及流量", icon: Search },
+      { name: "GEO 生成式搜尋優化", href: "/services/geo", desc: "令 ChatGPT、Gemini 提到你", icon: BrainCircuit },
     ],
   },
   {
-    group: "Consulting",
+    id: "marketing", label: "營銷及內容製作", desc: "廣告、社交、KOL、影片", icon: Megaphone,
     links: [
-      { name: "企業顧問服務",       href: "/services/consulting", emoji: "🧭", badge: null },
-      { name: "BUD 專項基金供應商", href: "/services/bud-fund",   emoji: "🏛️", badge: null },
-      { name: "機構資助總覽",       href: "/funding",             emoji: "📋", badge: null },
-      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp", emoji: "🧩", badge: null },
-      { name: "企業 AI 培訓",       href: "/services/ai-training", emoji: "🎓", badge: null },
+      { name: "成效廣告投放",       href: "/services/ads",             desc: "Meta、Google 廣告代操", icon: TrendingUp },
+      { name: "社交媒體管理",       href: "/services/social",          desc: "IG、Facebook 內容經營", icon: Smartphone },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", desc: "真人帳號話題推廣", icon: AtSign },
+      { name: "KOL 網紅營銷",       href: "/services/kol",             desc: "KOL／KOC 招募及合作", icon: Star },
+      { name: "短片製作",           href: "/services/video",           desc: "Reels、TikTok、廣告短片", icon: Clapperboard },
+      { name: "AI 影片製作",        href: "/services/ai-video",        desc: "AI 廣告片及微電影", icon: Film },
+      { name: "商業攝影",           href: "/services/production",      desc: "產品、店舖、活動攝影", icon: Camera },
+      { name: "小紅書及中國市場",   href: "/services/china-market",    desc: "小紅書專業號及推廣", icon: Globe },
+      { name: "香港市場在地化推廣", href: "/services/hong-kong-market", desc: "外地品牌進入香港", icon: MapPin },
     ],
   },
   {
-    group: "Industry Solutions",
+    id: "industry", label: "行業及機構方案", desc: "企業、學校、診所、NGO", icon: Building2,
     links: [
-      { name: "企業及集團",         href: "/services/enterprise", emoji: "🏢", badge: null },
-      { name: "學校及教育機構",     href: "/services/education",  emoji: "🏫", badge: null },
-      { name: "診所及醫療機構",     href: "/services/healthcare", emoji: "🏥", badge: null },
-      { name: "NGO 及社福機構",     href: "/services/ngo-system", emoji: "🤝", badge: null },
+      { name: "企業及集團",     href: "/services/enterprise", desc: "系統整合、SSO、採購文件", icon: Building2 },
+      { name: "學校及教育機構", href: "/services/education",  desc: "QEF 及校務系統", icon: School },
+      { name: "診所及醫療機構", href: "/services/healthcare", desc: "預約、病歷及推廣", icon: Stethoscope },
+      { name: "NGO 及社福機構", href: "/services/ngo-system", desc: "會員、義工系統，社署專項基金", icon: HeartHandshake },
     ],
   },
   {
-    group: "Cross-border Marketing",
+    id: "funding", label: "資助及顧問", desc: "政府資助及企業顧問", icon: Landmark,
     links: [
-      { name: "中國市場推廣",       href: "/services/china-market",     emoji: "🌏", badge: null },
-      { name: "香港市場在地化推廣", href: "/services/hong-kong-market", emoji: "🏙️", badge: null },
-    ],
-  },
-  {
-    group: "Digital Marketing",
-    links: [
-      { name: "成效廣告投放",       href: "/services/ads",        emoji: "📈", badge: null },
-      { name: "社交媒體管理",       href: "/services/social",     emoji: "📱", badge: null },
-      { name: "短片製作",         href: "/services/video",      emoji: "🎬", badge: null },
-      { name: "AI 影片製作",        href: "/services/ai-video",   emoji: "✨", badge: null },
-      { name: "KOL 網紅營銷",       href: "/services/kol",        emoji: "🌟", badge: null },
-      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", emoji: "🧵", badge: null },
-      { name: "免費 Threads 帖文健檢", href: "/threads-post-check", emoji: "🩺", badge: "免費" },
-      { name: "商業攝影",           href: "/services/production", emoji: "📷", badge: null },
+      { name: "機構資助總覽",       href: "/funding",             desc: "BUD、QEF、社署基金等一覽", icon: Landmark },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund",   desc: "按 BUD 要求分項報價", icon: Banknote },
+      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp", desc: "DTSPP 2.0 最新進度", icon: Puzzle },
+      { name: "企業顧問服務",       href: "/services/consulting", desc: "數碼轉型及增長策略", icon: Compass },
     ],
   },
 ];
 
-/* 供 Mobile 及舊有渲染使用的平坦清單 */
-const servicesLinks = serviceGroups.flatMap((g) =>
-  g.links.map((l) => ({ ...l, group: g.group }))
-);
+/* 免費工具（選單底部一行，唔佔服務分組位置） */
+const freeTools: { name: string; href: string; icon: LucideIcon }[] = [
+  { name: "SEO／GEO 免費自檢",  href: "/seo-geo-check",             icon: ScanSearch },
+  { name: "Threads 帖文健檢",   href: "/threads-post-check",        icon: ClipboardCheck },
+  { name: "Threads 預算計算器", href: "/threads-budget-calculator", icon: Calculator },
+];
 
 const waLink = getWhatsAppUrl("Hello ADWire, 我想查詢增長方案");
 
@@ -103,13 +104,6 @@ const socialLinks = [
   { href: "https://www.facebook.com/profile.php?id=61575126092859", label: "Facebook",  Icon: Facebook  },
   { href: "https://www.instagram.com/adwire_official/",             label: "Instagram", Icon: Instagram },
   { href: "https://www.linkedin.com/company/adwirehk/", label: "LinkedIn", Icon: Linkedin },
-];
-
-/* 社會認同數字 */
-const trustStats = [
-  { icon: Users,       value: "52+",   label: "品牌客戶" },
-  { icon: Star,        value: "16",    label: "公開案例" },
-  { icon: TrendingUp,  value: "12",    label: "服務線" },
 ];
 
 /* ─────────────────────────────────────────────
@@ -213,6 +207,150 @@ function MobileNavLink({
 }
 
 /* ─────────────────────────────────────────────
+   桌面服務 mega menu：左邊 6 個分類，右邊顯示該分類服務
+   - 滑鼠停留 80ms 先切換分類，避免斜向移去右邊時誤切
+   - 鍵盤：Tab 到分類即切換
+───────────────────────────────────────────── */
+function DesktopServicesPanel({ dark }: { dark: boolean }) {
+  const [active, setActive] = useState(serviceGroups[0].id);
+  const timer = useRef<number | null>(null);
+  const group = serviceGroups.find((g) => g.id === active) ?? serviceGroups[0];
+  const tabBase = useId();
+
+  const hoverTo = (id: string) => {
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setActive(id), 80);
+  };
+  const cancelHover = () => {
+    if (timer.current) window.clearTimeout(timer.current);
+  };
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
+
+  const muted = dark ? "text-white/55" : "text-gray-500";
+  return (
+    <div>
+      <div className="grid grid-cols-[250px_1fr]">
+        {/* 左：分類 */}
+        <div
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label="服務分類"
+          className={`p-3 flex flex-col gap-1 border-r rounded-tl-2xl ${dark ? "border-white/10 bg-white/[0.03]" : "border-[#0f4c81]/10 bg-[#0f4c81]/[0.03]"}`}
+          onMouseLeave={cancelHover}
+        >
+          {serviceGroups.map((g) => {
+            const on = g.id === group.id;
+            const Icon = g.icon;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                role="tab"
+                id={`${tabBase}-tab-${g.id}`}
+                aria-selected={on}
+                aria-controls={`${tabBase}-panel`}
+                onMouseEnter={() => hoverTo(g.id)}
+                onFocus={() => setActive(g.id)}
+                onClick={() => setActive(g.id)}
+                className={`flex items-center gap-3 w-full text-left px-3 py-2.5 rounded-xl transition-colors duration-150 ${
+                  on
+                    ? dark ? "bg-white/12 text-white" : "bg-white text-[#0f4c81] shadow-sm"
+                    : dark ? "text-white/75 hover:bg-white/[0.06]" : "text-gray-600 hover:bg-white/70"
+                }`}
+              >
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  on ? "bg-[#f5a623]/15 text-[#f5a623]" : dark ? "bg-white/10 text-white/70" : "bg-[#0f4c81]/[0.07] text-[#0f4c81]"
+                }`}>
+                  <Icon size={16} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-semibold leading-tight">{g.label}</span>
+                  <span className={`block text-[11px] leading-tight mt-0.5 ${muted}`}>{g.desc}</span>
+                </span>
+                <ChevronRight size={14} className={on ? "text-[#f5a623]" : "opacity-0"} />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 右：該分類服務 */}
+        <div
+          role="tabpanel"
+          id={`${tabBase}-panel`}
+          aria-labelledby={`${tabBase}-tab-${group.id}`}
+          className="p-4"
+        >
+          <p className={`px-2 pb-2 text-xs font-bold tracking-wide ${dark ? "text-white/50" : "text-gray-400"}`}>
+            {group.label}・{group.links.length} 項服務
+          </p>
+          <div className="grid grid-cols-2 gap-1">
+            {group.links.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={false}
+                  className={`group/item flex items-start gap-3 px-2.5 py-2.5 rounded-xl transition-colors duration-150 ${
+                    dark ? "hover:bg-white/10" : "hover:bg-[#0f4c81]/[0.06]"
+                  }`}
+                >
+                  <span className={`mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                    dark ? "bg-white/10 text-white/80" : "bg-[#0f4c81]/[0.07] text-[#0f4c81]"
+                  }`}>
+                    <Icon size={16} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-sm font-semibold leading-snug ${
+                      dark ? "text-white group-hover/item:text-[#f5a623]" : "text-gray-800 group-hover/item:text-[#0f4c81]"
+                    }`}>{link.name}</span>
+                    <span className={`block text-xs leading-snug mt-0.5 ${muted}`}>{link.desc}</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* 底部：免費工具 + 唔知揀邊項 + 全部服務 */}
+      <div className={`flex items-center gap-2 px-4 py-3 border-t ${dark ? "border-white/10" : "border-[#0f4c81]/10"}`}>
+        <span className={`text-[11px] font-bold mr-1 ${dark ? "text-white/50" : "text-gray-400"}`}>免費工具</span>
+        {freeTools.map(({ name, href, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            prefetch={false}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              dark ? "bg-white/10 text-white/80 hover:bg-white/15 hover:text-white" : "bg-[#0f4c81]/[0.06] text-[#0f4c81] hover:bg-[#0f4c81]/[0.12]"
+            }`}
+          >
+            <Icon size={13} />{name}
+          </Link>
+        ))}
+        <span className="flex-1" />
+        <Link
+          href="/start"
+          prefetch={false}
+          className={`text-xs font-semibold ${dark ? "text-[#f5a623] hover:text-white" : "text-[#0f4c81] hover:text-[#f5a623]"}`}
+        >
+          唔知揀邊項？幫你配對方案
+        </Link>
+        <Link
+          href="/services"
+          prefetch={false}
+          className={`ml-2 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+            dark ? "border-white/25 text-white/80 hover:bg-white/10" : "border-[#0f4c81]/25 text-[#0f4c81] hover:bg-[#0f4c81]/[0.06]"
+          }`}
+        >
+          全部服務<ChevronRight size={12} />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
    桌面 Nav 內容（light / dark 共用）
 ───────────────────────────────────────────── */
 function NavContent({ variant, onMobileOpen }: NavContentProps) {
@@ -229,6 +367,8 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
   const servicesPanelRef = useRef<HTMLDivElement>(null);
   const servicesTriggerRef = useRef<HTMLAnchorElement>(null);
   const servicesPanelId = useId();
+  const closeTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (closeTimer.current) window.clearTimeout(closeTimer.current); }, []);
 
   useEffect(() => {
     if (servicesPanelRef.current) {
@@ -276,8 +416,15 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
         {/* 服務下拉 */}
         <div
           className="relative group h-full flex items-center"
-          onMouseEnter={() => setServicesOpen(true)}
-          onMouseLeave={() => setServicesOpen(false)}
+          onMouseEnter={() => {
+            if (closeTimer.current) window.clearTimeout(closeTimer.current);
+            setServicesOpen(true);
+          }}
+          onMouseLeave={() => {
+            // 延遲 200ms 先收起：滑鼠稍為行出面板邊界都唔會即刻消失
+            if (closeTimer.current) window.clearTimeout(closeTimer.current);
+            closeTimer.current = window.setTimeout(() => setServicesOpen(false), 200);
+          }}
           onFocusCapture={() => setServicesOpen(true)}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false);
@@ -314,15 +461,15 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
             />
           </Link>
 
-          {/* Dropdown 面板
+          {/* Dropdown 面板（2026-12-14 改為左分類、右服務嘅 mega menu）
               ✅ 開關由 React state 控制（hover／focus／Escape 皆可）
-              ✅ 關閉時 inert：子連結不可聚焦、不接收指針、從 AT 樹隱藏
+              ✅ 關閉時 inert：子連結不可聚焦
               ✅ 只用 opacity + translateY（compositor only） */}
           <div
             ref={servicesPanelRef}
             id={servicesPanelId}
             inert={!servicesOpen}
-            className={`absolute top-full left-1/2 -translate-x-1/2 w-[640px] rounded-2xl p-3 mt-2
+            className={`absolute top-full left-1/2 -translate-x-1/2 w-[min(880px,calc(100vw-48px))] rounded-2xl mt-2
               ${
                 servicesOpen
                   ? "opacity-100 pointer-events-auto translate-y-0"
@@ -330,54 +477,19 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
               }
               transition-[opacity,transform] duration-200 ease-out
               ${dark ? "navbar-dropdown-dark" : "navbar-dropdown-light"}`}
+            /* 面板喺 header（有 will-change: opacity）入面，瀏覽器會將 header 當 backdrop root，
+               backdrop-filter 模糊唔到背後頁面，背景字會透出嚟。所以底色用接近實色，
+               玻璃感由邊框高光、內陰影同漸層負責。 */
+            style={{
+              background: dark
+                ? "linear-gradient(160deg, rgba(10, 20, 46, 0.985) 0%, rgba(6, 12, 30, 0.985) 100%)"
+                : "linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 248, 252, 0.99) 100%)",
+            }}
           >
-            {/* 橋接區：讓滑鼠從 link 移到 dropdown 時不觸發 hover 離開（裝飾性） */}
-            <div className="absolute -top-3 left-0 w-full h-3 bg-transparent" aria-hidden="true" />
-
-            {/* 四大產品線分組（所有原有服務連結全部保留） */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-              {serviceGroups.map((group) => (
-                <div key={group.group} className="flex flex-col gap-0.5">
-                  <span
-                    className={`px-3.5 pt-2 pb-1 text-[10px] font-bold tracking-wider uppercase ${
-                      dark ? "text-white/40" : "text-gray-400"
-                    }`}
-                  >
-                    {group.group}
-                  </span>
-                  {group.links.map((link) => (
-                    <Link
-                      key={link.href + link.name}
-                      href={link.href}
-                      prefetch={false}
-                      className={`flex items-center gap-2 px-3.5 py-2 text-sm rounded-xl transition-all duration-150
-                        hover:translate-x-0.5 ${
-                        dark
-                          ? "text-white/75 hover:text-white hover:bg-white/10"
-                          : "text-gray-600 hover:text-[#0f4c81] hover:bg-[#0f4c81]/[0.08]"
-                      }`}
-                    >
-                      <span className="text-base leading-none flex-shrink-0">{link.emoji}</span>
-                      <span>{link.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
-
-            {/* 全部服務入口（保留 /services） */}
-            <Link
-              href="/services"
-              prefetch={false}
-              className={`mt-2 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold border border-dashed transition-colors ${
-                dark
-                  ? "border-white/25 text-white/70 hover:text-white hover:bg-white/10"
-                  : "border-[#0f4c81]/30 text-[#0f4c81] hover:bg-[#0f4c81]/[0.06]"
-              }`}
-            >
-              查看全部服務範疇
-              <ChevronRight size={13} />
-            </Link>
+            {/* 橋接區：覆蓋觸發連結同面板之間嘅空隙，滑鼠向下移時唔會觸發 mouseleave。
+                面板唔可以 overflow-hidden，否則呢個橋接區會被裁走（2026-12-14 hover bug 成因）。 */}
+            <div className="absolute -top-4 left-0 w-full h-4 bg-transparent" aria-hidden="true" />
+            <DesktopServicesPanel dark={dark} />
           </div>
         </div>
 
@@ -457,7 +569,25 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
 export default function Navbar() {
   const [isOpen,             setIsOpen]             = useState(false);
   const [scrolled,           setScrolled]           = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const [mobileGroupId,      setMobileGroupId]      = useState<string | null>(null);
+  const mobileGroup = serviceGroups.find((g) => g.id === mobileGroupId) ?? null;
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const mobileBackRef = useRef<HTMLButtonElement>(null);
+  /** 返回第一層時，把焦點還原到剛才撳嘅分類 */
+  const lastGroupRef = useRef<string | null>(null);
+  const openMobileGroup = (id: string) => {
+    lastGroupRef.current = id;
+    setMobileGroupId(id);
+    mobileScrollRef.current?.scrollTo({ top: 0 });
+    window.requestAnimationFrame(() => mobileBackRef.current?.focus());
+  };
+  const closeMobileGroup = () => {
+    setMobileGroupId(null);
+    window.requestAnimationFrame(() => {
+      const id = lastGroupRef.current;
+      if (id) drawerRef.current?.querySelector<HTMLButtonElement>(`[data-group="${id}"]`)?.focus();
+    });
+  };
 
   /* ── inert refs：取代 aria-hidden，同時阻止焦點進入隱藏的 nav ──
      aria-hidden 只從 AT 樹隱藏元素，但不阻止鍵盤 focus，
@@ -467,7 +597,6 @@ export default function Navbar() {
   const navBRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const accordionPanelRef = useRef<HTMLDivElement>(null);
   /** 開啟 Drawer 前的焦點所在元素（通常係漢堡按鈕），關閉時還原焦點 */
   const lastFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -496,13 +625,12 @@ export default function Navbar() {
     }
   }, [isOpen]);
 
-  /* ── 手機服務手風琴收合時 inert ──
-     面板用 max-h-0 + opacity-0 收起，但仍然可 Tab 到；收起時設 inert。 */
+  /* 關閉 Drawer 時重設返第一層（下次打開唔會停喺某個分類） */
   useEffect(() => {
-    if (accordionPanelRef.current) {
-      (accordionPanelRef.current as HTMLDivElement & { inert: boolean }).inert = !mobileServicesOpen;
-    }
-  }, [mobileServicesOpen]);
+    if (isOpen) return;
+    const t = window.setTimeout(() => setMobileGroupId(null), 350);
+    return () => window.clearTimeout(t);
+  }, [isOpen]);
 
   /* Scroll 監聽 — passive 旗標確保不阻塞主執行緒 */
   useEffect(() => {
@@ -708,104 +836,123 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* ── 社會認同數字列 ── */}
-        <div className="mx-4 mt-3 grid grid-cols-3 gap-2 flex-shrink-0">
-          {trustStats.map(({ icon: Icon, value, label }) => (
-            <div key={label}
-              className="bg-gray-50 rounded-xl py-2.5 px-2 flex flex-col items-center gap-0.5">
-              <Icon size={14} className="text-[#0f4c81]" />
-              <span className="font-extrabold text-sm text-[#0f4c81] leading-none">{value}</span>
-              <span className="text-gray-500 text-[10px] leading-tight text-center">{label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* ── 可捲動導航區（min-h-0 防止 flex 子項在 iOS/Android 鎖死捲動）── */}
+        {/* ── 可捲動導航區（min-h-0 防止 flex 子項在 iOS/Android 鎖死捲動）──
+            2026-12-14：服務改為兩層。第一層 6 個分類，撳入去先見該分類服務（有返回掣），
+            避免一開就見到三十幾格。 */}
         <div
+          ref={mobileScrollRef}
           className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
+          {mobileGroup ? (
+            <div key={mobileGroup.id} className="px-4 pt-3 pb-8 animate-nav-slide-in">
+              <button
+                ref={mobileBackRef}
+                type="button"
+                onClick={() => closeMobileGroup()}
+                className="flex items-center gap-1.5 text-sm font-semibold text-[#0f4c81] py-2 px-1
+                  active:opacity-70"
+              >
+                <ArrowLeft size={16} />全部服務分類
+              </button>
+              <div className="flex items-center gap-3 px-1 pt-2 pb-3">
+                <span className="w-10 h-10 rounded-xl bg-[#f5a623]/15 text-[#f5a623] flex items-center justify-center">
+                  <mobileGroup.icon size={20} />
+                </span>
+                <div>
+                  <p className="font-bold text-[#0f4c81] text-lg leading-tight">{mobileGroup.label}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{mobileGroup.desc}</p>
+                </div>
+              </div>
+              <ul className="rounded-2xl border border-gray-100 divide-y divide-gray-100 overflow-hidden">
+                {mobileGroup.links.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-3 px-3.5 py-3 bg-white active:bg-gray-50"
+                      >
+                        <span className="w-9 h-9 rounded-lg bg-[#0f4c81]/[0.07] text-[#0f4c81] flex items-center justify-center flex-shrink-0">
+                          <Icon size={17} />
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[15px] font-semibold text-gray-800 leading-snug">{link.name}</span>
+                          <span className="block text-xs text-gray-500 leading-snug mt-0.5">{link.desc}</span>
+                        </span>
+                        <ChevronRight size={16} className="text-gray-300 flex-shrink-0" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Link
+                href="/services"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-dashed
+                  border-[#0f4c81]/30 text-[#0f4c81] text-sm font-semibold active:bg-[#0f4c81]/[0.06]"
+              >
+                查看全部服務<ChevronRight size={14} />
+              </Link>
+            </div>
+          ) : (
           <div className="px-4 pt-4 pb-8 space-y-1">
 
-            {/* ── 服務手風琴 ── */}
-            <div className="rounded-2xl overflow-hidden border border-gray-100">
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                aria-expanded={mobileServicesOpen}
-                aria-controls="nav-mobile-services-panel"
-                className="flex items-center justify-between w-full
-                  px-4 py-4 text-left
-                  bg-white hover:bg-gray-50/80 active:bg-gray-100
-                  transition-colors duration-150 group"
-              >
-                <span className="font-bold text-[#0f4c81] text-base tracking-tight">服務範疇</span>
-                <div className={`w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center
-                  transition-transform duration-300 ${mobileServicesOpen ? "rotate-180" : ""}`}>
-                  <ChevronDown size={15} className="text-gray-500" />
-                </div>
-              </button>
-
-              <div
-                id="nav-mobile-services-panel"
-                ref={accordionPanelRef}
-                inert={!mobileServicesOpen}
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                  mobileServicesOpen
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
-                }`}
-              >
-                <div className="overflow-hidden">
-                <div className="pb-2 px-2 border-t border-gray-100 pt-2 space-y-2.5">
-                  {serviceGroups.map((group, gi) => (
-                    <div key={group.group}>
-                      <span className="px-1 pb-1 block text-[10px] font-bold tracking-wider uppercase text-gray-400">
-                        {group.group}
+            {/* ── 服務分類（第一層）── */}
+            <p className="px-1 pb-1 text-xs font-bold tracking-wide text-gray-400">服務範疇</p>
+            <ul className="rounded-2xl border border-gray-100 divide-y divide-gray-100 overflow-hidden">
+              {serviceGroups.map((g) => {
+                const Icon = g.icon;
+                return (
+                  <li key={g.id}>
+                    <button
+                      type="button"
+                      data-group={g.id}
+                      onClick={() => openMobileGroup(g.id)}
+                      className="flex items-center gap-3 w-full text-left px-3.5 py-3 bg-white active:bg-gray-50"
+                    >
+                      <span className="w-9 h-9 rounded-lg bg-[#0f4c81]/[0.07] text-[#0f4c81] flex items-center justify-center flex-shrink-0">
+                        <Icon size={17} />
                       </span>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {group.links.map((link, i) => (
-                          <Link
-                            key={link.href + link.name}
-                            href={link.href}
-                            onClick={() => setIsOpen(false)}
-                            style={{
-                              animationDelay: isOpen ? `${80 + (gi * 3 + i) * 30}ms` : "0ms",
-                            }}
-                            className="relative flex items-center gap-2.5 px-3 py-3
-                              rounded-xl bg-gray-50/80 hover:bg-[#0f4c81]/[0.07]
-                              active:bg-[#0f4c81]/[0.12] active:scale-[0.97]
-                              transition-all duration-150 group"
-                          >
-                            <span className="text-xl leading-none flex-shrink-0">{link.emoji}</span>
-                            <span className="text-[13px] font-semibold text-gray-700
-                              group-hover:text-[#0f4c81] transition-colors duration-150 leading-tight">
-                              {link.name}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[15px] font-bold text-[#0f4c81] leading-snug">{g.label}</span>
+                        <span className="block text-xs text-gray-500 leading-snug mt-0.5">{g.desc}</span>
+                      </span>
+                      <span className="text-[11px] font-semibold text-gray-400 flex-shrink-0">{g.links.length} 項</span>
+                      <ChevronRight size={16} className="text-gray-300 flex-shrink-0" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-                {/* 查看全部服務 */}
-                <Link
-                  href="/services"
-                  onClick={() => setIsOpen(false)}
-                  className="mx-2 mb-2 mt-1 flex items-center justify-center gap-1.5
-                    py-2.5 rounded-xl border border-dashed border-[#0f4c81]/30
-                    text-[#0f4c81] text-sm font-semibold
-                    hover:bg-[#0f4c81]/[0.05] active:bg-[#0f4c81]/[0.1]
-                    transition-colors duration-150"
-                >
-                  查看所有服務
-                  <ChevronRight size={14} />
-                </Link>
-                </div>
+            {/* ── 唔知揀邊項 + 免費工具 ── */}
+            <Link
+              href="/start"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 flex items-center justify-between px-4 py-3 rounded-2xl bg-[#f5a623]/10 active:bg-[#f5a623]/20"
+            >
+              <span className="text-sm font-bold text-[#0f4c81]">唔知揀邊項？幫你配對方案</span>
+              <ChevronRight size={16} className="text-[#f5a623]" />
+            </Link>
+            <div className="pt-3 pb-2">
+              <p className="px-1 pb-2 text-xs font-bold tracking-wide text-gray-400">免費工具</p>
+              <div className="flex flex-wrap gap-2">
+                {freeTools.map(({ name, href, icon: Icon }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0f4c81]/[0.06] text-[#0f4c81] text-xs font-semibold active:bg-[#0f4c81]/[0.12]"
+                  >
+                    <Icon size={13} />{name}
+                  </Link>
+                ))}
               </div>
             </div>
 
+            <p className="px-1 pt-3 pb-1 text-xs font-bold tracking-wide text-gray-400">了解 ADWire</p>
             {/* ── 主導航項目 ── */}
             {[
               { href: "/portfolio", label: "成功案例",    emoji: "🏆" },
@@ -817,7 +964,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5
+                className="flex items-center justify-between px-3 py-3
                   rounded-2xl hover:bg-gray-50 active:bg-gray-100 active:scale-[0.98]
                   transition-all duration-150 group"
               >
@@ -833,6 +980,7 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
+          )}
         </div>
 
         {/* ── 底部固定 CTA 區 ── */}

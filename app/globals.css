@@ -259,6 +259,11 @@ body {
     animation: shimmer 2.5s linear infinite;
   }
 
+  /* ── 手機選單第二層滑入（2026-12-14）── */
+  .animate-nav-slide-in {
+    animation: nav-slide-in 0.22s ease-out both;
+  }
+
   /* ── 漸層文字 ── */
   .gradient-text-gold {
     background: linear-gradient(135deg, #f5a623 0%, #fcd34d 50%, #f5a623 100%);
@@ -746,6 +751,11 @@ body {
       `animation-fill-mode: forwards` 的進場動畫直接跳到最終狀態（內容仍可見，
       不會被隱藏）。純 CSS：不影響內容、品牌資產、字型或追蹤。
    ══════════════════════════════════════════════════════════════ */
+@keyframes nav-slide-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
