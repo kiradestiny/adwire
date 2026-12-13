@@ -54,6 +54,9 @@ const serviceGroups: {
     links: [
       { name: "企業顧問服務",       href: "/services/consulting", emoji: "🧭", badge: null },
       { name: "BUD 專項基金供應商", href: "/services/bud-fund",   emoji: "🏛️", badge: null },
+      { name: "機構資助總覽",       href: "/funding",             emoji: "📋", badge: null },
+      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp", emoji: "🧩", badge: null },
+      { name: "企業 AI 培訓",       href: "/services/ai-training", emoji: "🎓", badge: null },
     ],
   },
   {
@@ -61,6 +64,7 @@ const serviceGroups: {
     links: [
       { name: "學校及教育機構",     href: "/services/education",  emoji: "🏫", badge: null },
       { name: "診所及醫療機構",     href: "/services/healthcare", emoji: "🏥", badge: null },
+      { name: "NGO 及社福機構",     href: "/services/ngo-system", emoji: "🤝", badge: null },
     ],
   },
   {

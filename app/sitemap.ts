@@ -128,6 +128,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/services/china-market/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/hong-kong-market/',  lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/bud-fund/',          lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/dtspp/',             lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/ngo-system/',        lastModified: SERVICE_LAST_UPDATED },
+    { url: '/services/ai-training/',       lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/ai-video/',          lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/whatsapp-api/',      lastModified: SERVICE_LAST_UPDATED },
     { url: '/services/crm-erp/',           lastModified: SERVICE_LAST_UPDATED },
@@ -151,6 +154,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/security/',   lastModified: TRUST_PAGES_ADDED },
     { url: '/warranty/',   lastModified: TRUST_PAGES_ADDED },
     { url: '/vendor-info/', lastModified: '2026-12-14' },
+    { url: '/funding/',     lastModified: '2026-12-14' },
   ].map((route) => ({
     ...route,
     changeFrequency: 'monthly' as RouteConfig['changeFrequency'],

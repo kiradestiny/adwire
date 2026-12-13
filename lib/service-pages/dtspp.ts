@@ -1,0 +1,168 @@
+import {
+  MessageCircle, FileText, BookOpen, Workflow, Users, BarChart3, Clock3, HelpCircle, Wallet, ShieldCheck,
+} from "lucide-react";
+import { DTSPP_FAQS } from "@/lib/service-faqs";
+import type { ServicePageData } from "./types";
+
+/**
+ * 數碼轉型支援先導計劃 2.0 /services/dtspp/（2026-12-14 新增）
+ *
+ * 關鍵字（Google Ads，香港，2026-11）：dtspp ~480／月、數碼轉型支援先導計劃 ~260。
+ * 事實來源：立法會答覆 2026-11-18；數碼港 DTSPP 方案供應商指南（第一期）。
+ * 必守：ADWire 現時「不是」2.0 登記方案供應商（計劃未開放登記），全頁不可暗示已登記或獲認可；
+ * 2.0 資助細節未公布，第一期數字只可標明「作參考」。
+ */
+export const DTSPP_PAGE: ServicePageData = {
+  key: "dtspp",
+  crumb: "數碼轉型支援先導計劃 2.0",
+  eyebrow: "DTSPP 2.0・中小企現成 AI 方案",
+  h1: ["數碼轉型支援先導計劃 2.0", "先搞清楚用 AI 做咩，再揀方案"],
+  lead:
+    "數碼轉型支援先導計劃 2.0 會擴展至所有行業的中小企，資助採用現成的基本 AI 方案。截至 2026 年 12 月，政府仍未公布開始日期，ADWire 亦未登記為計劃的方案供應商。等緊計劃開始，我們可以幫你先整理最花人手的工序，或者先做小型 AI 試點。",
+  promises: [
+    "講清楚 2.0 已公布同未公布的部分，唔會誇大",
+    "先量度最花時間的工序，再決定用咩 AI 方案",
+    "可以先由一個 SOP 開始，HK$1,500 起",
+  ],
+  whatsappMessage: "Hello ADWire，我想了解數碼轉型支援先導計劃 2.0，同埋我間公司可以點樣先用 AI。",
+  contactService: "AI 企業轉型方案",
+  heroImage: {
+    src: "/services/consulting/consulting-technology-roadmap-review.webp",
+    alt: "企業團隊檢視 AI 導入路線圖，準備數碼轉型項目",
+  },
+
+  fit: {
+    title: "30 秒自我檢查：你而家應該點做？",
+    intro: "揀一個最似你現在情況的描述：",
+    options: [
+      {
+        label: "想等 2.0 開始先申請",
+        verdict: "maybe",
+        answer:
+          "可以，但計劃未有開始日期。建議先把最花人手的工序列出來，量度每月用幾多時間，到時直接比較登記方案，揀最貼近你需要的一個。",
+      },
+      {
+        label: "WhatsApp 查詢太多、文件入數太慢，想即刻用 AI",
+        verdict: "fit",
+        answer:
+          "可以先做小型試點，例如 WhatsApp AI 客服、AI 文件處理，或者把一個 SOP 轉成 AI 助手。成本可控，亦可以幫你判斷之後揀咩方案。",
+      },
+      {
+        label: "項目同拓展內地或海外市場有關",
+        verdict: "other",
+        answer: "可以了解 BUD 專項基金，網站、網店、App 及數碼推廣都屬常見措施。",
+        href: "/services/bud-fund/",
+        hrefLabel: "看 BUD 專項基金供應商頁",
+      },
+      {
+        label: "我哋係學校、NGO 或商會",
+        verdict: "other",
+        answer: "DTSPP 針對中小企。學校、NGO 及商會有其他資助計劃，可以先看資助總覽。",
+        href: "/funding/",
+        hrefLabel: "看機構資助總覽",
+      },
+    ],
+  },
+
+  problems: {
+    title: "中小企準備 DTSPP 2.0，最常卡住的四件事",
+    intro: "以下是客人來找我們之前最常講的情況：",
+    items: [
+      { icon: HelpCircle, problem: "「唔知 AI 可以幫我做咩。」", answer: "先由日常最花時間的工序入手，例如重複查詢、報價、文件入數，再看 AI 做到邊部分。" },
+      { icon: Clock3, problem: "「計劃未開始，唔知要等幾耐。」", answer: "等待期間可以先做需求盤點及小型試點，到計劃開始時已經知道要揀咩。" },
+      { icon: Wallet, problem: "「怕買咗方案用唔着。」", answer: "先量度試點的使用率及節省時間，有數據先決定買邊個方案。" },
+      { icon: ShieldCheck, problem: "「怕客人資料放入 AI 會出事。」", answer: "先定好邊類資料可以用、放喺邊、點樣覆核，對應私隱條例要求。" },
+    ],
+  },
+
+  how: {
+    title: "由揀方案到用得着",
+    intro: "示意圖會跟住步驟變化：",
+    steps: [
+      { title: "揀方案：由痛點出發", desc: "列出最花人手的工序，判斷適合用咩類型的 AI 方案。" },
+      { title: "核對資格及價錢", desc: "計劃開始後，按數碼港公布的資格、方案及價錢比較。" },
+      { title: "導入：設定及培訓", desc: "連接現有工具（WhatsApp、Google Sheet、會計軟件），培訓同事使用。" },
+      { title: "持續使用及調整", desc: "量度使用率及節省的時間，按數據調整設定。" },
+    ],
+  },
+
+  deliverables: {
+    title: "等緊 2.0，我們可以先做的 AI 項目",
+    intro: "以下項目都可以自費先做小型試點，亦可以作為日後揀方案的參考：",
+    items: [
+      { icon: MessageCircle, title: "WhatsApp AI 客服", desc: "自動回覆常見查詢、分流及預約提醒，複雜問題轉真人。" },
+      { icon: Workflow, title: "SOP 轉 AI 助手", desc: "把一個工作流程寫成 AI 助手，每個 SOP HK$1,500 起。" },
+      { icon: FileText, title: "AI 文件處理", desc: "發票、收據、表格自動讀取及入數，減少人手輸入。" },
+      { icon: BookOpen, title: "AI 知識庫", desc: "公司產品資料、政策及常見問題，同事一問就答。" },
+      { icon: Users, title: "同事培訓", desc: "按崗位設計例子，學完即刻用得着。" },
+      { icon: BarChart3, title: "使用數據", desc: "記錄使用率及節省時間，作為之後選方案的依據。" },
+    ],
+  },
+
+  compare: {
+    title: "第一期同 2.0 有咩分別？",
+    intro: "2.0 細節仍未公布，以下第一期資料只作參考，最新安排以數碼港公布為準。",
+    columns: ["", "第一期（參考）", "2.0（截至 2026 年 12 月）"],
+    rows: [
+      { item: "對象", values: ["餐飲、零售，其後擴展至旅遊及個人服務業中小企", "所有行業的合資格中小企"] },
+      { item: "資助方案", values: ["預先評審的現成數碼方案", "現成的基本 AI 方案"] },
+      { item: "資助比例及上限", values: ["1:1 配對，每間最多 HK$50,000", "未公布"] },
+      { item: "方案供應商", values: ["預先登記，須提交客戶參考及財務報表", "預先登記，由數碼港評估資歷、能力、價錢及實施安排"] },
+      { item: "身份認證", values: ["—", "智方便企業版（CorpID）"] },
+    ],
+    footnote: "來源：2026 年 11 月 18 日立法會答覆；數碼港第一期方案供應商指南。",
+  },
+
+  pricing: {
+    title: "AI 試點收費點計？",
+    intro: "按範圍報價，以下是影響價錢的主要因素：",
+    factors: [
+      { title: "SOP 轉 AI 助手", desc: "每個 SOP HK$1,500 起，一個流程即一個單位。" },
+      { title: "AI 系統及整合", desc: "AI 客服、文件處理、知識庫等 HK$50,000 起，按功能及整合報價。" },
+      { title: "連接現有工具", desc: "WhatsApp、會計軟件、網店等，要接幾多個系統。" },
+      { title: "資料量及質素", desc: "文件數量、格式是否統一，影響設定時間。" },
+      { title: "培訓人數", desc: "按部門及人數安排工作坊。" },
+      { title: "AI 用量", desc: "AI 模型用量由第三方收取，報價時列出預估範圍。" },
+    ],
+    note: "我們不保證任何資助申請結果；2.0 開始後，方案是否合資格以數碼港公布為準。",
+  },
+
+  proof: {
+    title: "真實 AI 及自動化項目",
+    intro: "以下是已公開的項目，可以點入看做法和結果。不代表該項目有申請資助。",
+    items: [
+      { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "以 Google Gemini API 開發庫存分析、客服草稿及銷售日報工具。" },
+      { href: "/portfolio/ecommerce-automation/", title: "網店客服自動化", industry: "電商（童裝品牌）", stat: "-70%", statLabel: "客服工作量", scope: "Chatbot 自動回覆與追單系統，解決人手不足。" },
+      { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送提醒及跟進查詢，減少 No-show。" },
+    ],
+  },
+
+  process: {
+    title: "合作流程",
+    intro: "每一步都有可以檢查的交付物：",
+    steps: [
+      { title: "免費傾談", desc: "了解業務及最花時間的工序。", duration: "約 30 分鐘" },
+      { title: "工序盤點", desc: "列出可以用 AI 處理的部分及預期效果。", duration: "約 1 星期" },
+      { title: "試點報價", desc: "列明範圍、交付物及價錢。", duration: "2–3 日" },
+      { title: "設定及整合", desc: "連接現有工具，測試準確度。", duration: "1–4 星期" },
+      { title: "培訓及上線", desc: "同事實際操作，正式使用。", duration: "1 星期" },
+      { title: "量度及調整", desc: "按使用數據調整。", duration: "持續" },
+    ],
+  },
+
+  faqs: DTSPP_FAQS,
+
+  related: [
+    { href: "/funding/", title: "機構資助總覽", desc: "中小企、學校、NGO、商會及培訓資助，邊部分我們可以做。" },
+    { href: "/blog/dtspp-2-ai-solutions-hong-kong-sme/", title: "DTSPP 2.0 可以揀咩 AI 方案", desc: "中小企常見 AI 方案類型及準備事項。" },
+    { href: "/services/bud-fund/", title: "BUD 專項基金供應商", desc: "拓展內地及海外市場的營銷及技術措施。" },
+    { href: "/services/whatsapp-api/", title: "WhatsApp Business API", desc: "多人共用號碼、自動回覆及分流。" },
+    { href: "/services/ai/", title: "企業 AI 應用開發", desc: "AI Agent、RAG 知識庫、AI 客服。" },
+    { href: "/services/ai-training/", title: "企業 AI 培訓", desc: "Copilot 及 AI 工作坊，按崗位設計。" },
+  ],
+
+  finalCta: {
+    title: "等緊 DTSPP 2.0？先搞清楚 AI 可以幫你做咩",
+    desc: "WhatsApp 話我們知你最花時間的工序，我們會建議可以先試的 AI 項目及大概成本。",
+  },
+};

@@ -206,6 +206,64 @@ const BUD_COLUMNS: FlowColumn[] = [
   ]},
 ];
 
+// 2026-12-14：DTSPP 2.0、NGO 系統、AI 培訓
+const DTSPP_COLUMNS: FlowColumn[] = [
+  { title: "揀方案", nodes: [
+    { icon: Search, label: "業務痛點" },
+    { icon: Bot, label: "現成 AI 方案" },
+  ]},
+  { title: "核對資格", nodes: [
+    { icon: ClipboardCheck, label: "企業資格" },
+    { icon: FileText, label: "方案及價錢", sub: "以數碼港公布為準" },
+  ]},
+  { title: "導入", nodes: [
+    { icon: Wrench, label: "設定及整合" },
+    { icon: Users, label: "同事培訓" },
+  ]},
+  { title: "持續使用", nodes: [
+    { icon: BarChart3, label: "使用數據" },
+    { icon: RefreshCcw, label: "調整及支援" },
+  ]},
+];
+
+const NGO_COLUMNS: FlowColumn[] = [
+  { title: "需求及計劃書", nodes: [
+    { icon: ClipboardList, label: "服務流程" },
+    { icon: FileText, label: "技術部分及預算" },
+  ]},
+  { title: "資助及審批", nodes: [
+    { icon: Send, label: "機構提交申請", sub: "由社署審批" },
+    { icon: Users, label: "督導委員會" },
+  ]},
+  { title: "開發及評估", nodes: [
+    { icon: Database, label: "系統開發" },
+    { icon: CheckCircle2, label: "SRAA／PIA", sub: "上線前完成" },
+  ]},
+  { title: "上線及報告", nodes: [
+    { icon: Rocket, label: "培訓及上線" },
+    { icon: BarChart3, label: "中期及評估報告" },
+  ]},
+];
+
+const AI_TRAINING_COLUMNS: FlowColumn[] = [
+  { title: "了解", nodes: [
+    { icon: Users, label: "部門及崗位" },
+    { icon: ClipboardList, label: "日常工作流程" },
+  ]},
+  { title: "設計課程", nodes: [
+    { icon: PenTool, label: "按崗位設計例子" },
+    { icon: FileText, label: "公司 AI 使用守則" },
+  ]},
+  { title: "工作坊", nodes: [
+    { icon: GraduationCap, label: "實際操作" },
+    { icon: Bot, label: "Copilot／AI 工具" },
+  ]},
+  { title: "落地", nodes: [
+    { icon: Workflow, label: "SOP 轉 AI 助手" },
+    { icon: TrendingUp, label: "跟進使用情況" },
+  ]},
+];
+
 // AI 影片：素材 → 腳本 → AI 剪輯／配音 → 人手審核 → 多版本出街
 const AI_VIDEO_COLUMNS: FlowColumn[] = [
   { title: "素材", nodes: [
@@ -744,6 +802,12 @@ export default function ServiceDiagram({ kind, active }: { kind: ServicePageKey;
       return <FlowDiagram columns={VIDEO_COLUMNS} active={active} />;
     case "production":
       return <FlowDiagram columns={PRODUCTION_COLUMNS} active={active} />;
+    case "dtspp":
+      return <FlowDiagram columns={DTSPP_COLUMNS} active={active} />;
+    case "ngo-system":
+      return <FlowDiagram columns={NGO_COLUMNS} active={active} />;
+    case "ai-training":
+      return <FlowDiagram columns={AI_TRAINING_COLUMNS} active={active} />;
     default:
       return null;
   }

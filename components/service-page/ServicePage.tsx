@@ -823,7 +823,7 @@ function Process({ d }: { d: ServicePageData }) {
 // 呢度喺系統、網站、AI 類服務頁嘅主要閱讀路線直接連過去。
 const PROCUREMENT_KEYS = new Set<ServicePageData["key"]>([
   "system", "crm-erp", "pos-system", "membership-system", "property-management-system",
-  "web", "ecommerce", "ai", "ai-agency", "automation", "whatsapp-api", "bud-fund", "education", "consulting",
+  "web", "ecommerce", "ai", "ai-agency", "automation", "whatsapp-api", "bud-fund", "education", "consulting", "dtspp", "ngo-system", "ai-training",
 ]);
 
 const PROCUREMENT_ITEMS = [
