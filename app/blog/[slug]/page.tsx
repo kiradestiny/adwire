@@ -383,11 +383,14 @@ export default async function BlogPost({
       <a href="/contact/" class="cta-btn">提交項目需求</a>
     </div>
   `;
-  const guide = post.slug === "dtspp-2-25000-sme-ai-cybersecurity-funding" ? "funding" :
+  const guide = post.slug === "meta-muse-hong-kong-small-business-ads-guide" ? "muse" :
+    post.slug === "dtspp-2-25000-sme-ai-cybersecurity-funding" ? "funding" :
     post.slug === "enterprise-ai-agent-security-data-protection-hk" ? "security" : null;
   const contentHtml = guide ? contentWithIds : injectMidArticleCta(contentWithIds, midArticleCta, 2);
   const sections = guide ? contentHtml.split("<!--guide-tool-->") : [contentHtml];
-  const enquiry = guide === "funding"
+  const enquiry = guide === "muse"
+    ? { title: "廣告帶來查詢，最後有多少宗成交？", desc: "告訴我們你的行業、查詢渠道和目前最難追蹤的一步。ADWire 可協助你評估廣告、網站及客戶跟進流程。", message: "你好，我看過 Meta Muse 香港商戶指南，想預約免費諮詢。行業為＿＿，目前透過＿＿接收查詢，最想改善＿＿。" }
+    : guide === "funding"
     ? { title: "哪項工序最值得先改？", desc: "預約 30 分鐘的免費諮詢，讓我們按每月工作量和現有工具，評估自費試點的範圍及成本。", message: "你好，我想了解 DTSPP 2.0 配套及自費 AI 試點。行業為＿＿，每月工作量約＿＿，希望改善＿＿。" }
     : guide === "security"
     ? { title: "準備讓 AI 接駁企業系統？", desc: "與 ADWire 討論權限、審批及驗收安排。首次聯絡只需說明系統類型及使用規模，請勿傳送機密資料。", message: "你好，我想了解企業 AI 保安及系統改善方案。我們使用＿＿，涉及約＿＿名員工，希望先評估＿＿。" }

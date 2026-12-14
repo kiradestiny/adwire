@@ -3,6 +3,10 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const assets = {
+  "/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk.webp": "9dd30672d1e0187947b65f85b79012e7f836cc3bb450ec05718fe969954217ad",
+  "/_img/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk-560.webp": "03780be7f7498143a84cb5ee316f1f5bc0471d2d7cd154bc572f89febfc850de",
+  "/editorial/blog/figures/muse-private-room-dining.webp": "297cf42574522c8a102ba82941e410afbb351ff7403002eba332ade489006e4d",
+  "/editorial/blog/figures/muse-customer-booking-calendar.webp": "a253232c8f219463e8e998fb2239371bcf4916ae03ccfd1a5a033aa426482a43",
   "/editorial/blog/dtspp-2-25000-sme-ai-cybersecurity-funding-hk.webp": "42db202b8577151105dbe72663643edac6d4f25592a09da6759affa521afd376",
   "/_img/editorial/blog/dtspp-2-25000-sme-ai-cybersecurity-funding-hk-560.webp": "0af57fbb3140e7cdb7f02ddf4bfe98b97b7b96cadc7e885180743d868ab41e31",
   "/editorial/blog/figures/sme-invoice-verification.webp": "a177231782cfe1de4eceb639380d4d36c83776be6fb8274e8ccb0a3dfdc4b434",

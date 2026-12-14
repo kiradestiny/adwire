@@ -227,6 +227,24 @@ export const threadsEditorial: Record<string, Feature> = {
 export const articleEditorial: Record<string, Feature> = {
   ...threadsEditorial,
   ...fundingEditorial,
+  "meta-muse-hong-kong-small-business-ads-guide": {
+    "cover": "/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk.webp",
+    "alt": "香港餐廳內，一位女士用手機查閱聚餐選擇",
+    "figures": [
+      {
+        "heading": "顧客用 Muse 找餐廳，商戶網頁要寫清楚甚麼？",
+        "src": "/editorial/blog/figures/muse-private-room-dining.webp",
+        "alt": "香港中式餐廳設有圓桌及餐具的獨立房間",
+        "caption": "八位客人預訂獨立房間時，最想知道的是包房最低消費、服務費和最後需要支付的總額。"
+      },
+      {
+        "heading": "如何把 WhatsApp 查詢追蹤至實際成交？",
+        "src": "/editorial/blog/figures/muse-customer-booking-calendar.webp",
+        "alt": "職員在電腦前核對預約日程，桌上放有電話和場地照片",
+        "caption": "把查詢編號與預約日期連繫起來，改期後仍可追蹤同一宗生意。"
+      }
+    ]
+  },
   ...{
   "dtspp-2-25000-sme-ai-cybersecurity-funding": {
     "cover": "/editorial/blog/dtspp-2-25000-sme-ai-cybersecurity-funding-hk.webp",

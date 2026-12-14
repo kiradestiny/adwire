@@ -31,9 +31,51 @@ function SecurityChecklist() {
   </section>;
 }
 
-export default function BusinessGuideTool({kind}: {kind: "funding" | "security"}) {
+function AdComparison() {
+  return <section className={area} aria-label="廣告到店成本試算器">
+    <p className="text-xl font-bold text-[#0f4c81]">比較兩則廣告的每組到店成本</p>
+    <p className="my-3 text-sm">已填入餐廳例子。請用同一批查詢的最終到店組數，每宗查詢最多計一次。試算數字不會加入 WhatsApp 訊息。</p>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <CampaignCosts name="廣告 A" initial={["3000","60","6"]} />
+      <CampaignCosts name="廣告 B" initial={["3000","30","12"]} />
+    </div>
+    <p className="my-4 text-sm">每組到店成本等於廣告開支除以實際到店組數。比較盈利時，還要考慮每組客人的消費額和毛利。</p>
+    <a className={button} href={getWhatsAppUrl("你好，我看過 Meta Muse 廣告分析指南，想了解如何追蹤由廣告查詢至成交的成效。行業為＿＿，目前透過＿＿接收查詢。")} target="_blank" rel="noopener noreferrer">向 ADWire 查詢廣告成效追蹤</a>
+  </section>;
+}
+
+function CampaignCosts({name, initial}: {name: string; initial: string[]}) {
+  const [values, setValues] = useState(initial);
+  const [spend, leads, visits] = values.map(Number);
+  const valid = /^\d{1,9}(?:\.\d{1,2})?$/.test(values[0]) &&
+    values.slice(1).every(v => /^\d{1,8}$/.test(v));
+  return <div className="min-w-0 rounded-xl bg-white p-4" role="group" aria-label={name}>
+    <p className="font-bold text-[#0f4c81]">{name}</p>
+    {["廣告開支（港元）","不重複查詢（宗）","實際到店（組）"].map((label,i) => (
+      <label className="mt-3 block text-sm" key={label}>{label}
+        <input className={input} aria-label={name + " " + label} inputMode={i === 0 ? "decimal" : "numeric"} value={values[i]}
+          onChange={e => {
+            const value = e.target.value.trim().replace(/,/g, "");
+            setValues(prev => prev.map((v,j) => i === j ? value : v));
+          }} />
+      </label>
+    ))}
+    <div className="mt-4 border-t border-slate-200 pt-3 text-sm leading-7" aria-live="polite">
+      {!valid ? <p className="text-red-800">請輸入非負金額及整數宗數。金額最多兩位小數。</p> :
+        visits > leads ? <p className="text-red-800">到店組數不可多於查詢宗數。</p> :
+        <>
+          <p>每宗查詢成本　{leads ? money(spend/leads) : "未能計算"}</p>
+          <p>查詢到店率　{leads ? Number((visits/leads*100).toFixed(1)) + "%" : "未能計算"}</p>
+          <p className="font-bold text-[#0f4c81]">每組到店成本<br/><span className="text-xl">{visits ? money(spend/visits) : "尚未有客人到店"}</span></p>
+        </>}
+    </div>
+  </div>;
+}
+
+export default function BusinessGuideTool({kind}: {kind: "funding" | "security" | "muse"}) {
   const [cost, setCost] = useState("60000");
   const [extra, setExtra] = useState("40000");
+  if (kind === "muse") return <AdComparison />;
   if (kind === "security") return <SecurityChecklist />;
   const valid = [cost, extra].every(v => /^\d{1,9}$/.test(v));
   const grant = Math.min(25000, Number(cost) / 4);
