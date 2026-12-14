@@ -9,7 +9,7 @@ import { DTSPP_PAGE } from "@/lib/service-pages/dtspp";
 const PATH = "/services/dtspp/";
 const TITLE = "數碼轉型支援先導計劃 2.0：中小企 AI 方案";
 const DESCRIPTION =
-  "數碼轉型支援先導計劃 2.0（DTSPP 2.0）最新進展：所有行業中小企、現成 AI 方案、供應商預先登記。等緊開始？ADWire 幫你先整理工序及做 AI 試點，SOP 轉 AI 助手 HK$1,500 起。";
+  "數碼轉型支援先導計劃 2.0（DTSPP 2.0）涵蓋各行業合資格中小企，每家上限 HK$25,000，優先處理網絡安全方案。了解配對比例、申請安排及 ADWire 自費 AI 試點。";
 const IMAGE = DTSPP_PAGE.heroImage.src;
 const SHARE_IMAGE = { url: "https://adwire.com.hk/adwire_ogimage.png", width: 1200, height: 634, alt: "ADWire Agency" };
 

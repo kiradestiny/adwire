@@ -227,9 +227,52 @@ export const threadsEditorial: Record<string, Feature> = {
 export const articleEditorial: Record<string, Feature> = {
   ...threadsEditorial,
   ...fundingEditorial,
+  ...{
+  "dtspp-2-25000-sme-ai-cybersecurity-funding": {
+    "cover": "/editorial/blog/dtspp-2-25000-sme-ai-cybersecurity-funding-hk.webp",
+    "alt": "香港咖啡店負責人與同事用平板電腦查看營運資料",
+    "figures": [
+      {
+        "heading": "只有 HK$25,000 預算，可以做哪些 AI 項目？",
+        "src": "/editorial/blog/figures/sme-invoice-verification.webp",
+        "alt": "書桌上放有供應商單據、貨物和顯示入賬資料的電腦",
+        "caption": "試行發票自動化時，可先比較原單據與系統擷取的欄位，再決定哪些資料適合自動匯入。"
+      },
+      {
+        "heading": "各行業如何運用 AI 和自動化減省工時？",
+        "src": "/editorial/blog/figures/warehouse-order-review.webp",
+        "alt": "倉務人員掃描貨物條碼，核對訂單及存貨",
+        "caption": "批發商可用同款貨品的不同包裝單位測試系統，避免把整箱訂單當作散件處理。"
+      }
+    ]
+  },
+  "enterprise-ai-agent-security-data-protection-hk": {
+    "cover": "/editorial/blog/enterprise-ai-agent-security-data-protection-hk.webp",
+    "alt": "香港企業資訊科技團隊在辦公室檢視系統帳戶及存取權限",
+    "figures": [
+      {
+        "heading": "企業 AI 知識庫如何防止跨部門資料外洩？",
+        "src": "/editorial/blog/figures/staff-security-key.webp",
+        "alt": "手提電腦旁的硬件保安密鑰及職員證",
+        "caption": "登入時核實身分，檢索文件時再按職責核對權限，兩個步驟各有作用。"
+      },
+      {
+        "heading": "發現資料可能外洩，企業應如何處理？",
+        "src": "/editorial/blog/figures/enterprise-recovery-check.webp",
+        "alt": "資訊科技人員在機房查看系統還原進度",
+        "caption": "還原演練除了計時，還應由業務部門核對交易紀錄及權限。"
+      }
+    ]
+  }
+},
 };
 
 export function withEditorialPhotos(post: BlogPost): BlogPost {
+  if (post.slug === "dtspp-2-ai-solutions-hong-kong-sme" && post.content.includes("到而家仍未公布") && !post.content.includes("/blog/dtspp-2-25000-sme-ai-cybersecurity-funding/")) {
+    post = { ...post, updatedAt: "2026-12-14",
+      excerpt: "本文記錄 12 月 7 日的籌備情況。12 月 11 日政府公布資助上限為 HK$25,000，文首附最新申請安排及試算。",
+      content: '<p><strong>2026 年 12 月 14 日更新</strong>　政府已公布每家資助上限及首批安排。請先閱讀<a href="/blog/dtspp-2-25000-sme-ai-cybersecurity-funding/">DTSPP 2.0 最新申請資格及資助試算</a>。以下保留 12 月 7 日的原文，供查閱當時的政策背景。</p>' + post.content };
+  }
   const feature = articleEditorial[post.slug];
   if (!feature?.figures) return post;
   let content = post.content;

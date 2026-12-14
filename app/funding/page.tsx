@@ -14,7 +14,7 @@ import FAQJsonLd from "@/components/FAQJsonLd";
  * 關鍵字：政府資助 ~590／月、政府資助計劃 ~480（Google Ads，香港，2026-11）。
  *
  * 事實來源（2026-12 核實）：工業貿易署 BUD 頁（2026-11-02 更新）及電商易指南（2025-11）；
- * 立法會答覆 2026-11-18（DTSPP 2.0）；news.gov.hk 2025-12-16（學校 AI 撥款）；
+ * 政府公告 2026-12-11（DTSPP 2.0）；news.gov.hk 2025-12-16（學校 AI 撥款）；
  * 教育局 CITG 頁；社署專項基金頁及 Annex 1（2025-10）；TSF 指南（2023）；VTC NITTP 頁。
  * 必守：ADWire 是供應商，不是申請人；不寫「認可／指定供應商」；不保證審批結果；
  * 未核實的細節不寫。科技券（TVP）2024-12-31 後停收新申請，只作說明。
@@ -72,10 +72,10 @@ const GROUPS: { id: string; title: string; intro: string; schemes: Scheme[] }[] 
       {
         name: "數碼轉型支援先導計劃 2.0（DTSPP 2.0）",
         who: "所有行業的合資格中小企",
-        scope: "現成的基本 AI 方案",
-        status: "籌備中，未公布開始日期及資助細節（2026-11-18 立法會答覆）；方案供應商須預先登記",
-        we: "ADWire 現時未登記為方案供應商（計劃未開放登記）。可先做工序盤點及 AI 試點",
-        official: { href: "https://www.info.gov.hk/gia/general/202611/18/P2026111800441.htm", label: "立法會答覆" },
+        scope: "現成 AI 及網絡安全方案，政府與企業按 1 比 3 配對，每家上限 HK$25,000",
+        status: "2026 年 12 月 11 日起接受供應商提交方案。2027 年 1 月起先邀請已完成社區AI保安掃描計劃的中小企申請網絡安全方案。",
+        we: "ADWire 尚未登記為方案供應商，可自費委託我們整理工序及試行 AI 方案。",
+        official: { href: "https://www.info.gov.hk/gia/general/202612/11/P2026121100719p.htm", label: "政府公告" },
         ours: { href: "/services/dtspp/", label: "DTSPP 2.0 頁" },
       },
     ],
@@ -186,7 +186,7 @@ const FAQS = [
   {
     question: "ADWire 是這些計劃的認可供應商嗎？",
     answer:
-      "這些計劃大部分不設供應商名冊，機構按採購程序自行揀選供應商。數碼轉型支援先導計劃 2.0 要求方案供應商預先登記，ADWire 現時未登記（計劃未開放登記）。",
+      "這些計劃大部分不設供應商名冊，機構按採購程序自行揀選供應商。數碼轉型支援先導計劃 2.0 要求方案供應商預先登記，ADWire 現時尚未登記。",
   },
 ];
 

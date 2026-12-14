@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import BusinessGuideTool from "@/components/BusinessGuideTool";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/data-resolver";
 import type { BlogPost } from "@/lib/blogData";
 import Navbar from "@/components/Navbar";
@@ -381,7 +383,15 @@ export default async function BlogPost({
       <a href="/contact/" class="cta-btn">提交項目需求</a>
     </div>
   `;
-  const contentHtml = injectMidArticleCta(contentWithIds, midArticleCta, 2);
+  const guide = post.slug === "dtspp-2-25000-sme-ai-cybersecurity-funding" ? "funding" :
+    post.slug === "enterprise-ai-agent-security-data-protection-hk" ? "security" : null;
+  const contentHtml = guide ? contentWithIds : injectMidArticleCta(contentWithIds, midArticleCta, 2);
+  const sections = guide ? contentHtml.split("<!--guide-tool-->") : [contentHtml];
+  const enquiry = guide === "funding"
+    ? { title: "哪項工序最值得先改？", desc: "預約 30 分鐘的免費諮詢，讓我們按每月工作量和現有工具，評估自費試點的範圍及成本。", message: "你好，我想了解 DTSPP 2.0 配套及自費 AI 試點。行業為＿＿，每月工作量約＿＿，希望改善＿＿。" }
+    : guide === "security"
+    ? { title: "準備讓 AI 接駁企業系統？", desc: "與 ADWire 討論權限、審批及驗收安排。首次聯絡只需說明系統類型及使用規模，請勿傳送機密資料。", message: "你好，我想了解企業 AI 保安及系統改善方案。我們使用＿＿，涉及約＿＿名員工，希望先評估＿＿。" }
+    : null;
   // 5) 最後更新日以文章資料為準（不可用「今日」假裝更新）
   const lastUpdated = getLastUpdated(post);
 
@@ -523,10 +533,12 @@ export default async function BlogPost({
                         <BlogServiceStrip topic={topicOf(post.category)} />
 
                         {/* 文章內容（已注入 heading id、目錄 anchor 及中段 CTA）*/}
-            <div
-              className="article-prose max-w-none mb-16"
-              dangerouslySetInnerHTML={{ __html: contentHtml }}
-            />
+            {sections.map((section,index) => (
+              <Fragment key={index}>
+                {index === 1 && guide && <BusinessGuideTool kind={guide} />}
+                <div className="article-prose max-w-none mb-16" dangerouslySetInnerHTML={{ __html: section }} />
+              </Fragment>
+            ))}
 
             {/* 作者及專業背景（E-E-A-T）*/}
             <AuthorBox />
@@ -563,19 +575,19 @@ export default async function BlogPost({
               </div>
               <div className="relative z-10">
                 <h3 className="text-2xl font-bold mb-4">
-                  遇到類似的增長瓶頸？
+                  {enquiry?.title ?? "遇到類似的增長瓶頸？"}
                 </h3>
                 <p className="text-blue-100 mb-8 max-w-xl mx-auto">
-                  別讓問題持續影響你的業績。預約 ADWire 的免費諮詢，讓我們為你診斷痛點，提供度身訂造解決方案。
+                  {enquiry?.desc ?? "別讓問題持續影響你的業績。預約 ADWire 的免費諮詢，讓我們為你診斷痛點，提供度身訂造解決方案。"}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
-                    href={getWhatsAppUrl("Hello ADWire, 我睇完你哋嘅Blog想查詢更多")}
+                    href={getWhatsAppUrl(enquiry?.message ?? "Hello ADWire, 我睇完你哋嘅Blog想查詢更多")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block bg-[#f5a623] text-white px-8 py-3 rounded-full font-bold hover:bg-[#e09612] transition-colors shadow-lg"
                   >
-                    WhatsApp 免費咨詢
+                    WhatsApp 免費諮詢
                   </Link>
                   <Link
                     href="/contact/"

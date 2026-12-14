@@ -8,9 +8,7 @@ import type { ServicePageData } from "./types";
  * 數碼轉型支援先導計劃 2.0 /services/dtspp/（2026-12-14 新增）
  *
  * 關鍵字（Google Ads，香港，2026-11）：dtspp ~480／月、數碼轉型支援先導計劃 ~260。
- * 事實來源：立法會答覆 2026-11-18；數碼港 DTSPP 方案供應商指南（第一期）。
- * 必守：ADWire 現時「不是」2.0 登記方案供應商（計劃未開放登記），全頁不可暗示已登記或獲認可；
- * 2.0 資助細節未公布，第一期數字只可標明「作參考」。
+ * 2026-12-11 政府公告及 BFAC 第 7/26 號文件。ADWire 未登記為 2.0 方案供應商。
  */
 export const DTSPP_PAGE: ServicePageData = {
   key: "dtspp",
@@ -18,7 +16,7 @@ export const DTSPP_PAGE: ServicePageData = {
   eyebrow: "DTSPP 2.0・中小企現成 AI 方案",
   h1: ["數碼轉型支援先導計劃 2.0", "先搞清楚用 AI 做咩，再揀方案"],
   lead:
-    "數碼轉型支援先導計劃 2.0 會擴展至所有行業的中小企，資助採用現成的基本 AI 方案。截至 2026 年 12 月，政府仍未公布開始日期，ADWire 亦未登記為計劃的方案供應商。等緊計劃開始，我們可以幫你先整理最花人手的工序，或者先做小型 AI 試點。",
+    "數碼轉型支援先導計劃 2.0 涵蓋各行業的合資格中小企，資助選購現成 AI 及網絡安全方案，每家上限 HK$25,000。首批優先處理網絡安全方案。ADWire 尚未登記為計劃供應商，可另行提供自費工序分析及 AI 試點服務。",
   promises: [
     "講清楚 2.0 已公布同未公布的部分，唔會誇大",
     "先量度最花時間的工序，再決定用咩 AI 方案",
@@ -36,10 +34,12 @@ export const DTSPP_PAGE: ServicePageData = {
     intro: "揀一個最似你現在情況的描述：",
     options: [
       {
-        label: "想等 2.0 開始先申請",
+        label: "想了解 2.0 申請時間及自付金額",
         verdict: "maybe",
         answer:
-          "可以，但計劃未有開始日期。建議先把最花人手的工序列出來，量度每月用幾多時間，到時直接比較登記方案，揀最貼近你需要的一個。",
+          "2027 年 1 月起，數碼港會先邀請已完成社區AI保安掃描計劃的中小企申請現成網絡安全方案。其他批次請留意公告。",
+        href: "/blog/dtspp-2-25000-sme-ai-cybersecurity-funding/",
+        hrefLabel: "查看申請資格及資助試算器",
       },
       {
         label: "WhatsApp 查詢太多、文件入數太慢，想即刻用 AI",
@@ -69,7 +69,7 @@ export const DTSPP_PAGE: ServicePageData = {
     intro: "以下是客人來找我們之前最常講的情況：",
     items: [
       { icon: HelpCircle, problem: "「唔知 AI 可以幫我做咩。」", answer: "先由日常最花時間的工序入手，例如重複查詢、報價、文件入數，再看 AI 做到邊部分。" },
-      { icon: Clock3, problem: "「計劃未開始，唔知要等幾耐。」", answer: "等待期間可以先做需求盤點及小型試點，到計劃開始時已經知道要揀咩。" },
+      { icon: Clock3, problem: "「幾時輪到我申請？」", answer: "等待期間可以先做需求盤點及小型試點，到相關批次開放時已經知道要揀咩。" },
       { icon: Wallet, problem: "「怕買咗方案用唔着。」", answer: "先量度試點的使用率及節省時間，有數據先決定買邊個方案。" },
       { icon: ShieldCheck, problem: "「怕客人資料放入 AI 會出事。」", answer: "先定好邊類資料可以用、放喺邊、點樣覆核，對應私隱條例要求。" },
     ],
@@ -80,14 +80,14 @@ export const DTSPP_PAGE: ServicePageData = {
     intro: "示意圖會跟住步驟變化：",
     steps: [
       { title: "揀方案：由痛點出發", desc: "列出最花人手的工序，判斷適合用咩類型的 AI 方案。" },
-      { title: "核對資格及價錢", desc: "計劃開始後，按數碼港公布的資格、方案及價錢比較。" },
+      { title: "核對資格及價錢", desc: "按數碼港公布的資格、方案及價錢比較。" },
       { title: "導入：設定及培訓", desc: "連接現有工具（WhatsApp、Google Sheet、會計軟件），培訓同事使用。" },
       { title: "持續使用及調整", desc: "量度使用率及節省的時間，按數據調整設定。" },
     ],
   },
 
   deliverables: {
-    title: "等緊 2.0，我們可以先做的 AI 項目",
+    title: "可先自費試行的 AI 項目",
     intro: "以下項目都可以自費先做小型試點，亦可以作為日後揀方案的參考：",
     items: [
       { icon: MessageCircle, title: "WhatsApp AI 客服", desc: "自動回覆常見查詢、分流及預約提醒，複雜問題轉真人。" },
@@ -101,16 +101,16 @@ export const DTSPP_PAGE: ServicePageData = {
 
   compare: {
     title: "第一期同 2.0 有咩分別？",
-    intro: "2.0 細節仍未公布，以下第一期資料只作參考，最新安排以數碼港公布為準。",
+    intro: "2.0 每家企業最多可獲批一個項目。以下按 2026 年 12 月公布的安排比較，實際以數碼港指引為準。",
     columns: ["", "第一期（參考）", "2.0（截至 2026 年 12 月）"],
     rows: [
       { item: "對象", values: ["餐飲、零售，其後擴展至旅遊及個人服務業中小企", "所有行業的合資格中小企"] },
-      { item: "資助方案", values: ["預先評審的現成數碼方案", "現成的基本 AI 方案"] },
-      { item: "資助比例及上限", values: ["1:1 配對，每間最多 HK$50,000", "未公布"] },
+      { item: "資助方案", values: ["預先評審的現成數碼方案", "獲納入計劃的現成 AI 及網絡安全方案"] },
+      { item: "資助比例及上限", values: ["1:1 配對，每間最多 HK$50,000", "政府與企業按 1 比 3 配對，每家最多 HK$25,000"] },
       { item: "方案供應商", values: ["預先登記，須提交客戶參考及財務報表", "預先登記，由數碼港評估資歷、能力、價錢及實施安排"] },
-      { item: "身份認證", values: ["—", "智方便企業版（CorpID）"] },
+      { item: "身份認證", values: ["—", "數碼企業身份（CorpID）"] },
     ],
-    footnote: "來源：2026 年 11 月 18 日立法會答覆；數碼港第一期方案供應商指南。",
+    footnote: "資料來源為 2026 年 12 月 11 日政府公告、方便營商諮詢委員會第 7/26 號文件及數碼港第一期方案供應商指南。",
   },
 
   pricing: {
@@ -124,7 +124,7 @@ export const DTSPP_PAGE: ServicePageData = {
       { title: "培訓人數", desc: "按部門及人數安排工作坊。" },
       { title: "AI 用量", desc: "AI 模型用量由第三方收取，報價時列出預估範圍。" },
     ],
-    note: "我們不保證任何資助申請結果；2.0 開始後，方案是否合資格以數碼港公布為準。",
+    note: "以上均為自費服務。方案資格以數碼港公布為準，我們不保證任何資助申請結果。",
   },
 
   proof: {
@@ -154,7 +154,7 @@ export const DTSPP_PAGE: ServicePageData = {
 
   related: [
     { href: "/funding/", title: "機構資助總覽", desc: "中小企、學校、NGO、商會及培訓資助，邊部分我們可以做。" },
-    { href: "/blog/dtspp-2-ai-solutions-hong-kong-sme/", title: "DTSPP 2.0 可以揀咩 AI 方案", desc: "中小企常見 AI 方案類型及準備事項。" },
+    { href: "/blog/dtspp-2-25000-sme-ai-cybersecurity-funding/", title: "DTSPP 2.0 資助試算及申請資格", desc: "試算企業自付金額，參考十個行業的 AI 應用例子。" },
     { href: "/services/bud-fund/", title: "BUD 專項基金供應商", desc: "拓展內地及海外市場的營銷及技術措施。" },
     { href: "/services/whatsapp-api/", title: "WhatsApp Business API", desc: "多人共用號碼、自動回覆及分流。" },
     { href: "/services/ai/", title: "企業 AI 應用開發", desc: "AI Agent、RAG 知識庫、AI 客服。" },
@@ -162,7 +162,7 @@ export const DTSPP_PAGE: ServicePageData = {
   ],
 
   finalCta: {
-    title: "等緊 DTSPP 2.0？先搞清楚 AI 可以幫你做咩",
+    title: "準備申請 DTSPP 2.0？先了解 AI 可以幫你做咩",
     desc: "WhatsApp 話我們知你最花時間的工序，我們會建議可以先試的 AI 項目及大概成本。",
   },
 };

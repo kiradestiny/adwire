@@ -17,9 +17,10 @@
  * 唔會令現有內容「被消失」。
  */
 
+import { businessGuides } from "./business-guides";
 import { withEditorialPhotos } from "./threads-editorial";
 import { fetchBrands, fetchBlogPosts, fetchPortfolioCases } from './api-client';
-import { blogPosts as fallbackBlogPosts, type BlogPost } from './blogData';
+import { blogPosts as existingBlogPosts, type BlogPost } from './blogData';
 import { portfolioCases as fallbackPortfolioCases, type PortfolioCase } from './portfolioData';
 import { portfolioExtendedData as fallbackExtendedData, type CaseExtendedData } from './portfolioExtendedData';
 import { ICON_MAP, DEFAULT_ICON } from './icon-map';
@@ -27,6 +28,7 @@ import { normalizeSeoTitle } from './seo-title';
 import type { SerializablePortfolioCase } from './admin-types';
 
 // ── 品牌列表 ─────────────────────────────────────────────────────────────
+const fallbackBlogPosts = [...businessGuides, ...existingBlogPosts];
 let cachedBrands: string[] | null = null;
 
 const FALLBACK_BRANDS: string[] = [
