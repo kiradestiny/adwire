@@ -98,7 +98,7 @@ export default function JsonLd() {
       "latitude": 22.3578,
       "longitude": 114.1275
     },
-    "hasMap": "https://maps.google.com/?q=22.3578,114.1275",
+    "hasMap": "https://www.google.com/maps?cid=6376349971448153797",
     // 排序跟網站定位：AI 及自動化、系統開發行先，SEO／GEO 為核心，其餘營銷做支援
     "knowsAbout": [
       "AI Application Development",
