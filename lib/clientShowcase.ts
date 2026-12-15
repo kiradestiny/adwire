@@ -36,6 +36,7 @@ export interface ClientShowcase {
   service: ShowcaseService;
   /** 卡片圖（public/clients/ 內檔名，或 https://assets.adwire.com.hk/ 完整網址；null = 用品牌色卡） */
   image: string | null;
+  imageAlt?: string;
   /** 卡片主色（用於無圖時的色卡） */
   accent: string;
   /** 同時涵蓋的其他服務類別（整合項目用；篩選時亦會出現） */
@@ -166,7 +167,8 @@ export const clientShowcase: ClientShowcase[] = [
     // 2026-12-07 負責人補充：另有 KOL marketing、活動拍攝及產品拍攝
     extraCategories: ["SEO／內容優化", "Meta 廣告", "社交媒體管理", "KOL／網紅合作", "圖片／影片製作"],
     featured: true,
-    image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", accent: "#00897b",
+    image: "heyami-protein-tea-shopify-website.webp",
+    imageAlt: "HEYAMI Shopify 網店首頁，展示三款即飲蛋白茶", accent: "#00897b",
   },
   {
     no: 9, slug: "novalend",
@@ -294,7 +296,8 @@ export const clientShowcase: ClientShowcase[] = [
     ]},
     extraCategories: ["Google 廣告", "網站／Landing Page", "SEO／內容優化", "圖片／影片製作"],
     featured: true,
-    image: "peko-beauty-hong-kong.webp", accent: "#C52B21",
+    image: "peko-beauty-website-redesign.webp",
+    imageAlt: "Peko Beauty 新版網站首頁，紅色彩虹光背景配旺角朗豪坊接待處相片", accent: "#C52B21",
   },
   {
     no: 19, slug: "medskin-plus",

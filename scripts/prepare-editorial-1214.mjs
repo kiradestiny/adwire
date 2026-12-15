@@ -4,6 +4,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const photos = {
+  "clients/peko-beauty-website-redesign.webp": "89980a6ced0a1aa916dc2b2ed4790ef5b6f626f9b2b76d6434fbe0586481e94a",
+  "clients/peko-beauty-website-redesign-600.webp": "e66f3ed3d94fd416f728ed44c32684cc3c0b1cbe8b6a7bf62f0d0bcb8cc67d76",
+  "clients/heyami-protein-tea-shopify-website.webp": "a6f3969c0bda705b6b88b891a6307c4cef1cfc6c3dfa4ae251669af457db6aa2",
+  "clients/heyami-protein-tea-shopify-website-600.webp": "a5e9f8b35fc296e5fe3fe018bd58486f7d42b5f214218258a4c860eaba7835b1",
   "editorial/blog/emf-merged-into-bud-fund-2026-hk.webp": "feae5133169ac89f340a66f815aa9e726349bb16fe03e74bcb922b9ed777bd79",
   "_img/editorial/blog/emf-merged-into-bud-fund-2026-hk-560.webp": "952801d09cb8f3cf78a3244482b59483c54aa58f8687b3ddd7d2a2fd5f0d65cb",
   "editorial/blog/nittp-ai-training-application-guide-hk.webp": "1660b72af636150966b782a84e7aa5b1bbdd50d58d356c6f6754b74c1264f9bc",

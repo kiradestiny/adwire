@@ -69,7 +69,7 @@ function ClientCard({ client, index }: { client: Client; index: number }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={clientImageSrc(client.image)}
-            alt={`${client.name}｜${client.industry}｜ADWire 香港客戶案例`}
+            alt={client.imageAlt ?? `${client.name}｜${client.industry}｜ADWire 香港客戶案例`}
             srcSet={clientImageSrcSet(client.image)}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             title={`${client.name} — ${client.industry}`}

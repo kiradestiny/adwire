@@ -77,7 +77,7 @@ export default function HomepageProof() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={`/clients/${client.image}`}
-                    alt={`${client.name}｜${client.industry}｜ADWire 客戶項目`}
+                    alt={client.imageAlt ?? `${client.name}｜${client.industry}｜ADWire 客戶項目`}
                     srcSet={
                       has600(client.image)
                         ? `/clients/${client.image.replace(/\.webp$/, "-600.webp")} 600w, /clients/${client.image} 1200w`
