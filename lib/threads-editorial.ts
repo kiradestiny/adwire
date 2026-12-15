@@ -227,6 +227,60 @@ export const threadsEditorial: Record<string, Feature> = {
 export const articleEditorial: Record<string, Feature> = {
   ...threadsEditorial,
   ...fundingEditorial,
+  "undesirable-medical-advertisements-ordinance-cap-231-guide": {
+    "cover": "/editorial/blog/undesirable-medical-advertisements-ordinance-cap-231-guide.webp",
+    "alt": "香港市場推廣人員在桌前對照電腦上的美容廣告和印刷稿",
+    "figures": [
+      {
+        "heading": "Cap 231 管咩？三類受限制廣告",
+        "src": "/editorial/blog/figures/cap-231-health-product-ad-claims.webp",
+        "alt": "市場推廣人員用鉛筆核對保健品廣告稿上的產品聲稱",
+        "caption": "審稿時，把產品實際用途、文案聲稱同圖片放埋一齊睇，核對讀者會點理解。圖為情境示意。"
+      },
+      {
+        "heading": "發布前 8 項自查清單",
+        "src": "/editorial/blog/figures/cap-231-cross-channel-ad-review.webp",
+        "alt": "市場推廣人員查看手機宣傳版面，桌上放有廣告印刷稿",
+        "caption": "發布前，用手機打開網站同社交版本，再對照印刷稿，留意有冇同一句聲稱被搬到其他渠道。圖為情境示意。"
+      }
+    ]
+  },
+  "clinic-licence-small-practice-exemption-hong-kong": {
+    "cover": "/editorial/blog/clinic-licence-small-practice-exemption-hong-kong.webp",
+    "alt": "香港診所接待處內，醫生與職員一起翻閱文件",
+    "figures": [
+      {
+        "heading": "而家仲可以申請嗎？時間表一覽",
+        "src": "/editorial/blog/figures/hong-kong-clinic-licence-application-documents.webp",
+        "alt": "診所平面圖、文件和量尺放在辦公桌上",
+        "caption": "準備申請時，按處所整理平面圖、使用權相關文件及服務資料，方便同事逐項核對。圖為情境示意。"
+      },
+      {
+        "heading": "點樣查診所有冇牌照或者豁免書？",
+        "src": "/editorial/blog/figures/hong-kong-clinic-licence-register-address-check.webp",
+        "alt": "診所職員用電腦查閱名冊並對照手上的資料",
+        "caption": "查冊時按實際地址核對樓層同單位。同一品牌有多間分店，就逐間查。畫面為示意。"
+      }
+    ]
+  },
+  "mdacs-hkmd-medical-device-listing-check-hong-kong": {
+    "cover": "/editorial/blog/mdacs-hkmd-medical-device-listing-check-hong-kong.webp",
+    "alt": "診所職員對照醫療器械包裝與平板上的產品資料",
+    "figures": [
+      {
+        "heading": "MDACS 點查？4 步核對 HKMD 編號同型號",
+        "src": "/editorial/blog/figures/mdacs-hkmd-device-model-package-check.webp",
+        "alt": "診所職員將密封器械包裝的標籤同紙本清單對照",
+        "caption": "用實物標籤核對產品全名、製造商同型號，再比對官方表列紀錄。圖為情境示意。"
+      },
+      {
+        "heading": "3 月 1 日前，診所負責人要做咩？",
+        "src": "/editorial/blog/figures/mdacs-clinic-stock-verification.webp",
+        "alt": "診所職員在庫存櫃旁盤點器械，並以黃標記錄待核實的貨品",
+        "caption": "盤點時將待核實嘅型號另行標記，方便下一次採購同跨期預約前覆查。圖為情境示意。"
+      }
+    ]
+  },
   "google-ads-medical-aesthetics-policy-hong-kong-2027": {
     "cover": "/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027.webp",
     "alt": "香港醫美診所負責人與醫生一起在電腦前檢視網站及廣告資料（示意圖）",
@@ -242,6 +296,12 @@ export const articleEditorial: Record<string, Feature> = {
         "src": "/editorial/blog/figures/hk-beauty-medical-website-separation.webp",
         "alt": "市場部同事對照美容護理網站和醫療診所網站的頁面設計（示意圖）",
         "caption": "分站前先走一遍預約流程，確認服務由誰提供、查詢交給誰，以及哪個團隊可以查閱資料。"
+      },
+      {
+        "heading": "舊客名單、再營銷、GA4 同 WhatsApp 資料點處理？",
+        "src": "/editorial/blog/figures/clinic-aggregate-booking-report-privacy.webp",
+        "alt": "診所職員對照紙本預約統計與只顯示匯總數字的電腦報表",
+        "caption": "每月按渠道匯總有效查詢、確認預約同到店數，管理層可以用合計數字睇成效。圖為情境示意。"
       }
     ]
   },

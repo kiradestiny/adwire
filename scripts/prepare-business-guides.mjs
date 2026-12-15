@@ -3,6 +3,19 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const assets = {
+  "/editorial/blog/undesirable-medical-advertisements-ordinance-cap-231-guide.webp": "c2350e3a1c24e8d741674c6da5a4761ee0cf66a33bb3e12f76449f83fcbbfc4d",
+  "/_img/editorial/blog/undesirable-medical-advertisements-ordinance-cap-231-guide-560.webp": "9e37a7ab42ba19c9ad4780c6a91cd2da50516d434550443ef667351d016982f8",
+  "/editorial/blog/clinic-licence-small-practice-exemption-hong-kong.webp": "ea359153adff4985cf80b3971579a0eaaf7660e915ce0c6800919231cd98fb97",
+  "/_img/editorial/blog/clinic-licence-small-practice-exemption-hong-kong-560.webp": "e6be3ce71b233761b3df656cd4e8b055feeb837b11d590cb6aa36c37befbe411",
+  "/editorial/blog/mdacs-hkmd-medical-device-listing-check-hong-kong.webp": "f7f05a1169720e8a4e86e9a996faf00efcf267af19e7dd7800c4b8876f792cb2",
+  "/_img/editorial/blog/mdacs-hkmd-medical-device-listing-check-hong-kong-560.webp": "e43461a64e41e92fb2a9726aad7308234a549b121bbbcb9a9da9dadad258deb0",
+  "/editorial/blog/figures/cap-231-health-product-ad-claims.webp": "c6d3e928b56fc078c84856a4e9f19f11ca40274408a5563e6c9524e8fdc54652",
+  "/editorial/blog/figures/cap-231-cross-channel-ad-review.webp": "cf4cca3175bed19bbc5a4072da6ae9601295b45d6e2debc95dcf0eef04145352",
+  "/editorial/blog/figures/hong-kong-clinic-licence-application-documents.webp": "2a9efaaa5e239c577e9eeeef6f43fb5fe93042648d7c496a8d956f9248647b21",
+  "/editorial/blog/figures/hong-kong-clinic-licence-register-address-check.webp": "e915a338a090814363eb2f3a6704731f8b9eea1df6588ba6e4f6f536efb99d85",
+  "/editorial/blog/figures/mdacs-hkmd-device-model-package-check.webp": "3a582fdd46e9745d81a0af5f88a15e457e9a6bce9a4f83af950179088e762ebd",
+  "/editorial/blog/figures/mdacs-clinic-stock-verification.webp": "24a2366be787098bc59814f5f8b50b5494a29df148095e0ee79fbbbadad008ee",
+  "/editorial/blog/figures/clinic-aggregate-booking-report-privacy.webp": "5f501223842eca00193948ddbf428ee3dd48589dd45e8461ee0f3765fb5d5f37",
   "/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027.webp": "075f663199de81c875490a59f1cac32be72925f383b62ddeb68072522b3c530f",
   "/_img/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027-560.webp": "0e2e2468c7aee68eea3bf6f5f4d6c3e35062f2a1aa7bd71beeea1ad8f0cd32d7",
   "/editorial/blog/figures/hk-clinic-mdacs-product-check.webp": "883bef7d1ccc719de68c402b904f9b300505aefbce9963655e974a1ead1e98d3",
