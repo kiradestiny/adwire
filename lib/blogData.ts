@@ -3507,6 +3507,7 @@ export const blogPosts: BlogPost[] = [
           <li><strong>配合 SEO 與多渠道佈局，降低單一競價依賴：</strong>搜尋廣告勝在即時見效，適合測試市場需求與獲取急切查詢，但一旦停投放流量即止。中長期可參考 <a href="/blog/google-meta-ads-guide/" class="text-[#0f4c81] font-semibold underline hover:text-[#f5a623]">Google Ads 與 Meta Ads 整合策略</a>，並同步投資網站自然搜尋與 AI 搜尋能見度，讓付費點擊與免費自然流量互相承接，穩步壓低整體獲客成本。</li>
         </ol>
 
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">醫美或診所落 Google 廣告，除咗預算仲要留意政策：<a href="/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/" class="text-[#0f4c81] hover:underline">2027 香港醫美廣告指南：Google Ads 拒登、MDACS 及診所牌照新規</a>。</p></div>
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
         <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
           <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">香港中小企初次投放 Google Ads，每月需要預留多少總預算？</p>
@@ -3872,6 +3873,7 @@ export const blogPosts: BlogPost[] = [
           <li><strong>預留 1 至 2 星期「雙軌試運行」與前檯實戰培訓：</strong>先用互動 Prototype 讓前檯主管與治療師試按日常流程（新客登記、扣減套票、臨時改期、跨店查詢），正式上線初期安排重點分店試跑，確認每個環節順暢後才全面切換，將對日常接待的影響減至最低。</li>
         </ol>
 
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">診所同醫美中心做網上推廣前，可先看<a href="/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/" class="text-[#0f4c81] hover:underline">2027 香港醫美廣告指南</a>，了解 Google Ads 拒登、MDACS 表列及診所牌照的最新要求。</p></div>
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">常見問題</h2>
         <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
           <p class="font-bold text-[#0f4c81] mb-2 text-sm" itemprop="name">香港診所或醫美中心開發一套整合預約、WhatsApp 提醒與會員套票的系統需要多少預算？</p>
@@ -11470,6 +11472,7 @@ export const blogPosts: BlogPost[] = [
         <figcaption class="mt-3 text-sm text-gray-500 text-center leading-relaxed">驗收清單寫得越具體，日後爭議越少</figcaption>
         </figure>
 
+        <div class="bg-blue-50 border-l-4 border-[#0f4c81] p-5 rounded-r-xl my-8"><p class="text-blue-900 text-sm leading-relaxed m-0">診所推廣及廣告合規，可參考<a href="/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/" class="text-[#0f4c81] hover:underline">2027 香港醫美廣告指南：Google Ads、MDACS 及診所牌照</a>。</p></div>
         <h2 class="text-2xl font-bold text-[#0f4c81] mt-10 mb-4">九、常見問題</h2>
 
         <div class="border border-gray-200 rounded-xl p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
