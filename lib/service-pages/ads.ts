@@ -217,6 +217,7 @@ export const ADS_PAGE: ServicePageData = {
     { href: "/services/social/", title: "社交媒體代管", desc: "IG／FB 內容經營與廣告配合。" },
     { href: "/blog/google-meta-ads-guide/", title: "Google 及 Meta 廣告指南", desc: "兩大平台的分別及揀選方法。" },
     { href: "/blog/ai-manage-meta-google-ads/", title: "用 AI 管理廣告", desc: "AI 工具點樣幫手優化 Meta 及 Google 廣告。" },
+    { href: "/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/", title: "醫美及診所廣告政策", desc: "2027 Google Ads 拒登、MDACS 及診所牌照要點。" },
   ],
 
   finalCta: {

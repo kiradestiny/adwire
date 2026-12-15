@@ -172,7 +172,7 @@ export const HEALTHCARE_PAGE: ServicePageData = {
     { href: "/services/whatsapp-api/", title: "WhatsApp Business API", desc: "到診提醒及覆診通知。" },
     { href: "/services/seo/", title: "SEO 及 GEO", desc: "診所網站在 Google 及 AI 搜尋被搵到。" },
     { href: "/blog/clinic-management-system-hong-kong/", title: "診所管理系統如何選擇", desc: "預約、病歷、收費與合規指南。" },
-    { href: "/blog/system-rescue-takeover-checklist/", title: "舊系統接手檢查清單", desc: "原供應商停止支援時應該點做。" },
+    { href: "/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/", title: "2027 醫美廣告指南", desc: "Google Ads 拒登、MDACS 表列及診所牌照新規。" },
   ],
 
   finalCta: {
