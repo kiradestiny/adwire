@@ -41,9 +41,16 @@ import {
 import { WHATSAPP_DISPLAY, getWhatsAppUrl, CONTACT_EMAIL } from "@/lib/site-config";
 import { OFFICE_ADDRESS, OFFICE_HOURS } from "@/lib/about-faqs";
 
-const MAP_QUERY = encodeURIComponent("新都會廣場 2 座 葵芳");
-const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
-const MAP_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&hl=zh-TW&z=17&output=embed`;
+// 用 Google 商家檔案（GBP）嘅地點，地圖會顯示商家卡（名稱、評分、路線），唔係淨係一個地址 pin。
+// feature id / CID 來自 ADWire 已認領嘅 GBP listing（葵芳新都會廣場 2 座 4510 室）。
+const GBP_FEATURE_ID = "0x3403f9445a31748b:0x587d588403bd46c5";
+const GBP_CID = "6376349971448153797";
+const MAP_LINK = `https://www.google.com/maps?cid=${GBP_CID}`;
+const MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d114.126!3d22.358" +
+  "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2" +
+  `!1s${encodeURIComponent(GBP_FEATURE_ID)}!2sADWire%20Agency` +
+  "!5e0!3m2!1szh-TW!2shk!4v1765800000000";
 
 const WHATSAPP_MESSAGE = "你好，我想查詢 ADWire 的服務。";
 
