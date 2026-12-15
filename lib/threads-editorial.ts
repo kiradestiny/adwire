@@ -227,6 +227,24 @@ export const threadsEditorial: Record<string, Feature> = {
 export const articleEditorial: Record<string, Feature> = {
   ...threadsEditorial,
   ...fundingEditorial,
+  "google-ads-medical-aesthetics-policy-hong-kong-2027": {
+    "cover": "/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027.webp",
+    "alt": "香港醫美診所負責人與醫生一起在電腦前檢視網站及廣告資料（示意圖）",
+    "figures": [
+      {
+        "heading": "3 月 1 日前，診所怎樣查 MDACS 表列和藥物註冊？",
+        "src": "/editorial/blog/figures/hk-clinic-mdacs-product-check.webp",
+        "alt": "診所工作枱上的器械包裝、藥瓶、掃描器及採購紀錄冊（示意圖）",
+        "caption": "核對時要看產品全名、型號和適用的註冊或表列紀錄。條碼只方便盤點，不能證明產品符合規定。"
+      },
+      {
+        "heading": "同一個網站有儀器美容和注射療程，應否拆成兩個？",
+        "src": "/editorial/blog/figures/hk-beauty-medical-website-separation.webp",
+        "alt": "市場部同事對照美容護理網站和醫療診所網站的頁面設計（示意圖）",
+        "caption": "分站前先走一遍預約流程，確認服務由誰提供、查詢交給誰，以及哪個團隊可以查閱資料。"
+      }
+    ]
+  },
   "meta-muse-hong-kong-small-business-ads-guide": {
     "cover": "/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk.webp",
     "alt": "香港餐廳內，一位女士用手機查閱聚餐選擇",

@@ -383,12 +383,15 @@ export default async function BlogPost({
       <a href="/contact/" class="cta-btn">提交項目需求</a>
     </div>
   `;
-  const guide = post.slug === "meta-muse-hong-kong-small-business-ads-guide" ? "muse" :
+  const guide = post.slug === "google-ads-medical-aesthetics-policy-hong-kong-2027" ? "clinic" :
+    post.slug === "meta-muse-hong-kong-small-business-ads-guide" ? "muse" :
     post.slug === "dtspp-2-25000-sme-ai-cybersecurity-funding" ? "funding" :
     post.slug === "enterprise-ai-agent-security-data-protection-hk" ? "security" : null;
   const contentHtml = guide ? contentWithIds : injectMidArticleCta(contentWithIds, midArticleCta, 2);
   const sections = guide ? contentHtml.split("<!--guide-tool-->") : [contentHtml];
-  const enquiry = guide === "muse"
+  const enquiry = guide === "clinic"
+    ? { title: "你的廣告卡在哪一步？", desc: "提供公開網址及政策名稱，與 ADWire 討論廣告、分站及 SEO／GEO 方案。請勿傳送病人或客戶資料。", message: "你好，我睇完 ADWire 的香港醫美廣告政策指南，想了解廣告審核、網站分流同 SEO／GEO 方案。公開網址是＿＿，最想先處理＿＿。" }
+    : guide === "muse"
     ? { title: "廣告帶來查詢，最後有多少宗成交？", desc: "告訴我們你的行業、查詢渠道和目前最難追蹤的一步。ADWire 可協助你評估廣告、網站及客戶跟進流程。", message: "你好，我看過 Meta Muse 香港商戶指南，想預約免費諮詢。行業為＿＿，目前透過＿＿接收查詢，最想改善＿＿。" }
     : guide === "funding"
     ? { title: "哪項工序最值得先改？", desc: "預約 30 分鐘的免費諮詢，讓我們按每月工作量和現有工具，評估自費試點的範圍及成本。", message: "你好，我想了解 DTSPP 2.0 配套及自費 AI 試點。行業為＿＿，每月工作量約＿＿，希望改善＿＿。" }

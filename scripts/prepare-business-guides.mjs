@@ -3,6 +3,10 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const assets = {
+  "/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027.webp": "075f663199de81c875490a59f1cac32be72925f383b62ddeb68072522b3c530f",
+  "/_img/editorial/blog/google-ads-medical-aesthetics-policy-hong-kong-2027-560.webp": "0e2e2468c7aee68eea3bf6f5f4d6c3e35062f2a1aa7bd71beeea1ad8f0cd32d7",
+  "/editorial/blog/figures/hk-clinic-mdacs-product-check.webp": "883bef7d1ccc719de68c402b904f9b300505aefbce9963655e974a1ead1e98d3",
+  "/editorial/blog/figures/hk-beauty-medical-website-separation.webp": "14daa72b518cad90d9fea7d004ede971e842ecbeb3faa44b5670176e3021a3c5",
   "/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk.webp": "9dd30672d1e0187947b65f85b79012e7f836cc3bb450ec05718fe969954217ad",
   "/_img/editorial/blog/meta-muse-hong-kong-small-business-ads-guide-hk-560.webp": "03780be7f7498143a84cb5ee316f1f5bc0471d2d7cd154bc572f89febfc850de",
   "/editorial/blog/figures/muse-private-room-dining.webp": "297cf42574522c8a102ba82941e410afbb351ff7403002eba332ade489006e4d",

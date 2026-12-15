@@ -72,9 +72,37 @@ function CampaignCosts({name, initial}: {name: string; initial: string[]}) {
   </div>;
 }
 
-export default function BusinessGuideTool({kind}: {kind: "funding" | "security" | "muse"}) {
+const clinicChecks = [
+  ["分店及服務", "逐間核實營辦者、執業資格、牌照或豁免書進度。", "請營運主管先核對實際服務地點、提供者及申請文件。"],
+  ["產品及紀錄", "核對藥物、器械型號、採購文件及跨期預約。", "請負責醫生與採購同事先核實產品分類及適用要求。"],
+  ["宣傳內容", "已由合適人員審核中英文文案、聲稱及專業資料。", "先暫停未經確認的宣傳，找出需要專業覆核的頁面。"],
+  ["廣告去向", "查過實際到達網頁、自動擴展、預約及 WhatsApp 連結。", "用手機逐一測試廣告素材的連結，再對照到達網頁報告。"],
+  ["受眾及追蹤", "已查清名單同步、再營銷、增強型轉換及追蹤標籤。", "暫停用途未明的資料同步，用測試資料檢查實際傳送內容。"],
+  ["查詢及成效", "已分開預約和推廣同意，並按渠道匯總查詢及到店數。", "先核對收集聲明和拒收安排，再由前台統一記錄有效查詢。"],
+] as const;
+
+function ClinicChecklist() {
+  const [done, setDone] = useState<boolean[]>(() => clinicChecks.map(() => false));
+  const first = done.indexOf(false);
+  return <section id="clinic-review" className={area + " scroll-mt-28"} aria-label="香港醫美推廣自查">
+    <p className="text-xl font-bold text-[#0f4c81]">醫美推廣六項自查</p>
+    {clinicChecks.map(([name, task], i) => <label key={name} className="flex items-start gap-3 py-2 cursor-pointer">
+      <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#0f4c81]" checked={done[i]}
+        onChange={() => setDone(prev => prev.map((v,j) => i === j ? !v : v))} />
+      <span><strong>{name}</strong>　{task}</span>
+    </label>)}
+    <div aria-live="polite" className="my-4 rounded-xl bg-white p-4">
+      <strong>已核對 {done.filter(Boolean).length} / {clinicChecks.length} 項</strong>
+      <p>{first < 0 ? "已完成自查。請記錄覆核日期，政策或服務有變時再檢查。自查結果不代表已獲批准。" : clinicChecks[first][2]}</p>
+    </div>
+    <button type="button" className="underline text-[#0f4c81] font-semibold" onClick={() => setDone(clinicChecks.map(() => false))}>重新檢查</button>
+  </section>;
+}
+
+export default function BusinessGuideTool({kind}: {kind: "funding" | "security" | "muse" | "clinic"}) {
   const [cost, setCost] = useState("60000");
   const [extra, setExtra] = useState("40000");
+  if (kind === "clinic") return <ClinicChecklist />;
   if (kind === "muse") return <AdComparison />;
   if (kind === "security") return <SecurityChecklist />;
   const valid = [cost, extra].every(v => /^\d{1,9}$/.test(v));
