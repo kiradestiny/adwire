@@ -31,7 +31,27 @@ const assets = {
   "/editorial/blog/enterprise-ai-agent-security-data-protection-hk.webp": "e2a3daea63f890373e93120c39cbbfde4c3b409434ffd74f677729863526ad29",
   "/_img/editorial/blog/enterprise-ai-agent-security-data-protection-hk-560.webp": "9b3737c82ba9604e7c19edcbb295617ce62fcff65347282c4d6b080ccd67a484",
   "/editorial/blog/figures/staff-security-key.webp": "a690839d247eed4c2ed09545ca9bfba3a1c9683189c8f5be687de62720d199b4",
-  "/editorial/blog/figures/enterprise-recovery-check.webp": "0b25c21c908736511638b5185ab5094e4116f089f69b4a17ec990245b2b266f4"
+  "/editorial/blog/figures/enterprise-recovery-check.webp": "0b25c21c908736511638b5185ab5094e4116f089f69b4a17ec990245b2b266f4",
+  "/editorial/blog/wati-pricing-hong-kong-cover.webp": "4f6fff6b40abf90741b76547ad5249df796e18c54afbd38def11b4fed17f38c8",
+  "/_img/editorial/blog/wati-pricing-hong-kong-cover-560.webp": "a8eb7e2a9f02f83692306809925e946d6ff9bbe6f4193a9ce015c2aad55fcbbe",
+  "/editorial/blog/figures/wati-pricing-hong-kong-editorial.webp": "1c72d03ff3a88fee80fd8bc9c526e47318788340e5f580f28cc7dc496d23e19f",
+  "/_img/editorial/blog/figures/wati-pricing-hong-kong-editorial-560.webp": "c2f487f0382c9e5e66ceb644bfb6c679e6218312676626f0f0c05d98114bcd1a",
+  "/editorial/blog/whatsapp-api-cost-hong-kong-cover.webp": "751c9ef457f21e706420a1410451daef1d1257f7d8cd5ea7d0976144cbca2f13",
+  "/_img/editorial/blog/whatsapp-api-cost-hong-kong-cover-560.webp": "461822a6c100e917f81e1fda202776bfa6e19fb06a14c3a59dcdbe81b9eec459",
+  "/editorial/blog/figures/whatsapp-api-cost-hong-kong-editorial.webp": "4d90530ffebe80ee30552ef547358057c1aa842f5d719429d7e041207d93bd06",
+  "/_img/editorial/blog/figures/whatsapp-api-cost-hong-kong-editorial-560.webp": "84b3020f1556eba58336908d03cba97410ccd66e5b4a9a1cf078ec764654eed8",
+  "/editorial/blog/whatsapp-api-platform-comparison-hong-kong-cover.webp": "235300dc6bcac01b15532f72e332b197691b5458bfd1c09ec084c99410f93102",
+  "/_img/editorial/blog/whatsapp-api-platform-comparison-hong-kong-cover-560.webp": "1ca6164e4fb9aa6937ce9935add6db1a0ff6f99e7c98fdf54f1985ed2e82f77f",
+  "/editorial/blog/figures/whatsapp-api-platform-comparison-hong-kong-editorial.webp": "149ad612fb824802e356079bc2d4277da71793929503c147d1804d260881d9e4",
+  "/_img/editorial/blog/figures/whatsapp-api-platform-comparison-hong-kong-editorial-560.webp": "5cc2960ffae1df0257467b838aeaf9ec50c3d18dc3cb77cee991f112ae91d858",
+  "/editorial/blog/whatsapp-auto-reply-setup-guide-cover.webp": "41593b8a094ce9b257156d07bc5e8314a41c5e356da28117e4b3a572deadb5f0",
+  "/_img/editorial/blog/whatsapp-auto-reply-setup-guide-cover-560.webp": "b1e19c627f1602c5e5bb16598e596ea8029e3ce8245d072656e6647417602452",
+  "/editorial/blog/figures/whatsapp-auto-reply-setup-guide-editorial.webp": "51593a835018ba6fc0e0e8a3f3ea79ece22b07896a8551b6131823a0d412375c",
+  "/_img/editorial/blog/figures/whatsapp-auto-reply-setup-guide-editorial-560.webp": "cdaaecfc762ab0e54ddea0eb54f92fca07f510cb29b1235b4467fe04670fc37e",
+  "/editorial/blog/wan-3-happywan-ai-video-ads-hong-kong-cover.webp": "5cbddc51562f9bb18a28c6bed391de4f07fdf2c8037b1258f9e89686d5dffcb0",
+  "/_img/editorial/blog/wan-3-happywan-ai-video-ads-hong-kong-cover-560.webp": "aa503a7e426f2d82aceb9c9167da35ba8c1aeecca9d37f3b8a0c698ecb526ba3",
+  "/editorial/blog/figures/wan-3-happywan-ai-video-ads-hong-kong-editorial.webp": "0f4149479871a390c08cbeab428a17190f292ab97899b6f30c941e4490a0d3e6",
+  "/_img/editorial/blog/figures/wan-3-happywan-ai-video-ads-hong-kong-editorial-560.webp": "f6ac9434154ed7b412d8c2aa2a7d9de9aa57e65278f8f809e2e2ad38ec4a0b52"
 };
 for (const [path, expected] of Object.entries(assets)) {
   const data = Buffer.from(readFileSync('artwork/business-guides' + path + '.b64','ascii'), 'base64');

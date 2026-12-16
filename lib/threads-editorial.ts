@@ -225,6 +225,66 @@ export const threadsEditorial: Record<string, Feature> = {
 };
 
 export const articleEditorial: Record<string, Feature> = {
+  "wati-pricing-hong-kong": {
+    "cover": "/editorial/blog/wati-pricing-hong-kong-cover.webp",
+    "alt": "香港公司職員用計數機核對平台月費同訊息賬單",
+    "figures": [
+      {
+        "heading": "點查 Wati 帳單突然貴咗？",
+        "src": "/editorial/blog/figures/wati-pricing-hong-kong-editorial.webp",
+        "alt": "兩位香港公司同事對照 Wati 平台用量同訊息費預算",
+        "caption": "核對月費同訊息費時，用同一個帳單週期對照方案、號碼及訊息分類。 圖為情境示意。"
+      }
+    ]
+  },
+  "whatsapp-api-cost-hong-kong": {
+    "cover": "/editorial/blog/whatsapp-api-cost-hong-kong-cover.webp",
+    "alt": "香港企業職員一邊看手機訊息一邊核對桌上月結單",
+    "figures": [
+      {
+        "heading": "三個香港商戶月費試算",
+        "src": "/editorial/blog/figures/whatsapp-api-cost-hong-kong-editorial.webp",
+        "alt": "香港公司會計人員按送達則數拆解 WhatsApp API 訊息費",
+        "caption": "用送達則數、範本分類同各號碼嘅免費額度核對月結單。 圖為情境示意。"
+      }
+    ]
+  },
+  "whatsapp-api-platform-comparison-hong-kong": {
+    "cover": "/editorial/blog/whatsapp-api-platform-comparison-hong-kong-cover.webp",
+    "alt": "香港營運團隊一齊睇電腦比較客服平台",
+    "figures": [
+      {
+        "heading": "點用同一個情境試清楚邊個抵？",
+        "src": "/editorial/blog/figures/whatsapp-api-platform-comparison-hong-kong-editorial.webp",
+        "alt": "香港中小企團隊在會議桌上對照三個對話平台的試用記錄",
+        "caption": "比較客服平台時，三個試用帳戶用同一套實際查詢同跟進流程。 圖為情境示意。"
+      }
+    ]
+  },
+  "whatsapp-auto-reply-setup-guide": {
+    "cover": "/editorial/blog/whatsapp-auto-reply-setup-guide-cover.webp",
+    "alt": "香港咖啡店店員打烊前把電話放到收銀枱旁",
+    "figures": [
+      {
+        "heading": "用免費 WhatsApp Business App 設自動回覆",
+        "src": "/editorial/blog/figures/whatsapp-auto-reply-setup-guide-editorial.webp",
+        "alt": "香港店主用電話同電腦查看顧客查詢及設定自動回覆",
+        "caption": "用一個店外號碼實測營業時間、假期同人工接手流程。 圖為情境示意。"
+      }
+    ]
+  },
+  "wan-3-happywan-ai-video-ads-hong-kong": {
+    "cover": "/editorial/blog/wan-3-happywan-ai-video-ads-hong-kong-cover.webp",
+    "alt": "香港影片製作團隊用攝影機同監看螢幕拍攝產品素材",
+    "figures": [
+      {
+        "heading": "預算點估？點避免生成十次先有一個可用鏡頭？",
+        "src": "/editorial/blog/figures/wan-3-happywan-ai-video-ads-hong-kong-editorial.webp",
+        "alt": "香港影片剪接師在工作室比較 AI 產品鏡頭與實拍素材",
+        "caption": "先喺剪接時間線用短鏡頭試節奏，再決定邊幾個鏡頭值得加長或重做。 圖為情境示意。"
+      }
+    ]
+  },
   ...threadsEditorial,
   ...fundingEditorial,
   "undesirable-medical-advertisements-ordinance-cap-231-guide": {
