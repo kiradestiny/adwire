@@ -189,6 +189,7 @@ export const AI_VIDEO_PAGE: ServicePageData = {
     { href: "/services/video/", title: "短片拍攝", desc: "Reels、TikTok、產品廣告及活動短片實地拍攝。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "Meta、Google 廣告代操，配合素材測試。" },
     { href: "/services/social/", title: "社交媒體管理", desc: "IG、Facebook 內容及專頁經營。" },
+    { href: "/blog/wan-3-happywan-ai-video-ads-hong-kong/", title: "Wan 3.0 同 HappyWan AI 廣告片指南", desc: "模型規格、適合邊類片、商用要留意咩。" },
     { href: "/blog/ai-video-editing-voiceover-hong-kong-guide/", title: "AI 剪片及 AI 配音指南", desc: "廣東話 AI 配音要留意咩、幾時唔適合用 AI。" },
     { href: "/services/bud-fund/", title: "BUD 專項基金供應商", desc: "推廣影片可以作為拓展市場項目的一部分。" },
     { href: "/blog/video-production-hong-kong-guide/", title: "香港影片製作報價及流程", desc: "實地拍攝同 AI 製作點分工、報價點睇。" },

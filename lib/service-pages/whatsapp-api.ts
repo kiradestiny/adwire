@@ -164,6 +164,8 @@ export const WHATSAPP_API_PAGE: ServicePageData = {
     { href: "/services/ads/", title: "成效廣告投放", desc: "Click to WhatsApp 廣告及轉換追蹤。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "CRM 及預約系統。" },
     { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化案例", desc: "補習中心減少 No-show 的實際做法。" },
+    { href: "/blog/whatsapp-api-cost-hong-kong/", title: "WhatsApp API 收費全拆解", desc: "Meta 訊息費、平台月費同設定費點計。" },
+    { href: "/blog/whatsapp-api-platform-comparison-hong-kong/", title: "WhatsApp API 平台比較", desc: "Wati、SleekFlow、respond.io 按情況點揀。" },
   ],
 
   finalCta: {
