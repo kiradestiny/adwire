@@ -4,7 +4,8 @@
 import ServicePage from "@/components/service-page/ServicePage";
 import type { ServiceExtras } from "@/lib/service-extras";
 import { WHATSAPP_API_PAGE } from "@/lib/service-pages/whatsapp-api";
+import WatiPlatform from "@/components/partners/WatiPlatform";
 
 export default function WhatsAppApiContent({ extras }: { extras?: ServiceExtras }) {
-  return <ServicePage extras={extras} data={WHATSAPP_API_PAGE} />;
+  return <ServicePage extras={extras} data={WHATSAPP_API_PAGE} afterHow={<WatiPlatform />} />;
 }

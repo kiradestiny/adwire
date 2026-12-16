@@ -5,6 +5,12 @@
 /crm/*     https://admin.adwire.com.hk/crm/:splat     301
 # <<< ADMIN-SUBDOMAIN-REDIRECTS <<<
 
+# >>> AFFILIATE-REDIRECTS >>>
+# 合作夥伴連結（2026-12-16）：網站所有 Wati 掣都連 /go/wati，換連結只改呢度。
+# 302（非 301）：連結可能會換，唔好畀瀏覽器永久 cache。/go/ 已在 robots 封鎖。
+/go/wati   https://affiliates.wati.io/q6mcp4yag2pr   302
+# <<< AFFILIATE-REDIRECTS <<<
+
 # >>> HANDWRITTEN-REDIRECTS (source of truth: public/.htaccess) >>>
 # Pages 唔讀 .htaccess，所以 301 一定要在這裡重寫。
 # 順序：具體路徑先寫，splat 規則最後。

@@ -16,7 +16,7 @@ import type { ServicePageData } from "./types";
  * 2026-12-14 負責人要求深化：用官方工具 + AI 模型做高質感 AI 生成影片，
  * 大公司用作廣告，亦做短篇故事片（微電影）；參考作品經 WhatsApp／DM 提供（不公開）。
  * 關鍵字：ai video 1,900、ai影片生成 1,300、ai 影片 880、ai影片製作 260、ai 微電影 30。
- * 不寫具體工具名稱（未確認），不寫工具月費。
+ * 不寫工具月費。2026-12-16 負責人確認可寫：經阿里雲 Model Studio 使用 Wan、HappyWan、Qwen-Image（見 components/partners/AiModels.tsx）。
  */
 export const AI_VIDEO_PAGE: ServicePageData = {
   key: "ai-video",

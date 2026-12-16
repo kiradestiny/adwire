@@ -34,6 +34,7 @@ const partnerCategories = [
       "Google Gemini",
       "Meta Llama",
       "Midjourney",
+      "Alibaba Cloud Qwen／Wan",
       "Stable Diffusion"
     ]
   },
@@ -49,7 +50,7 @@ const partnerCategories = [
       "n8n Workflow",
       "Make (Integromat)",
       "Zapier AI",
-      "Wati WhatsApp API",
+      "Wati WhatsApp API（聯盟夥伴）",
       "HubSpot CRM",
       "Klaviyo AI"
     ]

@@ -4,7 +4,8 @@
 import ServicePage from "@/components/service-page/ServicePage";
 import type { ServiceExtras } from "@/lib/service-extras";
 import { AI_VIDEO_PAGE } from "@/lib/service-pages/ai-video";
+import AiModels from "@/components/partners/AiModels";
 
 export default function AiVideoContent({ extras }: { extras?: ServiceExtras }) {
-  return <ServicePage extras={extras} data={AI_VIDEO_PAGE} />;
+  return <ServicePage extras={extras} data={AI_VIDEO_PAGE} afterHow={<AiModels />} />;
 }

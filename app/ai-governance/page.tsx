@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const QUESTIONS = [
   {
     q: "用邊啲 AI 模型？",
-    a: "以 API 方式接入 OpenAI、Gemini，或 DeepSeek、Kimi、GLM 等模型。按項目的資料敏感程度、處理地點及你公司的政策選用，亦可以限定只用你批准的模型供應商。",
+    a: "以 API 方式接入 OpenAI、Gemini，或 Qwen、DeepSeek（經阿里雲 Model Studio 企業帳戶）、Kimi、GLM 等模型。按項目的資料敏感程度、處理地點及你公司的政策選用，亦可以限定只用你批准的模型供應商。",
   },
   {
     q: "資料放喺邊？",
@@ -161,6 +161,7 @@ export default function AiGovernancePage() {
             <p className="text-gray-700 leading-relaxed">
               DeepSeek、Kimi、GLM 等內地模型在中文處理及成本上有優勢。如使用這類模型的 API，送出的內容可能涉及跨境處理，
               我們會在方案文件中事前說明，並建議只送出已去識別化或不含個人資料的內容，由你按公司政策決定。
+              Qwen、Wan 及 DeepSeek 我們經阿里雲國際版 Model Studio 調用，處理區域按帳戶設定（例如新加坡），會在方案文件列明。
             </p>
             <p className="mt-6 text-xs text-gray-400">本頁為技術實務說明，不構成法律意見。個別合規安排建議由你的法律顧問確認。</p>
           </div>

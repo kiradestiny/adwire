@@ -53,7 +53,7 @@ const STACK_GROUPS = [
   },
   {
     group: "AI 與自動化",
-    items: "OpenAI／Anthropic API、RAG、LangChain、n8n、Make、MCP",
+    items: "OpenAI／Anthropic API、阿里雲 Model Studio（Qwen、Wan、DeepSeek）、RAG、LangChain、n8n、Make、MCP、Wati（WhatsApp API）",
     note: "敏感資料可走私有化部署；一般問答走雲端 API，按資料敏感度分流。",
   },
   {

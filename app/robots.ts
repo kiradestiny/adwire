@@ -19,6 +19,8 @@ export default function robots(): MetadataRoute.Robots {
     '/admin/',
     '/crm/',
     '/inbox',
+    // 合作夥伴轉址（/go/wati 等），唔需要索引
+    '/go/',
   ]
 
   return {
