@@ -1095,6 +1095,21 @@ export const WHATSAPP_API_FAQS: ServiceFaq[] = [
     answer:
       "可以。Click to WhatsApp 廣告及網站 WhatsApp 按鈕都可以加追蹤，令你知道查詢來自哪個廣告或頁面，再配合轉換 API 把成交回傳廣告平台，幫助廣告優化。",
   },
+  {
+    question: "你哋用邊個 WhatsApp API 平台？",
+    answer:
+      "一般建議香港中小企用 Wati：共用收件箱、自動回覆、Chatbot 同群發都喺同一個介面，同事容易上手。ADWire 係 Wati 聯盟計劃夥伴（Affiliate Partner），經我們連結訂閱我們可能獲得佣金，價錢以 Wati 官方為準。如果你已經用緊 SleekFlow、respond.io 或其他平台，我們一樣可以幫你設定及對接。",
+  },
+  {
+    question: "用 WhatsApp API 會唔會被封號？",
+    answer:
+      "用官方 WhatsApp Business API 比用非官方群發工具安全得多，因為係 Meta 認可的接駁方式。但 Meta 仍然會按訊息質素評分，客人大量封鎖或舉報、發送未經同意的推廣訊息，都可能令號碼被限制發送量甚至停用。我們設定時會用客人同意收訊息的名單、按 Meta 規則分類訊息，並監察號碼質素評分。",
+  },
+  {
+    question: "Wati 適合邊類公司？",
+    answer:
+      "適合每日有一定查詢量、幾個同事要用同一個 WhatsApp 號碼覆客，或者想做自動回覆、預約提醒、群發通知的香港中小企。如果每日只有幾個查詢、一個人覆就得，WhatsApp Business App 已經夠用，未必需要 API。",
+  },
 ];
 
 export const CRM_ERP_FAQS: ServiceFaq[] = [
