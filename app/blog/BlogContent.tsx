@@ -17,6 +17,7 @@ import ContactSection from "@/components/ContactSection";
 import type { BlogPostSummary } from "@/lib/data-resolver";
 import Link from "next/link";
 import Image from "next/image";
+import { buildSrcSet } from "@/lib/imageVariants";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   Calendar,
@@ -71,13 +72,26 @@ function PostCard({ post, index }: { post: BlogPostSummary; index: number }) {
       {/* 手機：左圖右文的精簡卡，減少捲動長度；sm 以上：直向大卡 */}
       <div className={`relative w-28 shrink-0 overflow-hidden bg-gradient-to-br sm:aspect-[16/9] sm:w-auto ${post.imageColor}`}>
         {post.image ? (
-          <Image
-            src={post.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 112px"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          post.image.startsWith("/editorial/blog/") && post.image.endsWith("-cover.webp") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={post.image}
+              srcSet={buildSrcSet(post.image)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 112px"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <Image
+              src={post.image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 112px"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          )
         ) : null}
         <span className="absolute left-3 top-3 z-10 hidden rounded-full bg-white/90 sm:inline-block px-3 py-1 text-xs font-bold text-[#0f4c81] shadow-sm backdrop-blur">
           {topicLabel(topicOf(post.category))}
