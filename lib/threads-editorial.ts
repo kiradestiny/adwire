@@ -1,8 +1,10 @@
+import { messagingVideoEditorial } from "./messaging-video-editorial";
+import { buildSrcSet, getImageSize } from "./imageVariants";
 import { fundingEditorial } from "./funding-editorial";
 import type { BlogPost } from "./blogData";
 
 type Photo = { heading: string; src: string; alt: string; caption: string };
-type Feature = { cover: string; alt: string; figures: Photo[] };
+type Feature = { cover: string; alt: string; legacyImage?: string; figures: Photo[] };
 
 // Apply the same photos to the static and CMS copies of these articles.
 export const threadsEditorial: Record<string, Feature> = {
@@ -227,6 +229,7 @@ export const threadsEditorial: Record<string, Feature> = {
 export const articleEditorial: Record<string, Feature> = {
   ...threadsEditorial,
   ...fundingEditorial,
+  ...messagingVideoEditorial,
   "undesirable-medical-advertisements-ordinance-cap-231-guide": {
     "cover": "/editorial/blog/undesirable-medical-advertisements-ordinance-cap-231-guide.webp",
     "alt": "香港市場推廣人員在桌前對照電腦上的美容廣告和印刷稿",
@@ -372,13 +375,22 @@ export function withEditorialPhotos(post: BlogPost): BlogPost {
   const feature = articleEditorial[post.slug];
   if (!feature?.figures) return post;
   let content = post.content;
+  // Remove only the original duplicate lead illustration, preserving any CMS additions.
+  if (feature.legacyImage) {
+    const legacy = feature.legacyImage;
+    content = content.replace(/<figure\b[^>]*>\s*<img\b[^>]*>\s*<\/figure>/gi,
+      figure => figure.includes('src="' + legacy + '"') ? "" : figure);
+  }
   for (const { heading, src, alt, caption } of feature.figures) {
     if (content.includes(src)) continue;
+    const size = getImageSize(src) ?? { width: 960, height: 540 };
+    const candidates = buildSrcSet(src);
+    const responsive = candidates ? ` srcset="${candidates}" sizes="(max-width: 840px) 94vw, 800px"` : "";
     // Keep figures attached to their own section even if the CMS reorders it.
     content = content.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (tag, title: string) =>
       title.trim() !== heading ? tag : tag + `
         <figure class="blog-figure my-10">
-          <img src="${src}" width="960" height="540" loading="lazy" decoding="async" alt="${alt}" />
+          <img src="${src}" width="${size.width}" height="${size.height}"${responsive} loading="lazy" decoding="async" alt="${alt}" />
           <figcaption>${caption}</figcaption>
         </figure>`
     );

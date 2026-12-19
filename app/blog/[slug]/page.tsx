@@ -104,6 +104,10 @@ export async function generateMetadata({
 
 // ─── Article + BreadcrumbList Schema ─────────────────────────────────────────
 function ArticleSchema({ post }: { post: BlogPost }) {
+  const editorial = articleEditorial[post.slug];
+  const inlineImages = editorial?.legacyImage
+    ? editorial.figures.filter(photo => post.content.includes(photo.src))
+    : undefined;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -118,6 +122,15 @@ function ArticleSchema({ post }: { post: BlogPost }) {
       "width": 1200,
       "height": 630,
     },
+    ...(inlineImages?.length ? {
+      associatedMedia: inlineImages.map(({ src, alt, caption }) => ({
+        "@type": "ImageObject",
+        contentUrl: `https://adwire.com.hk${src}`,
+        name: alt,
+        caption,
+        encodingFormat: "image/webp",
+      })),
+    } : {}),
     "datePublished": `${post.date}T09:00:00+08:00`,
     "dateModified": post.updatedAt || `${post.date}T09:00:00+08:00`,
     "author": {
