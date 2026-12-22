@@ -80,8 +80,8 @@ function Hero({ d, heroSrcSet }: { d: ServicePageData; heroSrcSet?: string }) {
               {d.eyebrow}
             </span>
             <h1 className="text-3xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.2] tracking-tight mb-6">
-              {d.h1[0]}
-              <span className="block text-[#f5a623] text-2xl md:text-4xl lg:text-[2.6rem] mt-2">{d.h1[1]}</span>
+              <span className="block text-balance">{d.h1[0]}</span>
+              <span className="block text-balance text-[#f5a623] text-2xl md:text-4xl lg:text-[2.6rem] mt-2">{d.h1[1]}</span>
             </h1>
             <p className="text-base md:text-lg text-blue-100 leading-relaxed mb-7">{d.lead}</p>
 
