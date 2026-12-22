@@ -1,16 +1,16 @@
 import {
   Bot, Search, FileText, Code2, BarChart3, Sparkles, CheckCircle2, Globe, TrendingUp,
 } from "lucide-react";
-import { GEO_FAQS } from "@/lib/service-faqs";
+import { GEO_FAQS } from "@/lib/service-faqs/geo";
 import type { ServicePageData } from "./types";
 
 export const GEO_PAGE: ServicePageData = {
   key: "geo",
-  crumb: "GEO 生成式引擎優化",
-  eyebrow: "GEO・AI 搜尋優化・ChatGPT／Perplexity／Google AI Overview",
-  h1: ["香港 GEO 生成式引擎優化", "讓 ChatGPT 及 AI 搜尋主動推薦你品牌"],
+  crumb: "香港 GEO 公司",
+  eyebrow: "GEO 優化服務・AI 搜尋優化・ChatGPT／Perplexity／Google AI Overview",
+  h1: ["香港 GEO 公司", "讓 ChatGPT 及 AI 搜尋更容易提到你品牌"],
   lead:
-    "越來越多香港客戶唔再逐條撳藍色連結，而係直接問 ChatGPT、Perplexity 同 Google AI Overview「香港邊間好？點收費？」。我們為你重整品牌實體訊號、結構化資料（Schema）及可引用內容，令 AI 搜尋讀得懂、信得過、優先引用你的品牌。SEO + GEO 方案 HK$6,000／月起。",
+    "ADWire 係香港 GEO 公司，提供 GEO（生成式引擎優化）及 AI 搜尋優化服務。越來越多香港客戶唔再逐條撳藍色連結，而係直接問 ChatGPT、Perplexity 同 Google AI Overview「香港邊間好？點收費？」。我們為你重整品牌實體訊號、結構化資料（Schema）及可引用內容，令 AI 搜尋讀得懂、信得過、優先引用你的品牌。SEO + GEO 方案 HK$6,000／月起。",
   promises: [
     "先做免費 AI 品牌可見度檢查，睇清 ChatGPT 及 Google AI 有冇提你",
     "覆蓋 ChatGPT、Perplexity、Google AI Overview 及傳統搜尋排名",

@@ -2,7 +2,7 @@ import {
   Zap, Smartphone, MousePointerClick, Flame, Building2, ShoppingBag, Mic, PenTool, Camera,
   Scissors, Sparkles, Film,
 } from "lucide-react";
-import { VIDEO_FAQS } from "@/lib/service-faqs";
+import { VIDEO_FAQS } from "@/lib/service-faqs/video";
 import type { ServicePageData } from "./types";
 
 /**

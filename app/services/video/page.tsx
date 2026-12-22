@@ -53,7 +53,7 @@ export default function VideoServicePage() {
         faqs={VIDEO_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <VideoServiceContent extras={getServiceExtras("video")} />
+      <VideoServiceContent extras={getServiceExtras("video", VIDEO_PAGE.heroImage.src)} />
     </>
   );
 }

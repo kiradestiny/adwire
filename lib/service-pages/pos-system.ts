@@ -2,7 +2,7 @@ import {
   CreditCard, Boxes, Users, Store, ClipboardList, Plug, Database, CheckCircle2, FileCode,
   RefreshCcw, ReceiptText, BarChart3,
 } from "lucide-react";
-import { POS_SYSTEM_FAQS } from "@/lib/service-faqs";
+import { POS_SYSTEM_FAQS } from "@/lib/service-faqs/pos-system";
 import type { ServicePageData } from "./types";
 
 /**
@@ -16,7 +16,7 @@ export const POS_SYSTEM_PAGE: ServicePageData = {
   key: "pos-system",
   crumb: "POS 系統導入及對接",
   eyebrow: "POS 系統・收銀系統・網店同步・會員及庫存",
-  h1: ["POS 系統導入及對接", "門市、網店、會員同一盤數"],
+  h1: ["香港 POS 系統導入及對接", "門市、網店、會員同一盤數"],
   lead:
     "POS 不只是收錢出單。我們幫香港零售及餐飲商戶揀合適的 POS／收銀系統，再把它與網店、會員、庫存及會計接通；現成 POS 做不到的流程，可以訂造收銀介面或中間層。",
   promises: [

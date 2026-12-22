@@ -2,7 +2,7 @@ import {
   Layers, Repeat, AlertTriangle, LineChart, Compass, ClipboardList, Map as MapIcon, FlaskConical,
   FileCheck2, Wallet, Brain, Scale, Plug, Workflow,
 } from "lucide-react";
-import { CONSULTING_FAQS } from "@/lib/service-faqs";
+import { CONSULTING_FAQS } from "@/lib/service-faqs/consulting";
 import type { ServicePageData } from "./types";
 
 /**

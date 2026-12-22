@@ -10,9 +10,9 @@ import { WHATSAPP_API_PAGE } from "@/lib/service-pages/whatsapp-api";
  * Title 對準 whatsapp business api（~720／月）、whatsapp 自動回覆（~320）。
  */
 const PATH = "/services/whatsapp-api/";
-const TITLE = "WhatsApp Business API 香港｜自動回覆及共用收件箱";
+const TITLE = "WhatsApp Business API 香港｜申請、收費及自動回覆設定";
 const DESCRIPTION =
-  "香港 WhatsApp Business API 設定：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤。先按你的訊息量估算費用。";
+  "香港 WhatsApp Business API 申請及設定：Meta 商業驗證、多人共用號碼、自動回覆及 Chatbot、預約提醒、CRM 及網店對接、廣告查詢追蹤。先按你的訊息量免費估算 WhatsApp API 收費。";
 const IMAGE = WHATSAPP_API_PAGE.heroImage.src;
 
 const SHARE_IMAGE = {
@@ -55,7 +55,7 @@ export default function WhatsAppApiPage() {
         crumb={WHATSAPP_API_PAGE.crumb}
         faqs={WHATSAPP_API_FAQS}
       />
-      <WhatsAppApiContent extras={getServiceExtras("whatsapp-api")} />
+      <WhatsAppApiContent extras={getServiceExtras("whatsapp-api", WHATSAPP_API_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import {
   ThumbsUp, Lightbulb, EyeOff, Clock, PenTool, Image as ImageIcon, MessageCircle, BarChart3,
   CalendarDays, Instagram, Facebook, Linkedin, Sparkles, AtSign,
 } from "lucide-react";
-import { SOCIAL_FAQS } from "@/lib/service-faqs";
+import { SOCIAL_FAQS } from "@/lib/service-faqs/social";
 import type { ServicePageData } from "./types";
 
 /**
@@ -14,9 +14,9 @@ export const SOCIAL_PAGE: ServicePageData = {
   key: "social",
   crumb: "社交媒體代管",
   eyebrow: "Instagram・Facebook・小紅書・LinkedIn・Threads",
-  h1: ["社交媒體代管服務", "將流量轉化為真實生意"],
+  h1: ["香港社交媒體管理公司", "將流量轉化為真實生意"],
   lead:
-    "由內容企劃、文案、視覺設計、Reels 到回覆 Inbox 及每月數據報告，我們代香港品牌經營 IG、FB、小紅書、LinkedIn 及 Threads。月費 HK$8,000 起。",
+    "由內容企劃、文案、視覺設計、Reels 到回覆 Inbox 及每月數據報告，ADWire 是香港社交媒體公司，代品牌管理 IG、FB、小紅書、LinkedIn 及 Threads。月費 HK$8,000 起。",
   promises: [
     "每月初定好 Content Calendar，配合節日及推廣活動",
     "代覆 Inbox 及留言，將查詢轉化為訂單",

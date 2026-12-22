@@ -1,7 +1,7 @@
 import {
   Languages, MessageCircle, Search, Megaphone, Users, ShieldCheck, Wallet, FileWarning,
 } from "lucide-react";
-import { HONG_KONG_MARKET_FAQS } from "@/lib/service-faqs";
+import { HONG_KONG_MARKET_FAQS } from "@/lib/service-faqs/hong-kong-market";
 import type { ServicePageData } from "./types";
 
 /**

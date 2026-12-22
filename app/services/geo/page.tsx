@@ -6,9 +6,9 @@ import { GEO_FAQS } from "@/lib/service-faqs";
 import { GEO_PAGE } from "@/lib/service-pages/geo";
 
 const PATH = "/services/geo/";
-const TITLE = "香港 GEO 生成式搜尋優化｜HK$6,000 起";
+const TITLE = "香港 GEO 公司｜GEO 優化服務及收費 HK$6,000／月起";
 const DESCRIPTION =
-  "香港 GEO 生成式引擎優化及 AI 搜尋優化服務：部署結構化資料 Schema、可引用內容與品牌實體訊號，爭取 ChatGPT、Perplexity 及 Google AI Overview 引用推薦。方案 HK$6,000／月起。";
+  "ADWire 係香港 GEO 公司，提供 GEO（生成式引擎優化）及 AI 搜尋優化服務：部署 Schema、可引用內容及品牌實體訊號，爭取 ChatGPT、Perplexity 及 Google AI 摘要引用。收費 HK$6,000／月起，最短 3 個月。";
 const IMAGE = GEO_PAGE.heroImage.src;
 
 const SHARE_IMAGE = {
@@ -44,7 +44,7 @@ export default function GeoPage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="香港 GEO 生成式引擎優化"
+        name="香港 GEO 優化服務（生成式引擎優化）"
         description={DESCRIPTION}
         serviceType="Generative Engine Optimization (GEO)"
         image={IMAGE}
@@ -52,7 +52,7 @@ export default function GeoPage() {
         faqs={GEO_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <GeoContent extras={getServiceExtras("geo")} />
+      <GeoContent extras={getServiceExtras("geo", GEO_PAGE.heroImage.src)} />
     </>
   );
 }

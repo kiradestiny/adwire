@@ -1,7 +1,7 @@
 import {
   MessageCircle, FileText, BookOpen, Workflow, Users, BarChart3, Clock3, HelpCircle, Wallet, ShieldCheck,
 } from "lucide-react";
-import { DTSPP_FAQS } from "@/lib/service-faqs";
+import { DTSPP_FAQS } from "@/lib/service-faqs/dtspp";
 import type { ServicePageData } from "./types";
 
 /**

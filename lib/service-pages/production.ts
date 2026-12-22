@@ -2,7 +2,7 @@ import {
   Palette, Video, Gem, Camera, Building2, PartyPopper, Mic, Scissors, Plane, ClipboardList,
   PenTool, Film, Image as ImageIcon, Store, Package, SunMedium, Users,
 } from "lucide-react";
-import { PRODUCTION_FAQS } from "@/lib/service-faqs";
+import { PRODUCTION_FAQS } from "@/lib/service-faqs/production";
 import type { ServicePageData } from "./types";
 
 /**
@@ -12,10 +12,10 @@ import type { ServicePageData } from "./types";
 export const PRODUCTION_PAGE: ServicePageData = {
   key: "production",
   crumb: "商業攝影與影片製作",
-  eyebrow: "產品攝影・店舖及室內攝影・活動攝影・企業宣傳片",
-  h1: ["商業攝影及影片製作公司", "產品、店舖、活動攝影及宣傳片"],
+  eyebrow: "企業影片製作・宣傳片・活動拍攝・產品及店舖攝影",
+  h1: ["香港影片製作及商業攝影公司", "企業影片、宣傳片、產品及活動拍攝"],
   lead:
-    "產品攝影、店舖及室內攝影、活動拍照及錄影、企業宣傳片同人物訪談，由拍攝方案、燈光佈景、專業拍攝到修圖調色一手包辦。相片按網店、官網、社交平台及印刷用途輸出，影片按需要出 16:9 及 9:16 版本。",
+    "ADWire 是香港影片製作公司，做企業影片、宣傳片、人物訪談及活動錄影，同一隊人亦負責產品、店舖及室內攝影。由拍攝方案、燈光佈景、專業拍攝到修圖調色一手包辦。相片按網店、官網、社交平台及印刷用途輸出，影片按需要出 16:9 及 9:16 版本。",
   promises: [
     "先了解用途、品牌風格與預算，再定拍攝方案及鏡頭清單",
     "現場用專業燈光及器材拍攝，即時檢視畫面",
@@ -99,13 +99,13 @@ export const PRODUCTION_PAGE: ServicePageData = {
   },
 
   capabilities: {
-    title: "商業攝影及影片製作服務",
+    title: "影片製作及商業攝影服務",
     intro: "相片同影片可以分開委託，亦可以同一次拍攝一齊做，減少重複安排場地同人手。",
     items: [
+      { icon: Building2, title: "企業影片製作及宣傳片", illustration: { src: "/editorial/services/production/corporate-interview.webp", alt: "攝製團隊喺辦公室為企業訪問架設燈光同攝影機" }, desc: "訪問管理層、拍攝工作環境及流程，講清楚公司做咩同點解揀你。", tags: ["企業影片製作", "企業形象影片", "Corporate Video"] },
       { icon: Package, title: "產品攝影", illustration: { src: "/editorial/services/production/ring-studio.webp", alt: "金色鑽戒喺石面上嘅產品細節特寫" }, desc: "白底圖、情境圖、細節特寫及組合圖，適合網店上架、產品頁及廣告素材。", href: "/portfolio/luxe-jewelry-photography/", tags: ["白底圖", "情境圖", "電商產品相"] },
       { icon: Store, title: "店舖及室內攝影", illustration: { src: "/editorial/services/production/cafe-interior.webp", alt: "從座位區望向咖啡店吧枱，呈現店內採光同空間佈局" }, desc: "餐廳、零售店、診所、美容院及辦公室的環境及細節相，可配合 Google 商家資料及官網。", tags: ["店舖攝影", "室內攝影"] },
       { icon: PartyPopper, title: "活動攝影及錄影", illustration: { src: "/editorial/services/production/event-coverage.webp", alt: "攝影師喺企業晚宴現場拍攝舞台環節" }, desc: "發佈會、週年晚宴、開幕禮、講座。拍相及錄影可同一隊負責，可即日剪片或直播。", tags: ["活動攝影", "Event Highlight", "SDE"] },
-      { icon: Building2, title: "企業宣傳片", illustration: { src: "/editorial/services/production/corporate-interview.webp", alt: "攝製團隊喺辦公室為企業訪問架設燈光同攝影機" }, desc: "訪問管理層、拍攝工作環境及流程，講清楚公司做咩同點解揀你。", tags: ["Corporate Video"] },
       { icon: Users, title: "人像及團隊形象照", illustration: { src: "/editorial/services/production/team-portrait.webp", alt: "三位同事喺辦公室大堂拍攝團隊形象照" }, desc: "管理層、專業人員及團隊相，適合官網、LinkedIn 及年報。", tags: ["Headshot", "團隊相"] },
       { icon: SunMedium, title: "修圖及調色", illustration: { src: "/editorial/services/production/colour-grading.webp", alt: "調色工作台顯示街景畫面同色輪" }, desc: "相片去塵、去瑕疵、校色及統一風格；影片 DaVinci 調色，令唔同場景色調一致。", tags: ["Retouch", "Colour Grading"] },
       { icon: Mic, title: "訪問與 Podcast", illustration: { src: "/editorial/services/production/podcast-studio.webp", alt: "主持同嘉賓喺錄音室用專業咪高峰錄製訪談" }, desc: "專業收音及三點打燈，適合訪談及 YouTube 知識內容。", tags: ["Podcast", "訪談"] },

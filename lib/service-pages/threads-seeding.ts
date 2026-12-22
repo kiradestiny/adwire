@@ -2,7 +2,7 @@ import {
   Users, MessageCircle, Share2, BarChart3, ClipboardList, Megaphone, EyeOff,
   TrendingDown, UserX, Radar,
 } from "lucide-react";
-import { THREADS_SEEDING_FAQS } from "@/lib/service-faqs";
+import { THREADS_SEEDING_FAQS } from "@/lib/service-faqs/threads-seeding";
 import type { ServicePageData } from "./types";
 
 /**

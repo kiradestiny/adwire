@@ -50,7 +50,7 @@ export default function ThreadsSeedingPage() {
         offers={[{ name: "月費 Seeding", description: "Threads 真人 Seeding 月費方案，每月列明帖數及留言數。", price: "15000", unitText: "月" }]}
         areaServed={["Hong Kong"]}
       />
-      <ThreadsSeedingContent extras={getServiceExtras("threads-seeding")} />
+      <ThreadsSeedingContent extras={getServiceExtras("threads-seeding", THREADS_SEEDING_PAGE.heroImage.src)} />
     </>
   );
 }

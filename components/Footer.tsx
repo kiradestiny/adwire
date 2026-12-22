@@ -32,7 +32,7 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
     group: "Software Development",
     links: [
       { name: "系統及 App 開發", href: "/services/system" },
-      { name: "CRM／ERP 系統導入", href: "/services/crm-erp" },
+      { name: "CRM 及 ERP 系統", href: "/services/crm-erp" },
       { name: "POS 系統對接", href: "/services/pos-system" },
       { name: "會員系統開發", href: "/services/membership-system" },
       { name: "物業管理系統", href: "/services/property-management-system" },
@@ -53,7 +53,7 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
     group: "SEO & GEO",
     links: [
       { name: "SEO 搜尋引擎優化", href: "/services/seo" },
-      { name: "GEO 生成式搜尋優化", href: "/services/geo" },
+      { name: "GEO 優化服務", href: "/services/geo" },
       { name: "免費 SEO／GEO 自檢工具", href: "/seo-geo-check" },
       { name: "免費 AI 品牌可見度檢查", href: "/ai-visibility-check" },
     ],
@@ -70,15 +70,15 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
   {
     group: "Digital Marketing",
     links: [
-      { name: "成效廣告投放", href: "/services/ads" },
+      { name: "Google 及 Meta 廣告", href: "/services/ads" },
       { name: "社交媒體管理", href: "/services/social" },
       { name: "短片製作", href: "/services/video" },
       { name: "AI 影片製作", href: "/services/ai-video" },
-      { name: "KOL 網紅營銷", href: "/services/kol" },
+      { name: "KOL 推廣", href: "/services/kol" },
       { name: "Threads 打手及 Seeding", href: "/services/threads-seeding" },
       { name: "免費 Threads 帖文健檢", href: "/threads-post-check" },
       { name: "Threads 推廣預算計算器", href: "/threads-budget-calculator" },
-      { name: "商業攝影", href: "/services/production" },
+      { name: "影片製作及商業攝影", href: "/services/production" },
     ],
   },
 ];

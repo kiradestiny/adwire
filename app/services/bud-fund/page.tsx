@@ -10,9 +10,9 @@ import { BUD_FUND_PAGE } from "@/lib/service-pages/bud-fund";
  * Title 對準「bud fund」「BUD專項基金」「easy bud」搜尋（合共約 2,000+／月）。
  */
 const PATH = "/services/bud-fund/";
-const TITLE = "BUD 專項基金服務供應商｜營銷及 AI 系統項目";
+const TITLE = "BUD 專項基金供應商（BUD Fund／申請易）｜網站、營銷及系統";
 const DESCRIPTION =
-  "打算用 BUD 專項基金或申請易（Easy BUD）拓展內地及海外市場？ADWire 做營銷及技術供應商：網站、SEO、廣告、小紅書、系統及 AI。逐項列明範圍及報價，AI 系統項目 HK$50,000 起。";
+  "打算用 BUD 專項基金（BUD Fund）或申請易（Easy BUD）拓展內地及海外市場？ADWire 做營銷及技術供應商：網站、SEO、廣告、小紅書、系統及 AI，逐項列明範圍及報價。申請由你提交，由政府審批。";
 const IMAGE = BUD_FUND_PAGE.heroImage.src;
 
 const SHARE_IMAGE = {
@@ -56,7 +56,7 @@ export default function BudFundPage() {
         faqs={BUD_FUND_FAQS}
         areaServed={["Hong Kong", "China", "ASEAN"]}
       />
-      <BudFundContent extras={getServiceExtras("bud-fund")} />
+      <BudFundContent extras={getServiceExtras("bud-fund", BUD_FUND_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -52,6 +52,10 @@ WEBP_METHOD = 6
 
 # 審計點名、但接線位置屬其他 lane（本次仍先產出檔案，接好後即可用）
 EXTRA_IMAGES = [
+    # 服務頁首屏圖（lib/service-pages/*.ts 的 heroImage）
+    "/services/membership-system/membership-card-points.webp",
+    "/services/pos-system/pos-system-store-sync.webp",
+    "/services/property-management-system/property-management-dashboard.webp",
     "/portfolio/cafe-reels.webp",
     "/portfolio/seo-ranking.webp",
     "/blog/ai-sme-productivity-hong-kong.webp",

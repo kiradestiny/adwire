@@ -72,7 +72,7 @@ export default function ConsultingServicePage() {
         faqs={CONSULTING_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <ConsultingServiceContent extras={getServiceExtras("consulting")} />
+      <ConsultingServiceContent extras={getServiceExtras("consulting", CONSULTING_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import {
   Globe, Megaphone, Bot, Database, FileText, Receipt, HelpCircle, Split, Clock3, Search,
 } from "lucide-react";
-import { BUD_FUND_FAQS } from "@/lib/service-faqs";
+import { BUD_FUND_FAQS } from "@/lib/service-faqs/bud-fund";
 import type { ServicePageData } from "./types";
 
 /**

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BlogContent from "./BlogContent";
 import { getBlogPosts, type BlogPostSummary } from "@/lib/data-resolver";
+import { isCanonicalSlug } from "@/lib/blog-canonical";
 
 export const metadata: Metadata = {
   title: "增長洞察｜系統・AI・SEO 實戰指南",
@@ -117,7 +118,10 @@ function BlogListSchema({ posts }: { posts: BlogPostSummary[] }) {
 
 export default async function BlogListingPage() {
   // Build Time 數據取得（API 優先 + 本地 Fallback）
-  const posts = await getBlogPosts();
+  // 已 301 去另一篇嘅舊文章唔再列出（連結會多行一次轉址）
+  const all = await getBlogPosts();
+  const slugs = all.map((p) => p.slug);
+  const posts = all.filter((p) => isCanonicalSlug(p.slug, slugs));
 
   return (
     <>

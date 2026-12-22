@@ -6,9 +6,9 @@ import { SEO_FAQS } from "@/lib/service-faqs";
 import { SEO_PAGE } from "@/lib/service-pages/seo";
 
 const PATH = "/services/seo/";
-const TITLE = "香港 SEO 及 GEO 公司｜收費、月費方案 HK$6,000 起";
+const TITLE = "香港 SEO 公司｜SEO 服務及收費 HK$6,000／月起";
 const DESCRIPTION =
-  "客人搜尋你的服務只找到對手，AI 搜尋亦沒提過你？ADWire 同時做 SEO 及 GEO：先修技術問題，再做關鍵字及內容。方案 HK$6,000／月起，每月報告列明工作及數據。";
+  "香港 SEO 公司 ADWire：先修正技術問題，再做關鍵字及內容，Google 排名與 AI 搜尋一併規劃。SEO 收費 HK$6,000／月起，關鍵字數、文章篇數及優化頁數寫明，每月報告列明工作及數據，最短 3 個月。";
 const IMAGE = "https://assets.adwire.com.hk/services/seo-google-and-ai-search.jpg";
 
 const OFFERS: ServiceOffer[] = [
@@ -52,7 +52,7 @@ export default function SeoServicePage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="SEO 及 GEO 搜尋優化"
+        name="香港 SEO 服務"
         description={DESCRIPTION}
         serviceType="Search Engine Optimization"
         image={IMAGE}
@@ -60,7 +60,7 @@ export default function SeoServicePage() {
         faqs={SEO_FAQS}
         offers={OFFERS}
       />
-      <SeoServiceContent extras={getServiceExtras("seo")} />
+      <SeoServiceContent extras={getServiceExtras("seo", SEO_PAGE.heroImage.src)} />
     </>
   );
 }

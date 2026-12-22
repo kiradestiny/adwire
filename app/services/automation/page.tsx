@@ -49,7 +49,7 @@ export default function AutomationServicePage() {
         faqs={AUTOMATION_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <AutomationServiceContent extras={getServiceExtras("automation")} />
+      <AutomationServiceContent extras={getServiceExtras("automation", AUTOMATION_PAGE.heroImage.src)} />
     </>
   );
 }

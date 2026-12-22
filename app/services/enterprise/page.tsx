@@ -42,7 +42,7 @@ export default function Page() {
         crumb={ENTERPRISE_PAGE.crumb}
         faqs={ENTERPRISE_FAQS}
       />
-      <EnterpriseContent extras={getServiceExtras("enterprise")} />
+      <EnterpriseContent extras={getServiceExtras("enterprise", ENTERPRISE_PAGE.heroImage.src)} />
     </>
   );
 }

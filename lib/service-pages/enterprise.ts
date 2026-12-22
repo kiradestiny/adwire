@@ -1,7 +1,7 @@
 import {
   Database, Workflow, Bot, Users, ShieldCheck, FileText, Split, Clock3, Lock, GraduationCap, Layers, KeyRound,
 } from "lucide-react";
-import { ENTERPRISE_FAQS } from "@/lib/service-faqs";
+import { ENTERPRISE_FAQS } from "@/lib/service-faqs/enterprise";
 import type { ServicePageData } from "./types";
 
 /**

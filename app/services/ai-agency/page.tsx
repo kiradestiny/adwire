@@ -53,7 +53,7 @@ export default function AiAgencyPage() {
         crumb={AI_AGENCY_PAGE.crumb}
         faqs={AI_AGENCY_FAQS}
       />
-      <AiAgencyContent extras={getServiceExtras("ai-agency")} />
+      <AiAgencyContent extras={getServiceExtras("ai-agency", AI_AGENCY_PAGE.heroImage.src)} />
     </>
   );
 }

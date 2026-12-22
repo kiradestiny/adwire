@@ -2,7 +2,7 @@ import {
   Users, Image as ImageIcon, LineChart, Target, ClipboardList, Layers, FlaskConical, BarChart3,
   Search, Megaphone, PenTool,
 } from "lucide-react";
-import { ADS_FAQS } from "@/lib/service-faqs";
+import { ADS_FAQS } from "@/lib/service-faqs/ads";
 import type { ServicePageData } from "./types";
 
 /**
@@ -14,9 +14,9 @@ export const ADS_PAGE: ServicePageData = {
   key: "ads",
   crumb: "成效廣告投放",
   eyebrow: "Meta・Google・YouTube・LinkedIn・小紅書廣告",
-  h1: ["香港 Google 及 Meta 廣告代操", "每一蚊廣告費都要追到轉換"],
+  h1: ["香港 Google 及 Meta 廣告公司", "每一蚊廣告費都要追到轉換"],
   lead:
-    "我們幫香港品牌投放 Meta（FB／IG）、Google、YouTube 及 LinkedIn 廣告：先裝好 Pixel 及 Conversion API 追蹤，再用分層漏斗及 A/B 測試找出最賺錢的受眾和素材。代操月費 HK$4,000 起。",
+    "ADWire 是香港網上廣告公司，幫品牌投放 Google 廣告、Facebook 廣告、IG 廣告、YouTube 及 LinkedIn 廣告：先裝好 Pixel 及 Conversion API 追蹤，再用分層漏斗及 A/B 測試找出最賺錢的受眾和素材。代操月費 HK$4,000 起。",
   promises: [
     "投放前先確認目標、預算與可接受成本",
     "Pixel、CAPI 及 GA4 轉換追蹤先做好，數據話事",

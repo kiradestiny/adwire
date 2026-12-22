@@ -62,7 +62,7 @@ export default function HongKongMarketPage() {
         faqs={HONG_KONG_MARKET_FAQS}
         offers={OFFERS}
       />
-      <HongKongMarketContent extras={getServiceExtras("hong-kong-market")} />
+      <HongKongMarketContent extras={getServiceExtras("hong-kong-market", HONG_KONG_MARKET_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -42,7 +42,7 @@ export default function Page() {
         crumb={NGO_SYSTEM_PAGE.crumb}
         faqs={NGO_SYSTEM_FAQS}
       />
-      <NgoSystemContent extras={getServiceExtras("ngo-system")} />
+      <NgoSystemContent extras={getServiceExtras("ngo-system", NGO_SYSTEM_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import {
   Scissors, Mic, BarChart3, Megaphone, Youtube, Languages, Clock3, Copy, ShieldCheck,
   Clapperboard, Package, Film, FileCheck,
 } from "lucide-react";
-import { AI_VIDEO_FAQS } from "@/lib/service-faqs";
+import { AI_VIDEO_FAQS } from "@/lib/service-faqs/ai-video";
 import type { ServicePageData } from "./types";
 
 /**

@@ -2,7 +2,7 @@ import {
   Users, Gift, Wallet, Bell, ClipboardList, PenTool, Code2, Database, CheckCircle2, FileCode,
   HeartHandshake, BarChart3,
 } from "lucide-react";
-import { MEMBERSHIP_SYSTEM_FAQS } from "@/lib/service-faqs";
+import { MEMBERSHIP_SYSTEM_FAQS } from "@/lib/service-faqs/membership-system";
 import type { ServicePageData } from "./types";
 
 /**
@@ -15,7 +15,7 @@ export const MEMBERSHIP_SYSTEM_PAGE: ServicePageData = {
   key: "membership-system",
   crumb: "會員系統開發",
   eyebrow: "會員系統・積分儲值・NGO 及商會會籍・WhatsApp 通知",
-  h1: ["會員系統開發", "熟客、會員、捐款人一份紀錄"],
+  h1: ["香港會員系統開發", "熟客、會員、捐款人一份紀錄"],
   lead:
     "為香港品牌、NGO、商會及協會訂造會員系統：會員資料、積分、儲值、會籍續期、活動報名及捐款紀錄集中管理，門市、網店及手機都用同一個會員編號。",
   promises: [

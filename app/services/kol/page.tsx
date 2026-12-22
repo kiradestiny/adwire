@@ -14,9 +14,9 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "KOL 推廣收費｜網紅營銷服務費與配對流程",
+  title: "香港 KOL 推廣及 KOL 宣傳公司｜收費、配對及成效追蹤",
   description:
-    "KOL 推廣收費如何計算？按 Nano 到 Mega 五個層級、平台與內容形式說明服務費結構，並列明篩選、內容監修、發佈與成效追蹤的實際分工。",
+    "香港 KOL 推廣點收費？按 Nano 到 Mega 五個層級、平台及內容形式列明 KOL 宣傳費用結構，並說明網紅篩選、內容監修、發佈及成效追蹤的實際分工。",
   keywords: [
     "KOL 網紅營銷香港",
     "Influencer Marketing HK",
@@ -39,8 +39,9 @@ export const metadata: Metadata = {
     canonical: "/services/kol/",
   },
   openGraph: {
-    title: "KOL 網紅營銷",
-    description: "按品牌定位、受眾及預算配對 KOL 層級，由篩選、內容監修到成效追蹤。",
+    title: "香港 KOL 推廣及 KOL 宣傳公司｜收費、配對及成效追蹤",
+    description:
+    "香港 KOL 推廣點收費？按 Nano 到 Mega 五個層級、平台及內容形式列明 KOL 宣傳費用結構，並說明網紅篩選、內容監修、發佈及成效追蹤的實際分工。",
     url: "https://adwire.com.hk/services/kol/",
     siteName: "ADWire Agency",
     images: [SHARE_IMAGE],
@@ -49,8 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KOL 網紅營銷服務 | ADWire Agency 香港",
-    description: "香港一站式 KOL 配對與內容監修，涵蓋 IG、Facebook、小紅書及 Threads。以數據追蹤受眾真偽、觸及及轉化表現。",
+    title: "香港 KOL 推廣及 KOL 宣傳公司｜收費、配對及成效追蹤",
+    description:
+    "香港 KOL 推廣點收費？按 Nano 到 Mega 五個層級、平台及內容形式列明 KOL 宣傳費用結構，並說明網紅篩選、內容監修、發佈及成效追蹤的實際分工。",
     images: [SHARE_IMAGE.url],
   },
 };
@@ -60,7 +62,7 @@ export default function KolServicePage() {
     <>
       <ServicePageJsonLd
         path="/services/kol/"
-        name="KOL 網紅營銷"
+        name="香港 KOL 推廣及網紅營銷"
         description="KOL 網紅營銷：按 Nano 到 Mega 層級篩選及配對 KOL，檢查受眾地區與互動質素，負責內容監修、發佈及成效追蹤。KOL 費用以 KOL 報價為準。"
         serviceType="Influencer Marketing"
         image={`https://adwire.com.hk${KOL_PAGE.heroImage.src}`}
@@ -68,7 +70,7 @@ export default function KolServicePage() {
         faqs={KOL_FAQS}
         areaServed={["Hong Kong", "Greater Bay Area", "China"]}
       />
-      <KolServiceContent extras={getServiceExtras("kol")} />
+      <KolServiceContent extras={getServiceExtras("kol", KOL_PAGE.heroImage.src)} />
     </>
   );
 }

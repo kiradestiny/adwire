@@ -2,7 +2,7 @@ import {
   FileText, Clock, PhoneOff, Layers, Globe, LayoutDashboard, Smartphone, Brain, Wallet, Puzzle,
   ClipboardList, PenTool, Code2, Wrench, HeartHandshake, GraduationCap,
 } from "lucide-react";
-import { EDUCATION_FAQS } from "@/lib/service-faqs";
+import { EDUCATION_FAQS } from "@/lib/service-faqs/education";
 import type { ServicePageData } from "./types";
 
 /**

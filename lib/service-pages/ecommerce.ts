@@ -1,7 +1,7 @@
 import {
   ShoppingCart, CreditCard, Smartphone, Truck, Search, BarChart3, KeyRound, Layers, Gauge, ShieldCheck,
 } from "lucide-react";
-import { ECOMMERCE_FAQS } from "@/lib/service-faqs";
+import { ECOMMERCE_FAQS } from "@/lib/service-faqs/ecommerce";
 import type { ServicePageData } from "./types";
 
 export const ECOMMERCE_PAGE: ServicePageData = {

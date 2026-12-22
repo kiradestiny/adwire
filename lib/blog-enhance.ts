@@ -6,6 +6,7 @@
  */
 
 import type { BlogPost } from "./blogData";
+import { getArticleServices } from "./article-service-owner";
 import { parseHtml, descendants, plainText, markMobileGlowDecorations } from "./blog-html";
 
 // ─── Emoji 清理 ──────────────────────────────────────────────────────────────
@@ -257,6 +258,10 @@ const SERVICE_LINK_MAP: { match: RegExp; links: ServiceLink[] }[] = [
 
 /** 依文章分類及標籤回傳 3 條相關服務內部連結（不重複） */
 export function getServiceLinks(post: BlogPost): ServiceLink[] {
+  // 逐篇指定嘅主服務頁優先（lib/article-service-owner.ts）；未收錄先按分類及標籤配對
+  const owned = getArticleServices(post.slug);
+  if (owned) return owned.map(({ name, href, fit }) => ({ name, href, reason: fit }));
+
   const haystack = `${post.category} ${post.tags.join(" ")}`;
   const out: ServiceLink[] = [];
   const seen = new Set<string>();

@@ -7,9 +7,9 @@ import { MEMBERSHIP_SYSTEM_PAGE } from "@/lib/service-pages/membership-system";
 
 /** 會員系統開發 /services/membership-system/（2026-12-08 新增） */
 const PATH = "/services/membership-system/";
-const TITLE = "會員系統開發｜積分儲值、NGO 會籍、WhatsApp";
+const TITLE = "香港會員系統開發｜積分儲值、NGO 會員管理系統";
 const DESCRIPTION =
-  "為香港品牌、NGO、商會及協會訂造會員系統：電子會員卡、積分、儲值、套票、會籍續期、活動報名及捐款紀錄，可接 POS、網店及 WhatsApp。系統項目 HK$50,000 起。";
+  "香港會員系統開發：為品牌、NGO、商會及協會訂造會員管理系統，包括電子會員卡、積分、儲值、套票、會籍續期、活動報名及捐款紀錄，可接 POS、網店及 WhatsApp。系統項目 HK$50,000 起。";
 const IMAGE = `https://adwire.com.hk${MEMBERSHIP_SYSTEM_PAGE.heroImage.src}`;
 
 const SHARE_IMAGE = {
@@ -42,7 +42,7 @@ export default function MembershipSystemPage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="會員系統開發"
+        name="香港會員系統開發"
         description={DESCRIPTION}
         serviceType="Membership System Development"
         image={IMAGE}
@@ -50,7 +50,7 @@ export default function MembershipSystemPage() {
         faqs={MEMBERSHIP_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <MembershipSystemContent extras={getServiceExtras("membership-system")} />
+      <MembershipSystemContent extras={getServiceExtras("membership-system", MEMBERSHIP_SYSTEM_PAGE.heroImage.src)} />
     </>
   );
 }

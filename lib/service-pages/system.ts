@@ -3,16 +3,16 @@ import {
   CheckCircle2, FileCode, HeartHandshake, Stethoscope, CreditCard, CalendarCheck, Building2,
   FileCheck2, GraduationCap, Boxes, Wallet, Calculator,
 } from "lucide-react";
-import { SYSTEM_FAQS } from "@/lib/service-faqs";
+import { SYSTEM_FAQS } from "@/lib/service-faqs/system";
 import type { ServicePageData } from "./types";
 
 export const SYSTEM_PAGE: ServicePageData = {
   key: "system",
   crumb: "系統及 App 開發",
-  eyebrow: "CRM・ERP・內部管理系統・App",
-  h1: ["CRM 系統及 App 開發", "把 Excel 和 WhatsApp 變成一套系統"],
+  eyebrow: "系統開發公司・內部管理系統・Web App・手機 App",
+  h1: ["香港系統開發及 App 開發", "把 Excel 和 WhatsApp 變成一套系統"],
   lead:
-    "客戶、訂單、庫存散落在 Excel、WhatsApp 和紙本？我們按你現有的流程度身開發 CRM、內部管理系統及 App，減少重複輸入，管理層隨時看到最新數字。原始碼及資料歸你所有。",
+    "客戶、訂單、庫存散落在 Excel、WhatsApp 和紙本？ADWire 是香港系統開發公司，按你現有的流程度身開發內部管理系統、Web App 及手機 App，減少重複輸入，管理層隨時看到最新數字。原始碼及資料歸你所有。",
   promises: [
     "先免費整理流程，再報價：範圍、時間、交付物一次列清楚",
     "分階段交付，每期都有可試用版本及 UAT 驗收",
@@ -209,7 +209,7 @@ export const SYSTEM_PAGE: ServicePageData = {
   },
 
   related: [
-    { href: "/services/crm-erp/", title: "CRM／ERP 系統導入", desc: "現成軟件設定、訂造及整合、資料遷移。" },
+    { href: "/services/crm-erp/", title: "香港 CRM 及 ERP 系統公司", desc: "現成軟件設定、訂造及整合、資料遷移。" },
     { href: "/services/web/", title: "網頁設計及開發", desc: "官網或網店與後台系統對接，查詢及訂單直接入系統。" },
     { href: "/services/automation/", title: "企業流程自動化及 RPA", desc: "有固定規則的重複工序，用自動化處理，成本更低。" },
     { href: "/services/ai/", title: "企業 AI 應用開發", desc: "在系統之上加入 AI 知識庫、文件處理及客服輔助。" },
