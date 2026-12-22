@@ -1,7 +1,7 @@
 import {
   BookOpen, Video, MessageSquare, Store, Sparkles, Users, ShieldAlert, Languages, Compass, Wallet,
 } from "lucide-react";
-import { CHINA_MARKET_FAQS } from "@/lib/service-faqs";
+import { CHINA_MARKET_FAQS } from "@/lib/service-faqs/china-market";
 import type { ServicePageData } from "./types";
 
 /**

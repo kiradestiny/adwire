@@ -7,9 +7,9 @@ import { POS_SYSTEM_PAGE } from "@/lib/service-pages/pos-system";
 
 /** POS 系統導入及對接 /services/pos-system/（2026-12-08 新增） */
 const PATH = "/services/pos-system/";
-const TITLE = "香港 POS 系統導入及對接｜門市網店會員同步";
+const TITLE = "香港 POS 系統公司｜收銀系統導入、網店及會員同步";
 const DESCRIPTION =
-  "香港 POS／收銀系統選型及對接：按店型揀 POS，再接通網店庫存、會員積分、會計及 WhatsApp；現成 POS 做不到的流程可訂造。不收 POS 佣金，系統項目 HK$50,000 起。";
+  "香港 POS 系統公司 ADWire：按店型揀 POS／收銀系統，再接通網店庫存、會員積分、會計及 WhatsApp；現成 POS 做不到的流程可訂造。不收 POS 佣金，系統項目 HK$50,000 起。";
 const IMAGE = `https://adwire.com.hk${POS_SYSTEM_PAGE.heroImage.src}`;
 
 const SHARE_IMAGE = {
@@ -42,7 +42,7 @@ export default function PosSystemPage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="POS 系統導入及對接"
+        name="香港 POS 系統導入及對接"
         description={DESCRIPTION}
         serviceType="POS System Implementation and Integration"
         image={IMAGE}
@@ -50,7 +50,7 @@ export default function PosSystemPage() {
         faqs={POS_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <PosSystemContent extras={getServiceExtras("pos-system")} />
+      <PosSystemContent extras={getServiceExtras("pos-system", POS_SYSTEM_PAGE.heroImage.src)} />
     </>
   );
 }

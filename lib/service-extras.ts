@@ -7,14 +7,17 @@
  */
 import { SERVICE_FIT, type ServiceFit } from "@/lib/service-fit";
 import { SERVICE_DEEP_DIVE, type DeepDive } from "@/lib/service-deep-dive";
+import { buildSrcSet } from "@/lib/imageVariants";
 import { SERVICE_TECH, type ServiceTechSpec } from "@/lib/service-tech-stack";
 
 export interface ServiceExtras {
   fit?: ServiceFit;
   deep?: DeepDive;
   tech?: ServiceTechSpec;
+  /** 首屏大圖嘅 480／800／1200 寬版本；assets 域名嘅圖未有窄版，會係 undefined */
+  heroSrcSet?: string;
 }
 
-export function getServiceExtras(key: string): ServiceExtras {
-  return { fit: SERVICE_FIT[key], deep: SERVICE_DEEP_DIVE[key], tech: SERVICE_TECH[key] };
+export function getServiceExtras(key: string, heroSrc?: string): ServiceExtras {
+  return { fit: SERVICE_FIT[key], deep: SERVICE_DEEP_DIVE[key], tech: SERVICE_TECH[key], heroSrcSet: heroSrc ? buildSrcSet(heroSrc) : undefined };
 }

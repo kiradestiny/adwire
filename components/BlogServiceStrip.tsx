@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * BlogServiceStrip — 文章頂部服務條（2026-11-14）
  *
@@ -8,41 +6,33 @@
  * 排 18–60 名。只加頁尾 CTA 冇用——撳唔到嘅人早就走咗。
  *
  * 做法：喺目錄之下、正文之前加一條服務條，寫清「服務名 + 起價 + WhatsApp」，
- * 並連去對應服務頁，令 blog 流量有路可行。服務同價錢由 topicOf() 決定，
- * 全部數字都同服務頁公布嘅一致，不另設新價。
+ * 並連去對應服務頁，令 blog 流量有路可行。全部數字都同服務頁公布嘅一致，不另設新價。
+ *
+ * 2026-12-23：服務改由 lib/article-service-owner.ts 逐篇指定（例如 CRM 文章連去
+ * CRM／ERP 專頁，而唔係通用系統頁），服務名本身變成連結；未收錄嘅文章先用 BY_TOPIC。
  */
 import Link from "next/link";
 import { ArrowRight, FileText, MessageCircle, Sparkles } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/site-config";
 import type { BlogTopicId } from "@/lib/blog-topics";
+import { getArticleServices, type ArticleService } from "@/lib/article-service-owner";
 
-interface StripSpec {
-  href: string;
-  service: string;
-  /** 已公布嘅起步價；冇公開價就寫「先做免費需求評估」 */
-  price: string;
-  /** 一句話講清適合邊種情況 */
-  fit: string;
-  toolHref?: string;
-  toolLabel?: string;
-}
-
-const BY_TOPIC: Record<BlogTopicId, StripSpec> = {
+const BY_TOPIC: Record<BlogTopicId, ArticleService> = {
   ai: {
     href: "/services/ai/",
-    service: "企業 AI 應用開發",
+    name: "企業 AI 應用開發",
     price: "HK$50,000 起（支援 2 星期 POC 試點）",
     fit: "AI 客服、RAG 知識庫、文件 OCR、私隱隔離及內部流程自動化",
   },
   system: {
     href: "/services/system/",
-    service: "系統及 App 開發",
+    name: "系統及 App 開發",
     price: "HK$50,000 起（先睇 Prototype・分期驗收）",
     fit: "CRM、ERP、診所及會員系統、POS 整合，原始碼 100% 歸客戶",
   },
   seo: {
     href: "/services/seo/",
-    service: "SEO／GEO 搜尋優化",
+    name: "SEO／GEO 搜尋優化",
     price: "HK$6,000／月起（最短 3 個月・不綁長約）",
     fit: "合規白帽 SEO＋AI 搜尋引用，一般 3 個月見初步進展、6 個月明顯上升",
     toolHref: "/seo-geo-check/",
@@ -50,33 +40,33 @@ const BY_TOPIC: Record<BlogTopicId, StripSpec> = {
   },
   web: {
     href: "/services/web/",
-    service: "網頁設計及電商網店",
+    name: "網頁設計及電商網店",
     price: "官網 HK$8,000 起・電商 HK$30,000 起",
     fit: "度身企業官網、Shopify／自建網店（支援 FPS／PayMe／順豐／POS）",
   },
   marketing: {
     href: "/services/ads/",
-    service: "成效廣告代操",
+    name: "成效廣告代操",
     price: "HK$4,000／月起（最短 3 個月・帳戶歸客戶）",
     fit: "Google、Meta、YouTube 廣告投放，支援與 SEO／社媒客製化組合",
   },
   china: {
     href: "/services/china-market/",
-    service: "中國市場推廣",
+    name: "中國市場推廣",
     price: "按平台數目彈性組合報價",
     fit: "小紅書、微信、百度及跨境獲客策略",
   },
   other: {
     href: "/services/",
-    service: "ADWire 全線數碼及開發服務",
+    name: "ADWire 全線數碼及開發服務",
     price: "支援跨服務客製化組合套餐",
     fit: "香港本地開發＋多年營銷團隊，服務初創、中小企以至上市公司",
   },
 };
 
-export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
-  const s = BY_TOPIC[topic] ?? BY_TOPIC.other;
-  const waMessage = `你好，我睇緊網站文章，想查詢「${s.service}」：`;
+export default function BlogServiceStrip({ slug, topic }: { slug: string; topic: BlogTopicId }) {
+  const s = getArticleServices(slug)?.[0] ?? BY_TOPIC[topic] ?? BY_TOPIC.other;
+  const waMessage = `你好，我睇緊網站文章，想查詢「${s.name}」：`;
 
   return (
     <aside
@@ -93,7 +83,9 @@ export default function BlogServiceStrip({ topic }: { topic: BlogTopicId }) {
           </span>
         </div>
         <p className="font-bold text-[#0f4c81] text-lg md:text-xl leading-snug">
-          {s.service}
+          <Link href={s.href} className="hover:underline underline-offset-4">
+            {s.name}
+          </Link>
         </p>
         <p className="text-sm text-gray-600 leading-relaxed mt-1.5">{s.fit}</p>
       </div>

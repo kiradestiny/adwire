@@ -14,9 +14,9 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "香港 Google 及 Meta 廣告公司｜月費 HK$4,000 起",
+  title: "香港 Google 廣告公司及 Meta 廣告代操｜HK$4,000／月起",
   description:
-    "Google、Meta、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。列明服務費與媒體預算分開計算，並說明成效量度方式及建議最低測試預算。",
+    "香港 Google 廣告公司及 Facebook／IG 廣告代理：負責帳戶設定、轉換追蹤、素材測試及每月優化。代操月費 HK$4,000 起，服務費與廣告費分開列明，廣告帳戶歸你所有。",
   keywords: [
     "Google Ads 香港",
     "Facebook 廣告代操",
@@ -43,8 +43,9 @@ export const metadata: Metadata = {
     canonical: "/services/ads/",
   },
   openGraph: {
-    title: "香港 Google 及 Meta 廣告公司｜月費 HK$4,000 起",
-    description: "Google、Meta、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。服務費與媒體預算分開計算。",
+    title: "香港 Google 廣告公司及 Meta 廣告代操｜HK$4,000／月起",
+    description:
+    "香港 Google 廣告公司及 Facebook／IG 廣告代理：負責帳戶設定、轉換追蹤、素材測試及每月優化。代操月費 HK$4,000 起，服務費與廣告費分開列明，廣告帳戶歸你所有。",
     url: "https://adwire.com.hk/services/ads/",
     siteName: "ADWire Agency",
     images: [SHARE_IMAGE],
@@ -53,8 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "廣告公司 | ADWire Agency 香港",
-    description: "香港成效廣告代操：Google / Meta / YouTube。真實案例：美妝新品 ROAS 由 2.1 升至 8 倍。代操費 HK$4,000/月起。",
+    title: "香港 Google 廣告公司及 Meta 廣告代操｜HK$4,000／月起",
+    description:
+    "香港 Google 廣告公司及 Facebook／IG 廣告代理：負責帳戶設定、轉換追蹤、素材測試及每月優化。代操月費 HK$4,000 起，服務費與廣告費分開列明，廣告帳戶歸你所有。",
     images: [SHARE_IMAGE.url],
   },
 };
@@ -69,7 +71,7 @@ export default function AdsServicePage() {
     <>
       <ServicePageJsonLd
         path="/services/ads/"
-        name="成效廣告投放"
+        name="香港 Google 及 Meta 廣告代操"
         description="香港成效廣告代操：Meta（FB／IG）、Google、YouTube 及 LinkedIn 廣告策略、素材測試與持續優化。代操月費 HK$4,000 起，服務費與媒體預算分開計算。"
         serviceType="Performance Advertising"
         image={`https://adwire.com.hk${ADS_PAGE.heroImage.src}`}
@@ -78,7 +80,7 @@ export default function AdsServicePage() {
         offers={OFFERS}
         areaServed={["Hong Kong", "Greater Bay Area"]}
       />
-      <AdsServiceContent extras={getServiceExtras("ads")} />
+      <AdsServiceContent extras={getServiceExtras("ads", ADS_PAGE.heroImage.src)} />
     </>
   );
 }

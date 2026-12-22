@@ -2,7 +2,7 @@ import {
   ClipboardList, Scale, Code2, Plug, Database, GraduationCap,
   FileSpreadsheet, Unplug, Users, BarChart3,
 } from "lucide-react";
-import { CRM_ERP_FAQS } from "@/lib/service-faqs";
+import { CRM_ERP_FAQS } from "@/lib/service-faqs/crm-erp";
 import type { ServicePageData } from "./types";
 
 /**
@@ -18,11 +18,11 @@ import type { ServicePageData } from "./types";
  */
 export const CRM_ERP_PAGE: ServicePageData = {
   key: "crm-erp",
-  crumb: "CRM／ERP 系統導入",
-  eyebrow: "CRM 系統・ERP 系統・資料遷移",
-  h1: ["CRM 及 ERP 系統導入", "由揀系統到同事用得順"],
+  crumb: "CRM 及 ERP 系統",
+  eyebrow: "客戶管理系統・ERP 系統・Dynamics 365・Odoo・HubSpot・Zoho",
+  h1: ["香港 CRM 及 ERP 系統公司", "由揀系統到同事用得順"],
   lead:
-    "ADWire 是位於香港葵芳的營銷及 AI 系統公司。如果你的客戶、訂單、庫存同帳目分散喺 Excel、WhatsApp 同幾套軟件入面，我們會先幫你判斷應該用現成軟件、訂造，定兩者結合，再負責設定或開發、整合、資料遷移同培訓。系統項目 HK$50,000 起。",
+    "ADWire 是位於香港葵芳的 CRM 及 ERP 系統公司，負責客戶管理系統的選型、設定、訂造及整合。如果你的客戶、訂單、庫存同帳目分散喺 Excel、WhatsApp 同幾套軟件入面，我們會先幫你判斷應該用現成軟件、訂造，定兩者結合，再負責設定或開發、整合、資料遷移同培訓。系統項目 HK$50,000 起。",
   promises: [
     "先講清楚現成軟件夠唔夠用，唔夠先建議訂造",
     "舊 Excel 及舊系統資料抽樣清洗，遷移後核對總數",
@@ -85,6 +85,20 @@ export const CRM_ERP_PAGE: ServicePageData = {
       { icon: Unplug, problem: "「網店、會計、WhatsApp 各自一套，要人手抄。」", answer: "用 API 把系統接駁，訂單、客人同付款資料自動同步。" },
       { icon: Users, problem: "「上次換系統，舊資料搬唔過去。」", answer: "遷移前抽樣清洗及試搬，正式遷移後逐項核對總數。" },
     ],
+  },
+
+  capabilities: {
+    title: "我們可以設定、訂造及接駁的 CRM／ERP",
+    intro: "以下平台我們都有設定或對接經驗。揀邊一套，視乎你的人數、流程及現有軟件；不肯定的話，先做免費需求整理。",
+    items: [
+      { icon: Users, title: "Microsoft Dynamics 365", desc: "適合已經用緊 Microsoft 365、需要較嚴格權限及審批的公司。負責欄位、流程、權限設定及與其他系統對接。", href: "/blog/hk-sme-crm-50-staff-dynamics-365-budget-guide/", tags: ["Dynamics 365 香港", "Outlook／Teams", "權限"] },
+      { icon: Database, title: "Odoo", desc: "CRM、銷售、採購、庫存及會計同一平台，可以由一兩個模組開始。適合貿易、批發及零售公司。", href: "/blog/hk-trading-wholesale-erp-vendor-selection-guide/", tags: ["Odoo 香港", "ERP 系統", "進銷存"] },
+      { icon: BarChart3, title: "HubSpot CRM", desc: "銷售跟進及市場推廣一齊管理，上手較快。負責銷售階段、表單、自動化及舊資料匯入。", tags: ["銷售跟進", "行銷自動化"] },
+      { icon: ClipboardList, title: "Zoho CRM", desc: "功能與月費較平衡，適合人數較少、想先有基本客戶紀錄及報表的團隊。", tags: ["中小企 CRM", "報表"] },
+      { icon: Code2, title: "訂造客戶管理系統", desc: "審批、佣金、租務或貸款等流程特別，現成軟件遷就不到，就按你的流程開發，不按人頭收授權費。", href: "/portfolio/loan-crm-system/", tags: ["客戶管理系統", "訂單管理系統"] },
+      { icon: Plug, title: "CRM／ERP 整合", desc: "保留現有軟件，用 API 接駁會計、網店、POS、WhatsApp 及表單，資料自動同步。", href: "/services/whatsapp-api/", tags: ["WhatsApp CRM", "會計對接"] },
+    ],
+    footnote: "軟件授權月費以原廠公布為準，報價時會與我們的設定及開發費用分開列明。",
   },
 
   how: {
@@ -165,6 +179,8 @@ export const CRM_ERP_PAGE: ServicePageData = {
   faqs: CRM_ERP_FAQS,
 
   related: [
+    { href: "/blog/hk-sme-crm-50-staff-dynamics-365-budget-guide/", title: "50 人公司上線 CRM：Dynamics 365、HubSpot 與訂造", desc: "三條路線的實施週期及 3 年預算比較。" },
+    { href: "/blog/hk-trading-wholesale-erp-vendor-selection-guide/", title: "貿易及批發公司點揀 ERP 供應商", desc: "選型清單、報價比較及合約要留意的位置。" },
     { href: "/blog/crm-system-selection-guide-hong-kong/", title: "香港 CRM 系統點揀", desc: "現成定訂造、收費同常見陷阱。" },
     { href: "/blog/erp-system-hong-kong-guide/", title: "香港 ERP 系統指南", desc: "貿易、零售及電商 ERP 要留意咩。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "訂造系統、Web App 及手機 App。" },

@@ -283,8 +283,8 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 - **連結：** https://adwire.com.hk/blog/geo-generative-engine-optimization-guide/
 
 ### 5.11 香港 SEO 公司點揀
-- **標題：** 香港 SEO 公司點揀？Google 官方問題清單與危險信號（2026）
-- **摘要：** Google 自己寫過一份《雇用 SEO 專家的訣竅》。本文按該官方文件整理出 8 條面試必問問題、6 類危險信號、稽核階段的權限建議，另附香港市場收費範圍、Google 垃圾內容政策逐項說明，以及合約應寫清楚的五件事。
+- **標題：** SEO 公司點揀？香港 SEO 公司比較、收費及危險信號
+- **摘要：** 香港 SEO 公司怎樣比較？本文按 Google 官方《雇用 SEO 專家的訣竅》整理面試必問問題及危險信號，並附香港 SEO 收費範圍、稽核權限建議、垃圾內容政策說明，以及合約與 RFP 應寫清楚的項目。
 - **標籤：** SEO 公司, SEO 服務, 香港 SEO, 搜尋引擎優化, SEO 收費
 - **連結：** https://adwire.com.hk/blog/how-to-choose-seo-company-hong-kong/
 
@@ -319,8 +319,8 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 - **連結：** https://adwire.com.hk/blog/rpa-hong-kong-guide/
 
 ### 5.17 香港網頁設計價錢完全指南
-- **標題：** 2026 香港網頁設計價錢完全指南：真實市價、報價陷阱與選擇公司的方法
-- **摘要：** 同一個公司網站，為何報價可以由 HK$3,800 到 HK$200,000？本文整理香港市場真實收費數據（附來源），拆解 8 個報價陷阱、7 步標準流程，以及一份可直接用來篩選設計公司的檢查清單。
+- **標題：** 網頁設計價錢及網站製作報價：香港收費比較與報價陷阱
+- **摘要：** 香港網頁設計價錢為何可以差幾十倍？本文整理公開的網站製作報價（附來源與日期），拆解 8 個報價陷阱、7 步標準流程、上線後持續成本與驗收清單，並附一份選擇網頁設計公司的檢查清單。
 - **標籤：** 網頁設計, 網站設計, 網頁設計價錢, 香港網頁設計公司, 報價
 - **連結：** https://adwire.com.hk/blog/hong-kong-web-design-pricing-guide/
 
@@ -595,7 +595,7 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 - **標題：** App 開發由 MVP 到上架：範圍、報價與維護安排
 - **摘要：** App 開發報價差異極大，原因通常不是框架，而是要接幾多東西、上架要過幾多關、上線後邊個維護。本文列明 MVP 應包含與可延後的模組、四種技術選擇、上架前五件易忽略的事，以及報價差異的四個來源。
 - **標籤：** app 開發 香港, mvp, react native, 上架 app store, app 報價, 流動應用程式, Software Development
-- **連結：** https://adwire.com.hk/blog/app-development-hong-kong-cost-process/
+- **連結：** https://adwire.com.hk/blog/app-development-cost-guide-hong-kong/
 
 ### 5.63 WordPress 網站太慢？升級至全新 Astro 架構網站是否值得
 - **標題：** WordPress 網站太慢？升級至全新 Astro 架構網站是否值得
@@ -644,15 +644,16 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 - **免費 Threads 帖文健檢：** https://adwire.com.hk/threads-post-check/
 - **Threads 推廣預算計算器：** https://adwire.com.hk/threads-budget-calculator/
 - **Threads 推廣開始前 20 項檢查：** https://adwire.com.hk/threads-checklist/
-- **短視頻製作：** https://adwire.com.hk/services/video/
-- **商業攝影：** https://adwire.com.hk/services/production/
+- **短片製作：** https://adwire.com.hk/services/video/
+- **香港影片製作及商業攝影：** https://adwire.com.hk/services/production/
 - **社交媒體管理：** https://adwire.com.hk/services/social/
-- **成效廣告投放：** https://adwire.com.hk/services/ads/
-- **SEO 與 GEO 優化：** https://adwire.com.hk/services/seo/
+- **香港 Google 及 Meta 廣告公司：** https://adwire.com.hk/services/ads/
+- **香港 SEO 公司（SEO 服務及收費）：** https://adwire.com.hk/services/seo/
+- **香港 GEO 公司（GEO 優化服務及收費）：** https://adwire.com.hk/services/geo/
 - **企業流程自動化及 RPA：** https://adwire.com.hk/services/automation/
-- **網頁設計：** https://adwire.com.hk/services/web/
-- **系統開發：** https://adwire.com.hk/services/system/
-- **CRM／ERP 系統導入：** https://adwire.com.hk/services/crm-erp/
+- **香港網頁設計公司：** https://adwire.com.hk/services/web/
+- **香港系統開發及 App 開發：** https://adwire.com.hk/services/system/
+- **香港 CRM 及 ERP 系統公司：** https://adwire.com.hk/services/crm-erp/
 - **POS 系統導入及對接：** https://adwire.com.hk/services/pos-system/
 - **會員系統開發：** https://adwire.com.hk/services/membership-system/
 - **物業管理系統開發：** https://adwire.com.hk/services/property-management-system/

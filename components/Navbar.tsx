@@ -30,7 +30,7 @@ const serviceGroups: NavGroup[] = [
     id: "system", label: "系統及網站開發", desc: "系統、App、網站、網店", icon: Layers,
     links: [
       { name: "系統及 App 開發",   href: "/services/system",     desc: "訂造內部系統及手機 App", icon: Cpu },
-      { name: "CRM／ERP 系統導入", href: "/services/crm-erp",    desc: "Odoo、HubSpot、Dynamics 365", icon: Database },
+      { name: "CRM 及 ERP 系統", href: "/services/crm-erp",    desc: "Odoo、HubSpot、Dynamics 365", icon: Database },
       { name: "POS 系統對接",       href: "/services/pos-system", desc: "收銀、庫存及網店同步", icon: Receipt },
       { name: "會員系統",           href: "/services/membership-system", desc: "積分、優惠券、會員分級", icon: Gift },
       { name: "物業管理系統",       href: "/services/property-management-system", desc: "管理費、維修、住戶通知", icon: Building },
@@ -52,19 +52,19 @@ const serviceGroups: NavGroup[] = [
     id: "search", label: "SEO 及 GEO", desc: "Google 及 AI 搜尋曝光", icon: Search,
     links: [
       { name: "SEO 搜尋引擎優化",   href: "/services/seo", desc: "Google 自然排名及流量", icon: Search },
-      { name: "GEO 生成式搜尋優化", href: "/services/geo", desc: "令 ChatGPT、Gemini 提到你", icon: BrainCircuit },
+      { name: "GEO 優化服務", href: "/services/geo", desc: "令 ChatGPT、Gemini 提到你", icon: BrainCircuit },
     ],
   },
   {
     id: "marketing", label: "營銷及內容製作", desc: "廣告、社交、KOL、影片", icon: Megaphone,
     links: [
-      { name: "成效廣告投放",       href: "/services/ads",             desc: "Meta、Google 廣告代操", icon: TrendingUp },
+      { name: "Google 及 Meta 廣告",       href: "/services/ads",             desc: "Meta、Google 廣告代操", icon: TrendingUp },
       { name: "社交媒體管理",       href: "/services/social",          desc: "IG、Facebook 內容經營", icon: Smartphone },
       { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", desc: "真人帳號話題推廣", icon: AtSign },
-      { name: "KOL 網紅營銷",       href: "/services/kol",             desc: "KOL／KOC 招募及合作", icon: Star },
+      { name: "KOL 推廣",       href: "/services/kol",             desc: "KOL／KOC 招募及合作", icon: Star },
       { name: "短片製作",           href: "/services/video",           desc: "Reels、TikTok、廣告短片", icon: Clapperboard },
       { name: "AI 影片製作",        href: "/services/ai-video",        desc: "AI 廣告片及微電影", icon: Film },
-      { name: "商業攝影",           href: "/services/production",      desc: "產品、店舖、活動攝影", icon: Camera },
+      { name: "影片製作及商業攝影",           href: "/services/production",      desc: "企業影片、產品及活動拍攝", icon: Camera },
       { name: "小紅書及中國市場",   href: "/services/china-market",    desc: "小紅書專業號及推廣", icon: Globe },
       { name: "香港市場在地化推廣", href: "/services/hong-kong-market", desc: "外地品牌進入香港", icon: MapPin },
     ],

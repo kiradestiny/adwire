@@ -3,7 +3,7 @@
  * FAQ 同頁面畫面用同一份資料（lib/service-faqs.ts），schema 與可見內容一定一致。
  * provider 只引用全站唯一的 Organization 節點（@id），避免同 JsonLd.tsx 衝突。
  */
-import type { ServiceFaq } from "@/lib/service-faqs";
+import type { ServiceFaq } from "@/lib/service-faqs/types";
 import { SERVICE_PAGE_LAST_UPDATED } from "@/lib/service-page-dates";
 
 const SITE = "https://adwire.com.hk";

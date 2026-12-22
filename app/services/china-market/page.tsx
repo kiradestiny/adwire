@@ -57,7 +57,7 @@ export default function ChinaMarketPage() {
         faqs={CHINA_MARKET_FAQS}
         areaServed={["Hong Kong", "China", "Greater Bay Area"]}
       />
-      <ChinaMarketContent extras={getServiceExtras("china-market")} />
+      <ChinaMarketContent extras={getServiceExtras("china-market", CHINA_MARKET_PAGE.heroImage.src)} />
     </>
   );
 }

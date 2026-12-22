@@ -42,7 +42,7 @@ export default function Page() {
         crumb={AI_TRAINING_PAGE.crumb}
         faqs={AI_TRAINING_FAQS}
       />
-      <AiTrainingContent extras={getServiceExtras("ai-training")} />
+      <AiTrainingContent extras={getServiceExtras("ai-training", AI_TRAINING_PAGE.heroImage.src)} />
     </>
   );
 }

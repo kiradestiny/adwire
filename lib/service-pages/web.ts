@@ -2,7 +2,7 @@ import {
   Smartphone, MousePointerClick, Gauge, Settings, LayoutTemplate, Palette, Code2, Search,
   BarChart3, KeyRound,
 } from "lucide-react";
-import { WEB_FAQS } from "@/lib/service-faqs";
+import { WEB_FAQS } from "@/lib/service-faqs/web";
 import type { ServicePageData } from "./types";
 
 export const WEB_PAGE: ServicePageData = {
@@ -11,7 +11,7 @@ export const WEB_PAGE: ServicePageData = {
   eyebrow: "企業官網・電商網店・Landing Page",
   h1: ["香港網頁設計公司", "做一個會帶來查詢的網站"],
   lead:
-    "漂亮只是基本。訪客要在幾秒內知道你做什麼、信得過你、知道下一步點聯絡你。我們由內容結構、手機版面、速度到 SEO 一併處理，令網站成為你的獲客工具。",
+    "ADWire 是香港網頁設計公司，提供網站設計、網頁製作及網店開發。漂亮只是基本。訪客要在幾秒內知道你做什麼、信得過你、知道下一步點聯絡你。我們由內容結構、手機版面、速度到 SEO 一併處理，令網站成為你的獲客工具。",
   promises: [
     "公開起步價：形象網站 HK$8,000 起，報價逐項列明",
     "手機優先設計，已包括技術 SEO、速度優化及 GA4 追蹤",

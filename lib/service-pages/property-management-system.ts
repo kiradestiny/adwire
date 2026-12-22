@@ -2,7 +2,7 @@ import {
   Building2, Wallet, Wrench, Megaphone, CalendarCheck, ClipboardList, PenTool, Code2, Database,
   CheckCircle2, FileCode, Smartphone,
 } from "lucide-react";
-import { PROPERTY_MANAGEMENT_SYSTEM_FAQS } from "@/lib/service-faqs";
+import { PROPERTY_MANAGEMENT_SYSTEM_FAQS } from "@/lib/service-faqs/property-management-system";
 import type { ServicePageData } from "./types";
 
 /**

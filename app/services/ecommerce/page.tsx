@@ -52,7 +52,7 @@ export default function EcommercePage() {
         faqs={ECOMMERCE_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <EcommerceContent extras={getServiceExtras("ecommerce")} />
+      <EcommerceContent extras={getServiceExtras("ecommerce", ECOMMERCE_PAGE.heroImage.src)} />
     </>
   );
 }

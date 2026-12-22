@@ -42,7 +42,7 @@ export default function Page() {
         crumb={DTSPP_PAGE.crumb}
         faqs={DTSPP_FAQS}
       />
-      <DTSPPContent extras={getServiceExtras("dtspp")} />
+      <DTSPPContent extras={getServiceExtras("dtspp", DTSPP_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -6,9 +6,9 @@ import { SYSTEM_FAQS } from "@/lib/service-faqs";
 import { SYSTEM_PAGE } from "@/lib/service-pages/system";
 
 const PATH = "/services/system/";
-const TITLE = "CRM 系統及 App 開發｜把 Excel 變成一套系統";
+const TITLE = "香港系統開發公司及 App 開發｜HK$50,000 起";
 const DESCRIPTION =
-  "ADWire 為香港企業訂造 CRM 客戶管理系統、會員系統、POS 對接、物業管理、預約、進銷存及 HR 系統：先整理流程及 Prototype，再開發、測試及上線，原始碼歸你所有。系統項目 HK$50,000 起。";
+  "香港系統開發公司 ADWire：為企業訂造內部管理系統、Web App 及手機 App，包括會員、預約、POS 對接、物業管理、進銷存及 HR 系統。先整理流程及 Prototype，再開發、測試及上線，原始碼歸你所有。HK$50,000 起。";
 const IMAGE = "https://assets.adwire.com.hk/services/system-messy-to-system.jpg";
 
 const SHARE_IMAGE = {
@@ -46,14 +46,14 @@ export default function SystemServicePage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="CRM 系統、內部系統及 App 開發"
+        name="香港系統開發及 App 開發"
         description={DESCRIPTION}
         serviceType="Custom Software Development"
         image={IMAGE}
         crumb={SYSTEM_PAGE.crumb}
         faqs={SYSTEM_FAQS}
       />
-      <SystemServiceContent extras={getServiceExtras("system")} />
+      <SystemServiceContent extras={getServiceExtras("system", SYSTEM_PAGE.heroImage.src)} />
     </>
   );
 }

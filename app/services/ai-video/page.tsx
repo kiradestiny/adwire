@@ -55,7 +55,7 @@ export default function AiVideoPage() {
         crumb={AI_VIDEO_PAGE.crumb}
         faqs={AI_VIDEO_FAQS}
       />
-      <AiVideoContent extras={getServiceExtras("ai-video")} />
+      <AiVideoContent extras={getServiceExtras("ai-video", AI_VIDEO_PAGE.heroImage.src)} />
     </>
   );
 }

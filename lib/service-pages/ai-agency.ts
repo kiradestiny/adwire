@@ -1,7 +1,7 @@
 import {
   Puzzle, Users, Receipt, Lock, Brain, Workflow, Search, Megaphone, Code2, ShieldCheck,
 } from "lucide-react";
-import { AI_AGENCY_FAQS } from "@/lib/service-faqs";
+import { AI_AGENCY_FAQS } from "@/lib/service-faqs/ai-agency";
 import type { ServicePageData } from "./types";
 
 export const AI_AGENCY_PAGE: ServicePageData = {

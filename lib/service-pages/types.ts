@@ -8,7 +8,7 @@
  * 文案只改資料檔，版面改模板一次全部生效。
  */
 import type { LucideIcon } from "lucide-react";
-import type { ServiceFaq } from "@/lib/service-faqs";
+import type { ServiceFaq } from "@/lib/service-faqs/types";
 
 export type ServicePageKey = "system" | "web" | "ecommerce" | "seo" | "geo" | "ai" | "ai-agency" | "china-market" | "hong-kong-market" | "bud-fund" | "ai-video" | "whatsapp-api" | "crm-erp" | "pos-system" | "property-management-system" | "membership-system" | "automation" | "consulting" | "education" | "healthcare" | "ads" | "social" | "kol" | "threads-seeding" | "video" | "production" | "dtspp" | "ngo-system" | "ai-training" | "enterprise";
 

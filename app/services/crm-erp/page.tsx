@@ -10,9 +10,9 @@ import { CRM_ERP_PAGE } from "@/lib/service-pages/crm-erp";
  * Title 對準 erp system（~1,900／月）、crm system（~880）、erp系統（~590）、crm系統（~260）。
  */
 const PATH = "/services/crm-erp/";
-const TITLE = "香港 CRM 客戶管理系統及 ERP 導入｜設定、訂造及整合";
+const TITLE = "香港 CRM 系統及 ERP 系統公司｜Dynamics 365、Odoo 導入";
 const DESCRIPTION =
-  "香港 CRM／ERP 系統導入：流程梳理、現成軟件（Odoo、HubSpot、Zoho）設定、訂造模組、會計／網店／WhatsApp 整合、舊 Excel 資料遷移及培訓。系統項目 HK$50,000 起。";
+  "香港 CRM 及 ERP 系統公司 ADWire：Dynamics 365、Odoo、HubSpot、Zoho 設定，客戶管理系統訂造，會計／網店／WhatsApp 整合，舊 Excel 資料遷移及培訓。先梳理流程再選型，系統項目 HK$50,000 起。";
 const IMAGE = CRM_ERP_PAGE.heroImage.src;
 
 const SHARE_IMAGE = {
@@ -48,7 +48,7 @@ export default function CrmErpPage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="CRM 及 ERP 系統導入"
+        name="香港 CRM 及 ERP 系統導入"
         description={DESCRIPTION}
         serviceType="CRM and ERP Implementation"
         image={IMAGE}
@@ -56,7 +56,7 @@ export default function CrmErpPage() {
         faqs={CRM_ERP_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <CrmErpContent extras={getServiceExtras("crm-erp")} />
+      <CrmErpContent extras={getServiceExtras("crm-erp", CRM_ERP_PAGE.heroImage.src)} />
     </>
   );
 }

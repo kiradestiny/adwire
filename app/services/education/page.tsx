@@ -69,7 +69,7 @@ export default function EducationServicePage() {
         faqs={EDUCATION_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <EducationServiceContent extras={getServiceExtras("education")} />
+      <EducationServiceContent extras={getServiceExtras("education", EDUCATION_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -55,7 +55,7 @@ function SectionHead({ eyebrow, title, intro, light }: { eyebrow?: string; title
 
 // ─── 1. Hero ──────────────────────────────────────────────────────────
 
-function Hero({ d }: { d: ServicePageData }) {
+function Hero({ d, heroSrcSet }: { d: ServicePageData; heroSrcSet?: string }) {
   return (
     <section className="pt-28 md:pt-32 pb-16 md:pb-20 bg-[#0f4c81] text-white relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -134,6 +134,8 @@ function Hero({ d }: { d: ServicePageData }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={d.heroImage.src}
+                srcSet={heroSrcSet}
+                sizes={heroSrcSet ? "(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 94vw" : undefined}
                 alt={d.heroImage.alt}
                 width={1600}
                 height={900}
@@ -1254,7 +1256,7 @@ export default function ServicePage({ data, afterProblems, afterHow, afterPricin
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      <Hero d={data} />
+      <Hero d={data} heroSrcSet={extras?.heroSrcSet} />
       <TrustBar d={data} />
       <SubNav whatsapp={data.whatsappMessage} />
       <FitCheck d={data} extras={extras} />

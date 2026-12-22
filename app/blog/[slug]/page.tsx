@@ -15,9 +15,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { articleEditorial } from "@/lib/threads-editorial";
 import { buildSrcSet } from "@/lib/imageVariants";
-import { resolveCanonicalSlug } from "@/lib/blog-canonical";
+import { isCanonicalSlug, resolveCanonicalSlug } from "@/lib/blog-canonical";
 import { getWhatsAppUrl } from "@/lib/site-config";
 import { topicOf, type BlogTopicId } from "@/lib/blog-topics";
+import { getArticleServices } from "@/lib/article-service-owner";
 
 // 文章側欄「熱門服務」：同文章主題最相關的服務排先（AI 及自動化為主力），全部用 trailing slash 避免轉址
 const SIDEBAR_SERVICES = [
@@ -30,9 +31,12 @@ const SIDEBAR_SERVICES = [
   { href: "/services/china-market/", label: "中國市場推廣", topic: "china" },
 ] as const;
 
-function relatedServices(category: string) {
+function relatedServices(slug: string, category: string): { href: string; label: string }[] {
   const t: BlogTopicId = topicOf(category);
-  return [...SIDEBAR_SERVICES].sort((a, b) => Number(b.topic === t) - Number(a.topic === t));
+  const generic = [...SIDEBAR_SERVICES].sort((a, b) => Number(b.topic === t) - Number(a.topic === t));
+  const owned = (getArticleServices(slug) ?? []).map(({ href, name }) => ({ href, label: name }));
+  const seen = new Set(owned.map((o) => o.href));
+  return [...owned, ...generic.filter((g) => !seen.has(g.href))].slice(0, SIDEBAR_SERVICES.length);
 }
 import {
   buildTocAndInjectIds,
@@ -366,17 +370,18 @@ export default async function BlogPost({
   const relatedScore = (p: { category: string; tags?: string[] }) =>
     (p.category === post.category ? 3 : 0) +
     (p.tags || []).filter((t) => postTags.has(t.toLowerCase())).length;
-  const relatedPosts = allPosts
-    .filter((p) => p.id !== post.id && relatedScore(p) > 0)
+  // 已 301 去另一篇嘅舊文章唔好再推介，避免內鏈行多一次轉址
+  const allSlugs = allPosts.map((p) => p.slug);
+  const linkable = allPosts.filter((p) => p.id !== post.id && isCanonicalSlug(p.slug, allSlugs));
+  const relatedPosts = linkable
+    .filter((p) => relatedScore(p) > 0)
     .sort((a, b) => relatedScore(b) - relatedScore(a) || Math.abs(a.id - post.id) - Math.abs(b.id - post.id))
     .slice(0, 4);
 
   // 如果相關文章少於 3 篇，補上其他分類的最新文章
   if (relatedPosts.length < 4) {
-    const otherPosts = allPosts
-      .filter(
-        (p) => p.id !== post.id && !relatedPosts.find((rp) => rp.id === p.id)
-      )
+    const otherPosts = linkable
+      .filter((p) => !relatedPosts.find((rp) => rp.id === p.id))
       .slice(0, 4 - relatedPosts.length);
     relatedPosts.push(...otherPosts);
   }
@@ -549,7 +554,7 @@ export default async function BlogPost({
                         <TableOfContents toc={toc} />
 
                         {/* 服務條：把 blog 流量接到對應服務頁（2026-11-14）*/}
-                        <BlogServiceStrip topic={topicOf(post.category)} />
+                        <BlogServiceStrip slug={post.slug} topic={topicOf(post.category)} />
 
                         {/* 文章內容（已注入 heading id、目錄 anchor 及中段 CTA）*/}
             {sections.map((section,index) => (
@@ -713,7 +718,7 @@ export default async function BlogPost({
                   <Tag size={18} className="text-[#f5a623]" /> 熱門服務
                 </h4>
                 <ul className="space-y-3">
-                  {relatedServices(post.category).map(({ href, label }) => (
+                  {relatedServices(post.slug, post.category).map(({ href, label }) => (
                     <li key={href}>
                       <Link
                         href={href}

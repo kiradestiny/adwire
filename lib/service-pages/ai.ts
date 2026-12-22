@@ -2,7 +2,7 @@ import {
   Headset, FolderSearch, FileText, ShieldAlert, MessageSquareCode, Database, Workflow,
   UserCheck, Lock, FileCode,
 } from "lucide-react";
-import { AI_FAQS } from "@/lib/service-faqs";
+import { AI_FAQS } from "@/lib/service-faqs/ai";
 import type { ServicePageData } from "./types";
 
 export const AI_PAGE: ServicePageData = {

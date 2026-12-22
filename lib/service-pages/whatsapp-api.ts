@@ -1,7 +1,7 @@
 import {
   MessageCircle, Bot, Users, Bell, Database, BarChart3, Clock3, Inbox, UserX, Link2,
 } from "lucide-react";
-import { WHATSAPP_API_FAQS } from "@/lib/service-faqs";
+import { WHATSAPP_API_FAQS } from "@/lib/service-faqs/whatsapp-api";
 import type { ServicePageData } from "./types";
 
 /**
@@ -16,7 +16,7 @@ export const WHATSAPP_API_PAGE: ServicePageData = {
   key: "whatsapp-api",
   crumb: "WhatsApp Business API",
   eyebrow: "WhatsApp API・自動回覆・Chatbot",
-  h1: ["WhatsApp Business API", "查詢唔再漏，跟進有記錄"],
+  h1: ["WhatsApp Business API 香港設定", "查詢唔再漏，跟進有記錄"],
   lead:
     "ADWire 是香港葵芳的營銷及 AI 系統公司，幫企業設定 WhatsApp Business API：多人共用同一個號碼、自動回覆及分流、預約提醒、與 CRM 或網店對接，並追蹤每個查詢來自哪個廣告。適合每日查詢多、Business App 已經應付唔到的團隊。",
   promises: [

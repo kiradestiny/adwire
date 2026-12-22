@@ -2,7 +2,7 @@ import {
   Users, MessageSquareWarning, LineChart, Sprout, Crown, PartyPopper, Search, ClipboardList,
   PenTool, BarChart3, ShieldCheck, Handshake,
 } from "lucide-react";
-import { KOL_FAQS } from "@/lib/service-faqs";
+import { KOL_FAQS } from "@/lib/service-faqs/kol";
 import type { ServicePageData } from "./types";
 
 /**
@@ -14,9 +14,9 @@ export const KOL_PAGE: ServicePageData = {
   key: "kol",
   crumb: "KOL 網紅營銷",
   eyebrow: "KOL 配對・微網紅種草・活動出席・小紅書",
-  h1: ["KOL 推廣及網紅營銷", "配對真受眾，而不只是睇粉絲數"],
+  h1: ["香港 KOL 推廣及網紅營銷公司", "配對真受眾，而不只是睇粉絲數"],
   lead:
-    "我們按產品及目標受眾配對香港 KOL 及微網紅，分析粉絲真實度、互動率及受眾重疊，再與 KOL 共創內容及追蹤成效。由幾十位微網紅種草，到頭部 KOL 品牌大使，都可以安排。",
+    "無論是新品 KOL 宣傳、開業推廣還是長期品牌合作，我們按產品及目標受眾配對香港 KOL 及微網紅，分析粉絲真實度、互動率及受眾重疊，再與 KOL 共創內容及追蹤成效。由幾十位微網紅種草，到頭部 KOL 品牌大使，都可以安排。",
   promises: [
     "配對前先分析粉絲真偽、年齡性別及過往合作表現",
     "內容團隊協助審稿，保留 KOL 個人風格又講清品牌訊息",

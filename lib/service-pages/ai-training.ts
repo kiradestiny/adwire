@@ -1,7 +1,7 @@
 import {
   GraduationCap, Bot, Workflow, ShieldCheck, Users, FileText, HelpCircle, Clock3, Split,
 } from "lucide-react";
-import { AI_TRAINING_FAQS } from "@/lib/service-faqs";
+import { AI_TRAINING_FAQS } from "@/lib/service-faqs/ai-training";
 import type { ServicePageData } from "./types";
 
 /**

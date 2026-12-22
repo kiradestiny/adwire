@@ -67,7 +67,7 @@ export default function HealthcareServicePage() {
         faqs={HEALTHCARE_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <HealthcareServiceContent extras={getServiceExtras("healthcare")} />
+      <HealthcareServiceContent extras={getServiceExtras("healthcare", HEALTHCARE_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { SERVICES_OVERVIEW_FAQS } from "@/lib/service-faqs";
+import { SERVICES_OVERVIEW_FAQS } from "@/lib/service-faqs/services-overview";
 
 /**
  * 服務總覽 `/services/`

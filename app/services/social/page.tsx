@@ -14,9 +14,9 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "社交媒體代管服務｜IG・FB・小紅書",
+  title: "香港社交媒體管理公司｜IG、FB、小紅書代管 HK$8,000／月起",
   description:
-    "內容企劃、視覺設計、社群互動及數據分析的社交媒體代管服務，覆蓋 Instagram、Facebook、LinkedIn、小紅書及 Threads，並提供內容日曆及每月成效報告。",
+    "香港社交媒體管理公司 ADWire：代管 Instagram、Facebook、小紅書、LinkedIn 及 Threads，包括內容企劃、文案、設計、Reels、回覆 Inbox 及每月成效報告。月費 HK$8,000 起。",
   keywords: [
     "社交媒體代管香港",
     "Social Media Agency HK",
@@ -39,8 +39,9 @@ export const metadata: Metadata = {
     canonical: "/services/social/",
   },
   openGraph: {
-    title: "社交媒體代管服務",
-    description: "內容企劃、視覺設計、社群互動及數據分析，覆蓋 IG、Facebook、LinkedIn、小紅書及 Threads。",
+    title: "香港社交媒體管理公司｜IG、FB、小紅書代管 HK$8,000／月起",
+    description:
+    "香港社交媒體管理公司 ADWire：代管 Instagram、Facebook、小紅書、LinkedIn 及 Threads，包括內容企劃、文案、設計、Reels、回覆 Inbox 及每月成效報告。月費 HK$8,000 起。",
     url: "https://adwire.com.hk/services/social/",
     siteName: "ADWire Agency",
     images: [SHARE_IMAGE],
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "社交媒體代管服務 | ADWire Agency 香港",
+    title: "香港社交媒體管理公司｜IG、FB、小紅書代管 HK$8,000／月起",
     description:
-      "香港一站式社交媒體代管：IG / FB / 小紅書代營運，基礎方案 HK$8,000/月起。",
+    "香港社交媒體管理公司 ADWire：代管 Instagram、Facebook、小紅書、LinkedIn 及 Threads，包括內容企劃、文案、設計、Reels、回覆 Inbox 及每月成效報告。月費 HK$8,000 起。",
     images: [SHARE_IMAGE.url],
   },
 };
@@ -66,7 +67,7 @@ export default function SocialServicePage() {
     <>
       <ServicePageJsonLd
         path="/services/social/"
-        name="社交媒體代管"
+        name="香港社交媒體管理"
         description="社交媒體代管：內容企劃、文案、視覺設計、Reels、Inbox 回覆及每月數據報告，覆蓋 IG、Facebook、小紅書、LinkedIn 及 Threads。月費 HK$8,000 起。"
         serviceType="Social Media Management"
         image={`https://adwire.com.hk${SOCIAL_PAGE.heroImage.src}`}
@@ -75,7 +76,7 @@ export default function SocialServicePage() {
         offers={OFFERS}
         areaServed={["Hong Kong", "Greater Bay Area"]}
       />
-      <SocialServiceContent extras={getServiceExtras("social")} />
+      <SocialServiceContent extras={getServiceExtras("social", SOCIAL_PAGE.heroImage.src)} />
     </>
   );
 }

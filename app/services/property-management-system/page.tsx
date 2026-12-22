@@ -50,7 +50,7 @@ export default function PropertyManagementSystemPage() {
         faqs={PROPERTY_MANAGEMENT_SYSTEM_FAQS}
         areaServed={["Hong Kong"]}
       />
-      <PropertyManagementSystemContent extras={getServiceExtras("property-management-system")} />
+      <PropertyManagementSystemContent extras={getServiceExtras("property-management-system", PROPERTY_MANAGEMENT_SYSTEM_PAGE.heroImage.src)} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import {
   Copy, FileText, Receipt, RefreshCcw, ClipboardList, Workflow, Plug, Bell, ShieldCheck,
   BookOpen,
 } from "lucide-react";
-import { AUTOMATION_FAQS } from "@/lib/service-faqs";
+import { AUTOMATION_FAQS } from "@/lib/service-faqs/automation";
 import type { ServicePageData } from "./types";
 
 /**

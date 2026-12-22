@@ -6,9 +6,9 @@ import { WEB_FAQS } from "@/lib/service-faqs";
 import { WEB_PAGE } from "@/lib/service-pages/web";
 
 const PATH = "/services/web/";
-const TITLE = "香港網頁設計公司｜做一個會帶來查詢的網站";
+const TITLE = "香港網頁設計公司｜網站設計及網頁製作 HK$8,000 起";
 const DESCRIPTION =
-  "網站有人睇但沒有查詢？ADWire 做企業官網、Landing Page 及電商網站，由轉換結構、速度到 SEO 一併規劃。形象網站 HK$8,000 起，價錢及交付內容寫明。";
+  "香港網頁設計公司 ADWire：網站設計、網頁製作、Landing Page 及電商網站，由內容結構、速度到 SEO 一併規劃。形象網站 HK$8,000 起，價錢及交付內容寫明，網域、主機及原始碼歸你所有。";
 const IMAGE = "https://assets.adwire.com.hk/services/web-visitors-to-enquiries.jpg";
 
 const OFFERS: ServiceOffer[] = [
@@ -52,7 +52,7 @@ export default function WebServicePage() {
     <>
       <ServicePageJsonLd
         path={PATH}
-        name="網頁設計及網站開發"
+        name="香港網頁設計及網站製作"
         description={DESCRIPTION}
         serviceType="Web Design and Development"
         image={IMAGE}
@@ -60,7 +60,7 @@ export default function WebServicePage() {
         faqs={WEB_FAQS}
         offers={OFFERS}
       />
-      <WebServiceContent extras={getServiceExtras("web")} />
+      <WebServiceContent extras={getServiceExtras("web", WEB_PAGE.heroImage.src)} />
     </>
   );
 }

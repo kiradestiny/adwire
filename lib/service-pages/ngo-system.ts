@@ -1,7 +1,7 @@
 import {
   Users, CalendarCheck, HeartHandshake, ClipboardList, Globe, ShieldCheck, FileText, Clock3, Split, Wrench,
 } from "lucide-react";
-import { NGO_SYSTEM_FAQS } from "@/lib/service-faqs";
+import { NGO_SYSTEM_FAQS } from "@/lib/service-faqs/ngo-system";
 import type { ServicePageData } from "./types";
 
 /**

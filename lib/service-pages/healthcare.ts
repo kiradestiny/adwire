@@ -2,7 +2,7 @@ import {
   CalendarCheck, Lock, Receipt, Database, ClipboardList, PenTool, Code2, ShieldCheck,
   CheckCircle2, Globe, Stethoscope, Plug, Leaf,
 } from "lucide-react";
-import { HEALTHCARE_FAQS } from "@/lib/service-faqs";
+import { HEALTHCARE_FAQS } from "@/lib/service-faqs/healthcare";
 import type { ServicePageData } from "./types";
 
 /**
