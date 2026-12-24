@@ -125,6 +125,10 @@ test("extractSiteSignals + buildBaselineReport splits SEO & GEO recommendations 
     sitemapStatus: 404,
     sitemapText: "",
     llmsStatus: 404,
+    llmsText: "",
+    robotsContentType: "text/plain",
+    llmsContentType: "text/plain",
+    variantIssues: [],
   });
   const rep = buildBaselineReport(sig);
   assert.equal(rep.signals.cms, "WordPress");
@@ -165,6 +169,10 @@ test("mergeAiAnalysis cleanly merges split SEO/GEO recommendations and falls bac
       sitemapStatus: 200,
       sitemapText: "<urlset><url><loc>https://adwire.com.hk/</loc></url></urlset>",
       llmsStatus: 200,
+      llmsText: "",
+      robotsContentType: "text/plain",
+      llmsContentType: "text/plain",
+      variantIssues: [],
     })
   );
   const broken = mergeAiAnalysis(base, "not json at all", "test-model");

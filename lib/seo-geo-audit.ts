@@ -9,16 +9,25 @@
  *   4. 明確拆分「SEO 改善建議」與「GEO（AI 搜尋）改善建議」，方便企業管理層與跟進團隊直接執行。
  */
 
+import { decodeEntities, isPlainTextFile, isXmlSitemap, readTags, type VariantIssue } from "./site-crawl.ts";
+import { type ModelAttempt, type ModelUsage } from "./openrouter.ts";
+
 export const SEOGEO_LIMITS = {
   website: 160,
   phone: 40,
   email: 120,
   /** 同一網址快取 6 小時，平衡實時性與 API 成本 */
   domainCacheSeconds: 60 * 60 * 6,
-  /** 相同「網址＋電話＋電郵」重複檢測攔截期：30 日 */
-  dedupSeconds: 60 * 60 * 24 * 30,
-  /** 每 IP 每日最多 5 次新掃描（防刷） */
+  /** AI 未能運作時，報告只快取 30 分鐘，回復後可盡快重做 */
+  noAiCacheSeconds: 60 * 30,
+  /** 同一「網址＋電話＋電郵」24 小時內直接顯示上次報告，之後可以重測 */
+  ownReportSeconds: 60 * 60 * 24,
+  /** 失敗結果短暫記住，避免連續重試不停衝擊對方網站 */
+  failCacheSeconds: 60 * 10,
+  /** 每 IP 每日最多 5 次成功新掃描（失敗唔計） */
   perIpPerDay: 5,
+  /** 每 IP 每日最多嘗試次數（包括失敗，防止濫用） */
+  attemptsPerIpPerDay: 20,
   /** 全站每日次數安全兜底（配合每日 US$1 預算硬上限） */
   defaultDailyCap: 120,
   hardMaxDaily: 300,
@@ -28,19 +37,17 @@ export const SEOGEO_LIMITS = {
   maxHtmlBytes: 1_500_000,
 } as const;
 
-export const DEFAULT_AUDIT_MODEL = "google/gemini-2.5-flash";
-export const FALLBACK_AUDIT_MODEL = "openai/gpt-4o-mini";
-
-/** 模型每 100 萬 tokens 保守估算費率（美元，含 20% 安全緩衝） */
+/** 模型每 100 萬 tokens 保守估算費率（美元）；OpenRouter 有回傳實際費用時以實際為準 */
 const MODEL_PRICING_PER_M: Record<string, { input: number; output: number }> = {
-  "google/gemini-2.5-flash": { input: 0.36, output: 3.0 },
-  "openai/gpt-4o-mini": { input: 0.18, output: 0.72 },
+  "deepseek/deepseek-v4.1-flash-1214": { input: 0.06, output: 0.6 },
+  "z-ai/glm-5.3-flash": { input: 0.1, output: 0.4 },
+  "qwen/qwen4-35b-a3b": { input: 0.05, output: 0.36 },
   default: { input: 0.5, output: 3.0 },
 };
 
 export function estimateCallMicroUsd(
   model: string,
-  usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number; total_cost?: number }
+  usage?: ModelUsage
 ): number {
   const directCost =
     typeof usage?.cost === "number" && Number.isFinite(usage.cost) && usage.cost > 0
@@ -122,7 +129,7 @@ export function normaliseAuditTarget(input: string): { host: string; url: string
     const cleanPath = u.pathname && u.pathname !== "/" ? u.pathname : "/";
     return {
       host: host.replace(/^www\./, ""),
-      url: `https://${host}${cleanPath}`,
+      url: `https://${host}${cleanPath}${u.search}`,
     };
   } catch {
     return null;
@@ -167,6 +174,11 @@ export interface RawCrawlData {
   sitemapStatus: number;
   sitemapText: string;
   llmsStatus: number;
+  llmsText: string;
+  robotsContentType: string;
+  llmsContentType: string;
+  /** www／非 www／http 入口檢查結果 */
+  variantIssues: VariantIssue[];
 }
 
 export interface SiteSignals {
@@ -210,6 +222,7 @@ export interface SiteSignals {
   hasWhatsApp: boolean;
   hasAnalyticsOrGtm: boolean;
   tracking: TrackingSignals;
+  variantIssues: VariantIssue[];
 }
 
 export interface AuditFinding {
@@ -241,6 +254,8 @@ export interface SeoGeoAuditReport {
   scannedAt: string;
   model: string;
   aiEnhanced: boolean;
+  /** 需要話畀訪客知嘅情況，例如自動改用 www 版本 */
+  notice?: string;
   seoScore: number;
   geoScore: number;
   overallScore: number;
@@ -333,14 +348,7 @@ export function parseRobotsForBots(robotsText: string, hasRobots: boolean): {
 }
 
 function stripTags(s: string): string {
-  return s
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+  return decodeEntities(s.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
 export function detectCms(html: string, serverHeader: string, xPoweredBy: string): {
@@ -350,12 +358,16 @@ export function detectCms(html: string, serverHeader: string, xPoweredBy: string
 } {
   const lower = html.toLowerCase();
   const hints: string[] = [];
+  const generator = readTags(html, "meta")
+    .filter((m) => m.name?.toLowerCase() === "generator")
+    .map((m) => m.content?.toLowerCase() ?? "")
+    .join(" ");
 
   if (
     lower.includes("/wp-content/") ||
     lower.includes("/wp-includes/") ||
     lower.includes("wp-json") ||
-    /name=["']generator["'][^>]*wordpress/i.test(html)
+    generator.includes("wordpress")
   ) {
     if (lower.includes("elementor")) hints.push("Elementor");
     if (lower.includes("woocommerce")) hints.push("WooCommerce");
@@ -366,7 +378,7 @@ export function detectCms(html: string, serverHeader: string, xPoweredBy: string
     return { cms: "WordPress", hints, isLegacyOrHeavy: true };
   }
 
-  if (lower.includes("wixstatic.com") || lower.includes("wix-warmup-data") || /generator[^>]*wix/i.test(html)) {
+  if (lower.includes("wixstatic.com") || lower.includes("wix-warmup-data") || generator.includes("wix")) {
     return { cms: "Wix", hints: ["Wix 建站平台"], isLegacyOrHeavy: true };
   }
 
@@ -382,7 +394,7 @@ export function detectCms(html: string, serverHeader: string, xPoweredBy: string
     return { cms: "Squarespace", hints: ["Squarespace"], isLegacyOrHeavy: true };
   }
 
-  if (lower.includes("astro-island") || /name=["']generator["'][^>]*astro/i.test(html)) {
+  if (lower.includes("astro-island") || generator.includes("astro")) {
     return { cms: "Astro", hints: ["現代高速靜態架構"], isLegacyOrHeavy: false };
   }
 
@@ -484,40 +496,32 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   const titleM = head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleM ? stripTags(titleM[1]) : "";
 
-  const metaDescM =
-    head.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i) ||
-    head.match(/<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i);
-  const metaDescription = metaDescM ? stripTags(metaDescM[1]) : "";
+  const metas = readTags(head, "meta");
+  const metaContent = (name: string) =>
+    metas.find((m) => m.name?.trim().toLowerCase() === name && m.content?.trim())?.content.replace(/\s+/g, " ").trim() ?? "";
+  const metaDescription = metaContent("description");
+  const relOf = (l: Record<string, string>) => (l.rel ?? "").toLowerCase().split(/\s+/);
+  const canonicalUrl = readTags(head, "link").find((l) => relOf(l).includes("canonical"))?.href?.trim() ?? "";
 
-  const canonicalM =
-    head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i) ||
-    head.match(/<link\b[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["']/i);
-  const canonicalUrl = canonicalM ? canonicalM[1].trim() : "";
+  const hasViewport = Boolean(metaContent("viewport"));
+  const hasNoindex = ["robots", "googlebot"].some((n) => /\b(?:noindex|none)\b/i.test(metaContent(n)));
 
-  const hasViewport = /<meta\b[^>]*name=["']viewport["']/i.test(head);
-  const robotsMetaM =
-    head.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i) ||
-    head.match(/<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["']robots["']/i);
-  const hasNoindex = Boolean(robotsMetaM && /noindex/i.test(robotsMetaM[1]));
-
-  const langM = html.match(/<html\b[^>]*lang=["']([^"']+)["']/i);
-  const lang = langM ? langM[1].trim() : "";
-  const hasOgTags = /property=["']og:title["']/i.test(head);
+  const lang = readTags(html, "html")[0]?.lang?.trim() ?? "";
+  const hasOgTags = metas.some((m) => m.property?.toLowerCase() === "og:title" || m.name?.toLowerCase() === "og:title");
 
   const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
   const firstH1 = h1Matches[0] ? stripTags(h1Matches[0][1]).slice(0, 120) : "";
   const h2Count = (html.match(/<h2\b/gi) || []).length;
 
   const scriptCount = (html.match(/<script\b/gi) || []).length;
-  const stylesheetCount = (html.match(/<link\b[^>]*rel=["']stylesheet["']/gi) || []).length;
+  const stylesheetCount = readTags(html, "link").filter((l) => relOf(l).includes("stylesheet")).length;
 
-  const imgTags = html.match(/<img\b[^>]*>/gi) || [];
+  const imgTags = readTags(html, "img");
   let imagesMissingAlt = 0;
   let webpCount = 0;
   for (const tag of imgTags) {
-    const altM = tag.match(/\balt=["']([^"']*)["']/i);
-    if (!altM || !altM[1].trim()) imagesMissingAlt++;
-    if (/\.webp|\.avif/i.test(tag)) webpCount++;
+    if (!tag.alt?.trim()) imagesMissingAlt++;
+    if (/\.webp|\.avif/i.test(Object.values(tag).join(" "))) webpCount++;
   }
   const webpRatioPct = imgTags.length > 0 ? Math.round((webpCount / imgTags.length) * 100) : 100;
 
@@ -532,7 +536,7 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   );
 
   const schemaSet = new Set<string>();
-  const ldBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const ldBlocks = [...html.matchAll(/<script\b[^>]*\btype\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)];
   const collectTypes = (node: unknown) => {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) {
@@ -555,16 +559,13 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
   }
 
   const { cms, hints, isLegacyOrHeavy } = detectCms(html, raw.serverHeader, raw.xPoweredBy);
-  const hasRobotsTxt = raw.robotsStatus >= 200 && raw.robotsStatus < 300 && raw.robotsText.trim().length > 5;
+  const hasRobotsTxt = isPlainTextFile({ status: raw.robotsStatus, text: raw.robotsText, contentType: raw.robotsContentType, challengeHeader: false });
   const { bots: aiBots, blocksAssets: robotsBlocksNextOrAssets } = parseRobotsForBots(raw.robotsText, hasRobotsTxt);
 
-  const isXmlSitemap =
-    raw.sitemapStatus >= 200 &&
-    raw.sitemapStatus < 300 &&
-    (/<urlset\b/i.test(raw.sitemapText) || /<sitemapindex\b/i.test(raw.sitemapText));
-  const sitemapUrlCount = isXmlSitemap ? (raw.sitemapText.match(/<loc>/gi) || []).length : 0;
+  const hasSitemap = isXmlSitemap(raw.sitemapStatus, raw.sitemapText);
+  const sitemapUrlCount = hasSitemap ? (raw.sitemapText.match(/<(?:\w+:)?loc>/gi) || []).length : 0;
 
-  const hasLlmsTxt = raw.llmsStatus >= 200 && raw.llmsStatus < 300;
+  const hasLlmsTxt = isPlainTextFile({ status: raw.llmsStatus, text: raw.llmsText, contentType: raw.llmsContentType, challengeHeader: false });
   const hasForm = /<form\b/i.test(bodyHtml);
   const hasWhatsApp = /wa\.me|api\.whatsapp\.com/i.test(bodyHtml);
   const tracking = detectTrackingSignals(html);
@@ -604,13 +605,14 @@ export function extractSiteSignals(raw: RawCrawlData): SiteSignals {
     hasRobotsTxt,
     robotsBlocksNextOrAssets,
     aiBots,
-    hasSitemap: isXmlSitemap,
+    hasSitemap,
     sitemapUrlCount,
     hasLlmsTxt,
     hasForm,
     hasWhatsApp,
     hasAnalyticsOrGtm,
     tracking,
+    variantIssues: raw.variantIssues,
   };
 }
 
@@ -629,6 +631,12 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
   } else {
     seo -= 15; geo -= 10;
     criticalGaps.push({ title: "未強制使用 HTTPS 加密", detail: "瀏覽器與搜尋引擎會將非 HTTPS 網站視為不安全，影響排名與訪客信任。", impact: "high" });
+  }
+
+  for (const v of signals.variantIssues) {
+    seo -= v.impact === "high" ? 8 : 4;
+    geo -= v.impact === "high" ? 6 : 3;
+    criticalGaps.push({ ...v });
   }
 
   if (signals.hasNoindex) {
@@ -694,7 +702,7 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
     doneWell.push({ title: `已部署 XML Sitemap（約 ${signals.sitemapUrlCount} 個索引項目）`, detail: "有助 Google 與 Bing 定期發現並收錄網站核心頁面。" });
   } else {
     seo -= 10; geo -= 10;
-    criticalGaps.push({ title: "未能讀取標準 /sitemap.xml", detail: "搜尋引擎與 AI 爬蟲缺乏完整頁面地圖，新服務頁與文章較難被快速收錄。", impact: "high" });
+    criticalGaps.push({ title: "未能找到 XML Sitemap", detail: "已檢查 /sitemap.xml 及 robots.txt 註明的位置。搜尋引擎與 AI 爬蟲缺乏完整頁面地圖，新服務頁與文章較難被快速收錄。", impact: "high" });
   }
 
   const blockedBots = signals.aiBots.filter((b) => b.status === "blocked");
@@ -870,6 +878,15 @@ export function buildBaselineReport(signals: SiteSignals, model = "deterministic
     overallScore >= 85 ? "A" : overallScore >= 68 ? "B" : overallScore >= 48 ? "C" : "D";
 
   // ── 分離式：SEO 改善建議 ─────────────────────────────────────────
+  if (signals.variantIssues.length > 0) {
+    seoRecommendations.push({
+      priority: "P0",
+      title: "統一網址入口（www／非 www／HTTPS）",
+      detail: "將所有版本以 301 永久轉址統一到同一個網址，確保直接輸入網域的訪客、搜尋引擎與 AI 爬蟲都能順利到達。",
+      serviceHref: "/services/web/",
+      serviceLabel: "了解網站技術支援",
+    });
+  }
   if (architectureUpgrade.recommended) {
     seoRecommendations.push({
       priority: "P0",
@@ -1042,6 +1059,7 @@ export function buildAiAuditPrompt(baseline: SeoGeoAuditReport): { system: strin
     hasForm: s.hasForm,
     hasWhatsApp: s.hasWhatsApp,
     tracking: s.tracking,
+    addressIssues: s.variantIssues,
     baselineSeoScore: baseline.seoScore,
     baselineGeoScore: baseline.geoScore,
   };
@@ -1053,9 +1071,10 @@ export function buildAiAuditPrompt(baseline: SeoGeoAuditReport): { system: strin
 1. 只能引用 JSON 內實測到的真實數據與現象，絕對不可捏造未檢測的內容（例如不要編造外鏈數、Google 排名或本地商家資料）。
 2. 關於 Meta Conversion API（CAPI）：若 tracking.hasMetaCapiSignals 為 false，必須如實說明「前端未見 sGTM／event_id 等 CAPI 線索，完整核實需檢查 Meta Events Manager」，不可斷言對方 100% 沒有伺服器端回傳。
 3. 必須將優化建議清楚分開兩大陣列：「seoRecommendations」（傳統搜尋引擎排名、速度、站內結構與 GA4／GTM／轉換碼追蹤）及「geoRecommendations」（AI 搜尋引用、Schema 結構化資料、AI 爬蟲開放、SSR 可讀性與直答內容結構），每組輸出 3 至 4 條具體、清晰、按優先級排列的建議。
-4. 若 cms 為 "WordPress" 或 "Wix" 或載入偏慢／外掛繁重，必須在 architectureUpgrade 中具體說明為何建議升級至 Astro（或 Next.js）現代高速架構（速度、資安維護費、SEO／GEO 爬蟲可讀性、保留 301 轉址）。
-5. 不可作「保證排名第一」「保證被所有 AI 推薦」等不實承諾；SEO 見效節奏可如實提及一般合規優化 3 個月見初步進展、6 個月曝光與點擊明顯上升。
-6. 只輸出合法純 JSON（不要 markdown code fence），格式必須完全符合：
+4. 若 addressIssues 不為空，必須在 criticalGaps 及 seoRecommendations 中提及；只可描述檢測程式實際收到的情況，不可猜測是哪間寄存商或防火牆造成。
+5. 若 cms 為 "WordPress" 或 "Wix" 或載入偏慢／外掛繁重，必須在 architectureUpgrade 中具體說明為何建議升級至 Astro（或 Next.js）現代高速架構（速度、資安維護費、SEO／GEO 爬蟲可讀性、保留 301 轉址）。
+6. 不可作「保證排名第一」「保證被所有 AI 推薦」等不實承諾；SEO 見效節奏可如實提及一般合規優化 3 個月見初步進展、6 個月曝光與點擊明顯上升。
+7. 只輸出合法純 JSON（不要 markdown code fence），格式必須完全符合：
 {
   "executiveSummary": "2至3句總結（含實測數據、SEO／GEO 得分與商業影響）",
   "doneWell": [{"title": "短標題", "detail": "基於實測事實的一兩句說明"}],
@@ -1154,6 +1173,9 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
     const seoRecommendations = parseActionList(parsed.seoRecommendations, baseline.seoRecommendations);
     const geoRecommendations = parseActionList(parsed.geoRecommendations, baseline.geoRecommendations);
     const actionPlan = [...seoRecommendations.slice(0, 2), ...geoRecommendations.slice(0, 2)];
+    // 入口網址問題係實測結果，一定要保留，唔可以因為 AI 冇提就消失
+    const pinned = baseline.signals.variantIssues.map((v) => ({ ...v }));
+    const aiGaps = parseFindings(parsed.criticalGaps, baseline.criticalGaps).filter((g) => !pinned.some((v) => v.title === g.title));
 
     return {
       ...baseline,
@@ -1161,7 +1183,7 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
       aiEnhanced: true,
       executiveSummary: execSum,
       doneWell: parseFindings(parsed.doneWell, baseline.doneWell),
-      criticalGaps: parseFindings(parsed.criticalGaps, baseline.criticalGaps),
+      criticalGaps: [...pinned, ...aiGaps].slice(0, 8),
       architectureUpgrade: arch,
       seoRecommendations,
       geoRecommendations,
@@ -1172,13 +1194,53 @@ export function mergeAiAnalysis(baseline: SeoGeoAuditReport, rawContent: string,
   }
 }
 
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/** 內部用：一行講清楚 AI 分析有冇運作，失敗就列出每個模型嘅原因。 */
+export function describeAiStatus(report: SeoGeoAuditReport, attempts: ModelAttempt[]): string {
+  const failed = attempts.filter((a) => a.result !== "ok").map((a) => `${a.model}（${a.result}）`).join("、");
+  if (report.aiEnhanced) return `AI 分析：正常，使用 ${report.model}${failed ? `；之前失敗：${failed}` : ""}`;
+  return `AI 分析：未能運作，今次只有規則檢測結果。${failed ? `失敗原因：${failed}` : "今次沒有嘗試紀錄（屬快取報告，或未設定 OPENROUTER_API_KEY）。"}`;
+}
+
+/** 掃描失敗時寄畀團隊嘅跟進電郵。 */
+export function buildFailedScanEmail(info: {
+  host: string;
+  url: string;
+  reason: string;
+  status: number;
+  phoneDisplay: string;
+  phoneKey: string;
+  email: string;
+}): { subject: string; html: string; text: string } {
+  const rows: [string, string][] = [
+    ["網站", info.url],
+    ["WhatsApp／電話", info.phoneDisplay || "未填寫"],
+    ["電郵", info.email || "未填寫"],
+    ["失敗原因", `${info.reason}（HTTP ${info.status || "沒有回應"}）`],
+  ];
+  const wa = info.phoneKey ? `https://wa.me/${info.phoneKey}` : "";
+  return {
+    subject: `【檢測失敗，請跟進】${info.host}`,
+    text: ["有訪客使用免費 SEO／GEO 檢測，但未能完成掃描，請人手跟進。", "", ...rows.map(([k, v]) => `${k}：${v}`)].join("\n"),
+    html: `<!doctype html><html lang="zh-HK"><body style="font-family:-apple-system,'PingFang HK','Microsoft JhengHei',sans-serif;color:#1e293b;padding:20px;">
+<h1 style="font-size:18px;color:#0f4c81;">免費檢測未能完成，請人手跟進</h1>
+${rows.map(([k, v]) => `<p style="margin:6px 0;font-size:14px;"><strong>${k}：</strong>${escapeHtml(v)}</p>`).join("\n")}
+${wa ? `<p style="margin-top:16px;"><a href="${wa}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;">WhatsApp 跟進客戶</a></p>` : ""}
+</body></html>`,
+  };
+}
+
 /** 產生寄給 info@adwire.com.hk 的精美完整分析報告 HTML 電郵（內嵌完整數據＋SEO/GEO 分類建議） */
 export function buildNotificationEmailHtml(
   report: SeoGeoAuditReport,
-  lead: { phoneDisplay: string; phoneKey: string; email: string; cached: boolean }
+  lead: { phoneDisplay: string; phoneKey: string; email: string; cached: boolean },
+  aiAttempts: ModelAttempt[] = [],
+  hasPdf = true
 ): string {
-  const esc = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = escapeHtml;
   const s = report.signals;
   const t = s.tracking;
 
@@ -1227,6 +1289,9 @@ export function buildNotificationEmailHtml(
           <div><strong>提交時間：</strong>${esc(new Date(report.scannedAt).toLocaleString("zh-HK", { timeZone: "Asia/Hong_Kong" }))}</div>
         </div>
       </div>
+
+      <p style="font-size:13px;line-height:1.6;margin:0 0 16px;color:${report.aiEnhanced ? "#166534" : "#b91c1c"};">${esc(describeAiStatus(report, aiAttempts))}</p>
+      <p style="font-size:13px;line-height:1.6;margin:0 0 16px;color:#475569;">${hasPdf ? "附件 PDF 不含客戶聯絡資料，可直接轉發給客戶。" : "今次未能製作 PDF 附件，請以本電郵內容為準。"}${report.notice ? `<br>${esc(report.notice)}` : ""}</p>
 
       <!-- 核心得分 -->
       <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:18px;border-collapse:separate;border-spacing:10px 0;">

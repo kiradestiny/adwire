@@ -462,10 +462,9 @@ export default function SeoGeoChecker() {
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
   const [website2, setWebsite2] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "done" | "duplicate" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [stepIdx, setStepIdx] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
-  const [dupHost, setDupHost] = useState("");
   const [report, setReport] = useState<SeoGeoAuditReport | null>(null);
   const [cached, setCached] = useState(false);
 
@@ -534,7 +533,6 @@ export default function SeoGeoChecker() {
 
     setStatus("loading");
     setErrorMsg("");
-    setDupHost("");
     setReport(null);
 
     try {
@@ -551,14 +549,7 @@ export default function SeoGeoChecker() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 409 || data.duplicate) {
-        setStatus("duplicate");
-        setDupHost(data.host || url.trim());
-        setErrorMsg(
-          data.message ||
-            "你之前已經檢測過此網站。如需進一步了解優化方案或索取詳細報價，歡迎直接 WhatsApp 我們查詢。"
-        );
-      } else if (!res.ok || !data.success) {
+      if (!res.ok || !data.success) {
         setStatus("error");
         setErrorMsg(data.message || "掃描暫時未能完成，請稍後再試或直接 WhatsApp 我們免費人手檢測。");
       } else {
@@ -663,29 +654,6 @@ export default function SeoGeoChecker() {
           </div>
         )}
 
-        {status === "duplicate" && (
-          <div className="mt-5 rounded-2xl bg-amber-50 border-2 border-[#f5a623] p-5 space-y-3" role="status">
-            <p className="text-base font-bold text-[#0f4c81]">你之前已經檢測過此網站</p>
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">{errorMsg}</p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href={getWhatsAppUrl(`你好 ADWire，我之前用免費工具檢測過 ${dupHost}，想進一步了解改善方案同報價。`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-full text-sm sm:text-base font-bold hover:bg-[#1fb858] transition-colors"
-              >
-                <MessageCircle size={18} /> 直接 WhatsApp 我哋查詢
-              </a>
-              <Link
-                href="/contact/"
-                className="inline-flex items-center gap-2 bg-[#0f4c81] text-white px-6 py-3 rounded-full text-sm sm:text-base font-bold hover:bg-[#0d3f6b] transition-colors"
-              >
-                <FileText size={16} /> 預約 30 分鐘免費解讀
-              </Link>
-            </div>
-          </div>
-        )}
-
         {status === "error" && (
           <div className="mt-5 rounded-2xl bg-red-50 border border-red-200 p-4 text-sm sm:text-base text-red-700 space-y-2.5" role="alert">
             <p>{errorMsg}</p>
@@ -721,8 +689,10 @@ export default function SeoGeoChecker() {
                 </div>
                 <p className="text-sm sm:text-base text-blue-100 mt-2">
                   架構：{report.signals.cms} ｜ 回應：{report.signals.ttfbMs} ms ｜ 掃描：{new Date(report.scannedAt).toLocaleString("zh-HK")}
-                  {cached ? "（快取）" : ""}
                 </p>
+                {cached && (
+                  <p className="text-sm sm:text-base text-blue-100 mt-1">這是最近一次的檢測結果；如果剛更新了網站，請於 24 小時後再檢測。</p>
+                )}
               </div>
               <button
                 type="button"
@@ -735,6 +705,11 @@ export default function SeoGeoChecker() {
             <p className="mt-5 text-base text-white leading-relaxed bg-[#165a96] rounded-xl p-4 border border-[#3b82b6]">
               {report.executiveSummary}
             </p>
+            {report.notice && (
+              <p className="mt-3 text-base text-[#0f4c81] font-bold leading-relaxed bg-[#fff4dc] rounded-xl p-4 border border-[#f5a623]">
+                {report.notice}
+              </p>
+            )}
           </div>
 
           <div className="p-6 md:p-8 space-y-7 bg-[#fafcff] print:bg-white print:p-4 print:space-y-5">

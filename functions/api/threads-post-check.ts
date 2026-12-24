@@ -10,9 +10,8 @@
 
 import { validateSubmissionEnvelope, verifyHumanToken } from "../../lib/form-security.ts";
 import { hkDateKey } from "../../lib/ai-visibility.ts";
+import { buildModelChain, runModelChain } from "../../lib/openrouter.ts";
 import {
-  DEFAULT_AUDIT_MODEL,
-  FALLBACK_AUDIT_MODEL,
   cleanInput,
   estimateCallMicroUsd,
   normaliseEmail,
@@ -55,7 +54,6 @@ interface PagesContext {
   env: Env;
 }
 
-const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const AUTHORS: PostAuthor[] = ["brand", "personal", "koc"];
 const GOALS: PostGoal[] = ["discussion", "awareness", "enquiry"];
 
@@ -75,49 +73,6 @@ function bounded(raw: string | undefined, def: number, hardMax: number, scale = 
 async function sha256Hex(input: string): Promise<string> {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
   return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-async function callOpenRouter(env: Env, model: string, system: string, user: string): Promise<{ content: string | null; microUsd: number }> {
-  if (!env.OPENROUTER_API_KEY) return { content: null, microUsd: 0 };
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 25_000);
-  try {
-    const res = await fetch(OPENROUTER_URL, {
-      method: "POST",
-      signal: ctrl.signal,
-      headers: {
-        Authorization: `Bearer ${env.OPENROUTER_API_KEY.trim()}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://adwire.com.hk",
-        "X-Title": "ADWire Threads Post Check",
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.5,
-        max_tokens: 1400,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
-    });
-    if (!res.ok) {
-      console.error("[threads-post-check] OpenRouter HTTP", res.status, model);
-      return { content: null, microUsd: 0 };
-    }
-    const data = (await res.json()) as {
-      choices?: { message?: { content?: string } }[];
-      usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number; total_cost?: number };
-    };
-    const content = data.choices?.[0]?.message?.content ?? null;
-    return { content, microUsd: content ? estimateCallMicroUsd(model, data.usage) : 0 };
-  } catch (e) {
-    console.error("[threads-post-check] OpenRouter error", (e as Error)?.name, model);
-    return { content: null, microUsd: 0 };
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function notify(env: Env, subject: string, html: string, replyTo: string): Promise<void> {
@@ -222,16 +177,20 @@ export async function onRequestPost({ request, env }: PagesContext): Promise<Res
 
   if (!advice && env.OPENROUTER_API_KEY) {
     const { system, user } = buildPostAiPrompt(text, report, { industry, author, goal });
-    const primary = cleanInput(env.THREADS_CHECK_MODEL, 80) || DEFAULT_AUDIT_MODEL;
-    let spent = 0;
-    let res = await callOpenRouter(env, primary, system, user);
-    spent += res.microUsd;
-    advice = res.content ? parsePostAiAdvice(res.content, primary) : null;
-    if (!advice && primary !== FALLBACK_AUDIT_MODEL) {
-      res = await callOpenRouter(env, FALLBACK_AUDIT_MODEL, system, user);
-      spent += res.microUsd;
-      advice = res.content ? parsePostAiAdvice(res.content, FALLBACK_AUDIT_MODEL) : null;
-    }
+    const ai = await runModelChain<PostAiAdvice>({
+      apiKey: env.OPENROUTER_API_KEY,
+      models: buildModelChain(cleanInput(env.THREADS_CHECK_MODEL, 80)),
+      title: "ADWire Threads Post Check",
+      logTag: "threads-post-check",
+      system,
+      user,
+      temperature: 0.5,
+      maxTokens: 1_800,
+      parse: parsePostAiAdvice,
+      estimateMicroUsd: estimateCallMicroUsd,
+    });
+    advice = ai.value;
+    const spent = ai.microUsd;
     if (kv) {
       try {
         if (spent > 0) {
