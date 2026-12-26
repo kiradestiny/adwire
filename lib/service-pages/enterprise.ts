@@ -126,9 +126,9 @@ export const ENTERPRISE_PAGE: ServicePageData = {
 
   proof: {
     title: "企業客戶及系統項目",
-    intro: "以下是可公開參考的企業及系統項目；部分上市公司、集團及國際品牌項目因保密要求不作公開。",
+    intro: "Rakuten 等為我們的直接客戶；部分上市公司及集團項目因保密要求不作公開。",
     items: [
-      { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 國際物流官網重塑", industry: "國際物流 / B2B 集團", stat: "30+25", statLabel: "設計素材＋企業影片", scope: "整站品牌重塑、企業官網設計、LinkedIn 內容管理、30 份設計素材及 25 條企業影片交付。" },
+      { title: "Rakuten 樂天（直接客戶）", industry: "網購平台", stat: "直接客戶", statLabel: "Google 及 Meta 廣告", scope: "Google 搜尋、YouTube、GDN 廣告，配合 Meta 品牌認知及銷售廣告。" },
       { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
     ],
   },

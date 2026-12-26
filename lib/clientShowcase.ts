@@ -413,9 +413,27 @@ export const clientShowcase: ClientShowcase[] = [
     featured: true,
     caseStudySlug: "tongqujia-local-seo",
   },
+  // 2026-12-14 負責人確認可公開：樂天為直接客戶，只寫服務範圍，不寫 GMV 或任何成效百分比（客戶未公開）
+  {
+    no: 26, slug: "rakuten",
+    name: "Rakuten 樂天",
+    industry: "網購平台／電子商貿（直接客戶）",
+    website: null, websiteLabel: null,
+    intro: "日本大型網購平台。ADWire 為直接客戶，長期負責 Google 及 Meta 廣告投放。",
+    service: { category: "Google 廣告", items: [
+      "Google 搜尋廣告",
+      "YouTube 廣告",
+      "Google 多媒體廣告（GDN）",
+      "Meta 品牌認知（Awareness）廣告",
+      "Meta 銷售（Sales）廣告",
+    ]},
+    extraCategories: ["Meta 廣告"],
+    image: null, accent: "#bf0000",
+    featured: true,
+  },
   // 2026-12-14 負責人確認 AVS 同意公開，項目約 2025 年 11 月；數字來自項目報告
   {
-    no: 26, slug: "avs",
+    no: 27, slug: "avs",
     name: "義務工作發展局（AVS）",
     industry: "非牟利機構／義務工作推廣",
     website: null, websiteLabel: null,
