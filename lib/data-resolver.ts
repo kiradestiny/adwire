@@ -258,6 +258,7 @@ export async function getPortfolioExtendedData(): Promise<Record<string, CaseExt
     if (RETIRED_PORTFOLIO_SLUGS.has(c.slug)) continue;
     if (c.faqs && c.faqs.length > 0) {
       merged[c.slug] = {
+        ...fallbackExtendedData[c.slug],
         geoSummary: c.geoSummary,
         faqs: c.faqs,
         beforeAfter: c.beforeAfter,

@@ -15,10 +15,27 @@ export interface BeforeAfterRow {
   after: string;
 }
 
+export interface CaseServiceLink {
+  href: string;
+  label: string;
+  priceHint: string; // 僅使用已核准對外起價或「按範圍書面報價」
+}
+
+export interface CaseFreeTool {
+  href: string;
+  label: string;
+  desc: string;
+}
+
 export interface CaseExtendedData {
   geoSummary: string;        // 一句話總結，供 AI 直接引用
   faqs: FaqItem[];
   beforeAfter: BeforeAfterRow[];
+  tableHeaders?: [string, string, string]; // 覆寫預設表頭（診斷／交付案例）
+  relatedService?: CaseServiceLink;        // 案例 → 對應服務頁與參考起價
+  freeTool?: CaseFreeTool;                 // 中層訪客免費小工具引流
+  fitFor?: string[];                       // 2–3 點「邊類企業最適合參考呢個做法」
+  deliverables?: string[];                 // 3–4 點「具體交付物清單」
 }
 
 export const portfolioExtendedData: Record<string, CaseExtendedData> = {
@@ -50,6 +67,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "最新 28 日點擊（10/29–11/25 → 11/26–12/23）", before: "164 次", after: "262 次（+59.8%）" },
       { label: "最新 28 日曝光", before: "6,095 次", after: "14,965 次（+145.5%）" },
     ],
+    relatedService: {
+      href: "/services/ecommerce/",
+      label: "Shopify／電商開發及 SEO 服務",
+      priceHint: "Shopify／電商網站 HK$30,000 起・SEO 月費 HK$6,000 起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "即時檢查你間網店嘅技術架構、Schema 同 AI 搜尋準備度。",
+    },
+    fitFor: [
+      "口味／款式選擇多，想提升手機訪客揀貨體驗嘅 DTC 網店",
+      "打算透過 Shopify 建立長線自然搜尋流量，減低單一廣告依賴",
+      "重視將 SEO 增長同網站改版成效分開核數嘅品牌團隊",
+    ],
+    deliverables: [
+      "Shopify 系列／商品頁 SEO 架構與圖片優化",
+      "雙語互動導購測驗功能與手機端排版",
+      "GSC 等長 28 日週期追蹤及覆盤報告",
+      "後續漏斗事件（完成率／加購）建議清單",
+    ],
   },
 
   // ── 2. PEKO Beauty 醫美網站升級、SEO & Google Ads ───────────
@@ -79,6 +117,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "GSC 28 日自然曝光", before: "129,068 次", after: "182,367 次（+41.3%）" },
       { label: "M22 廣告平均 CPC（11/24–30 → 12/01–09）", before: "HK$35.00", after: "HK$14.46" },
       { label: "M22 廣告 CPA（短窗平台事件）", before: "HK$1,750", after: "約 HK$618（轉換 2 → 7）" },
+    ],
+    relatedService: {
+      href: "/services/seo/",
+      label: "香港 SEO 及 Google Ads 整合方案",
+      priceHint: "SEO 月費 HK$6,000 起・廣告代操 HK$4,000／月起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "輸入網址即可檢視載入架構、Meta 標籤及追蹤碼基本健康度。",
+    },
+    fitFor: [
+      "舊有 WordPress 網站載入偏慢、維護外掛繁複嘅醫美或專科診所",
+      "Google 搜尋廣告 CPC 偏高，懷疑預算流向無關搜尋字詞嘅團隊",
+      "希望同時打通自然搜尋與付費廣告、並分開評估兩者 ROI 嘅品牌",
+    ],
+    deliverables: [
+      "WordPress 升級至 Astro 靜態極速架構",
+      "療程頁結構、WebP 圖片壓縮及內鏈優化",
+      "Google Ads Search Terms 清理與排除字清單",
+      "自然（GSC）與付費（Ads）雙軌月報",
     ],
   },
 
@@ -110,6 +169,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "海報圖片文章", before: "純圖片、難以索引", after: "3 篇轉為可索引 HTML 正文" },
       { label: "Metadata 及內容稽核", before: "Wix 舊版架構", after: "更新 18 個標題／描述、深化 11 篇" },
     ],
+    relatedService: {
+      href: "/services/web/",
+      label: "香港網頁設計及網站遷移服務",
+      priceHint: "形象網站 HK$8,000 起・功能型約 HK$10,000 起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "檢查現有網站係咪存在 Canonical、Sitemap 或可讀文字缺口。",
+    },
+    fitFor: [
+      "現時使用 Wix 等平台、想搬遷至更高彈性與速度架構嘅品牌",
+      "有大量海報／圖片內容，Google 幾乎索引不到正文嘅美容或教育網站",
+      "擔心改版搬站會令原有搜尋收錄下跌嘅網站負責人",
+    ],
+    deliverables: [
+      "Wix → Astro 全站架構遷移與手機預約動線",
+      "舊網址、Canonical、Sitemap 及 OG 逐項核對",
+      "全站療程頁／文章 Metadata 批量更新",
+      "海報式舊文重寫為可索引 HTML 正文",
+    ],
   },
 
   // ── 4. Wellness Service 醫美 SEO & GA4 追蹤 ─────────────────
@@ -139,6 +219,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "GSC 最新 28 日曝光", before: "18,558 次", after: "24,704 次（+33.1%）" },
       { label: "GSC 平均排名位置", before: "第 39.46 位", after: "第 31.54 位（進步 7.92 位）" },
       { label: "全月曝光（2026 年 10 月 → 11 月）", before: "11,400 次", after: "21,281 次（+86.7%）" },
+    ],
+    relatedService: {
+      href: "/services/geo/",
+      label: "香港 GEO 及醫美 SEO 優化方案",
+      priceHint: "SEO／GEO 月費 HK$6,000 起（最短 3 個月）",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "即測網站結構化資料（Schema）及 AI 爬蟲讀取準備度。",
+    },
+    fitFor: [
+      "已有基本網站內容，但查詢量唔穩定、想承接長尾搜尋問題嘅診所",
+      "希望同時被 Google 傳統搜尋及生成式 AI 摘要正確理解嘅專業服務",
+      "GA4 未能區分 WhatsApp 點擊同表單意向事件嘅營運團隊",
+    ],
+    deliverables: [
+      "療程頁與跨療程比較 FAQ（15 題起）",
+      "FAQPage 結構化資料與跨頁內鏈佈局",
+      "GA4 自訂轉換事件重建（WhatsApp／表單）",
+      "每月 GSC + GA4 雙指標進展覆盤",
     ],
   },
 
@@ -170,6 +271,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "FAQPage Schema 頁面", before: "37 頁", after: "59 頁（+22 頁）" },
       { label: "Thermage FLX 單頁曝光", before: "2,326 次", after: "4,806 次（+106.6%）" },
     ],
+    tableHeaders: ["診斷指標", "2026/10 期間", "2026/11 期間（覆盤）"],
+    relatedService: {
+      href: "/services/seo/",
+      label: "技術 SEO 稽核與持續優化",
+      priceHint: "SEO／GEO 月費 HK$6,000 起（最短 3 個月）",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "找出高曝光但低點擊頁面背後的結構與標題改善點。",
+    },
+    fitFor: [
+      "已有一定自然流量，但近月曝光升、點擊持平或微跌嘅成熟網站",
+      "想補齊 FAQPage Schema 及應對 AI 搜尋版面變化嘅高競爭行業",
+      "需要誠實數據覆盤而非淨係報喜不報憂嘅市場部門主管",
+    ],
+    deliverables: [
+      "GSC FINAL 跨月拆頁／拆詞診斷報告",
+      "FAQPage 結構化標記批量補齊與驗證",
+      "核心高價值療程頁 Title／摘要改寫建議",
+      "新主題 SEO 文章與內鏈權重強化",
+    ],
   },
 
   // ── 6. 通渠家 18 區本地 SEO ─────────────────────────────────
@@ -199,6 +322,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "GSC 28 日自然曝光", before: "44,818 次", after: "85,051 次（+89.8%）" },
       { label: "服務頁結構", before: "單一入口覆蓋有限", after: "香港 18 區獨立服務頁" },
       { label: "查詢動線", before: "分散", after: "問題診斷＋收費說明＋直連 WhatsApp" },
+    ],
+    relatedService: {
+      href: "/services/seo/",
+      label: "本地 Local SEO 及地區頁建置",
+      priceHint: "Local SEO 月費 HK$6,000 起・網站 HK$8,000 起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "檢查你嘅地區服務頁結構、手機速度與基本 SEO 設定。",
+    },
+    fitFor: [
+      "按地區提供上門服務嘅行業（通渠、冷氣、裝修、搬屋、清潔）",
+      "客人睇網頁 30 秒內就要搵到價錢參考同 WhatsApp 按鈕嘅業務",
+      "想逐步建立 18 區自然搜尋入口，減少長期買高價急單字廣告費",
+    ],
+    deliverables: [
+      "覆蓋香港 18 區之結構化地區服務頁",
+      "問題診斷分類、收費指南及 WhatsApp 入口",
+      "Cloudflare 高速靜態部署與手機版優化",
+      "GSC 地區頁收錄與曝光追蹤月報",
     ],
   },
 
@@ -230,6 +374,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "兩期自然總計", before: "—", after: "29 個作品：423,891 觀看／3,910 分享" },
       { label: "獨立付費 IG 廣告（11/20–12/20）", before: "花費 HK$1,499.90", after: "131,636 次曝光（分開列明）" },
     ],
+    relatedService: {
+      href: "/services/kol/",
+      label: "香港 KOL、Reels 及 Threads 整合推廣",
+      priceHint: "Threads 月費 HK$15,000 起・KOL 按範圍書面報價",
+    },
+    freeTool: {
+      href: "/threads-post-check/",
+      label: "免費 Threads 帖文健檢",
+      desc: "貼上草稿即時睇開頭夠唔夠自然、有冇太重硬銷廣告味。",
+    },
+    fitFor: [
+      "主打香港超市／零售通路嘅食品、飲品、零食或快消品牌",
+      "已有 IG 官方帳號但單靠硬銷圖文難以引發自然轉發嘅團隊",
+      "想結合 KOL 短片與 Threads 話題討論同步放大新品討論度",
+    ],
+    deliverables: [
+      "KOL／KOC 配對名單、合作 Brief 及審稿把關",
+      "IG 圖文、Reels、Story 與 Threads 分批發布排期",
+      "自然觀看／分享與獨立付費曝光分軌結案報告",
+      "跨平台貼文連結與洞察紀錄核對",
+    ],
   },
 
   // ── 8. FineNutri 斐萃 Meta 廣告與短片素材 ───────────────────
@@ -259,6 +424,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "指定導流活動開支（截至 7/23）", before: "HK$11,338.82", after: "3,657 次落地頁瀏覽" },
       { label: "每次落地頁瀏覽成本", before: "—", after: "平均 HK$3.10" },
       { label: "重點素材貢獻", before: "光子瓶優惠帖", after: "單帖 2,104 次落地頁瀏覽" },
+    ],
+    relatedService: {
+      href: "/services/ads/",
+      label: "Meta 成效廣告代操及素材製作",
+      priceHint: "廣告代操入門 HK$4,000／月起（廣告費另計）",
+    },
+    freeTool: {
+      href: "/start/",
+      label: "6 題免費增長需求評估",
+      desc: "2 分鐘找出最符合你現階段預算嘅廣告與素材組合。",
+    },
+    fitFor: [
+      "需要喺香港合規框架下推廣保健食品、美容或個人護理產品嘅品牌",
+      "導流往線下零售渠道或獨立落地頁，重視每次有效瀏覽成本（LPV）",
+      "希望同時外判 Meta 廣告代操與實拍圖文／短片測試素材嘅團隊",
+    ],
+    deliverables: [
+      "認知曝光＋導流瀏覽分層 Meta 廣告架構",
+      "合規短片及焦點優惠圖文素材製作",
+      "按素材／版位拆分之落地頁成本優化週報",
+      "廣告帳戶 100% 歸客戶所有、媒體費直付平台",
     ],
   },
 
@@ -290,6 +476,27 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "GSC CTR 與排名", before: "3.94%（第 10.60 位）", after: "4.08%（第 10.52 位）" },
       { label: "IG 觸及（9/30–10/27 → 10/28–11/24）", before: "36,187（7 帖）", after: "44,221（4 帖，含付費）" },
     ],
+    relatedService: {
+      href: "/services/whatsapp-api/",
+      label: "社媒管理、SEO 及 WhatsApp API 設定",
+      priceHint: "社媒代管 HK$8,000／月起・SEO HK$6,000／月起",
+    },
+    freeTool: {
+      href: "/start/",
+      label: "6 題免費增長需求評估",
+      desc: "快速判斷應該優先做 SEO、IG 短片定 WhatsApp 自動回覆。",
+    },
+    fitFor: [
+      "唔想淨係依賴單一 IG／FB 帳號、希望累積 Google 長線搜尋客源嘅店舖",
+      "經常出現漏覆訊息或多人共用一部電話處理預約嘅美容／生活服務",
+      "希望以 3 個月彈性期同步測試 SEO、社媒與 WhatsApp 承接嘅中小企",
+    ],
+    deliverables: [
+      "網站美容內容整理與持續 SEO 文章撰寫",
+      "IG 內容方向、首三秒檢視與付費觸及協作",
+      "官方 WhatsApp Business API 開通與基礎設定",
+      "分開列明 GSC 自然點擊與 IG 觸及之覆盤報告",
+    ],
   },
 
   // ── 10. Morning Global 國際物流官網重塑與內容交付 ───────────
@@ -319,6 +526,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "品牌設計素材", before: "分散各渠道", after: "確認交付 30 份統一設計素材" },
       { label: "企業與業務影片", before: "欠系統化影音內容", after: "確認交付 25 條影片成品" },
       { label: "LinkedIn 經營", before: "需要持續內容配合", after: "B2B 內容規劃與經營（非廣告）" },
+    ],
+    tableHeaders: ["交付模組", "改版前現況", "已確認交付內容"],
+    relatedService: {
+      href: "/services/production/",
+      label: "企業官網重塑、影片製作及 B2B 設計",
+      priceHint: "形象官網 HK$8,000 起・影片及設計按範圍報價",
+    },
+    freeTool: {
+      href: "/start/",
+      label: "6 題免費增長需求評估",
+      desc: "按你的企業目標與項目範圍獲取建議路線與參考預算。",
+    },
+    fitFor: [
+      "需要同時面對海外合作夥伴與本地採購部嘅國際物流或 B2B 集團",
+      "官網、企業宣傳片同 LinkedIn 視覺風格各自為政，想一次過統一",
+      "需要持續規模化輸出設計素材及企業影片嘅市場傳訊部門",
+    ],
+    deliverables: [
+      "整站品牌視覺重塑與企業官網 UI／架構設計",
+      "30 份統一規範之品牌設計素材",
+      "25 條企業及業務介紹影片製作",
+      "LinkedIn B2B 內容規劃與發布管理",
     ],
   },
 
@@ -350,6 +579,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "現場視覺素材", before: "零散原始相片", after: "整理及分配 67 張相片資料夾對應用途" },
       { label: "社群推廣渠道", before: "單點宣傳", after: "已確認執行 Facebook 出帖及社群推廣" },
     ],
+    tableHeaders: ["策劃範疇", "單一宣傳侷限", "12/18 確認交付規劃"],
+    relatedService: {
+      href: "/services/threads-seeding/",
+      label: "Threads 話題策劃及真人 Seeding",
+      priceHint: "一次性試水按範圍報價・月費 HK$15,000 起",
+    },
+    freeTool: {
+      href: "/threads-budget-calculator/",
+      label: "免費 Threads 推廣預算計算器",
+      desc: "輸入活動目標與檔期，估算建議開幾多 topic 及真人帳號。",
+    },
+    fitFor: [
+      "檔期集中、想喺開幕前後快速製造話題嘅 IP 快閃店或期間限定活動",
+      "需要同時打中核心粉絲、週末旅客及一般送禮受眾嘅港澳零售商戶",
+      "已經有一批現場靚相，但唔知點樣拆解成自然討論角度嘅營銷團隊",
+    ],
+    deliverables: [
+      "Facebook 出帖及社群推廣執行",
+      "5 大受眾切角（粉絲／旅客／貓迷／打卡／送禮）",
+      "10 個 Threads 話題方向及分享連結簡報",
+      "67 張現場相片素材資料夾用途配對",
+    ],
   },
 
   // ── 12. 香港餐飲及食品品牌 Threads 真人 Seeding 匿名實錄 ───
@@ -379,6 +630,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "選題與時機", before: "官方單向硬銷", after: "每日話題雷達掃描熱話切入" },
       { label: "過往較佳單帖參考", before: "低互動官方宣傳", after: "觸及 5–10 萬+／分享 2,000+（非保證）" },
       { label: "驗收透明度", before: "只交總數難以核對", after: "列明帖數留言數＋附脫敏帳號紀錄" },
+    ],
+    tableHeaders: ["執行維度", "常見高風險做法", "ADWire 真人 Seeding 做法"],
+    relatedService: {
+      href: "/services/threads-seeding/",
+      label: "Threads 打手／真人 Seeding 推廣服務",
+      priceHint: "月費 HK$15,000 起（支援新品一次性試水）",
+    },
+    freeTool: {
+      href: "/threads-post-check/",
+      label: "免費 Threads 帖文健檢",
+      desc: "免登記貼上草稿，即時檢查開頭鉤子、自然度同 500 字上限。",
+    },
+    fitFor: [
+      "新店開張、新菜式或新品上架，想短時間引發香港目標客群討論嘅品牌",
+      "試過官方帳號硬銷無人理，或者搵過平價 freelance 留言太假嘅團隊",
+      "極度重視品牌安全及保密（NDA）、要求核對真實執行帳號紀錄嘅客戶",
+    ],
+    deliverables: [
+      "每日「話題雷達」掃描及 2–3 個自然切入角度",
+      "100% 真人日常帳號及 KOC 篩選名單（供客戶挑選）",
+      "每月書面列明 post 數、留言數與分散時間排期",
+      "觸及／留言／分享／讚好月報（附脫敏帳號紀錄）",
     ],
   },
 
@@ -410,6 +683,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "視覺素材形式", before: "需補充生活化情境內容", after: "產出產品使用情境實拍素材" },
       { label: "手機廣告規格", before: "欠直式測試腳本", after: "交付 Video02（9:16）手機短片分鏡" },
     ],
+    tableHeaders: ["診斷與製作項目", "接手前基線／缺口", "審核發現與已交付方案"],
+    relatedService: {
+      href: "/services/video/",
+      label: "商業短片製作及電商 CRO 審核",
+      priceHint: "短片按範圍書面報價・電商優化 HK$30,000 起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "順手檢查你間 Shopify 網店嘅速度、追蹤碼及結構化標籤。",
+    },
+    fitFor: [
+      "感覺廣告點擊成本愈來愈貴、但唔確定問題出喺素材定網店嘅 DTC 品牌",
+      "需要貼近香港手機觀看習慣（9:16）之產品情境實拍短片及腳本",
+      "希望先由專業診斷找準流失點，再決定預算投入方向嘅網店負責人",
+    ],
+    deliverables: [
+      "Shopify 首購流程與 Meta 歷史同期對照審核報告",
+      "廣告版位、追蹤漏失與素材疲勞診斷建議",
+      "寵物使用情境商業實拍素材",
+      "Video02（9:16 直式）手機廣告短片分鏡腳本",
+    ],
   },
 
   // ── 14. NovaLend 貸款申請網站開發、SEO 規劃及搜尋廣告 ───────
@@ -439,6 +734,28 @@ export const portfolioExtendedData: Record<string, CaseExtendedData> = {
       { label: "網上申請入口", before: "需要獨立線上申請網站", after: "2026/09 開發並部署 novalend.hk 網站" },
       { label: "搜尋廣告管理", before: "需要結構化投放策略", after: "2026/12 推進 Google Ads 策略及優化" },
       { label: "社交品牌起盤", before: "未有初期內容佈局", after: "完成 FB／IG 首 9 帖及影片廣告創意規劃" },
+    ],
+    tableHeaders: ["交付階段", "項目啟動前", "已確認交付項目"],
+    relatedService: {
+      href: "/services/web/",
+      label: "香港金融／功能型網站開發及 SEO",
+      priceHint: "功能型網站約 HK$10,000 起・SEO 月費 HK$6,000 起",
+    },
+    freeTool: {
+      href: "/seo-geo-check/",
+      label: "免費 SEO／GEO 快速自檢",
+      desc: "核對現有網站嘅技術 SEO、Canonical 及 AI 爬蟲讀取情況。",
+    },
+    fitFor: [
+      "需要建立清晰手機申請表單、重視合規與信任感嘅持牌金融／專業服務",
+      "打算網站上線前先行定好關鍵字與 Sitemap 層級，減少日後返工嘅團隊",
+      "希望將網站開發、Google Ads 搜尋架構與初期社交內容一次過對齊",
+    ],
+    deliverables: [
+      "香港個人信貸關鍵字研究與 Sitemap 頁面規格書",
+      "novalend.hk 網上貸款申請網站開發與部署",
+      "Google Ads 搜尋廣告策略及帳戶優化建議",
+      "FB／IG 品牌首 9 帖及影片廣告創意規劃",
     ],
   },
 };

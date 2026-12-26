@@ -91,19 +91,13 @@ function CaseStudyJsonLd({
     image: `https://adwire.com.hk${caseItem.image}`,
     url: `https://adwire.com.hk/portfolio/${caseItem.slug}/`,
     author: {
-      "@type": "Organization",
-      name: "ADWire Agency",
-      url: "https://adwire.com.hk",
+      "@id": "https://adwire.com.hk/#organization",
     },
     publisher: {
-      "@type": "Organization",
-      name: "ADWire Agency",
-      url: "https://adwire.com.hk",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://adwire.com.hk/logo.png",
-      },
+      "@id": "https://adwire.com.hk/#organization",
     },
+    datePublished: "2026-12-26",
+    dateModified: "2026-12-26",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://adwire.com.hk/portfolio/${caseItem.slug}/`,

@@ -21,6 +21,11 @@ import {
   Target,
   Lightbulb,
   BarChart3,
+  MessageSquare,
+  ShieldCheck,
+  Sparkles,
+  FileCheck2,
+  Wrench,
 } from "lucide-react";
 import {
   type PortfolioCase,
@@ -33,9 +38,24 @@ import type { CaseExtendedData } from "@/lib/portfolioExtendedData";
 import { toPortfolioCase, toPortfolioCases } from "@/lib/admin-types";
 import { notFound } from "next/navigation";
 
-// ─── 數字滾動元件（修復版）────────────────────────────────────
-// 問題根源：numMatch 在每次 render 都建立新陣列 → useEffect dep 變化 → 動畫不斷重啟
-// 修復：① numMatch 在 effect 內部計算（不作 dep）② useRef 確保只跑一次
+// ─── 帶案例名稱之 WhatsApp 查詢連結 ───────────────────────────
+function buildCaseWhatsAppUrl(caseTitle: string, extraContext?: string): string {
+  const text = extraContext
+    ? `Hello ADWire，我剛睇完「${caseTitle}」案例，${extraContext}`
+    : `Hello ADWire，我剛睇完「${caseTitle}」案例，想了解同類方案及報價。`;
+  return `https://wa.me/85295861027?text=${encodeURIComponent(text)}`;
+}
+
+const RISK_REVERSALS = [
+  "帳戶及原始碼 100% 歸你",
+  "最短 3 個月・不綁長約",
+  "廣告費直付平台零差價",
+  "可簽訂保密協議（NDA）",
+] as const;
+
+// ─── 數字滾動元件（修復千分位逗號與小數位數問題）──────────────
+// 問題根源：舊 regex 把 "2,650" 拆成 "2" + ",650"，並把 "2.03%→0.79%" 截斷為 "2.0%→0.79%"。
+// 修復：僅對單純單一數值做動畫、正確處理千分位逗號與小數位數、結束時還原精確原字串。
 function AnimatedNumber({
   value,
   isInView,
@@ -43,45 +63,51 @@ function AnimatedNumber({
   value: string;
   isInView: boolean;
 }) {
-  // 初始值直接顯示靜態值，避免 "0" 閃爍
   const [displayed, setDisplayed] = useState(value);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
-    // ✅ 只執行一次：已動畫過就不再觸發
     if (!isInView || hasAnimated.current) return;
     hasAnimated.current = true;
 
-    // 在 effect 內部解析，避免外部引用不穩定
-    const numMatch = value.match(/^([+\-]?)(\d+(?:\.\d+)?)(.*)/);
+    const trimmed = value.trim();
+    if (/[→–—]/.test(trimmed)) return;
+
+    const numMatch = trimmed.match(
+      /^([+\-]?(?:HK\$|\$)?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(%|次|個|篇|份|條|方向|萬\+?)?$/
+    );
     if (!numMatch) return;
 
-    const [, prefix, numStr, suffix] = numMatch;
-    const target = parseFloat(numStr);
-    if (isNaN(target)) return;
+    const [, prefix, numRaw, decStr, suffix = ""] = numMatch;
+    const hasComma = numRaw.includes(",");
+    const decimals = decStr ? decStr.length : 0;
+    const target = parseFloat((decStr ? `${numRaw}.${decStr}` : numRaw).replace(/,/g, ""));
+    if (!Number.isFinite(target) || target === 0) return;
 
-    const duration = 1400;
+    const duration = 1200;
     const startTime = performance.now();
     let rafId: number;
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
+      if (progress >= 1) {
+        setDisplayed(trimmed);
+        return;
+      }
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = target * eased;
-      const rounded = Number.isInteger(target)
-        ? Math.round(current)
-        : current.toFixed(1);
-      setDisplayed(`${prefix}${rounded}${suffix}`);
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
+      const fixed = decimals > 0 ? current.toFixed(decimals) : String(Math.round(current));
+      const formatted = hasComma
+        ? fixed.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+        : fixed;
+      setDisplayed(`${prefix}${formatted}${suffix}`);
+      rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
-    // ✅ cleanup：頁面離開時取消 RAF
     return () => cancelAnimationFrame(rafId);
-  }, [isInView, value]); // value 是靜態 prop，dep 穩定安全
+  }, [isInView, value]);
 
   return <span>{displayed}</span>;
 }
@@ -312,16 +338,28 @@ function GeoSnapshotBox({
 }
 
 // ─── Before/After 比較表 ─────────────────────────────────────────
-// 結構化表格：易被 Google 收錄為 Featured Snippet，亦供 AI 引用數據
+// 結構化表格：按案例類型動態切換表頭，避免診斷／交付案例硬套「合作前 ❌／合作後 ✅」
 function BeforeAfterTable({
   rows,
   accentColor,
+  headers,
+  caseType,
 }: {
   rows: { label: string; before: string; after: string }[];
   accentColor: string;
+  headers?: [string, string, string];
+  caseType?: PortfolioCase["caseType"];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const [col1, col2, col3]: [string, string, string] =
+    headers ??
+    (caseType === "delivery-showcase"
+      ? ["交付項目", "執行前現況", "已確認交付內容"]
+      : ["核心指標", "前期 / 優化前", "後期 / 實測數據"]);
+  const heading =
+    caseType === "delivery-showcase" ? "交付前後對比" : "數據及執行對比";
+
   return (
     <motion.div
       ref={ref}
@@ -337,19 +375,19 @@ function BeforeAfterTable({
         >
           <TrendingUp size={20} />
         </div>
-        <h2 className="text-2xl font-black text-gray-900">執行前後對比</h2>
+        <h2 className="text-2xl font-black text-gray-900">{heading}</h2>
       </div>
       {/* 可被 Google 解析為表格型富結果 */}
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm bg-white">
         <table className="w-full text-sm min-w-[480px]">
           <thead>
             <tr style={{ backgroundColor: `${accentColor}12` }}>
-              <th className="text-left py-3 px-4 font-bold text-gray-700 w-1/3">指標</th>
-              <th className="text-left py-3 px-4 font-bold text-red-600 w-1/3">
-                合作前 ❌
+              <th className="text-left py-3 px-4 font-bold text-gray-700 w-1/3">{col1}</th>
+              <th className="text-left py-3 px-4 font-bold text-slate-600 w-1/3">
+                {col2}
               </th>
-              <th className="text-left py-3 px-4 font-bold text-emerald-600 w-1/3">
-                合作後 ✅
+              <th className="text-left py-3 px-4 font-bold text-emerald-700 w-1/3">
+                {col3}
               </th>
             </tr>
           </thead>
@@ -373,6 +411,63 @@ function BeforeAfterTable({
   );
 }
 
+// ─── 可選：作品與實證截圖畫廊（有圖才顯示）────────────────────────
+function VisualGallery({
+  gallery,
+  accentColor,
+}: {
+  gallery: NonNullable<PortfolioCase["gallery"]>;
+  accentColor: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      data-mobile-visible="true"
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="flex items-center gap-3 mb-5">
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+          style={{ backgroundColor: `${accentColor}15`, color: accentColor }}
+        >
+          <Layers size={20} />
+        </div>
+        <h2 className="text-2xl font-black text-gray-900">畫面與交付參考</h2>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {gallery.map((item, i) => (
+          <figure
+            key={i}
+            className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm"
+          >
+            <div className="relative aspect-[16/10] bg-slate-100">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 400px"
+                className="object-cover"
+              />
+              {item.label && (
+                <span className="absolute top-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+                  {item.label}
+                </span>
+              )}
+            </div>
+            <figcaption className="p-3.5 text-xs text-gray-600 leading-relaxed">
+              {item.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 // ─── FAQ Accordion ───────────────────────────────────────────────
 // FAQPage Schema 的前端呈現：Framer Motion 展開動畫 + 搜尋引擎友好結構
 function FaqAccordion({
@@ -382,7 +477,8 @@ function FaqAccordion({
   faqs: { q: string; a: string }[];
   accentColor: string;
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // 預設展開第 1 題核心疑問，減低訪客點擊成本
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -525,7 +621,7 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
           ═══════════════════════════════════════════════════════ */}
       <section
         ref={heroRef}
-        className="relative min-h-[80vh] flex flex-col justify-end overflow-hidden"
+        className="relative min-h-[62vh] md:min-h-[70vh] flex flex-col justify-end overflow-hidden"
         aria-label={`${caseItem.title} 案例封面`}
       >
         {/* 背景圖片 */}
@@ -566,7 +662,7 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
         />
 
         {/* 主要文字內容 */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-12 sm:pb-14">
           {/* 麵包屑 */}
           <motion.nav
             initial={{ opacity: 0, y: -10 }}
@@ -646,7 +742,7 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
             data-mobile-visible="true"
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap gap-4"
+            className="flex flex-wrap gap-4 mb-8"
           >
             {caseItem.resultMetrics
               .filter((m) => m.highlight)
@@ -667,6 +763,32 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
                   </p>
                 </div>
               ))}
+          </motion.div>
+
+          {/* 首屏即時轉換 CTA（唔使碌到頁底先見到聯絡入口） */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            data-mobile-visible="true"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center gap-3"
+          >
+            <a
+              href={buildCaseWhatsAppUrl(caseItem.title)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#f5a623] hover:bg-[#e8951a] text-white font-bold px-6 py-3.5 rounded-2xl transition-all duration-300 hover:shadow-[0_8px_28px_rgba(245,166,35,0.4)] text-sm sm:text-base"
+            >
+              <MessageSquare size={17} />
+              WhatsApp 查詢同類方案
+            </a>
+            <a
+              href="#contact-form"
+              className="inline-flex items-center justify-center gap-2 liquid-glass text-white font-semibold px-6 py-3.5 rounded-2xl transition-all duration-300 hover:liquid-glass-hover text-sm sm:text-base"
+            >
+              跳去免費診斷表格
+              <ArrowUpRight size={16} />
+            </a>
           </motion.div>
         </div>
       </section>
@@ -770,10 +892,20 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
               <p className="text-gray-600 leading-relaxed">{caseItem.outcome}</p>
             </ContentSection>
 
-            {/* ✅ Before/After 比較表（結構化數據，高 Google 收錄率）*/}
+            {/* ✅ Before/After 比較表（按案例類型動態切換表頭）*/}
             {extended?.beforeAfter && extended.beforeAfter.length > 0 && (
               <BeforeAfterTable
                 rows={extended.beforeAfter}
+                accentColor={caseItem.accentColor}
+                headers={extended.tableHeaders}
+                caseType={caseItem.caseType}
+              />
+            )}
+
+            {/* ✅ 可選：實景截圖與交付畫面畫廊 */}
+            {caseItem.gallery && caseItem.gallery.length > 0 && (
+              <VisualGallery
+                gallery={caseItem.gallery}
                 accentColor={caseItem.accentColor}
               />
             )}
@@ -803,6 +935,23 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
                       <p>{caseItem.honestReview}</p>
                     </div>
                   )}
+                  <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <p className="text-xs text-slate-600">
+                      想核對同類項目嘅實際報表格式與執行細節？
+                    </p>
+                    <a
+                      href={buildCaseWhatsAppUrl(
+                        caseItem.title,
+                        "想預約 15 分鐘視像會議查閱脫敏月報／後台樣本。"
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0f4c81] hover:text-[#f5a623] transition-colors whitespace-nowrap"
+                    >
+                      預約 15 分鐘會議即場睇脫敏樣本
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
                 </div>
               </ContentSection>
             )}
@@ -826,12 +975,92 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
                 ))}
               </div>
             </ContentSection>
+
+            {/* ✅ 中段釋疑與轉換模組（適用對象＋交付清單＋風險逆轉保障＋免費小工具） */}
+            {(extended?.fitFor?.length || extended?.deliverables?.length || extended?.freeTool) && (
+              <ContentSection
+                icon={FileCheck2}
+                title="適唔適合我？合作前重點一覽"
+                accentColor={caseItem.accentColor}
+                delay={0.22}
+              >
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-sm space-y-6">
+                  {extended.fitFor && extended.fitFor.length > 0 && (
+                    <div>
+                      <h3 className="text-sm font-bold text-[#0f4c81] mb-3">
+                        邊類企業最適合參考呢個做法？
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {extended.fitFor.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                            <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {extended.deliverables && extended.deliverables.length > 0 && (
+                    <div className={extended.fitFor?.length ? "pt-5 border-t border-slate-100" : ""}>
+                      <h3 className="text-sm font-bold text-[#0f4c81] mb-3">
+                        同類項目實際交付物清單
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {extended.deliverables.map((item, i) => (
+                          <div
+                            key={i}
+                            className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5 text-xs sm:text-sm text-gray-700"
+                          >
+                            <Sparkles size={14} className="flex-shrink-0 mt-0.5" style={{ color: caseItem.accentColor }} />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="pt-5 border-t border-slate-100">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                      {RISK_REVERSALS.map((g, i) => (
+                        <div key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                          <ShieldCheck size={15} className="text-[#0f4c81] flex-shrink-0" />
+                          <span>{g}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <a
+                        href={buildCaseWhatsAppUrl(caseItem.title)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f4c81] hover:bg-[#0d4373] text-white font-bold px-5 py-3 text-sm transition-colors"
+                      >
+                        <MessageSquare size={16} />
+                        WhatsApp 查詢同類方案
+                      </a>
+                      {extended.freeTool && (
+                        <Link
+                          href={extended.freeTool.href}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#0f4c81]/25 hover:bg-slate-50 text-[#0f4c81] font-semibold px-5 py-3 text-sm transition-colors"
+                        >
+                          <Wrench size={15} />
+                          {extended.freeTool.label}
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </ContentSection>
+            )}
           </div>
 
-          {/* ── 右側 Sidebar ── */}
-          <div className="space-y-8 min-w-0">
-            {/* 案例資訊卡 */}
-            <SidebarInfoCard caseItem={caseItem} />
+          {/* ── 右側 Sticky 轉換 Sidebar ── */}
+          <div className="lg:sticky lg:top-28 lg:self-start space-y-6 min-w-0">
+            {/* 案例資訊與轉換卡 */}
+            <SidebarInfoCard caseItem={caseItem} extended={extended} />
 
             {/* 客戶見證（僅於取得書面原話及授權時顯示） */}
             {caseItem.testimonial?.quote && <TestimonialCard caseItem={caseItem} />}
@@ -958,33 +1187,41 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="text-[#f5a623] text-sm font-semibold tracking-widest uppercase mb-4">
-              取得同等成果
+              免費項目評估
             </p>
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
-              你的品牌
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">
+              想評估你的品牌
               <br />
-              也能做到
+              適唔適合呢套做法？
             </h2>
-            <p className="text-white/60 text-lg mb-10 leading-relaxed">
-              這個案例只是我們眾多成功故事之一。
-              <br />
-              立即與我們討論，了解如何為你的業務創造相似的成果。
+            <p className="text-white/70 text-base md:text-lg mb-10 leading-relaxed">
+              告訴我們你的行業、現況與目標，15 分鐘免費盤點可行方向、交付範圍與參考預算——唔適合會直接話你知。
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              {/* ✅ scroll 至頁內表單，不跳頁 */}
               <a
-                href="#contact-form"
+                href={buildCaseWhatsAppUrl(caseItem.title)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#f5a623] hover:bg-[#e8951a] text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:shadow-[0_8px_30px_rgba(245,166,35,0.4)] hover:-translate-y-0.5 text-base"
               >
-                免費策略諮詢
-                <ArrowUpRight size={18} />
+                <MessageSquare size={18} />
+                WhatsApp 查詢同類方案
               </a>
-              <Link
-                href="/portfolio/"
+              <a
+                href="#contact-form"
                 className="inline-flex items-center justify-center gap-2 liquid-glass text-white font-semibold px-8 py-4 rounded-2xl transition-all duration-300 hover:liquid-glass-hover text-base"
               >
-                <ArrowLeft size={16} />
-                更多成功案例
+                填表預約免費診斷
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+            <div className="mt-6">
+              <Link
+                href="/start/"
+                className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white underline underline-offset-4 transition-colors"
+              >
+                未確定方向？做 6 題快速需求評估
+                <ArrowUpRight size={14} />
               </Link>
             </div>
           </motion.div>
@@ -1042,8 +1279,14 @@ function ContentSection({
   );
 }
 
-// ─── Sidebar 資訊卡 ────────────────────────────────────────────
-function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
+// ─── Sidebar 資訊與轉換卡 ──────────────────────────────────────
+function SidebarInfoCard({
+  caseItem,
+  extended,
+}: {
+  caseItem: PortfolioCase;
+  extended?: CaseExtendedData;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
 
@@ -1053,17 +1296,12 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
     { icon: Tag, label: "分類", value: caseItem.displayCategory },
     {
       icon: CheckCircle2,
-      label: "主要成效",
-      value: `${caseItem.stats} ${caseItem.statLabel}`,
+      label: "資料性質",
+      value:
+        caseItem.caseType === "delivery-showcase"
+          ? "已確認交付實錄"
+          : "第一手數據 / 匿名實錄",
     },
-    // 2026-10-16：原本喺呢度用 `new Date().toLocaleDateString()` 當「最後更新」。
-    // 成因：SSR（build server 時區／locale）與 client（訪客瀏覽器）會算出唔同字串，
-    // 令全部 16 個案例頁出現 React hydration mismatch（#418）。
-    // 為何係「移除」而唔係「改用 API updatedAt」：本 repo 嘅 PortfolioCase /
-    // SerializablePortfolioCase 完全冇 updatedAt 欄位（只有 api-client 嘅
-    // ApiPortfolioCase 有，但 data-resolver 冇傳入 client），即係畫面層冇任何
-    // 已驗證嘅時間戳可用。與其用建置日期或瀏覽當下日期冒充「最後更新」，
-    // 直接唔顯示呢一列（亦唔可以靠 suppressHydrationWarning 遮住問題）。
   ];
 
   return (
@@ -1076,29 +1314,15 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
       className="bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100"
     >
       {/* 頂部色條 */}
-      <div
-        className={`h-2 bg-gradient-to-r ${caseItem.color}`}
-      />
+      <div className={`h-2 bg-gradient-to-r ${caseItem.color}`} />
 
       <div className="p-6">
-        <h3 className="font-black text-gray-900 text-lg mb-5 flex items-center gap-2">
+        <h3 className="font-black text-gray-900 text-lg mb-4 flex items-center gap-2">
           <caseItem.icon size={20} style={{ color: caseItem.accentColor }} />
-          案例資訊
+          案例資訊與查詢
         </h3>
-        <div className="mb-5 flex items-center gap-3 border-t border-gray-100 pt-5">
-          <div
-            className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
-            style={{ backgroundColor: caseItem.accentColor }}
-          >
-            A
-          </div>
-          <div>
-            <p className="text-gray-900 font-bold text-sm">ADWire Team</p>
-            <p className="text-gray-400 text-xs">Growth Marketing Experts</p>
-          </div>
-        </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3.5 border-t border-gray-100 pt-4">
           {infoRows.map(({ icon: Icon, label, value }, i) => (
             <div key={i} className="flex items-start gap-3">
               <div
@@ -1110,8 +1334,8 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
               >
                 <Icon size={14} />
               </div>
-              <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wide font-medium">
+              <div className="min-w-0">
+                <p className="text-[11px] text-gray-400 uppercase tracking-wide font-medium">
                   {label}
                 </p>
                 <p className="text-gray-800 font-semibold text-sm mt-0.5">{value}</p>
@@ -1120,30 +1344,100 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
           ))}
         </div>
 
+        {/* 相關服務與參考起價 */}
+        {extended?.relatedService && (
+          <div className="mt-5 pt-4 border-t border-gray-100">
+            <p className="text-[11px] text-gray-400 uppercase tracking-wide font-medium mb-2">
+              相關服務與參考起價
+            </p>
+            <Link
+              href={extended.relatedService.href}
+              className="group block rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-[#0f4c81]/40 p-3.5 transition-colors"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[#0f4c81] group-hover:text-[#f5a623] transition-colors">
+                  {extended.relatedService.label}
+                </span>
+                <ArrowUpRight size={15} className="text-[#0f4c81] flex-shrink-0" />
+              </div>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                {extended.relatedService.priceHint}
+              </p>
+            </Link>
+          </div>
+        )}
+
+        {/* 主轉換 CTA（帶案例名稱預填 WhatsApp） */}
+        <div className="mt-5 space-y-2.5">
+          <a
+            href={buildCaseWhatsAppUrl(caseItem.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-[#f5a623] hover:bg-[#e8951a] px-4 py-3 text-sm font-bold text-white transition-colors shadow-sm"
+          >
+            <MessageSquare size={16} />
+            WhatsApp 查詢同類方案
+          </a>
+          <a
+            href="#contact-form"
+            className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-[#0f4c81] hover:bg-[#0d4373] px-4 py-2.5 text-sm font-semibold text-white transition-colors"
+          >
+            預約免費項目評估
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+
+        {/* 免費小工具輕量入口 */}
+        {extended?.freeTool && (
+          <div className="mt-4 rounded-xl bg-[#0f4c81]/5 border border-[#0f4c81]/15 p-3">
+            <Link
+              href={extended.freeTool.href}
+              className="group flex items-start gap-2"
+            >
+              <Wrench size={14} className="text-[#0f4c81] mt-0.5 flex-shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#0f4c81] group-hover:text-[#f5a623] transition-colors">
+                  未準備聯絡？試用{extended.freeTool.label} →
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  {extended.freeTool.desc}
+                </p>
+              </div>
+            </Link>
+          </div>
+        )}
+
+        {/* 風險逆轉保障清單 */}
+        <ul className="mt-5 pt-4 border-t border-gray-100 space-y-2">
+          {RISK_REVERSALS.map((g, i) => (
+            <li key={i} className="flex items-center gap-2 text-xs text-slate-600">
+              <ShieldCheck size={14} className="text-emerald-600 flex-shrink-0" />
+              <span>{g}</span>
+            </li>
+          ))}
+        </ul>
+
         {caseItem.liveUrl && (
-          <div className="mt-5 pt-5 border-t border-gray-100">
+          <div className="mt-4 pt-4 border-t border-gray-100">
             <a
               href={caseItem.liveUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl border border-[#0f4c81]/20 px-4 py-2.5 text-sm font-semibold text-[#0f4c81] hover:bg-[#0f4c81] hover:text-white transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-slate-500 hover:text-[#0f4c81] transition-colors"
             >
               瀏覽客戶網站
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={13} />
             </a>
           </div>
         )}
 
         {/* Tags */}
-        <div className="mt-5 pt-5 border-t border-gray-100">
-          <p className="text-xs text-gray-400 uppercase tracking-wide font-medium mb-3">
-            關鍵字
-          </p>
+        <div className="mt-4 pt-4 border-t border-gray-100">
           <div className="flex flex-wrap gap-1.5">
             {caseItem.tags.map((tag, i) => (
               <span
                 key={i}
-                className="text-xs px-2 py-1 rounded-lg font-medium"
+                className="text-[11px] px-2 py-1 rounded-lg font-medium"
                 style={{
                   color: caseItem.accentColor,
                   backgroundColor: `${caseItem.accentColor}10`,

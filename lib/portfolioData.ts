@@ -45,6 +45,13 @@ export interface Testimonial {
   company: string;
 }
 
+export interface GalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  label?: string;
+}
+
 export interface PortfolioCase {
   id: number;
   slug: string;
@@ -65,6 +72,7 @@ export interface PortfolioCase {
   evidenceSource?: string;    // 明確標示數據來源及統計期間
   honestReview?: string;      // 真實限制、診斷與項目覆盤
   liveUrl?: string;           // 已公開客戶網站
+  gallery?: GalleryItem[];    // 可選：實景截圖／交付畫面畫廊
   icon: LucideIcon;
   color: string;              // Tailwind gradient class
   accentColor: string;        // hex color for dynamic elements
