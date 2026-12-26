@@ -184,16 +184,16 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
     { title: "100% 真人帳號", desc: "唔用機械人、唔用新開假帳號、唔買粉。" },
     { title: "數量寫明", desc: "每月列明 post 數及留言數，報價時已經寫清楚。" },
     { title: "報告有記錄", desc: "報告附真人帳號記錄，你可以逐條核對。" },
-    { title: "客戶資料保密", desc: "我們唔會公開任何客戶名稱或合作內容。" },
+    { title: "可簽訂保密協議（NDA）", desc: "未獲書面授權一律不公開客戶名稱；如需核對格式，可於會議查閱脫敏月報樣本。" },
   ],
 
   proof: {
-    title: "做過的行業",
-    intro: "我們幫過唔同大小的企業做 Seeding。客人通常唔想公開做過呢類推廣，所以以下只列行業，唔列名稱及數字。",
+    title: "可公開參考與匿名實錄",
+    intro: "部分客戶可公開展示跨平台數據或策劃交付；高度保密嘅餐飲及食品口碑項目則以匿名實錄呈現（不列客戶名稱及原始帳號）。",
     items: [
-      { title: "餐飲品牌", industry: "餐廳／連鎖餐飲", stat: "保密", statLabel: "客戶名稱", scope: "新店開張及新菜式話題，配合開業日期鋪排。" },
-      { title: "食品及零食品牌", industry: "食品／零食", stat: "保密", statLabel: "客戶名稱", scope: "新產品上架討論、試食分享及留言互動。" },
-      { title: "飲品品牌", industry: "飲品", stat: "保密", statLabel: "客戶名稱", scope: "季節限定及新口味話題，Threads 配合 IG 及小紅書。" },
+      { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods 日本烤雞胸 KOL & Threads", industry: "食品／FMCG", stat: "277,494", statLabel: "9 條 Threads 觀看（2,337 分享）", scope: "第二期 9 條 Threads 貼地分享貢獻逾 27.7 萬觀看；兩期合計 29 個作品 423,891 觀看。" },
+      { href: "/portfolio/threads-seeding-fnb-confidential/", title: "香港餐飲及食品 Threads 真人 Seeding（匿名）", industry: "餐飲／食品／飲品（NDA）", stat: "5–10萬+", statLabel: "過往單帖觸及區間參考", scope: "100% 真人帳號配合每日話題雷達開 topic 及留言；可預約會議即場查閱脫敏月報樣本。" },
+      { href: "/portfolio/zoa-pop-up-social-seeding/", title: "ZO&FRIENDS 澳門快閃社群與 Threads 策劃", industry: "IP 快閃活動／澳門", stat: "10 方向", statLabel: "Threads 話題矩陣策劃", scope: "執行 Facebook 社群推廣，並策劃 5 大受眾切角、10 個 Threads 話題方向及 67 張素材分配。" },
     ],
   },
 
@@ -212,10 +212,10 @@ export const THREADS_SEEDING_PAGE: ServicePageData = {
   faqs: THREADS_SEEDING_FAQS,
 
   related: [
+    { href: "/portfolio/threads-seeding-fnb-confidential/", title: "Threads 真人 Seeding 匿名實錄", desc: "了解 NDA 保密項目運作流程與脫敏參考區間。" },
+    { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods KOL & Threads 實戰案例", desc: "9 條 Threads 錄得 277,494 次觀看及 2,337 次分享。" },
     { href: "/services/kol/", title: "KOL 網紅營銷", desc: "Seeding 配 KOL，一齊放大討論。" },
     { href: "/services/social/", title: "社交媒體代管", desc: "官方帳號日常經營及回覆。" },
-    { href: "/services/ads/", title: "成效廣告投放", desc: "Threads 廣告代投及轉換追蹤。" },
-    { href: "/services/china-market/", title: "小紅書推廣", desc: "小紅書專業號及種草內容。" },
     { href: "/blog/threads-seeding-what-is-threads-dashou/", title: "Threads 打手係咩？", desc: "同 KOL、水軍、Seeding 的分別。" },
     { href: "/blog/threads-dashou-company-how-to-choose/", title: "Threads 打手公司點揀？", desc: "簽約前要問的 10 條問題。" },
   ],

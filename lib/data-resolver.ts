@@ -40,7 +40,7 @@ const FALLBACK_BRANDS: string[] = [
   "雲峰信貸", "千輝財務", "東京財務",
   "HERFACE", "ToLove", "PEKO Beauty",
   "MEDSKIN PLUS+ 美學中心", "My Cash Credit", "AllAboutBeaut",
-  "Rakuten", "The Ritz-Carlton", "Kirin Ichiban",
+  "The Ritz-Carlton", "Kirin Ichiban",
   "7-Eleven", "Mister Donut", "Matsuya",
   "Miki House", "Kerry Hotel", "Hotel ICON",
   "義務工作發展局（AVS）", "HKWS", "Organicmom",
@@ -58,25 +58,33 @@ const BRAND_RENAMES: Record<string, string> = {
   "novalend 智本信貸": "NovaLend",
 };
 
+/** 負責人指示不可對外顯示之品牌（同時阻擋後台 brands.php 回流） */
+const EXCLUDED_BRANDS = new Set(["rakuten", "rakuten 樂天", "樂天"]);
+
 export async function getBrands(): Promise<string[]> {
   if (cachedBrands) return cachedBrands;
 
+  const baseBrands = FALLBACK_BRANDS.filter(
+    (b) => !EXCLUDED_BRANDS.has(b.trim().toLowerCase())
+  );
   const apiBrands = await fetchBrands();
 
   if (!apiBrands || apiBrands.length === 0) {
-    cachedBrands = FALLBACK_BRANDS;
+    cachedBrands = baseBrands;
     return cachedBrands;
   }
 
-  // 合併：本地次序為底，後台新增嘅附加於尾（去除重複）
-  const seen = new Set(FALLBACK_BRANDS.map((b) => b.trim().toLowerCase()));
-  const merged = [...FALLBACK_BRANDS];
+  // 合併：本地次序為底，後台新增嘅附加於尾（去除重複及不可公開品牌）
+  const seen = new Set(baseBrands.map((b) => b.trim().toLowerCase()));
+  const merged = [...baseBrands];
   for (const b of apiBrands) {
     const raw = (b ?? '').trim();
     if (!raw) continue;
-    const name = BRAND_RENAMES[raw.toLowerCase()] ?? raw;
+    const rawLower = raw.toLowerCase();
+    if (EXCLUDED_BRANDS.has(rawLower)) continue;
+    const name = BRAND_RENAMES[rawLower] ?? raw;
     const key = name.toLowerCase();
-    if (seen.has(key)) continue;
+    if (EXCLUDED_BRANDS.has(key) || seen.has(key)) continue;
     seen.add(key);
     merged.push(name);
   }

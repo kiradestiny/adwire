@@ -148,8 +148,7 @@ export const ADS_PAGE: ServicePageData = {
     intro: "以下是已公開的項目，部分可以點入看做法和結果。",
     items: [
       { href: "/portfolio/peko-beauty-seo-google-ads/", title: "PEKO Beauty 醫美 SEO 與廣告", industry: "醫學美容", stat: "+35.6%", statLabel: "28 日自然點擊 (GSC)", scope: "WordPress 升級至 Astro 並優化 Google 搜尋廣告排除字，GSC 點擊由 1,955 升至 2,650。" },
-      // 2026-12-14 負責人確認：樂天為直接客戶，可寫服務範圍；不寫 GMV 等成效數字
-      { title: "Rakuten 樂天（直接客戶）", industry: "網購平台", stat: "直接客戶", statLabel: "Google 及 Meta 廣告", scope: "Google 搜尋、YouTube、GDN 廣告，配合 Meta 品牌認知及銷售廣告。" },
+      { href: "/portfolio/finenutri-meta-health-products/", title: "FineNutri 斐萃 Meta 廣告與短片", industry: "保健食品", stat: "HK$3.10", statLabel: "平均每次落地頁瀏覽", scope: "2026 年 7 月 Meta 認知與導流廣告管理及短片素材：938,671 次曝光、指定導流活動 3,657 次落地頁瀏覽。" },
       { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 官網與內容重塑", industry: "國際物流 / B2B", stat: "30+25", statLabel: "設計素材＋影片交付", scope: "整站品牌重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。" },
     ],
   },

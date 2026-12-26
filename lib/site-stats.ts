@@ -13,8 +13,8 @@ export const SITE_STATS = {
   /** 出處：官網首頁客戶走馬燈，全部為真實合作品牌（共 52 個 logo） */
   brandClients: 52,
 
-  /** 出處：/portfolio/ 公開真實案例頁（2026-12-26 更新為 10 個已核實案例），逐個可點入查看 */
-  publicCases: 10,
+  /** 出處：/portfolio/ 公開真實及匿名實錄案例頁（2026-12-26 更新為 14 個已核實／匿名實錄案例），逐個可點入查看 */
+  publicCases: 14,
 
   /** 出處：導航「服務範疇」選單實際服務項目數 */
   serviceLines: 12,

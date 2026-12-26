@@ -110,7 +110,7 @@ const WHY = [
   { t: "先用現成平台，唔夠先訂造", d: "Dynamics 365、Odoo、HubSpot、Zoho、n8n 等先整合，減低風險及成本。" },
 ];
 
-const BRANDS = ["Rakuten", "7-Eleven", "The Ritz-Carlton", "Kerry Hotel", "Hotel ICON", "Kirin Ichiban", "Mister Donut", "Matsuya", "Miki House"];
+const BRANDS = ["7-Eleven", "The Ritz-Carlton", "Kerry Hotel", "Hotel ICON", "Kirin Ichiban", "Mister Donut", "Matsuya", "Miki House"];
 
 export default function VendorInfoPage() {
   return (

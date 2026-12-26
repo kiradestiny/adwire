@@ -15,7 +15,7 @@ const SHARE_IMAGE = {
 export const metadata: Metadata = {
   title: "香港 SEO、廣告、網站及系統開發成功案例",
   description:
-    "瀏覽 ADWire 10 個附第一手數據或交付實錄之香港實戰案例（HEYAMI、PEKO、AllAboutBeaut、Wellness Service、MEDSKIN、通渠家、Prifoods、FineNutri、YOROKOBI、Morning Global）及自家研發 MVP 原型。",
+    "瀏覽 ADWire 14 個附第一手數據、匿名實錄或確認交付紀錄之香港實戰案例（涵蓋 SEO、Google/Meta 廣告、Threads 真人 Seeding、KOL、短片、Shopify CRO 及貸款網站）與自家研發 MVP 原型。",
   keywords: [
     "香港數碼營銷案例",
     "KOL 營銷成功案例",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "ADWire Agency",
     locale: "zh_HK",
     title: "香港 SEO、廣告、網站及系統開發成功案例",
-    description: "精選 10 個附可追溯 GSC／廣告／KOL 報表或確認交付實錄之香港案例，另有自家研發 MVP 原型。",
+    description: "精選 14 個附可追溯 GSC／廣告／KOL／Threads 報表、匿名實錄或確認交付紀錄之香港案例，另有自家研發 MVP 原型。",
     url: "https://adwire.com.hk/portfolio/",
     type: "website",
     images: [SHARE_IMAGE],

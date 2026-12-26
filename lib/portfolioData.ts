@@ -607,6 +607,208 @@ export const portfolioCases: PortfolioCase[] = [
     seoDescription:
       "香港國際物流集團 Morning Global B2B 品牌重塑交付實錄：完成企業官網重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。",
   },
+
+  // ─── 11. ZO&FRIENDS 澳門快閃 Facebook 社群與 Threads 策劃 ───
+  {
+    id: 11,
+    slug: "zoa-pop-up-social-seeding",
+    title: "ZO&FRIENDS 澳門快閃｜Facebook 社群與 Threads 策劃",
+    category: "KOL & Video",
+    displayCategory: "Threads / 社群策劃",
+    industry: "IP 快閃活動 / 澳門零售",
+    duration: "2026 年 11–12 月（活動期至 2027/02/23）",
+    services: ["Facebook 社群推廣", "Threads 內容策劃", "活動話題矩陣", "多受眾切角設計"],
+    caseType: "delivery-showcase",
+    evidenceSource:
+      "負責人確認之 Facebook 出帖與社群推廣紀錄；2026/12/18 策劃簡報（含 10 個 Threads 內容方向及 67 張現場相片素材規劃）",
+    honestReview:
+      "活動期（2026/11/24–2027/02/23）並非代理服務起訖日期；ZOA 為 G-DRAGON 原創 IP，不等於藝人直接委託；已策劃 10 個 Threads 內容角度屬交付規劃，不代表最終已發佈帖文量或曝光成效，故本頁不列出未核實瀏覽數。",
+    shortDescription:
+      "為澳門新八佰伴快閃活動（PEAK HOUR HOUSE 主辦）執行 Facebook 社群推廣，並策劃橫跨 5 大受眾切角、共 10 個 Threads 話題方向及 67 張現場素材規劃。",
+    fullDescription:
+      "PEAK HOUR HOUSE 於澳門新八佰伴舉辦 ZO&FRIENDS WINTER MAGIC POP-UP 快閃活動，主題圍繞 ZOA 角色公仔及節日限定商品。ADWire 負責已確認之 Facebook 出帖及社群推廣，並製作 Threads 多受眾內容策劃簡報，協助活動以自然討論角度觸及不同圈層。",
+    challenge:
+      "IP 快閃活動檔期集中，單靠官方海報宣傳難以同時吸引鐵粉、週末赴澳旅客與一般節日送禮消費者，需要把同一批現場素材拆解成多種口吻自然嘅話題切角。",
+    solution:
+      "圍繞粉絲、旅客、貓迷、打卡同送禮 5 大受眾切角，設計 10 個 Threads 話題方向與分享連結規劃，配合 67 張現場相片資料夾進行素材配對，並同步推進 Facebook 社群出帖與推廣。",
+    outcome:
+      "已完成確認之 Facebook 出帖及社群推廣，並於 2026 年 12 月 18 日交付完整 Threads 策劃簡報（10 個話題方向＋67 張素材分配）。本頁嚴格區分「已策劃交付量」與「已發佈成效」，未核實數字一律留白。",
+    stats: "10 方向",
+    statLabel: "Threads 話題矩陣策劃",
+    resultMetrics: [
+      { label: "Threads 話題方向", value: "10 個", description: "12/18 簡報確認交付規劃", highlight: true },
+      { label: "目標受眾切角", value: "5 大類", description: "粉絲／旅客／貓迷／打卡／送禮", highlight: true },
+      { label: "素材資料夾規劃", value: "67 張", description: "現場相片配對不同切角", highlight: false },
+      { label: "已確認執行渠道", value: "FB 社群", description: "Facebook 出帖及社群推廣", highlight: false },
+    ],
+    processSteps: [
+      { phase: "Step 01", title: "快閃活動與受眾盤點", description: "整理澳門新八佰伴活動亮點、節日商品與 5 大核心受眾輪廓。" },
+      { phase: "Step 02", title: "Facebook 社群出帖推廣", description: "執行已確認之 Facebook 貼文發布及社群推廣工作。" },
+      { phase: "Step 03", title: "10 個 Threads 方向策劃", description: "按不同人群語氣編寫 10 個自然討論方向及分享連結規劃。" },
+      { phase: "Step 04", title: "素材分配與口徑審核", description: "配對 67 張現場相片資料夾，並明確標示策劃規劃與實績界線。" },
+    ],
+    icon: MessageCircle,
+    color: "from-[#4338ca] to-[#7c3aed]",
+    accentColor: "#6d28d9",
+    tags: ["Threads 策劃", "Facebook 社群", "IP 快閃", "澳門活動"],
+    image: "/services/kol/threads.webp",
+    alt: "ZO&FRIENDS 澳門快閃活動 Facebook 社群推廣與 Threads 內容策劃案例",
+    seoTitle: "ZO&FRIENDS 快閃｜Facebook 與 Threads 策劃",
+    seoDescription:
+      "澳門新八佰伴 ZO&FRIENDS 快閃活動推廣交付實錄：執行 Facebook 社群推廣，並策劃 5 大受眾切角、10 個 Threads 話題方向及 67 張現場素材分配。",
+  },
+
+  // ─── 12. 香港餐飲及食品品牌 Threads 真人 Seeding 匿名實錄 ────
+  {
+    id: 12,
+    slug: "threads-seeding-fnb-confidential",
+    title: "香港餐飲及食品品牌｜Threads 真人 Seeding 口碑推廣（匿名實錄）",
+    category: "KOL & Video",
+    displayCategory: "Threads 打手 / 真人 Seeding",
+    industry: "餐飲 / 食品及飲品（NDA 保密）",
+    duration: "2025–2026 年多期持續執行",
+    services: ["Threads 真人 Seeding", "話題雷達監測", "KOC／素人開 Topic", "跨平台口碑（IG／小紅書）"],
+    caseType: "verified-results",
+    evidenceSource:
+      "ADWire 過往多組香港餐飲、食品及飲品品牌 Threads 真人 Seeding 結案紀錄（因 NDA 保密協議隱去客戶名稱與原始帖文截圖，僅列歷史區間參考）",
+    honestReview:
+      "由於真人 Seeding（口碑討論）項目涉及高度商業保密，本頁一律不公開客戶品牌名稱、執行帳號或原始帖文截圖；所述區間（單帖觸及約 5–6 萬、部分逾 10 萬+；分享 2,000+、留言 300+、讚好約 3,000）屬過往表現較佳項目之歷史參考，並非每次投放之保證成果。歡迎預約一對一會議即場查閱脫敏帳號紀錄與月報樣本。",
+    shortDescription:
+      "為多間香港餐飲、食品及飲品品牌執行 100% 真人帳號 Threads Seeding（網絡打手）口碑推廣：過往表現較佳帖文曾達單帖觸及 5–10 萬+、分享 2,000+ 及留言 300+。",
+    fullDescription:
+      "唔少餐飲、食品及零售品牌面對「官方帳號出 post 冇人理」同「硬銷廣告冇人分享」嘅瓶頸，因此委託 ADWire 執行 Threads 真人 Seeding（俗稱 Threads 打手）口碑推廣。所有項目均只使用有日常使用記錄嘅真人帳號及 KOC，配合自家話題雷達每日掃描熱話，喺保護客戶私隱（NDA）前提下持續建立自然討論。",
+    challenge:
+      "香港 Threads 用家對罐頭式硬廣及新開假帳號極為敏感；若同一時間批量發布重複文案，唔單止留言顯得造作，更會觸發平台限流，甚至影響品牌商譽。",
+    solution:
+      "由「需求及話題雷達」起步，每日掃描發酵中話題並為客戶揀選 2–3 個自然切入角度；由自有真人帳號網絡及 KOC 分批開 topic、分散時間留言與分享，並提供每月列明帖數、留言數及附真人帳號紀錄嘅報告供客戶逐條核對。",
+    outcome:
+      "過往執行之餐飲及食品項目中，表現較佳之單一話題帖文曾錄得觸及約 5–6 萬（部分逾 10 萬+）、分享 2,000+、留言 300+ 及讚好約 3,000。所有客戶名稱與原始帳號按 NDA 嚴格保密，如需核對執行格式，可於預約諮詢時查閱脫敏月報樣本。",
+    stats: "5–10萬+",
+    statLabel: "過往單帖觸及區間參考",
+    resultMetrics: [
+      { label: "單帖觸及參考", value: "5–6 萬", description: "部分表現較佳帖文逾 10 萬+（歷史參考）", highlight: true },
+      { label: "單帖分享參考", value: "2,000+", description: "過往較佳話題帖文紀錄（非保證）", highlight: true },
+      { label: "單帖留言參考", value: "300+", description: "真人帳號及自然互動留言區間", highlight: false },
+      { label: "單帖讚好參考", value: "約 3,000", description: "過往餐飲及食品類項目參考", highlight: false },
+    ],
+    processSteps: [
+      { phase: "Step 01", title: "話題雷達與切角設計", description: "了解產品賣點及發售檔期，配合每日熱話制定自然討論 topic。" },
+      { phase: "Step 02", title: "真人網絡及 KOC 配對", description: "提供具日常使用記錄之真人帳號及 KOC 資料俾客戶挑選確認。" },
+      { phase: "Step 03", title: "分批開 Topic 及互動鋪排", description: "分散時間與寫法發布，由真人留言、回覆及分享推動自然討論。" },
+      { phase: "Step 04", title: "對數報告與帳號紀錄", description: "每月列明帖數與留言數，交付觸及、互動數據及脫敏帳號紀錄。" },
+    ],
+    icon: Flame,
+    color: "from-[#0f172a] to-[#0f4c81]",
+    accentColor: "#0f4c81",
+    tags: ["Threads 打手", "真人 Seeding", "口碑推廣", "NDA 匿名"],
+    image: "/services/threads-seeding/hero.webp",
+    alt: "香港餐飲及食品品牌 Threads 真人 Seeding 口碑推廣匿名實錄",
+    seoTitle: "香港餐飲 Threads 真人 Seeding 匿名實戰案例",
+    seoDescription:
+      "香港餐飲及食品品牌 Threads 打手（真人 Seeding）匿名實錄：100% 真人帳號與每日話題雷達，過往較佳單帖曾達觸及 5–10 萬+、分享 2,000+ 及留言 300+，可於會議查閱脫敏月報樣本。",
+  },
+
+  // ─── 13. SparkleCat 寵物食品商業短片與 Shopify CRO 診斷 ─────
+  {
+    id: 13,
+    slug: "sparklecat-cat-food-video-cro",
+    title: "SparkleCat｜寵物食品商業短片、Shopify 及 CRO 診斷",
+    category: "Production",
+    displayCategory: "商業短片 / Shopify CRO",
+    industry: "寵物食品 / DTC 電商",
+    duration: "2026 年 11 月（實拍與診斷）",
+    services: ["商業短片實拍", "9:16 手機分鏡腳本", "Shopify 首購流程審核", "Meta 廣告版位與追蹤診斷"],
+    caseType: "delivery-showcase",
+    evidenceSource:
+      "2026/11/27 Shopify 與 Meta 歷史數據審核報告；商業實拍素材與 9:16 直式短片分鏡交付紀錄",
+    honestReview:
+      "審核報告記錄之 2025 vs 2026（1/1–11/26）站外 CTR 由 2.03% 跌至 0.79%、CPC 由 HK$3.20 升至 HK$8.68 屬於接手前歷史診斷基線，絕非 ADWire 帶來之升幅或跌幅；本案例展示商業短片製作與電商診斷方法論，未宣稱後續首購或訂閱轉化百分比。",
+    liveUrl: "https://sparklecat.store/",
+    shortDescription:
+      "為香港貓糧 DTC 網店執行 Shopify 首購流程與 Meta 廣告歷史審核，並製作產品情境實拍素材及 9:16 直式短片分鏡（Video02）。",
+    fullDescription:
+      "貓糧網店 SparkleCat 希望改善產品內容質感、首購導購及後續回購體驗。ADWire 同步由「診斷」與「素材」雙線切入：一方面針對 Shopify 與 Meta 過往數據進行系統審核與追蹤檢查，另一方面製作產品使用情境實拍與手機直式短片分鏡。",
+    challenge:
+      "寵物食品屬高信任度消耗品，若廣告素材老化及點擊成本攀升，加上網店首購體驗未能即時解答成分與適口性疑問，流量成本便難以轉化為長期回購客戶。",
+    solution:
+      "於 2026 年 11 月 27 日完成 Meta 與 Shopify 同期對照審核，拆解版位與站外點擊效率問題，提出首購頁面及追蹤優化建議；同時產出產品使用情境實拍素材及專為手機觀看設計嘅 Video02（9:16）分鏡腳本。",
+    outcome:
+      "成功識別接手前站外 CTR 下跌（2.03% → 0.79%）與站外 CPC 上升（HK$3.20 → HK$8.68）之關鍵診斷基線，並交付商業短片實拍素材及 9:16 直式分鏡方案，作為後續素材測試及首購頁改版依據。",
+    stats: "9:16 實拍",
+    statLabel: "商業短片＋電商 CRO 審核",
+    resultMetrics: [
+      { label: "歷史站外 CTR 基線", value: "2.03%→0.79%", description: "接手前 2025 vs 2026 審核診斷", highlight: true },
+      { label: "歷史站外 CPC 基線", value: "HK$3.20→$8.68", description: "接手前同期審核（非代理結果）", highlight: true },
+      { label: "短片分鏡規格", value: "9:16 直式", description: "Video02 手機情境分鏡交付", highlight: false },
+      { label: "審核範圍", value: "Shopify+Meta", description: "首購流程、版位及追蹤檢查", highlight: false },
+    ],
+    processSteps: [
+      { phase: "Step 01", title: "歷史廣告與站點審核", description: "比對 2025 及 2026 同期（1/1–11/26）Meta 站外點擊率與 CPC 變化。" },
+      { phase: "Step 02", title: "Shopify 首購與追蹤檢查", description: "檢視首購導購動線、產品說服資訊及轉換事件追蹤完整性。" },
+      { phase: "Step 03", title: "情境實拍與素材規劃", description: "圍繞貓咪實際使用場景拍攝商業產品素材，建立真實信任感。" },
+      { phase: "Step 04", title: "9:16 分鏡腳本交付", description: "交付 Video02 手機直式短片分鏡，支援後續社交廣告測試。" },
+    ],
+    icon: Camera,
+    color: "from-[#9a3412] to-[#ea580c]",
+    accentColor: "#c2410c",
+    tags: ["寵物食品", "商業短片", "Shopify CRO", "Meta 診斷"],
+    image: "/portfolio/ecommerce-automation.webp",
+    alt: "SparkleCat 寵物食品商業短片實拍與 Shopify CRO 診斷案例",
+    seoTitle: "SparkleCat 寵物食品短片與 Shopify CRO 診斷",
+    seoDescription:
+      "香港貓糧 DTC 網店 SparkleCat 診斷及拍攝紀錄：完成 Shopify 與 Meta 歷史審核、商業實拍素材及 9:16 直式短片分鏡，誠實標明接手前基線數據。",
+  },
+
+  // ─── 14. NovaLend 貸款申請網站開發、SEO 規劃及搜尋廣告 ──────
+  {
+    id: 14,
+    slug: "novalend-loan-website-seo",
+    title: "NovaLend｜貸款申請網站開發、SEO 規劃及搜尋廣告",
+    category: "SEO & Web",
+    displayCategory: "金融網站 / SEO / 搜尋廣告",
+    industry: "持牌信貸 / 金融服務",
+    duration: "2026 年 8–12 月",
+    services: ["貸款申請網站開發", "香港金融 SEO 與 Sitemap 規格", "Google Ads 帳戶優化", "FB／IG 首 9 帖品牌規劃"],
+    caseType: "delivery-showcase",
+    evidenceSource:
+      "2026 年 8 月香港貸款 SEO 與 Sitemap 規劃書、9 月貸款申請網站部署紀錄、12 月 Google Ads 及社交首 9 帖內容規劃",
+    honestReview:
+      "本案例僅涵蓋 NovaLend 單一品牌之網站開發、SEO 架構規格及廣告內容規劃，不混入任何其他信貸客戶數據，亦不宣稱已開發放款審批或貸款 CRM 系統；首 9 帖屬內容規劃交付，未附可比申請轉化數字。",
+    liveUrl: "https://novalend.hk/",
+    shortDescription:
+      "為香港持牌信貸品牌開發貸款申請網站，同步交付香港金融 SEO 關鍵字與 Sitemap 規格、Google Ads 帳戶策略及 FB／IG 首 9 帖品牌內容規劃。",
+    fullDescription:
+      "香港個人信貸品牌 NovaLend 需要一個資訊清晰、易於在手機填表申請之官方網站，並配合搜尋引擎與社交媒體同步建立合規而具信任感嘅品牌入口。ADWire 負責貸款申請網站開發、SEO 規劃、搜尋廣告策略及品牌社交起盤規劃。",
+    challenge:
+      "金融信貸屬於高競爭度且重視合規與信任感嘅搜尋領域（YMYL）；網站架構必須清楚區分不同貸款產品、申請資格與查詢入口，同時保持手機申請步驟流暢清晰。",
+    solution:
+      "2026 年 8 月先行完成香港貸款 SEO 關鍵字與 Sitemap 頁面規格；9 月完成貸款申請網站開發與部署；12 月推進 Google Ads 策略優化及 FB／IG 品牌內容方向、首 9 帖計劃及影片廣告創意。",
+    outcome:
+      "完成 NovaLend 官方貸款申請網站上線、SEO 架構規格書、搜尋廣告帳戶規劃及社交起盤內容藍圖，為後續自然搜尋收錄及付費查詢打好基礎。本頁嚴格限定於 NovaLend 單一品牌之已確認交付範圍。",
+    stats: "網站＋SEO",
+    statLabel: "申請網站、Sitemap 與推廣",
+    resultMetrics: [
+      { label: "網站交付", value: "申請網站", description: "2026 年 9 月部署上線", highlight: true },
+      { label: "SEO 架構規格", value: "8 月交付", description: "香港貸款關鍵字與 Sitemap", highlight: true },
+      { label: "搜尋廣告支援", value: "Google Ads", description: "帳戶策略及優化規劃", highlight: false },
+      { label: "社交起盤規劃", value: "首 9 帖", description: "FB／IG 內容規劃與影片創意", highlight: false },
+    ],
+    processSteps: [
+      { phase: "Step 01", title: "金融 SEO 與 Sitemap 規劃", description: "2026 年 8 月完成香港個人信貸關鍵字及頁面層級規格。" },
+      { phase: "Step 02", title: "貸款申請網站開發", description: "2026 年 9 月交付並部署可供用戶在網上申請貸款之網站。" },
+      { phase: "Step 03", title: "Google Ads 策略及優化", description: "配合產品架構規劃搜尋廣告投放與帳戶管理方向。" },
+      { phase: "Step 04", title: "品牌社交起盤內容", description: "2026 年 12 月規劃 FB／IG 首 9 帖方向及影片廣告創意。" },
+    ],
+    icon: Globe,
+    color: "from-[#1e293b] to-[#1d4ed8]",
+    accentColor: "#1B2A4A",
+    tags: ["持牌信貸", "網站開發", "SEO 規劃", "Google Ads"],
+    image: "/clients/novalend-personal-loan-hong-kong-2026.webp",
+    alt: "NovaLend 香港貸款申請網站開發、SEO 規劃及搜尋廣告案例",
+    seoTitle: "NovaLend 香港貸款網站開發與 SEO 規劃案例",
+    seoDescription:
+      "香港持牌信貸品牌 NovaLend 交付實錄：涵蓋貸款申請網站開發、香港金融 SEO 與 Sitemap 規劃、Google Ads 策略及 FB／IG 首 9 帖內容規劃。",
+  },
 ];
 
 // ----------- 輔助函數 -----------

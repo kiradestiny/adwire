@@ -100,6 +100,9 @@ const FORBIDDEN_PHRASES = [
   // 2026-09-21 正式站覆核發現：ComparisonTable.tsx 的「328%+」漏改（llms.txt 已改但組件漏）。
   // 已核准數字為「328%」，加「+」屬未經核准的上調 → 加入閘門，防止再發生。
   "328%+",
+  // 2026-12-26 負責人指示：Rakuten 不可對外顯示，加入閘門防止日後由程式碼或後台回流
+  "Rakuten",
+  "樂天",
 ];
 
 /**
@@ -367,7 +370,7 @@ const APPROVED_MARQUEE_BRANDS = new Set([
   "雲峰信貸", "千輝財務", "東京財務",
   "HERFACE", "ToLove", "PEKO Beauty",
   "MEDSKIN PLUS+ 美學中心", "My Cash Credit", "AllAboutBeaut",
-  "Rakuten", "The Ritz-Carlton", "Kirin Ichiban",
+  "The Ritz-Carlton", "Kirin Ichiban",
   "7-Eleven", "Mister Donut", "Matsuya",
   "Miki House", "Kerry Hotel", "Hotel ICON",
   "義務工作發展局（AVS）", "HKWS", "Organicmom",

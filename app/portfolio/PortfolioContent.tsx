@@ -54,9 +54,10 @@ const QUICK_INTENTS = [
   { label: "廣告投放", terms: ["廣告", "ads", "roas"] },
   { label: "社交媒體", terms: ["社交", "專頁", "instagram", "facebook", "reels"] },
   { label: "KOL／短片", terms: ["kol", "短片", "影片", "reels", "拍攝", "攝影"] },
+  { label: "Threads／打手", terms: ["threads", "打手", "seeding", "口碑", "社群"] },
 ] as const;
 
-const SEARCH_EXAMPLES = ["Shopify", "醫美", "SEO", "WhatsApp", "貸款", "KOL"];
+const SEARCH_EXAMPLES = ["Shopify", "醫美", "SEO", "Threads", "WhatsApp", "貸款", "KOL"];
 
 /** 文字搜尋：每個以空格分隔嘅字都要出現；快速需求則任何一個字詞出現即可 */
 function matches(haystack: string, query: string, intentTerms: readonly string[] | null) {

@@ -13,7 +13,7 @@ const DEFAULT_BRANDS = [
   "雲峰信貸", "千輝財務", "東京財務",
   "HERFACE", "ToLove", "PEKO Beauty",
   "MEDSKIN PLUS+ 美學中心", "My Cash Credit", "AllAboutBeaut",
-  "Rakuten", "The Ritz-Carlton", "Kirin Ichiban",
+  "The Ritz-Carlton", "Kirin Ichiban",
   "7-Eleven", "Mister Donut", "Matsuya",
   "Miki House", "Kerry Hotel", "Hotel ICON",
   "義務工作發展局（AVS）", "HKWS", "Organicmom",
@@ -28,7 +28,7 @@ const DEFAULT_BRANDS = [
 
 // 國際／大型品牌：負責人確認為 ADWire「直接客戶」（2026-10-25），放大展示
 const FEATURED_BRANDS = [
-  "Rakuten", "7-Eleven", "The Ritz-Carlton", "Kerry Hotel", "Hotel ICON",
+  "7-Eleven", "The Ritz-Carlton", "Kerry Hotel", "Hotel ICON",
   "Kirin Ichiban", "Mister Donut", "Matsuya", "Miki House",
 ];
 

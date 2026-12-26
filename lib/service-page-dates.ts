@@ -8,7 +8,7 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/social/': '2026-12-23',
   '/services/video/': '2026-12-26',
   '/services/kol/': '2026-12-23',
-  '/services/threads-seeding/': '2026-12-13', // 2026-12-13 新增 Threads 打手／真人 Seeding 頁
+  '/services/threads-seeding/': '2026-12-26', // 2026-12-13 新增 Threads 打手／真人 Seeding 頁；2026-12-26 接駁可公開案例與匿名實錄
   '/services/production/': '2026-12-23',
   '/services/automation/': '2026-12-08',
   '/services/consulting/': '2026-12-08',
@@ -16,7 +16,7 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/dtspp/':       '2026-12-14', // 2026-12-14 新增
   '/services/ngo-system/':  '2026-12-26', // 2026-12-14 新增；2026-12-26 Title/Desc 補「社福機構」
   '/services/ai-training/': '2026-12-14', // 2026-12-14 新增
-  '/services/enterprise/':  '2026-12-14', // 2026-12-14 新增
+  '/services/enterprise/':  '2026-12-26', // 2026-12-14 新增；2026-12-26 更新公開企業案例展示
   '/services/healthcare/': '2026-12-08',
   '/services/seo/':    '2026-12-26',
   '/services/geo/':    '2026-12-26',
