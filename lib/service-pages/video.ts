@@ -136,9 +136,8 @@ export const VIDEO_PAGE: ServicePageData = {
     title: "真實短片項目（個別案例，非平均值）",
     intro: "以下是已公開的項目，可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/yummy-food-reels/", title: "食品品牌爆款短片", industry: "食品", stat: "100K+", statLabel: "平均觀看／條", scope: "15 秒極速美食製作短片，節奏明快。" },
-      { href: "/portfolio/cafe-reels-viral/", title: "隱世啡客爆紅實錄", industry: "餐飲", stat: "30+", statLabel: "新增客源（桌／週）", scope: "3 條劇情式 Reels 配合微網紅探店。" },
-      { href: "/portfolio/beauty-ads-roas/", title: "美妝新品發佈廣告", industry: "美妝", stat: "8x", statLabel: "ROAS", scope: "50+ 組素材 A/B 測試，包括短片廣告。" },
+      { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods KOL／Reels／Threads", industry: "日本食品進口", stat: "423,891", statLabel: "兩期總觀看 (29 作品)", scope: "IG 圖文、Reels 與 Threads 話題推廣，兩期合計 3,910 次分享。" },
+      { href: "/portfolio/peko-beauty-seo-google-ads/", title: "PEKO Beauty 醫美 SEO 與廣告", industry: "醫學美容", stat: "+35.6%", statLabel: "28 日自然點擊 (GSC)", scope: "WordPress 升級至 Astro 並優化 Google 搜尋廣告排除字，GSC 點擊由 1,955 升至 2,650。" },
     ],
   },
 

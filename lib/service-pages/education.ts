@@ -131,9 +131,9 @@ export const EDUCATION_PAGE: ServicePageData = {
     title: "相關的真實項目",
     intro: "以下是已公開、與學校及教育機構相關的項目。",
     items: [
-      { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送提醒及跟進查詢，減少 No-show。" },
-      { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "度身開發 AI 工具，做法可應用於校務行政。" },
-      { href: "/portfolio/corporate-website-b2b/", title: "大型企業官網升級", industry: "製造業／B2B", stat: "+45%", statLabel: "詢價轉換率", scope: "重建網站及後台，同事可自行更新內容。" },
+      { href: "/portfolio/yorokobi-social-whatsapp/", title: "YOROKOBI SEO 與 WhatsApp API", industry: "美容中心 / 觀塘", stat: "+108%", statLabel: "28 日自然點擊 (GSC)", scope: "美容網站 SEO、社交內容管理及 WhatsApp API 查詢入口設定。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
+      { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 官網與內容重塑", industry: "國際物流 / B2B", stat: "30+25", statLabel: "設計素材＋影片交付", scope: "整站品牌重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。" },
     ],
   },
 

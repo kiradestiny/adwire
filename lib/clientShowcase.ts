@@ -43,6 +43,8 @@ export interface ClientShowcase {
   extraCategories?: string[];
   /** 最新／重點項目：排在最前並顯示標記 */
   featured?: boolean;
+  /** 對應的獨立深度案例頁 slug（如有） */
+  caseStudySlug?: string;
 }
 
 /** 服務類別定義（與檔案「項目總覽」分類一致） */
@@ -85,6 +87,7 @@ export const clientShowcase: ClientShowcase[] = [
       "廣告素材製作（圖片及短影片）",
     ]},
     image: "finenutri-hk-health-supplements.webp", accent: "#c2185b",
+    caseStudySlug: "finenutri-meta-health-products",
   },
   {
     no: 3, slug: "hons",
@@ -147,7 +150,8 @@ export const clientShowcase: ClientShowcase[] = [
       "WhatsApp API 設定",
       "網站內容整理及 SEO 文章",
     ]},
-    image: "yorokobi-skincare-hong-kong.webp", accent: "#8e24aa",
+    image: "yorokobi-skincare-hong-kong.webp",
+    caseStudySlug: "yorokobi-social-whatsapp", accent: "#8e24aa",
   },
   {
     no: 8, slug: "heyami",
@@ -169,6 +173,7 @@ export const clientShowcase: ClientShowcase[] = [
     featured: true,
     image: "heyami-protein-tea-shopify-website.webp",
     imageAlt: "HEYAMI Shopify 網店首頁，展示三款即飲蛋白茶", accent: "#00897b",
+    caseStudySlug: "heyami-shopify-seo-cro",
   },
   {
     no: 9, slug: "novalend",
@@ -195,6 +200,7 @@ export const clientShowcase: ClientShowcase[] = [
       "拍攝及製作 25 條影片",
     ]},
     image: "morning-global-logistics-hong-kong.webp", accent: "#1565c0",
+    caseStudySlug: "morning-global-b2b-website",
   },
   {
     no: 11, slug: "wellness-service",
@@ -207,6 +213,7 @@ export const clientShowcase: ClientShowcase[] = [
       "SEO 優化",
     ]},
     image: "wellness-service-injection-clinic-hong-kong.webp", accent: "#2b7fa8",
+    caseStudySlug: "wellness-medical-seo-geo",
   },
   {
     no: 12, slug: "petgarden",
@@ -298,6 +305,7 @@ export const clientShowcase: ClientShowcase[] = [
     featured: true,
     image: "peko-beauty-website-redesign.webp",
     imageAlt: "Peko Beauty 新版網站首頁，紅色彩虹光背景配旺角朗豪坊接待處相片", accent: "#C52B21",
+    caseStudySlug: "peko-beauty-seo-google-ads",
   },
   {
     no: 19, slug: "medskin-plus",
@@ -310,6 +318,7 @@ export const clientShowcase: ClientShowcase[] = [
       "療程頁 SEO／Landing Page 內容及設計素材製作",
     ]},
     image: "medskin-plus-aesthetic-beauty-centre-hong-kong.webp", accent: "#b8860b",
+    caseStudySlug: "medskin-technical-seo",
   },
   {
     no: 20, slug: "my-cash-credit",
@@ -341,6 +350,7 @@ export const clientShowcase: ClientShowcase[] = [
     extraCategories: ["Google 廣告", "SEO／內容優化", "Meta 廣告", "數據／轉換追蹤"],
     featured: true,
     image: "allaboutbeaut-new-website-2026-12.webp", accent: "#8d6e63",
+    caseStudySlug: "allaboutbeaut-website-migration",
   },
   // ─── 2026-10-25 新增（負責人確認）──────────────────────────────
   {
@@ -371,6 +381,7 @@ export const clientShowcase: ClientShowcase[] = [
     extraCategories: ["圖片／影片製作", "Meta 廣告"],
     image: "https://assets.adwire.com.hk/clients/south-field-japanese-food.jpg", accent: "#b71c1c",
     featured: true,
+    caseStudySlug: "prifoods-chicken-kol-reels-seeding",
   },
   {
     no: 24, slug: "oneone-hk",
@@ -399,6 +410,7 @@ export const clientShowcase: ClientShowcase[] = [
     extraCategories: ["SEO／內容優化"],
     image: "https://assets.adwire.com.hk/clients/drainageprohk-website.jpg", accent: "#0369a1",
     featured: true,
+    caseStudySlug: "tongqujia-local-seo",
   },
   // 2026-12-14 負責人確認可公開：樂天為直接客戶，只寫服務範圍，不寫 GMV 或任何成效百分比（客戶未公開）
   {

@@ -42,15 +42,15 @@ export const KOL_PAGE: ServicePageData = {
         label: "新店開張或 Pop-up，想現場有人氣",
         verdict: "fit",
         answer: "邀請 KOL 到場打卡及分享，配合 Reels 拍攝，製造開幕熱度。",
-        href: "/portfolio/cafe-reels-viral/",
-        hrefLabel: "看隱世啡客案例",
+        href: "/portfolio/prifoods-chicken-kol-reels-seeding/",
+        hrefLabel: "看 Prifoods KOL／Threads 案例",
       },
       {
         label: "想打入內地市場",
         verdict: "fit",
         answer: "小紅書 KOL 種草要用平台語境及合規做法，我們有三層種草矩陣的實際案例。",
-        href: "/portfolio/xiaohongshu-seeding/",
-        hrefLabel: "看小紅書種草案例",
+        href: "/portfolio/prifoods-chicken-kol-reels-seeding/",
+        hrefLabel: "看 Prifoods 兩期推廣數據",
       },
       {
         label: "找過 KOL，但只有 Like 冇效果",
@@ -107,7 +107,7 @@ export const KOL_PAGE: ServicePageData = {
     items: [
       { icon: Sprout, title: "微網紅種草（Seeding）", desc: "數十至上百位粉絲 2k–10k 的 Micro-Influencers 試用分享，以真實口碑洗版。", tags: ["素人真實評價", "高性價比"] },
       { icon: Crown, title: "大型品牌宣傳（Branding）", desc: "與頭部 KOL 合作拍攝高質感形象片，迅速提升知名度。", tags: ["品牌大使", "形象片"] },
-      { icon: PartyPopper, title: "線下活動出席（Events）", desc: "新店開張、發佈會或 Pop-up，邀請 KOL 到場打卡。", href: "/portfolio/cafe-reels-viral/", tags: ["開幕", "探店"] },
+      { icon: PartyPopper, title: "線下活動出席（Events）", desc: "新店開張、發佈會或 Pop-up，邀請 KOL 到場打卡。", href: "/portfolio/prifoods-chicken-kol-reels-seeding/", tags: ["開幕", "探店"] },
     ],
   },
 
@@ -141,8 +141,7 @@ export const KOL_PAGE: ServicePageData = {
     title: "真實 KOL 項目（個別案例，非平均值）",
     intro: "以下是已公開的項目，部分可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/cafe-reels-viral/", title: "隱世啡客爆紅實錄", industry: "餐飲", stat: "30+", statLabel: "新增客源（桌／週）", scope: "3 條劇情式 Reels 配合 5 位微網紅同步探店。" },
-      { href: "/portfolio/xiaohongshu-seeding/", title: "小紅書品牌種草計劃", industry: "美妝／消費品", stat: "500萬+", statLabel: "筆記總曝光量", scope: "三層種草矩陣，品牌小紅書搜尋量增長 312%。" },
+      { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods KOL／Reels／Threads", industry: "日本食品進口", stat: "423,891", statLabel: "兩期總觀看 (29 作品)", scope: "IG 圖文、Reels 與 Threads 話題推廣，兩期合計 3,910 次分享。" },
       // 2026-12-14 負責人確認 AVS 同意公開（約 2025 年 11 月）；數字來自項目報告
       { title: "義務工作發展局（AVS）義工招募", industry: "非牟利機構", stat: "300+", statLabel: "新增義工", scope: "KOL 推廣義工平台及義工獎項，合共 20 篇圖片帖及 IG Reels，總曝光約 20 至 30 萬。" },
     ],

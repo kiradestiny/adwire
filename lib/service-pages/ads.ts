@@ -47,8 +47,8 @@ export const ADS_PAGE: ServicePageData = {
         label: "B2B 生意，想搵海外採購或企業客",
         verdict: "fit",
         answer: "LinkedIn 可以按職位、公司規模及行業鎖定決策者，配合 Landing Page 及電郵跟進。",
-        href: "/portfolio/global-trade-b2b-ads/",
-        hrefLabel: "看 B2B LinkedIn 案例",
+        href: "/portfolio/morning-global-b2b-website/",
+        hrefLabel: "看 B2B 官網及 LinkedIn 案例",
       },
       {
         label: "網站冇追蹤、亦冇清楚嘅落單或查詢流程",
@@ -109,7 +109,7 @@ export const ADS_PAGE: ServicePageData = {
       { icon: Megaphone, title: "Meta（Facebook／Instagram）", desc: "主動出擊，適合需要激發購買慾的產品，例如美妝、餐飲、時尚。", tags: ["Reels 廣告", "Lead Form", "再營銷"] },
       { icon: Search, title: "Google 搜尋及購物廣告", desc: "客人主動搜尋時出現，轉化意欲最高，例如專業服務、維修、教育。", tags: ["關鍵字競價", "Google Shopping"] },
       { icon: ImageIcon, title: "YouTube 影片廣告", desc: "適合需要詳細解說或建立品牌形象的產品。", tags: ["插播廣告", "品牌知名度"] },
-      { icon: Users, title: "LinkedIn 廣告", desc: "B2B 市場，按職位、公司規模及行業鎖定決策者。", href: "/portfolio/global-trade-b2b-ads/", tags: ["B2B Leads", "職位鎖定"] },
+      { icon: Users, title: "LinkedIn 廣告", desc: "B2B 市場，按職位、公司規模及行業鎖定決策者。", href: "/portfolio/morning-global-b2b-website/", tags: ["B2B Leads", "職位鎖定"] },
       { icon: Target, title: "小紅書廣告", desc: "內地及港澳消費者，種草式素材配合搜尋廣告。", href: "/services/china-market/", tags: ["小紅書", "內地市場"] },
     ],
   },
@@ -147,10 +147,10 @@ export const ADS_PAGE: ServicePageData = {
     title: "真實廣告成效（個別案例，非平均值）",
     intro: "以下是已公開的項目，部分可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/beauty-ads-roas/", title: "美妝新品發佈廣告（Meta，8 週）", industry: "美妝", stat: "8x", statLabel: "ROAS（由 2.1x）", scope: "50+ 組素材 A/B 測試、三層漏斗，獲客成本由 HK$380 降至 HK$95。" },
+      { href: "/portfolio/peko-beauty-seo-google-ads/", title: "PEKO Beauty 醫美 SEO 與廣告", industry: "醫學美容", stat: "+35.6%", statLabel: "28 日自然點擊 (GSC)", scope: "WordPress 升級至 Astro 並優化 Google 搜尋廣告排除字，GSC 點擊由 1,955 升至 2,650。" },
       // 2026-12-14 負責人確認：樂天為直接客戶，可寫服務範圍；不寫 GMV 等成效數字
       { title: "Rakuten 樂天（直接客戶）", industry: "網購平台", stat: "直接客戶", statLabel: "Google 及 Meta 廣告", scope: "Google 搜尋、YouTube、GDN 廣告，配合 Meta 品牌認知及銷售廣告。" },
-      { href: "/portfolio/global-trade-b2b-ads/", title: "Global Trade B2B LinkedIn 廣告", industry: "國際貿易", stat: "15+", statLabel: "合格詢盤／月", scope: "LinkedIn 廣告配合 Landing Page 及電郵培育序列。" },
+      { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 官網與內容重塑", industry: "國際物流 / B2B", stat: "30+25", statLabel: "設計素材＋影片交付", scope: "整站品牌重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。" },
     ],
   },
 

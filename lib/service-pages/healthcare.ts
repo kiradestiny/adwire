@@ -145,9 +145,9 @@ export const HEALTHCARE_PAGE: ServicePageData = {
     title: "相關的真實項目",
     intro: "以下是已公開、與診所營運相關的項目。",
     items: [
-      { href: "/portfolio/dr-beauty-local-seo/", title: "醫美診所 Local SEO／GEO", industry: "醫美", stat: "No.1", statLabel: "地區關鍵字排名", scope: "優化 Google Business Profile 及網站內容，針對地區關鍵字做 SEO／GEO。" },
-      { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送預約提醒，減少 No-show，做法同樣適用於診所。" },
-      { href: "/portfolio/loan-crm-system/", title: "貸款客戶管理系統", industry: "金融服務", stat: "-50%", statLabel: "行政工作時間", scope: "敏感客戶資料集中管理，權限分級及操作紀錄。" },
+      { href: "/portfolio/wellness-medical-seo-geo/", title: "Wellness Service 醫美 SEO", industry: "醫美 / 銅鑼灣診所", stat: "+70.6%", statLabel: "28 日自然點擊 (GSC)", scope: "療程內容更新、15 題跨療程 FAQ 及 GA4 查詢追蹤，平均排名進步 7.9 位。" },
+      { href: "/portfolio/yorokobi-social-whatsapp/", title: "YOROKOBI SEO 與 WhatsApp API", industry: "美容中心 / 觀塘", stat: "+108%", statLabel: "28 日自然點擊 (GSC)", scope: "美容網站 SEO、社交內容管理及 WhatsApp API 查詢入口設定。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
     ],
   },
 

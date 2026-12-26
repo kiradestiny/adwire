@@ -137,9 +137,8 @@ export const WHATSAPP_API_PAGE: ServicePageData = {
     title: "WhatsApp API 真實項目",
     intro: "以下為已公開的客戶項目及案例。",
     items: [
-      { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送提醒及跟進查詢，減少 No-show。" },
+      { href: "/portfolio/yorokobi-social-whatsapp/", title: "YOROKOBI SEO 與 WhatsApp API", industry: "美容中心 / 觀塘", stat: "+108%", statLabel: "28 日自然點擊 (GSC)", scope: "美容網站 SEO、社交內容管理及 WhatsApp API 查詢入口設定。" },
       { href: "/portfolio/#clients", title: "YOROKOBI 天之悅", industry: "美容／膚質管理", stat: "API", statLabel: "WhatsApp API 設定", scope: "WhatsApp API 設定，配合社交媒體管理及廣告投放。" },
-      { href: "/portfolio/#clients", title: "雲峰信貸、千輝財務、東京財務", industry: "財務／信貸", stat: "3 間", statLabel: "WhatsApp API 設定", scope: "為信貸查詢設定 WhatsApp API，配合 Landing Page 及查詢跟進。" },
     ],
   },
 
@@ -163,8 +162,7 @@ export const WHATSAPP_API_PAGE: ServicePageData = {
     { href: "/services/ai/", title: "企業 AI 應用開發", desc: "AI 客服及 RAG 知識庫，可接入 WhatsApp。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "Click to WhatsApp 廣告及轉換追蹤。" },
     { href: "/services/system/", title: "系統及 App 開發", desc: "CRM 及預約系統。" },
-    { href: "/portfolio/whatsapp-automation-edu/", title: "香港教育中心 WhatsApp 自動化案例", desc: "補習中心減少 No-show 率 68% 的實際做法。" },
-    { href: "/portfolio/ecommerce-automation/", title: "香港網店自動化案例（WhatsApp API + Chatbot）", desc: "童裝電商節省 70% 客服工作量，並提升廣告 ROAS。" },
+    { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", desc: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
     { href: "/blog/whatsapp-api-cost-hong-kong/", title: "WhatsApp API 收費全拆解", desc: "Meta 訊息費、平台月費同設定費點計。" },
     { href: "/blog/whatsapp-api-platform-comparison-hong-kong/", title: "WhatsApp API 平台比較", desc: "Wati、SleekFlow、respond.io 按情況點揀。" },
   ],

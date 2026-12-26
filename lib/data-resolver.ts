@@ -21,7 +21,7 @@ import { businessGuides } from "./business-guides";
 import { withEditorialPhotos } from "./threads-editorial";
 import { fetchBrands, fetchBlogPosts, fetchPortfolioCases } from './api-client';
 import { blogPosts as existingBlogPosts, type BlogPost } from './blogData';
-import { portfolioCases as fallbackPortfolioCases, type PortfolioCase } from './portfolioData';
+import { portfolioCases as fallbackPortfolioCases, RETIRED_PORTFOLIO_SLUGS, type PortfolioCase } from './portfolioData';
 import { portfolioExtendedData as fallbackExtendedData, type CaseExtendedData } from './portfolioExtendedData';
 import { ICON_MAP, DEFAULT_ICON } from './icon-map';
 import { normalizeSeoTitle } from './seo-title';
@@ -182,7 +182,9 @@ export async function getSerializablePortfolioCases(): Promise<SerializablePortf
     return cachedSerializableCases;
   }
 
-  const mapped: SerializablePortfolioCase[] = apiCases.map((c) => ({
+  const mapped: SerializablePortfolioCase[] = apiCases
+    .filter((c) => !RETIRED_PORTFOLIO_SLUGS.has(c.slug))
+    .map((c) => ({
     id: c.id,
     slug: c.slug,
     title: c.title,
@@ -250,9 +252,10 @@ export async function getPortfolioExtendedData(): Promise<Record<string, CaseExt
     return cachedExtendedData;
   }
 
-  // 合併：本地擴展數據為底，後台有同 slug 就覆蓋，後台獨有嘅新增
+  // 合併：本地擴展數據為底，後台有同 slug 就覆蓋（忽略已退場舊案例），後台獨有嘅新增
   const merged: Record<string, CaseExtendedData> = { ...fallbackExtendedData };
   for (const c of apiCases) {
+    if (RETIRED_PORTFOLIO_SLUGS.has(c.slug)) continue;
     if (c.faqs && c.faqs.length > 0) {
       merged[c.slug] = {
         geoSummary: c.geoSummary,

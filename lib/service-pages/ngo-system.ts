@@ -132,8 +132,8 @@ export const NGO_SYSTEM_PAGE: ServicePageData = {
     intro: "部分機構項目因保密要求不作公開。",
     items: [
       { title: "義務工作發展局（AVS）義工招募", industry: "非牟利機構", stat: "300+", statLabel: "新增義工", scope: "KOL 推廣義工平台及義工獎項，合共 20 篇圖片帖及 IG Reels，總曝光約 20 至 30 萬。" },
-      { href: "/portfolio/loan-crm-system/", title: "客戶管理系統", industry: "金融服務", stat: "-50%", statLabel: "行政工作時間", scope: "整合客戶資料、申請及跟進流程，減輕前線同事的重複工作。" },
-      { href: "/portfolio/whatsapp-automation-edu/", title: "WhatsApp 自動化系統", industry: "教育／補習中心", stat: "95%", statLabel: "訊息打開率", scope: "自動發送提醒及跟進查詢，減少 No-show。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
+      { href: "/portfolio/yorokobi-social-whatsapp/", title: "YOROKOBI SEO 與 WhatsApp API", industry: "美容中心 / 觀塘", stat: "+108%", statLabel: "28 日自然點擊 (GSC)", scope: "美容網站 SEO、社交內容管理及 WhatsApp API 查詢入口設定。" },
     ],
   },
 

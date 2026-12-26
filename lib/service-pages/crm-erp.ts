@@ -95,7 +95,7 @@ export const CRM_ERP_PAGE: ServicePageData = {
       { icon: Database, title: "Odoo", desc: "CRM、銷售、採購、庫存及會計同一平台，可以由一兩個模組開始。適合貿易、批發及零售公司。", href: "/blog/hk-trading-wholesale-erp-vendor-selection-guide/", tags: ["Odoo 香港", "ERP 系統", "進銷存"] },
       { icon: BarChart3, title: "HubSpot CRM", desc: "銷售跟進及市場推廣一齊管理，上手較快。負責銷售階段、表單、自動化及舊資料匯入。", tags: ["銷售跟進", "行銷自動化"] },
       { icon: ClipboardList, title: "Zoho CRM", desc: "功能與月費較平衡，適合人數較少、想先有基本客戶紀錄及報表的團隊。", tags: ["中小企 CRM", "報表"] },
-      { icon: Code2, title: "訂造客戶管理系統", desc: "審批、佣金、租務或貸款等流程特別，現成軟件遷就不到，就按你的流程開發，不按人頭收授權費。", href: "/portfolio/loan-crm-system/", tags: ["客戶管理系統", "訂單管理系統"] },
+      { icon: Code2, title: "訂造客戶管理系統", desc: "審批、佣金、租務或貸款等流程特別，現成軟件遷就不到，就按你的流程開發，不按人頭收授權費。", href: "/portfolio/#mvp-lab", tags: ["客戶管理系統", "訂單管理系統"] },
       { icon: Plug, title: "CRM／ERP 整合", desc: "保留現有軟件，用 API 接駁會計、網店、POS、WhatsApp 及表單，資料自動同步。", href: "/services/whatsapp-api/", tags: ["WhatsApp CRM", "會計對接"] },
     ],
     footnote: "軟件授權月費以原廠公布為準，報價時會與我們的設定及開發費用分開列明。",
@@ -157,9 +157,8 @@ export const CRM_ERP_PAGE: ServicePageData = {
     title: "真實系統項目",
     intro: "以下是已公開的項目，可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/loan-crm-system/", title: "貸款客戶管理系統", industry: "金融服務", stat: "-50%", statLabel: "行政工作時間", scope: "由 Excel 轉為訂造 CRM：客戶檔案、三層審批、還款提醒及報表。" },
-      { href: "/portfolio/ecommerce-automation/", title: "網店客服及追單自動化", industry: "電商（童裝品牌）", stat: "-70%", statLabel: "客服工作量", scope: "WhatsApp API 整合及訂單追蹤流程，客人自助查單。" },
-      { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "庫存分析、客服草稿及銷售日報工具，接駁現有資料。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
+      { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", industry: "食品飲品 / 電商", stat: "+145%", statLabel: "28 日自然曝光 (GSC)", scope: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
     ],
   },
 

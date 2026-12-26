@@ -4,7 +4,7 @@ Uses shipped static output; no form POST or third-party requests.
 import asyncio,argparse,functools,http.server,json,pathlib,threading
 from playwright.async_api import async_playwright
 R=pathlib.Path(__file__).resolve().parents[1]
-PATHS=['/','/services/web/','/services/system/','/about/','/portfolio/beauty-ads-roas/','/blog/core-web-vitals-website-speed-guide/','/blog/google-meta-ads-guide/','/blog/hong-kong-brand-china-market-guide/','/contact/']
+PATHS=['/','/services/web/','/services/system/','/about/','/portfolio/peko-beauty-seo-google-ads/','/blog/core-web-vitals-website-speed-guide/','/blog/google-meta-ads-guide/','/blog/hong-kong-brand-china-market-guide/','/contact/']
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 async def run(base):

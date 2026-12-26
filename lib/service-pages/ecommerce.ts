@@ -187,7 +187,7 @@ export const ECOMMERCE_PAGE: ServicePageData = {
     title: "我們做過的網店及網站項目",
     intro: "以下是已公開的真實品牌網店與升級項目。",
     items: [
-      { href: "/portfolio/ecommerce-automation/", title: "香港網店自動化案例（Chatbot + WhatsApp API）", industry: "童裝電商", stat: "-70%", statLabel: "客服工作量", scope: "網店對接 Chatbot 與 WhatsApp 自動化流程，廣告 ROAS 由 3.2x 升至 5.8x。" },
+      { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", industry: "食品飲品 / 電商", stat: "+145%", statLabel: "28 日自然曝光 (GSC)", scope: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/heyami-website.jpg", title: "HEYAMI", industry: "即飲乳清蛋白茶", scope: "Shopify 網店建立及網站設計，配合 SEO、GEO、FB／IG 廣告、KOL 及產品拍攝。" },
       { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "WordPress 升級至全新極速 Astro 網站，配合 SEO、GEO 及 Google／Meta 成效廣告。" },
       { href: "/portfolio/#clients", image: "/clients/allaboutbeaut-new-website-2026-12.webp", title: "AllAboutBeaut", industry: "美容／美妝", scope: "由 Wix 升級至全新 Astro 架構網站，配合 SEO、GEO、Google 及 Meta 廣告優化。" },

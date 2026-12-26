@@ -19,6 +19,42 @@
 /ai-visibility-check/  /seo-geo-check/  301
 /ai-visibility-check   /seo-geo-check/  301
 
+# >>> RETIRED-PORTFOLIO-REDIRECTS (2026-12-26 Portfolio v2) >>>
+# 16 個舊匿名案例退場 → 301 導向最相關真實案例或對應服務頁
+/portfolio/dr-beauty-local-seo/       /portfolio/wellness-medical-seo-geo/       301
+/portfolio/dr-beauty-local-seo        /portfolio/wellness-medical-seo-geo/       301
+/portfolio/seo-geo-ranking/           /portfolio/heyami-shopify-seo-cro/         301
+/portfolio/seo-geo-ranking            /portfolio/heyami-shopify-seo-cro/         301
+/portfolio/beauty-ads-roas/           /portfolio/peko-beauty-seo-google-ads/     301
+/portfolio/beauty-ads-roas            /portfolio/peko-beauty-seo-google-ads/     301
+/portfolio/yummy-food-reels/          /portfolio/prifoods-chicken-kol-reels-seeding/ 301
+/portfolio/yummy-food-reels           /portfolio/prifoods-chicken-kol-reels-seeding/ 301
+/portfolio/cafe-reels-viral/          /portfolio/prifoods-chicken-kol-reels-seeding/ 301
+/portfolio/cafe-reels-viral           /portfolio/prifoods-chicken-kol-reels-seeding/ 301
+/portfolio/corporate-website-b2b/     /portfolio/morning-global-b2b-website/     301
+/portfolio/corporate-website-b2b      /portfolio/morning-global-b2b-website/     301
+/portfolio/global-trade-b2b-ads/      /portfolio/morning-global-b2b-website/     301
+/portfolio/global-trade-b2b-ads       /portfolio/morning-global-b2b-website/     301
+/portfolio/ecommerce-automation/      /portfolio/heyami-shopify-seo-cro/         301
+/portfolio/ecommerce-automation       /portfolio/heyami-shopify-seo-cro/         301
+/portfolio/whatsapp-automation-edu/   /portfolio/yorokobi-social-whatsapp/       301
+/portfolio/whatsapp-automation-edu    /portfolio/yorokobi-social-whatsapp/       301
+/portfolio/xiaohongshu-paid-ads/      /portfolio/finenutri-meta-health-products/ 301
+/portfolio/xiaohongshu-paid-ads       /portfolio/finenutri-meta-health-products/ 301
+/portfolio/xiaohongshu-seeding/       /services/china-market/                    301
+/portfolio/xiaohongshu-seeding        /services/china-market/                    301
+/portfolio/china-baidu-seo/           /services/china-market/                    301
+/portfolio/china-baidu-seo            /services/china-market/                    301
+/portfolio/luxe-jewelry-photography/  /services/production/                      301
+/portfolio/luxe-jewelry-photography   /services/production/                      301
+/portfolio/loan-crm-system/           /services/crm-erp/                         301
+/portfolio/loan-crm-system            /services/crm-erp/                         301
+/portfolio/ai-gemini-tools/           /services/ai/                              301
+/portfolio/ai-gemini-tools            /services/ai/                              301
+/portfolio/techstart-app-mvp/         /services/system/                          301
+/portfolio/techstart-app-mvp          /services/system/                          301
+# <<< RETIRED-PORTFOLIO-REDIRECTS <<<
+
 # 帶年份版本 → 無年份版本（方向必須同 lib/blog-canonical.ts 一致）
 /blog/ai-agent-hong-kong-business-guide-2026/  /blog/ai-agent-hong-kong-business-guide/  301
 /blog/ai-automation-roi-hong-kong-2026/  /blog/ai-automation-roi-hong-kong/  301

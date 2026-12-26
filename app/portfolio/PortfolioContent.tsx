@@ -156,7 +156,7 @@ function PortfolioCard({
       className="card-3d-wrapper"
     >
       {/* ✅ 整張卡片用 Link 包裹 — 圖片、標題、按鈕均可點擊 */}
-      <Link href={`/portfolio/${item.slug}`} className="block h-full">
+      <Link href={`/portfolio/${item.slug}/`} className="block h-full">
         <motion.div
           ref={ref}
           style={{
@@ -761,6 +761,113 @@ export default function PortfolioContent({ cases }: PortfolioContentProps) {
             </div>
           </motion.div>
         )}
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          自家研發與 MVP 原型（Product Lab）
+          獨立於真實客戶成效案例，清楚標註為自家原型／互動 Demo
+          ═══════════════════════════════════════════════════════ */}
+      <section id="mvp-lab" className="scroll-mt-[120px] py-20 bg-slate-50 border-t border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-[#f5a623] text-xs font-bold tracking-widest uppercase mb-2">
+                Product Lab · 工程原型參考
+              </p>
+              <h2 className="text-3xl md:text-4xl font-black text-[#0f4c81]">
+                自家研發與 MVP 原型
+              </h2>
+              <p className="text-gray-600 text-sm sm:text-base mt-3 leading-relaxed">
+                以下為團隊自家開發或概念驗證用途之 Web App 原型／互動 Demo（部署於 Cloudflare Workers／Pages），
+                用以展示短週期產品落地與系統工程能力。<strong>均非已商用客戶成效案例</strong>。
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/services/system/"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0f4c81] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0d4373] transition-colors"
+              >
+                系統及 App 開發
+                <ArrowUpRight size={15} />
+              </Link>
+              <Link
+                href="/services/ngo-system/"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#0f4c81]/25 px-4 py-2.5 text-sm font-semibold text-[#0f4c81] hover:bg-white transition-colors"
+              >
+                社福機構系統
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                name: "taxo｜香港報稅導引工具 MVP",
+                badge: "自家研發原型",
+                stack: "Cloudflare Workers · Web App",
+                desc: "以簡化生活情境問答引導香港用戶理解入息、免稅額及 BIR60 報稅欄位，支援雙語與較大字體選項。註：非正式稅務建議。",
+                href: "https://taxo-mvp.qewethf.workers.dev/",
+              },
+              {
+                name: "Makeup Match｜化妝師配對平台 Demo",
+                badge: "互動原型 Demo",
+                stack: "Cloudflare Pages · 雙角色流程",
+                desc: "展示客戶發布工作需求（日期、地區、預算）、化妝師作品展示、配對與群組聯絡流程原型。註：非生產付款系統。",
+                href: "https://makeup-match-demo.pages.dev/",
+              },
+              {
+                name: "ThreadZ HK｜平台 Web MVP",
+                badge: "自家研發原型",
+                stack: "Cloudflare Workers · Web App",
+                desc: "短週期前端應用與邊緣部署驗證原型，展示由概念梳理至快速上線可瀏覽入口之開發能力。",
+                href: "https://threadz-hk.qewethf.workers.dev/",
+              },
+              {
+                name: "Volunteer Timesheet｜義工工時工具原型",
+                badge: "內部研發原型",
+                stack: "Cloudflare Workers · NGO 工具",
+                desc: "針對社福及義工團體行政需要而構建嘅工時記錄原型，作為內部工程能力參考（與既有客戶專案分開計算）。",
+                href: null,
+              },
+              {
+                name: "Anti-Scam｜防騙工具 MVP（v1→v2 迭代）",
+                badge: "內部研發原型",
+                stack: "Cloudflare Workers · 安全教育",
+                desc: "圍繞香港防騙資訊主題之 Web 工具迭代版本，展示快速版本演進與介面驗證流程。註：不宣稱辨識準確率或阻截損失數字。",
+                href: null,
+              },
+            ].map((lab) => (
+              <div
+                key={lab.name}
+                className="flex flex-col rounded-2xl bg-white border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+                    {lab.badge}
+                  </span>
+                  <span className="text-[11px] font-medium text-gray-400">{lab.stack}</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#0f4c81] mb-2">{lab.name}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed flex-1">{lab.desc}</p>
+                {lab.href ? (
+                  <a
+                    href={lab.href}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="mt-4 pt-4 border-t border-slate-100 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c81] hover:text-[#f5a623] transition-colors w-fit"
+                  >
+                    開啟公開原型 Demo
+                    <ArrowUpRight size={15} />
+                  </a>
+                ) : (
+                  <p className="mt-4 pt-4 border-t border-slate-100 text-xs text-gray-400">
+                    內部驗證環境・歡迎預約會議示範
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════

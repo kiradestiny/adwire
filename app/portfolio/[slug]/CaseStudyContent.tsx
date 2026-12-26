@@ -211,7 +211,7 @@ function ProcessStep({
 // ─── 相關案例卡 ───────────────────────────────────────────────
 function RelatedCard({ item }: { item: PortfolioCase }) {
   return (
-    <Link href={`/portfolio/${item.slug}`} className="group block">
+    <Link href={`/portfolio/${item.slug}/`} className="group block">
       <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
         <div className={`h-40 bg-gradient-to-br ${item.color} relative overflow-hidden`}>
           {item.image && (
@@ -778,6 +778,35 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
               />
             )}
 
+            {/* ✅ 數據口徑與誠實覆盤（建立 B2B 信任與 GEO E-E-A-T） */}
+            {(caseItem.evidenceSource || caseItem.honestReview) && (
+              <ContentSection
+                icon={Lightbulb}
+                title="數據口徑與項目覆盤"
+                accentColor={caseItem.accentColor}
+                delay={0.18}
+              >
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4 text-sm leading-relaxed text-gray-700">
+                  {caseItem.evidenceSource && (
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#0f4c81] mb-1">
+                        資料來源與統計期間
+                      </p>
+                      <p>{caseItem.evidenceSource}</p>
+                    </div>
+                  )}
+                  {caseItem.honestReview && (
+                    <div className={caseItem.evidenceSource ? "pt-4 border-t border-slate-200" : ""}>
+                      <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">
+                        專業覆盤與統計限制
+                      </p>
+                      <p>{caseItem.honestReview}</p>
+                    </div>
+                  )}
+                </div>
+              </ContentSection>
+            )}
+
             {/* 執行流程 */}
             <ContentSection
               icon={BarChart3}
@@ -804,8 +833,8 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
             {/* 案例資訊卡 */}
             <SidebarInfoCard caseItem={caseItem} />
 
-            {/* 客戶見證 */}
-            <TestimonialCard caseItem={caseItem} />
+            {/* 客戶見證（僅於取得書面原話及授權時顯示） */}
+            {caseItem.testimonial?.quote && <TestimonialCard caseItem={caseItem} />}
 
             {/* 返回按鈕 */}
             <Link
@@ -836,9 +865,13 @@ export default function CaseStudyContent({ slug, caseData, relatedCasesData, ext
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-black text-[#0f4c81] mb-3">
-              量化成效數據
+              {caseItem.caseType === "delivery-showcase" ? "實際交付紀錄" : "量化成效數據"}
             </h2>
-            <p className="text-gray-400">每個數字都有真實業務背書</p>
+            <p className="text-gray-400">
+              {caseItem.caseType === "delivery-showcase"
+                ? "列出經確認的項目交付範圍與產出"
+                : "列明原始數據、統計期間及資料來源"}
+            </p>
           </motion.div>
 
           {/* ✅ RWD：gap 手機縮小，不強制 2 欄，讓長字串數值有足夠空間 */}
@@ -1087,6 +1120,20 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
           ))}
         </div>
 
+        {caseItem.liveUrl && (
+          <div className="mt-5 pt-5 border-t border-gray-100">
+            <a
+              href={caseItem.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl border border-[#0f4c81]/20 px-4 py-2.5 text-sm font-semibold text-[#0f4c81] hover:bg-[#0f4c81] hover:text-white transition-colors"
+            >
+              瀏覽客戶網站
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        )}
+
         {/* Tags */}
         <div className="mt-5 pt-5 border-t border-gray-100">
           <p className="text-xs text-gray-400 uppercase tracking-wide font-medium mb-3">
@@ -1116,6 +1163,8 @@ function SidebarInfoCard({ caseItem }: { caseItem: PortfolioCase }) {
 function TestimonialCard({ caseItem }: { caseItem: PortfolioCase }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
+  const testimonial = caseItem.testimonial;
+  if (!testimonial) return null;
 
   return (
     <motion.div
@@ -1139,7 +1188,7 @@ function TestimonialCard({ caseItem }: { caseItem: PortfolioCase }) {
       />
 
       <blockquote className="text-white/75 text-sm leading-relaxed mb-5 italic">
-        &ldquo;{caseItem.testimonial.quote}&rdquo;
+        &ldquo;{testimonial.quote}&rdquo;
       </blockquote>
 
       <div className="flex items-center gap-3 border-t border-white/10 pt-4">
@@ -1147,14 +1196,14 @@ function TestimonialCard({ caseItem }: { caseItem: PortfolioCase }) {
           className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
           style={{ backgroundColor: caseItem.accentColor }}
         >
-          {caseItem.testimonial.author.charAt(0)}
+          {testimonial.author.charAt(0)}
         </div>
         <div>
           <p className="text-white font-bold text-sm">
-            {caseItem.testimonial.author}
+            {testimonial.author}
           </p>
           <p className="text-white/40 text-xs">
-            {caseItem.testimonial.role} · {caseItem.testimonial.company}
+            {testimonial.role} · {testimonial.company}
           </p>
         </div>
       </div>

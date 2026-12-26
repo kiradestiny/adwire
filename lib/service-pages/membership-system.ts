@@ -141,8 +141,7 @@ export const MEMBERSHIP_SYSTEM_PAGE: ServicePageData = {
     title: "相關的真實系統項目",
     intro: "會員系統的核心是客戶紀錄及跟進；以下是已公開、做法相近的項目。",
     items: [
-      { href: "/portfolio/loan-crm-system/", title: "貸款客戶管理系統", industry: "金融服務", stat: "-50%", statLabel: "行政工作時間", scope: "整合客戶資料、申請及還款管理，減輕前線同事的重複工作。" },
-      { href: "/portfolio/techstart-app-mvp/", title: "TechStart App MVP", industry: "初創企業", stat: "3 個月", statLabel: "完成 MVP 開發", scope: "手機 App MVP，包括地圖定位及即時通訊功能。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
     ],
   },
 

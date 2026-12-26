@@ -69,7 +69,7 @@ function PortfolioCard({
       }}
       className="card-3d-wrapper" data-mobile-visible="true"
     >
-      <Link href={`/portfolio/${item.slug}`} className="block h-full">
+      <Link href={`/portfolio/${item.slug}/`} className="block h-full">
         <motion.div
           ref={ref}
           style={{

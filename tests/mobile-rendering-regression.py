@@ -26,7 +26,7 @@ async def run(base,engines):
     state=await page.evaluate('''async title=>{const sec=[...document.querySelectorAll('h2')].find(e=>e.textContent.includes(title)).closest('section');const card=sec.querySelector('.grid').children[0];const read=()=>+getComputedStyle(card).opacity;const before=read();scrollTo({top:sec.getBoundingClientRect().top+scrollY,behavior:'instant'});const start=performance.now(),samples=[];while(performance.now()-start<1200){samples.push(read());await new Promise(r=>setTimeout(r,15))}return{before,min:Math.min(...samples),after:read()}}''',title)
     results.append({'engine':name,'test':'content-never-rehidden','section':title,'pass':state['before']>=0.99 and state['min']>=0.99,**state})
    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   await page.goto(base+'/portfolio/beauty-ads-roas/',wait_until='load');await page.wait_for_timeout(900)
+   await page.goto(base+'/portfolio/peko-beauty-seo-google-ads/',wait_until='load');await page.wait_for_timeout(900)
    results.append({'engine':name,'test':'case-hydration-consistent','pass':not errors,'errors':errors})
    await context.close();await browser.close()
  return results

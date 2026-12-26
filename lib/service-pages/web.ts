@@ -240,7 +240,7 @@ export const WEB_PAGE: ServicePageData = {
       { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "WordPress 網站升級至全新 Astro 架構網站，配合 SEO、GEO、AI 影片、AI 系統及 Meta／Google 廣告。" },
       { href: "/portfolio/#clients", image: "/clients/allaboutbeaut-new-website-2026-12.webp", title: "AllAboutBeaut", industry: "美容／美妝", scope: "由 Wix 升級至全新 Astro 架構網站，配合 SEO、GEO、Google 及 Meta 廣告優化。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/drainageprohk-website.jpg", title: "通渠家", industry: "通渠及渠務工程", scope: "網站建立、18 區服務地區頁及 SEO 架構、WhatsApp 一鍵查詢設計。" },
-      { href: "/portfolio/corporate-website-b2b/", title: "大型企業官網升級", industry: "製造業／B2B", stat: "+45%", statLabel: "詢價轉換率", scope: "重塑品牌形象，建立 B2B 專用詢價流程，縮短銷售週期。" },
+      { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 官網與內容重塑", industry: "國際物流 / B2B", stat: "30+25", statLabel: "設計素材＋影片交付", scope: "整站品牌重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。" },
     ],
   },
 

@@ -115,7 +115,13 @@ export default function HomepageProof() {
                 </ul>
 
                 <Link
-                  href="/portfolio/"
+                  href={
+                    client.slug === "morning-global"
+                      ? "/portfolio/morning-global-b2b-website/"
+                      : client.slug === "peko"
+                        ? "/portfolio/peko-beauty-seo-google-ads/"
+                        : "/portfolio/"
+                  }
                   prefetch={false}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c81] hover:gap-2.5 transition-all motion-reduce:transition-none"
                 >

@@ -41,8 +41,8 @@ export const PRODUCTION_PAGE: ServicePageData = {
         label: "網店上架要產品相",
         verdict: "fit",
         answer: "產品攝影包括白底圖、情境圖及細節特寫，交付已修圖的成品檔案。",
-        href: "/portfolio/luxe-jewelry-photography/",
-        hrefLabel: "看珠寶攝影案例",
+        href: "/portfolio/morning-global-b2b-website/",
+        hrefLabel: "看 Morning Global 影片及設計案例",
       },
       {
         label: "新店開張／裝修完，要拍店舖及室內相",
@@ -103,7 +103,7 @@ export const PRODUCTION_PAGE: ServicePageData = {
     intro: "相片同影片可以分開委託，亦可以同一次拍攝一齊做，減少重複安排場地同人手。",
     items: [
       { icon: Building2, title: "企業影片製作及宣傳片", illustration: { src: "/editorial/services/production/corporate-interview.webp", alt: "攝製團隊喺辦公室為企業訪問架設燈光同攝影機" }, desc: "訪問管理層、拍攝工作環境及流程，講清楚公司做咩同點解揀你。", tags: ["企業影片製作", "企業形象影片", "Corporate Video"] },
-      { icon: Package, title: "產品攝影", illustration: { src: "/editorial/services/production/ring-studio.webp", alt: "金色鑽戒喺石面上嘅產品細節特寫" }, desc: "白底圖、情境圖、細節特寫及組合圖，適合網店上架、產品頁及廣告素材。", href: "/portfolio/luxe-jewelry-photography/", tags: ["白底圖", "情境圖", "電商產品相"] },
+      { icon: Package, title: "產品攝影", illustration: { src: "/editorial/services/production/ring-studio.webp", alt: "金色鑽戒喺石面上嘅產品細節特寫" }, desc: "白底圖、情境圖、細節特寫及組合圖，適合網店上架、產品頁及廣告素材。", href: "/portfolio/morning-global-b2b-website/", tags: ["白底圖", "情境圖", "電商產品相"] },
       { icon: Store, title: "店舖及室內攝影", illustration: { src: "/editorial/services/production/cafe-interior.webp", alt: "從座位區望向咖啡店吧枱，呈現店內採光同空間佈局" }, desc: "餐廳、零售店、診所、美容院及辦公室的環境及細節相，可配合 Google 商家資料及官網。", tags: ["店舖攝影", "室內攝影"] },
       { icon: PartyPopper, title: "活動攝影及錄影", illustration: { src: "/editorial/services/production/event-coverage.webp", alt: "攝影師喺企業晚宴現場拍攝舞台環節" }, desc: "發佈會、週年晚宴、開幕禮、講座。拍相及錄影可同一隊負責，可即日剪片或直播。", tags: ["活動攝影", "Event Highlight", "SDE"] },
       { icon: Users, title: "人像及團隊形象照", illustration: { src: "/editorial/services/production/team-portrait.webp", alt: "三位同事喺辦公室大堂拍攝團隊形象照" }, desc: "管理層、專業人員及團隊相，適合官網、LinkedIn 及年報。", tags: ["Headshot", "團隊相"] },
@@ -146,9 +146,8 @@ export const PRODUCTION_PAGE: ServicePageData = {
     title: "真實製作項目",
     intro: "以下是已公開的項目，可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/luxe-jewelry-photography/", title: "高級珠寶品牌攝影", industry: "珠寶", stat: "+60%", statLabel: "IG 互動率提升", scope: "全新系列形象照，光影美學突顯產品細節。" },
-      { href: "/portfolio/yummy-food-reels/", title: "食品品牌爆款短片", industry: "食品", stat: "100K+", statLabel: "平均觀看／條", scope: "15 秒美食製作短片系列。" },
-      { href: "/portfolio/corporate-website-b2b/", title: "大型企業官網升級", industry: "製造業／B2B", stat: "+45%", statLabel: "詢價轉換率", scope: "品牌形象重塑，配合網站素材。" },
+      { href: "/portfolio/morning-global-b2b-website/", title: "Morning Global 官網與內容重塑", industry: "國際物流 / B2B", stat: "30+25", statLabel: "設計素材＋影片交付", scope: "整站品牌重塑、LinkedIn 內容經營、30 份設計素材及 25 條企業影片。" },
+      { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods KOL／Reels／Threads", industry: "日本食品進口", stat: "423,891", statLabel: "兩期總觀看 (29 作品)", scope: "IG 圖文、Reels 與 Threads 話題推廣，兩期合計 3,910 次分享。" },
     ],
   },
 

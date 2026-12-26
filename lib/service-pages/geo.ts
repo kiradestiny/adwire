@@ -186,8 +186,8 @@ export const GEO_PAGE: ServicePageData = {
     title: "真實 SEO 及 GEO 優化項目",
     intro: "以下是已公開的香港客戶 SEO／GEO 優化實例。",
     items: [
-      { href: "/portfolio/dr-beauty-local-seo/", title: "醫美診所 Local SEO／GEO", industry: "醫美診所", stat: "No.1", statLabel: "地區關鍵字排名", scope: "重整服務頁與結構化資料，搶佔地區搜尋與 AI 查詢入口。" },
-      { href: "/portfolio/seo-geo-ranking/", title: "美容及金融行業 SEO／GEO", industry: "美容／金融", stat: "+200%", statLabel: "自然搜尋流量", scope: "極速網站架構配合問題導向內容策略，打入 Google 首頁。" },
+      { href: "/portfolio/wellness-medical-seo-geo/", title: "Wellness Service 醫美 SEO", industry: "醫美 / 銅鑼灣診所", stat: "+70.6%", statLabel: "28 日自然點擊 (GSC)", scope: "療程內容更新、15 題跨療程 FAQ 及 GA4 查詢追蹤，平均排名進步 7.9 位。" },
+      { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", industry: "食品飲品 / 電商", stat: "+145%", statLabel: "28 日自然曝光 (GSC)", scope: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
       { href: "/portfolio/#clients", image: "https://assets.adwire.com.hk/clients/deep-blue-cpa-website.jpg", title: "Deep Blue CPA 深藍會計師", industry: "會計師事務所", scope: "SEO、GEO 優化及專業服務內容架構重整。" },
       { href: "/portfolio/#clients", image: "/clients/peko-beauty-hong-kong.webp", title: "PEKO Beauty", industry: "美容／醫美服務", scope: "升級至極速 Astro 架構並全面部署 SEO、GEO 及結構化資料。" },
     ],

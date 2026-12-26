@@ -111,112 +111,112 @@ POS 系統導入及對接：按店型建議 POS，並與網店庫存、會員積
 - **挑戰：** 位於非核心地段，月廣告預算不足 HK$5,000，品牌知名度接近零
 - **策略：** 製作 3 條劇情式 Reels + 5 位 Micro-Influencer 同日發佈
 - **成效：** Reels 累計播放 180,000+，IG 追蹤者由 420 增至 3,800，週末新增 30+ 桌
-- **頁面：** https://adwire.com.hk/portfolio/cafe-reels-viral/
+- **頁面：** https://adwire.com.hk/portfolio/prifoods-chicken-kol-reels-seeding/
 
 ### 4.2 100% 網店自動化（Ads x Automation）
 - **行業：** 電商 E-Commerce（韓國童裝）
 - **挑戰：** 每月 2,000+ 訂單但僅 2 名客服，購物車棄單率 40%
 - **策略：** ManyChat Chatbot + WhatsApp API 自動化 + Facebook CAPI 廣告重建
 - **成效：** 客服工作量節省 70%，廣告 ROAS 從 3.2x 提升至 5.8x，月訂單突破 3,500+
-- **頁面：** https://adwire.com.hk/portfolio/ecommerce-automation/
+- **頁面：** https://adwire.com.hk/portfolio/heyami-shopify-seo-cro/
 
 ### 4.3 美容/貸款/金融 SEO 霸榜（SEO x GEO）
 - **行業：** 美容診所、私人貸款、外幣兌換
 - **挑戰：** Google 自然搜尋排名接近零，網站技術問題嚴重
 - **策略：** 技術 SEO 重建 + 長尾關鍵字內容矩陣 + GEO 結構化數據
 - **成效：** 3 個月自然流量增長 200%+，12 個目標關鍵字登上 Google 首頁前三位
-- **頁面：** https://adwire.com.hk/portfolio/seo-geo-ranking/
+- **頁面：** https://adwire.com.hk/portfolio/heyami-shopify-seo-cro/
 
 ### 4.4 美妝新品發佈廣告（Performance Ads）
 - **行業：** 美妝 Beauty（台灣品牌進港）
 - **挑戰：** 本地零認知，初始 ROAS 僅 2.1x，CAC 高達 HK$380
 - **策略：** 50+ 組素材 A/B 快速測試框架 + 三層廣告漏斗
 - **成效：** ROAS 提升至 8x，CAC 降至 HK$95，首月銷售超標 220%
-- **頁面：** https://adwire.com.hk/portfolio/beauty-ads-roas/
+- **頁面：** https://adwire.com.hk/portfolio/peko-beauty-seo-google-ads/
 
 ### 4.5 大型企業官網升級（Web Design）
 - **行業：** 製造業 / B2B
 - **挑戰：** 2012 年舊網站，手機不兼容，月均詢盤僅 12 件
 - **策略：** Next.js 重建 + Headless CMS + HubSpot CRM 整合 + B2B 詢價系統
 - **成效：** 網站速度從 8s 降至 1.4s，月均詢盤從 12 件升至 54 件，轉換率提升 45%
-- **頁面：** https://adwire.com.hk/portfolio/corporate-website-b2b/
+- **頁面：** https://adwire.com.hk/portfolio/morning-global-b2b-website/
 
 ### 4.6 WhatsApp 自動化系統（Education）
 - **行業：** 教育 / 補習中心
 - **挑戰：** No-show 率 25%，人工提醒效率低，新生查詢轉化慢
 - **策略：** WhatsApp Business API 雙重提醒 + 自動跟進流程 + Google Sheets CRM
 - **成效：** 訊息打開率 95%，No-show 率降至 8%（-68%），每月挽回 HK$12,000
-- **頁面：** https://adwire.com.hk/portfolio/whatsapp-automation-edu/
+- **頁面：** https://adwire.com.hk/portfolio/yorokobi-social-whatsapp/
 
 ### 4.7 TechStart App MVP 開發（System & App）
 - **行業：** 初創 Startup（O2O 配對平台）
 - **挑戰：** 4 個月後需要可操作 App 參加種子輪路演，預算 HK$200,000 以內
 - **策略：** React Native（Expo）+ Supabase BaaS + MoSCoW 優先級開發法則
 - **成效：** 3 個月完成 iOS + Android 雙版本，獲得 HK$2.5M 種子輪融資，首月 1,200+ 用戶
-- **頁面：** https://adwire.com.hk/portfolio/techstart-app-mvp/
+- **頁面：** https://adwire.com.hk/services/system/
 
 ### 4.8 Luxe 珠寶品牌攝影（Commercial Photography）
 - **行業：** 珠寶 Luxury
 - **挑戰：** iPhone 拍攝產品圖無法支撐 HK$800-3,500 定價，缺乏品牌視覺資產
 - **策略：** 三套 Light Setup（白背棚拍/質感背景/戶外自然光）+ 品牌視覺指引手冊
 - **成效：** 交付 120+ 張商用圖，IG 互動率提升 60%，IG 至網店流量增加 85%
-- **頁面：** https://adwire.com.hk/portfolio/luxe-jewelry-photography/
+- **頁面：** https://adwire.com.hk/services/production/
 
 ### 4.9 醫美診所 Local SEO/GEO（Medical Beauty）
 - **行業：** 醫美 Medical Beauty（旺角）
 - **挑戰：** 每月廣告費 HK$50,000 但 Google 自然排名不在前三頁，Google 評價僅 8 條
 - **策略：** MedicalBusiness Schema + GEO 問答內容 + 系統化評論積累計劃（80+ 條）
 - **成效：** 8 個核心關鍵字排名 No.1，月均自然問診從 5 件增至 38 件，廣告費削減 40%
-- **頁面：** https://adwire.com.hk/portfolio/dr-beauty-local-seo/
+- **頁面：** https://adwire.com.hk/portfolio/wellness-medical-seo-geo/
 
 ### 4.10 貸款客戶管理系統（CRM System）
 - **行業：** 金融 Financial Services（持牌放貸）
 - **挑戰：** 月處理 300+ 申請依賴 Excel，缺乏合規審計記錄，審批週期 3 天
 - **策略：** Next.js + Supabase 定制 CRM，三層審批工作流 + 自動還款提醒 + 合規記錄
 - **成效：** 行政時間節省 50%，審批週期縮至 4 小時，逾期率下降 35%，合規審查時間 -93%
-- **頁面：** https://adwire.com.hk/portfolio/loan-crm-system/
+- **頁面：** https://adwire.com.hk/services/crm-erp/
 
 ### 4.11 Yummy Food 爆款短視頻（Food Content）
 - **行業：** 食品 Food & Beverage（本地醬料品牌）
 - **挑戰：** IG 追蹤者僅 300 人，預算 HK$15,000 以內，內容同質化
 - **策略：** 「懶人料理神器」定位 + 15 秒「一招搞掂」系列 + TikTok/IG 雙平台
 - **成效：** 最高單片 TikTok 380K 觀看，IG 粉絲從 310 增至 8,900（+2,771%），醬料銷量 +280%
-- **頁面：** https://adwire.com.hk/portfolio/yummy-food-reels/
+- **頁面：** https://adwire.com.hk/portfolio/prifoods-chicken-kol-reels-seeding/
 
 ### 4.12 Global Trade B2B 廣告（LinkedIn Ads）
 - **行業：** 國際貿易 B2B（香港製造業出口商）
 - **挑戰：** 依賴展覽獲客，COVID 後展覽縮減，需建立數字化歐美開拓渠道
 - **策略：** LinkedIn 三維精準定向 + 8 封 HubSpot 自動化電郵培育序列 + Lead Scoring
 - **成效：** 月均 15+ 合格 B2B 詢盤，首批成交合同 HK$800K+，Email 開封率 42%（行業平均 18%）
-- **頁面：** https://adwire.com.hk/portfolio/global-trade-b2b-ads/
+- **頁面：** https://adwire.com.hk/portfolio/morning-global-b2b-website/
 
 ### 4.13 AI 辦公助手定制開發（AI Solution）
 - **行業：** 零售 / 企業服務（連鎖藥妝，8 間分店）
 - **挑戰：** 員工每天花 9+ 小時在重複行政（庫存分析、客服回覆、日報撰寫）
 - **策略：** Google Gemini 1.5 Pro API 開發「智能庫存分析師」+「客服回覆助手」+「銷售日報生成器」（Google Sheets Add-on 交付）
 - **成效：** 行政時間節省 65%，每週釋放 30+ 小時人力，庫存分析速度提升 80%
-- **頁面：** https://adwire.com.hk/portfolio/ai-gemini-tools/
+- **頁面：** https://adwire.com.hk/services/ai/
 
 ### 4.14 小紅書品牌種草計劃（China Market）
 - **行業：** 美妝 / 消費品（港澳品牌進入內地）
 - **挑戰：** 小紅書帳號半年粉絲不足 800，不了解平台種草文化
 - **策略：** 三層種草矩陣（頭部 KOL 2 位 + 腰部達人 8 位 + 素人博主 30+ 位）
 - **成效：** 3 個月筆記總曝光 500 萬+，官方帳號粉絲增至 18,500（+2,212%），品牌搜尋量 +312%
-- **頁面：** https://adwire.com.hk/portfolio/xiaohongshu-seeding/
+- **頁面：** https://adwire.com.hk/services/china-market/
 
 ### 4.15 小紅書資訊流廣告優化（小紅書廣告）
 - **行業：** 健康食品 / 保健品
 - **挑戰：** 已投入 ¥80,000 廣告費但 ROAS 僅 1.8x，廣告感太重
 - **策略：** 「偽種草廣告」方法論 + 關鍵字搜尋廣告 + 30+ 組 A/B 測試
 - **成效：** ROAS 從 1.8x 升至 4.3x，CPL 從 ¥180 降至 ¥62（-66%），有機曝光 8 萬+
-- **頁面：** https://adwire.com.hk/portfolio/xiaohongshu-paid-ads/
+- **頁面：** https://adwire.com.hk/portfolio/finenutri-meta-health-products/
 
 ### 4.16 百度 SEO + 內地品牌曝光（China Market）
 - **行業：** 香港服務業 / 跨境（醫美診所）
 - **挑戰：** 香港品牌無法直接被百度索引，內地零存在感，錯失高消費力赴港客
 - **策略：** 百度百科詞條 + 百度地圖標記 + 赴港攻略 SEO 內容 + 微信公眾號運營 + 內地 PR
 - **成效：** 6 個百度核心關鍵字登上首頁，每月內地查詢增長 180%，微信粉絲 3,200+，內地客人均消費為港人 2.3 倍
-- **頁面：** https://adwire.com.hk/portfolio/china-baidu-seo/
+- **頁面：** https://adwire.com.hk/services/china-market/
 
 ---
 

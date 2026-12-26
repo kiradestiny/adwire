@@ -132,9 +132,8 @@ export const AI_AGENCY_PAGE: ServicePageData = {
     title: "跨 AI、系統及搜尋的真實項目",
     intro: "以下是已公開的項目，可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "度身開發庫存分析、客服草稿及銷售日報 AI 工具。" },
-      { href: "/portfolio/loan-crm-system/", title: "貸款客戶管理系統", industry: "金融服務", stat: "-50%", statLabel: "行政工作時間", scope: "整合客戶資料、貸款申請及還款管理。" },
-      { href: "/portfolio/seo-geo-ranking/", title: "美容及金融行業 SEO", industry: "美容／金融／貸款", stat: "+200%", statLabel: "自然搜尋流量", scope: "重寫高速網站，配合長尾關鍵字策略。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
+      { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", industry: "食品飲品 / 電商", stat: "+145%", statLabel: "28 日自然曝光 (GSC)", scope: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
     ],
   },
 

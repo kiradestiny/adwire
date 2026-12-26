@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Globe, ArrowUpRight, Check, Sparkles, SearchX } from "lucide-react";
+import Link from "next/link";
+import { Globe, ArrowUpRight, Check, Sparkles, SearchX, FileText } from "lucide-react";
 import {
   filterShowcase,
   showcaseCategoriesOf,
@@ -130,19 +131,31 @@ function ClientCard({ client, index }: { client: Client; index: number }) {
           </ul>
         </div>
 
-        {client.website ? (
-          <a
-            href={client.website}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f4c81]
-                       hover:text-[#f5a623] transition-colors w-fit"
-          >
-            <Globe size={13} aria-hidden="true" />
-            {client.websiteLabel}
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-        ) : null}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {client.caseStudySlug ? (
+            <Link
+              href={`/portfolio/${client.caseStudySlug}/`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f4c81] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0d4373] transition-colors"
+            >
+              <FileText size={12} aria-hidden="true" />
+              查看完整案例
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </Link>
+          ) : null}
+          {client.website ? (
+            <a
+              href={client.website}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f4c81]
+                         hover:text-[#f5a623] transition-colors w-fit"
+            >
+              <Globe size={13} aria-hidden="true" />
+              {client.websiteLabel}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       </div>
     </motion.article>
   );

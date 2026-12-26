@@ -133,9 +133,7 @@ export const SOCIAL_PAGE: ServicePageData = {
     title: "真實案例成績（個別案例，非平均值）",
     intro: "以下是已公開的項目，可以點入看做法和結果。",
     items: [
-      { href: "/portfolio/cafe-reels-viral/", title: "隱世啡客：Reels 7 日 180K+ 播放", industry: "餐飲", stat: "+805%", statLabel: "IG 追蹤成長", scope: "KOL 配對加 Reels 拍攝，總預算 HK$4,200，週末每週新增 30+ 桌客人。" },
-      { href: "/portfolio/yummy-food-reels/", title: "食品品牌短片", industry: "食品", stat: "100K+", statLabel: "平均觀看／條", scope: "首批 6 條短片測試，最高單片 380K 觀看，醬料銷量 +280%。" },
-      { href: "/portfolio/xiaohongshu-seeding/", title: "小紅書品牌種草", industry: "美妝", stat: "500萬+", statLabel: "筆記總曝光量", scope: "40+ 位 KOL 分批發佈，品牌搜尋量 +312%。" },
+      { href: "/portfolio/prifoods-chicken-kol-reels-seeding/", title: "Prifoods KOL／Reels／Threads", industry: "日本食品進口", stat: "423,891", statLabel: "兩期總觀看 (29 作品)", scope: "IG 圖文、Reels 與 Threads 話題推廣，兩期合計 3,910 次分享。" },
     ],
   },
 

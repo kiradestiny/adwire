@@ -151,8 +151,8 @@ export const BUD_FUND_PAGE: ServicePageData = {
     intro: "以下是我們做過、屬 BUD 常見營銷或技術措施類型的項目，除註明「政府資助項目」外，不代表該項目有申請資助。",
     items: [
       { title: "Morning Global（政府資助項目）", industry: "國際物流／跨境快遞", stat: "25 條", statLabel: "拍攝及製作影片", scope: "以政府資助進行：全站網站 Revamp、LinkedIn 及 Instagram 帖文、30 個設計素材，以及拍攝製作 25 條影片。" },
-      { href: "/portfolio/ecommerce-automation/", title: "網店客服自動化", industry: "電商（童裝品牌）", stat: "-70%", statLabel: "客服工作量", scope: "Chatbot 自動回覆與追單系統，解決人手不足。" },
-      { href: "/portfolio/ai-gemini-tools/", title: "AI 辦公助手", industry: "零售／企業服務", stat: "-65%", statLabel: "行政工作時間", scope: "以 Google Gemini API 開發庫存分析、客服草稿及銷售日報工具。" },
+      { href: "/portfolio/heyami-shopify-seo-cro/", title: "HEYAMI Shopify SEO／GEO", industry: "食品飲品 / 電商", stat: "+145%", statLabel: "28 日自然曝光 (GSC)", scope: "Shopify 內容架構、圖片 SEO 及雙語茶飲人格互動導購；最新 28 日點擊由 164 升至 262。" },
+      { href: "/portfolio/#mvp-lab", title: "自家研發與 MVP 原型", industry: "Web App / 原型", stat: "5 項", statLabel: "公開與內部原型", scope: "涵蓋 taxo 報稅導引、Makeup Match 配對 Demo、ThreadZ HK、義工工時及防騙工具原型。" },
     ],
   },
 
