@@ -114,29 +114,45 @@ function CaseStudyJsonLd({
     },
     keywords: caseItem.tags.join(", "),
     inLanguage: "zh-HK",
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "首頁",
-          item: "https://adwire.com.hk",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "成功案例",
-          item: "https://adwire.com.hk/portfolio/",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: caseItem.title,
-          item: `https://adwire.com.hk/portfolio/${caseItem.slug}/`,
-        },
-      ],
-    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
+
+// ─── 獨立 BreadcrumbList JSON-LD（避免巢狀於 Article 內）──────────
+function BreadcrumbListJsonLd({
+  caseItem,
+}: {
+  caseItem: PortfolioCase;
+}) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "首頁",
+        item: "https://adwire.com.hk/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "成功案例",
+        item: "https://adwire.com.hk/portfolio/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: caseItem.title,
+        item: `https://adwire.com.hk/portfolio/${caseItem.slug}/`,
+      },
+    ],
   };
 
   return (
@@ -256,8 +272,10 @@ export default async function CaseStudyPage({
 
   return (
     <>
-      {/* Article + BreadcrumbList + Review */}
+      {/* Article */}
       <CaseStudyJsonLd caseItem={caseItem} />
+      {/* 獨立 BreadcrumbList — 符合 Google Rich Results 建議 */}
+      <BreadcrumbListJsonLd caseItem={caseItem} />
       {/* FAQPage — Google FAQ Rich Snippets 摺疊問答 */}
       <FaqPageJsonLd extendedData={extendedData} />
       {/* 註（2026-10-15）：已移除 HowTo JSON-LD。Google 已於 2023-09 完全停用

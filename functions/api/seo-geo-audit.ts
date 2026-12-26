@@ -10,7 +10,7 @@
  */
 
 import { validateSubmissionEnvelope, verifyHumanToken } from "../../lib/form-security.ts";
-import { hkDateKey } from "../../lib/ai-visibility.ts";
+import { hkDateKey } from "../../lib/hk-date.ts";
 import { buildModelChain, runModelChain, type ModelAttempt } from "../../lib/openrouter.ts";
 import { buildReportPdf, loadReportFont, type ReportFont } from "../../lib/report-pdf.ts";
 import {

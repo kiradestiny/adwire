@@ -274,7 +274,7 @@ export default function Portfolio({ cases }: PortfolioProps) {
             transition={{ delay: 0.3 }} data-mobile-visible="true"
           >
             <Link
-              href="/portfolio"
+              href="/portfolio/"
               className="hidden md:inline-flex items-center gap-2 text-[#0f4c81] font-semibold
                 hover:text-[#f5a623] transition-colors duration-200 group whitespace-nowrap
                 border border-[#0f4c81]/20 px-5 py-2.5 rounded-full hover:border-[#f5a623]/30"
@@ -307,7 +307,7 @@ export default function Portfolio({ cases }: PortfolioProps) {
           className="mt-12 md:hidden text-center" data-mobile-visible="true"
         >
           <Link
-            href="/portfolio"
+            href="/portfolio/"
             className="inline-flex items-center gap-2 text-[#0f4c81] font-semibold
               border border-[#0f4c81]/20 px-8 py-4 rounded-full
               hover:bg-[#0f4c81] hover:text-white hover:border-[#0f4c81]

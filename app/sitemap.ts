@@ -21,9 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const BLOG_LAST_UPDATED     = '2026-09-20'  // 文章模板及內容更新
   const SERVICE_LAST_UPDATED  = '2026-09-20'  // 服務頁面定位、交付內容及 Schema 更新
   const LEGAL_LAST_UPDATED    = '2025-01-01'  // 法律條款未變更（誠實值：內容確實未改）
-  const PORTFOLIO_LAST_UPDATED = '2026-09-24' // 2026-09-24 見證資料匿名化（16 個案例）
+  const PORTFOLIO_LAST_UPDATED = '2026-12-26' // 2026-12-26 案例頁獨立 BreadcrumbList Schema 及 SEO 標題優化
   const ASSESSMENT_LAST_UPDATED = '2026-10-26' // 2026-10-26 /start/ 問卷改版（角色題、結果頁直接留資料）
-  const PORTFOLIO_REVAMP       = '2026-10-25'   // 2026-10-25 成功案例改版（PR #3–#5）
+  const PORTFOLIO_REVAMP       = '2026-12-26'   // 2026-12-26 成功案例總覽及內頁 SEO 優化
   const HUB_REFRESH            = '2026-10-26'   // 2026-10-26 首頁、服務總覽、Blog 列表版面重整
   const TRUST_PAGES_ADDED      = '2026-10-24'   // 2026-10-24 新增技術棧／交付／安全／保固頁
 
@@ -79,12 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: '/seo-geo-check/',           // 免費網站 SEO 及 GEO 快速自檢工具 v1
-      lastModified: '2026-12-10',
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: '/ai-visibility-check/',     // 免費 AI 品牌可見度實時檢查工具
       lastModified: '2026-12-10',
       changeFrequency: 'monthly',
       priority: 0.8,

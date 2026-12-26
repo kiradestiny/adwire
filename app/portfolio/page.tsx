@@ -13,9 +13,9 @@ const SHARE_IMAGE = {
 };
 
 export const metadata: Metadata = {
-  title: "成功案例｜系統・AI・SEO 實戰項目",
+  title: "香港 SEO、廣告、網站及系統開發成功案例",
   description:
-    "已確認合作品牌／項目一覽，涵蓋網站開發、廣告投放、社交媒體管理、影片製作及 SEO／GEO。每個項目列明 ADWire 的實際服務範圍。",
+    "瀏覽 ADWire 已確認合作品牌及 16 個實戰案例，涵蓋香港 SEO／GEO、Google 及 Meta 廣告、網店自動化、小紅書推廣與 CRM 系統開發，列明實際服務範圍及項目成果。",
   keywords: [
     "香港數碼營銷案例",
     "KOL 營銷成功案例",
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "ADWire Agency",
     locale: "zh_HK",
-    title: "成功案例｜系統・AI・SEO 實戰項目",
-    description: "精選案例涵蓋系統及 CRM 開發、AI 與自動化、SEO／GEO 及整合數碼增長項目，列明實際工作範圍及成效。",
+    title: "香港 SEO、廣告、網站及系統開發成功案例",
+    description: "精選 16 個香港實戰案例，涵蓋系統及 CRM 開發、網店自動化、SEO／GEO、Google／Meta 廣告及小紅書推廣。",
     url: "https://adwire.com.hk/portfolio/",
     type: "website",
     images: [SHARE_IMAGE],

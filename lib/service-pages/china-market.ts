@@ -171,6 +171,9 @@ export const CHINA_MARKET_PAGE: ServicePageData = {
   faqs: CHINA_MARKET_FAQS,
 
   related: [
+    { href: "/portfolio/xiaohongshu-seeding/", title: "香港美妝品牌小紅書種草案例", desc: "三層種草矩陣：3 個月筆記總曝光 500 萬+，品牌搜尋量增 312%。" },
+    { href: "/portfolio/xiaohongshu-paid-ads/", title: "健康食品小紅書廣告投放案例", desc: "種草式資訊流素材測試，ROAS 由 1.8x 升至 4.3x、CPL 降 66%。" },
+    { href: "/portfolio/china-baidu-seo/", title: "香港品牌百度 SEO 及內地曝光案例", desc: "百度 SEO 配合微信公眾號，5 個月內地查詢增 180%。" },
     { href: "/services/hong-kong-market/", title: "香港市場推廣（反方向）", desc: "內地及海外品牌進軍香港，用香港人的語言落實。" },
     { href: "/services/kol/", title: "KOL 網紅營銷（香港）", desc: "香港本地 KOL 合作，與內地 KOC 種草分開規劃。" },
     { href: "/services/production/", title: "商業攝影及影片製作", desc: "一次拍攝，同時出小紅書圖文及抖音直片。" },

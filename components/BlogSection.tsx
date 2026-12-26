@@ -27,7 +27,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
             </p>
           </div>
           <Link 
-            href="/blog" 
+            href="/blog/" 
             className="group inline-flex items-center gap-2 text-[#0f4c81] font-bold hover:text-blue-600 transition-colors"
           >
             查看所有文章

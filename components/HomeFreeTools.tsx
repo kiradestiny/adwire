@@ -4,7 +4,7 @@ import { ArrowRight, Calculator, ClipboardCheck, Gauge, Stethoscope } from "luci
 /**
  * 首頁「免費工具」區（2026-12-13 新增）
  * 為何：Willy 想未準備好傾的客人都有一步可以行。工具全部免費、唔使先俾錢；
- * 只列已公開（index）的工具 — /ai-visibility-check/ 仍是 noindex，Willy 未定設計，暫不放首頁。
+ * 只列已公開（index）的免費工具。
  */
 const TOOLS = [
   {

@@ -31,54 +31,53 @@ const SERVICE_GROUPS: { group: string; links: { name: string; href: string }[] }
   {
     group: "Software Development",
     links: [
-      { name: "系統及 App 開發", href: "/services/system" },
-      { name: "CRM 及 ERP 系統", href: "/services/crm-erp" },
-      { name: "POS 系統對接", href: "/services/pos-system" },
-      { name: "會員系統開發", href: "/services/membership-system" },
-      { name: "物業管理系統", href: "/services/property-management-system" },
-      { name: "網頁設計及開發", href: "/services/web" },
-      { name: "網店及電商開發", href: "/services/ecommerce" },
+      { name: "系統及 App 開發", href: "/services/system/" },
+      { name: "CRM 及 ERP 系統", href: "/services/crm-erp/" },
+      { name: "POS 系統對接", href: "/services/pos-system/" },
+      { name: "會員系統開發", href: "/services/membership-system/" },
+      { name: "物業管理系統", href: "/services/property-management-system/" },
+      { name: "網頁設計及開發", href: "/services/web/" },
+      { name: "網店及電商開發", href: "/services/ecommerce/" },
       { name: "網頁設計收費", href: "/services/web/#pricing" },
     ],
   },
   {
     group: "AI & Automation",
     links: [
-      { name: "AI 解決方案", href: "/services/ai" },
-      { name: "企業流程自動化", href: "/services/automation" },
-      { name: "WhatsApp Business API", href: "/services/whatsapp-api" },
+      { name: "AI 解決方案", href: "/services/ai/" },
+      { name: "企業流程自動化", href: "/services/automation/" },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api/" },
     ],
   },
   {
     group: "SEO & GEO",
     links: [
-      { name: "SEO 搜尋引擎優化", href: "/services/seo" },
-      { name: "GEO 優化服務", href: "/services/geo" },
-      { name: "免費 SEO／GEO 自檢工具", href: "/seo-geo-check" },
-      { name: "免費 AI 品牌可見度檢查", href: "/ai-visibility-check" },
+      { name: "SEO 搜尋引擎優化", href: "/services/seo/" },
+      { name: "GEO 優化服務", href: "/services/geo/" },
+      { name: "免費 SEO／GEO 自檢工具", href: "/seo-geo-check/" },
     ],
   },
   {
     group: "Cross-border Marketing",
     links: [
-      { name: "中國市場推廣", href: "/services/china-market" },
-      { name: "香港市場在地化推廣", href: "/services/hong-kong-market" },
-      { name: "BUD 專項基金供應商", href: "/services/bud-fund" },
-      { name: "機構資助總覽", href: "/funding" },
+      { name: "中國市場推廣", href: "/services/china-market/" },
+      { name: "香港市場在地化推廣", href: "/services/hong-kong-market/" },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund/" },
+      { name: "機構資助總覽", href: "/funding/" },
     ],
   },
   {
     group: "Digital Marketing",
     links: [
-      { name: "Google 及 Meta 廣告", href: "/services/ads" },
-      { name: "社交媒體管理", href: "/services/social" },
-      { name: "短片製作", href: "/services/video" },
-      { name: "AI 影片製作", href: "/services/ai-video" },
-      { name: "KOL 推廣", href: "/services/kol" },
-      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding" },
-      { name: "免費 Threads 帖文健檢", href: "/threads-post-check" },
-      { name: "Threads 推廣預算計算器", href: "/threads-budget-calculator" },
-      { name: "影片製作及商業攝影", href: "/services/production" },
+      { name: "Google 及 Meta 廣告", href: "/services/ads/" },
+      { name: "社交媒體管理", href: "/services/social/" },
+      { name: "短片製作", href: "/services/video/" },
+      { name: "AI 影片製作", href: "/services/ai-video/" },
+      { name: "KOL 推廣", href: "/services/kol/" },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding/" },
+      { name: "免費 Threads 帖文健檢", href: "/threads-post-check/" },
+      { name: "Threads 推廣預算計算器", href: "/threads-budget-calculator/" },
+      { name: "影片製作及商業攝影", href: "/services/production/" },
     ],
   },
 ];
@@ -132,7 +131,7 @@ export default function Footer() {
             ))}
           </div>
           <Link
-            href="/services"
+            href="/services/"
             prefetch={false}
             className="inline-flex items-center gap-1 mt-5 text-[#f5a623] hover:text-white transition-colors font-semibold"
           >
@@ -144,17 +143,17 @@ export default function Footer() {
         <div>
           <h4 className="font-bold text-lg mb-6 text-[#f5a623]">公司資訊</h4>
           <ul className="space-y-3 text-gray-300">
-            <li><FooterLink href="/about">關於我們</FooterLink></li>
-            <li><FooterLink href="/portfolio">成功案例</FooterLink></li>
-            <li><FooterLink href="/blog">增長洞察 Blog</FooterLink></li>
-            <li><FooterLink href="/contact">聯絡我們</FooterLink></li>
+            <li><FooterLink href="/about/">關於我們</FooterLink></li>
+            <li><FooterLink href="/portfolio/">成功案例</FooterLink></li>
+            <li><FooterLink href="/blog/">增長洞察 Blog</FooterLink></li>
+            <li><FooterLink href="/contact/">聯絡我們</FooterLink></li>
             {/* 採購／技術評估頁：企業 IT 與財務審閱用 */}
-            <li><FooterLink href="/tech-stack">技術棧與選型</FooterLink></li>
-            <li><FooterLink href="/delivery">交付流程與文件</FooterLink></li>
-            <li><FooterLink href="/security">安全與合規</FooterLink></li>
-            <li><FooterLink href="/warranty">保固與保養</FooterLink></li>
-            <li><FooterLink href="/ai-governance">AI 管治及私隱</FooterLink></li>
-            <li><FooterLink href="/vendor-info">供應商資料一覽</FooterLink></li>
+            <li><FooterLink href="/tech-stack/">技術棧與選型</FooterLink></li>
+            <li><FooterLink href="/delivery/">交付流程與文件</FooterLink></li>
+            <li><FooterLink href="/security/">安全與合規</FooterLink></li>
+            <li><FooterLink href="/warranty/">保固與保養</FooterLink></li>
+            <li><FooterLink href="/ai-governance/">AI 管治及私隱</FooterLink></li>
+            <li><FooterLink href="/vendor-info/">供應商資料一覽</FooterLink></li>
             <li>
               {/* AI Info：改為低調文字連結（見檔頭註解第 5 點） */}
               <a
@@ -195,9 +194,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs gap-4">
         <div>© {new Date().getFullYear()} ADWire Agency Limited. All rights reserved.</div>
         <div className="flex gap-6">
-          <Link href="/privacy" prefetch={false} className="hover:text-white transition-colors">私隱政策</Link>
-          <Link href="/terms" prefetch={false} className="hover:text-white transition-colors">服務條款</Link>
-          <Link href="/disclaimer" prefetch={false} className="hover:text-white transition-colors">免責聲明</Link>
+          <Link href="/privacy/" prefetch={false} className="hover:text-white transition-colors">私隱政策</Link>
+          <Link href="/terms/" prefetch={false} className="hover:text-white transition-colors">服務條款</Link>
+          <Link href="/disclaimer/" prefetch={false} className="hover:text-white transition-colors">免責聲明</Link>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ import type { ServicePageData } from "./types";
 
 export const SEO_PAGE: ServicePageData = {
   key: "seo",
-  crumb: "SEO 及 GEO 優化",
+  crumb: "SEO 搜尋引擎優化",
   eyebrow: "SEO 服務・Technical SEO・Local SEO",
   h1: ["香港 SEO 公司", "Google 搵到你，AI 搜尋都提到你"],
   lead:
@@ -247,7 +247,7 @@ export const SEO_PAGE: ServicePageData = {
 
   related: [
     { href: "/services/geo/", title: "香港 GEO 公司：GEO 優化服務及收費", desc: "針對 ChatGPT、Perplexity 及 Google AI Overview 的專屬 AI 搜尋優化方案。" },
-    { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查", desc: "即場檢視你的網站在 AI 搜尋及結構化資料上的就緒程度。" },
+    { href: "/seo-geo-check/", title: "免費網站 SEO／GEO 即時自檢工具", desc: "即場檢視網站技術收錄、追蹤碼及 AI 搜尋就緒程度。" },
     { href: "/services/web/", title: "網頁設計及開發", desc: "網站結構太舊的話，重做時一併規劃 SEO 架構。" },
     { href: "/services/ads/", title: "成效廣告投放", desc: "需要短期查詢時，用 Google 廣告配合 SEO。" },
     { href: "/services/ai-agency/", title: "AI Agency 服務", desc: "想 AI 及營銷一併規劃，先看如何揀合適的方案。" },

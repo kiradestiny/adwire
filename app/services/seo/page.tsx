@@ -28,7 +28,7 @@ const SHARE_IMAGE = {
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ["GEO 公司", "GEO 收費", "SEO 收費", "SEO 月費", "SEO 公司", "香港 SEO 公司", "SEO 香港", "GEO 優化", "AI 搜尋優化", "Local SEO 香港", "Technical SEO", "SEO Agency 香港", "搜尋引擎優化", "ChatGPT SEO"],
+  keywords: ["香港 SEO 公司", "SEO 公司", "SEO 收費", "SEO 服務", "SEO 月費", "SEO 香港", "Local SEO 香港", "Technical SEO", "SEO Agency 香港", "搜尋引擎優化", "AI 搜尋優化"],
   alternates: { canonical: PATH },
   openGraph: {
     title: TITLE,

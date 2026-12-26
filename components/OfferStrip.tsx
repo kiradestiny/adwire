@@ -24,7 +24,7 @@ const OFFERS = [
     title: "方案及預算問卷",
     desc: "回答幾條問題，即時睇到適合你的服務方向及大約預算範圍。",
     cta: "開始問卷",
-    href: "/start",
+    href: "/start/",
   },
   {
     Icon: Search,

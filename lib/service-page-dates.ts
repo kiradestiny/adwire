@@ -4,9 +4,9 @@
  * 2026-12-08：9 個舊服務頁轉統一模板；2026-10-25：PR #6 五個服務頁改版。
  */
 export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
-  '/services/ads/': '2026-12-23',
+  '/services/ads/': '2026-12-26',
   '/services/social/': '2026-12-23',
-  '/services/video/': '2026-12-08',
+  '/services/video/': '2026-12-26',
   '/services/kol/': '2026-12-23',
   '/services/threads-seeding/': '2026-12-13', // 2026-12-13 新增 Threads 打手／真人 Seeding 頁
   '/services/production/': '2026-12-23',
@@ -14,12 +14,12 @@ export const SERVICE_PAGE_LAST_UPDATED: Record<string, string> = {
   '/services/consulting/': '2026-12-08',
   '/services/education/': '2026-12-14', // 2026-12-14 加 CITG 及學校採購門檻
   '/services/dtspp/':       '2026-12-14', // 2026-12-14 新增
-  '/services/ngo-system/':  '2026-12-14', // 2026-12-14 新增
+  '/services/ngo-system/':  '2026-12-26', // 2026-12-14 新增；2026-12-26 Title/Desc 補「社福機構」
   '/services/ai-training/': '2026-12-14', // 2026-12-14 新增
   '/services/enterprise/':  '2026-12-14', // 2026-12-14 新增
   '/services/healthcare/': '2026-12-08',
-  '/services/seo/':    '2026-12-23',
-  '/services/geo/':    '2026-12-23',
+  '/services/seo/':    '2026-12-26',
+  '/services/geo/':    '2026-12-26',
   '/services/web/':    '2026-12-23',
   '/services/ecommerce/': '2026-12-10',
   '/services/ai/':     '2026-12-10',

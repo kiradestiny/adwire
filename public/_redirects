@@ -15,6 +15,10 @@
 # Pages 唔讀 .htaccess，所以 301 一定要在這裡重寫。
 # 順序：具體路徑先寫，splat 規則最後。
 
+# 已併入免費 SEO／GEO 即時檢測工具（2026-12-26 刪除重複頁面）
+/ai-visibility-check/  /seo-geo-check/  301
+/ai-visibility-check   /seo-geo-check/  301
+
 # 帶年份版本 → 無年份版本（方向必須同 lib/blog-canonical.ts 一致）
 /blog/ai-agent-hong-kong-business-guide-2026/  /blog/ai-agent-hong-kong-business-guide/  301
 /blog/ai-automation-roi-hong-kong-2026/  /blog/ai-automation-roi-hong-kong/  301

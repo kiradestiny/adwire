@@ -29,71 +29,71 @@ const serviceGroups: NavGroup[] = [
   {
     id: "system", label: "系統及網站開發", desc: "系統、App、網站、網店", icon: Layers,
     links: [
-      { name: "系統及 App 開發",   href: "/services/system",     desc: "訂造內部系統及手機 App", icon: Cpu },
-      { name: "CRM 及 ERP 系統", href: "/services/crm-erp",    desc: "Odoo、HubSpot、Dynamics 365", icon: Database },
-      { name: "POS 系統對接",       href: "/services/pos-system", desc: "收銀、庫存及網店同步", icon: Receipt },
-      { name: "會員系統",           href: "/services/membership-system", desc: "積分、優惠券、會員分級", icon: Gift },
-      { name: "物業管理系統",       href: "/services/property-management-system", desc: "管理費、維修、住戶通知", icon: Building },
-      { name: "網頁設計及開發",     href: "/services/web",        desc: "企業官網及收費方案", icon: MonitorSmartphone },
-      { name: "網店及電商開發",     href: "/services/ecommerce",  desc: "Shopify 及訂造網店", icon: ShoppingCart },
+      { name: "系統及 App 開發",   href: "/services/system/",     desc: "訂造內部系統及手機 App", icon: Cpu },
+      { name: "CRM 及 ERP 系統", href: "/services/crm-erp/",    desc: "Odoo、HubSpot、Dynamics 365", icon: Database },
+      { name: "POS 系統對接",       href: "/services/pos-system/", desc: "收銀、庫存及網店同步", icon: Receipt },
+      { name: "會員系統",           href: "/services/membership-system/", desc: "積分、優惠券、會員分級", icon: Gift },
+      { name: "物業管理系統",       href: "/services/property-management-system/", desc: "管理費、維修、住戶通知", icon: Building },
+      { name: "網頁設計及開發",     href: "/services/web/",        desc: "企業官網及收費方案", icon: MonitorSmartphone },
+      { name: "網店及電商開發",     href: "/services/ecommerce/",  desc: "Shopify 及訂造網店", icon: ShoppingCart },
     ],
   },
   {
     id: "ai", label: "AI 及自動化", desc: "AI 工具、自動化、培訓", icon: Bot,
     links: [
-      { name: "AI 解決方案",        href: "/services/ai",           desc: "AI 助手、知識庫、文件處理", icon: Sparkles },
-      { name: "AI Agency 服務",     href: "/services/ai-agency",    desc: "長期 AI 導入夥伴", icon: Handshake },
-      { name: "企業流程自動化",     href: "/services/automation",   desc: "n8n、Make、減少重複工序", icon: Workflow },
-      { name: "WhatsApp Business API", href: "/services/whatsapp-api", desc: "自動回覆、分流、接 CRM", icon: MessageCircle },
-      { name: "企業 AI 培訓",       href: "/services/ai-training",  desc: "Copilot 及 AI 工作坊", icon: GraduationCap },
+      { name: "AI 解決方案",        href: "/services/ai/",           desc: "AI 助手、知識庫、文件處理", icon: Sparkles },
+      { name: "AI Agency 服務",     href: "/services/ai-agency/",    desc: "長期 AI 導入夥伴", icon: Handshake },
+      { name: "企業流程自動化",     href: "/services/automation/",   desc: "n8n、Make、減少重複工序", icon: Workflow },
+      { name: "WhatsApp Business API", href: "/services/whatsapp-api/", desc: "自動回覆、分流、接 CRM", icon: MessageCircle },
+      { name: "企業 AI 培訓",       href: "/services/ai-training/",  desc: "Copilot 及 AI 工作坊", icon: GraduationCap },
     ],
   },
   {
     id: "search", label: "SEO 及 GEO", desc: "Google 及 AI 搜尋曝光", icon: Search,
     links: [
-      { name: "SEO 搜尋引擎優化",   href: "/services/seo", desc: "Google 自然排名及流量", icon: Search },
-      { name: "GEO 優化服務", href: "/services/geo", desc: "令 ChatGPT、Gemini 提到你", icon: BrainCircuit },
+      { name: "SEO 搜尋引擎優化",   href: "/services/seo/", desc: "Google 自然排名及流量", icon: Search },
+      { name: "GEO 優化服務", href: "/services/geo/", desc: "令 ChatGPT、Gemini 提到你", icon: BrainCircuit },
     ],
   },
   {
     id: "marketing", label: "營銷及內容製作", desc: "廣告、社交、KOL、影片", icon: Megaphone,
     links: [
-      { name: "Google 及 Meta 廣告",       href: "/services/ads",             desc: "Meta、Google 廣告代操", icon: TrendingUp },
-      { name: "社交媒體管理",       href: "/services/social",          desc: "IG、Facebook 內容經營", icon: Smartphone },
-      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding", desc: "真人帳號話題推廣", icon: AtSign },
-      { name: "KOL 推廣",       href: "/services/kol",             desc: "KOL／KOC 招募及合作", icon: Star },
-      { name: "短片製作",           href: "/services/video",           desc: "Reels、TikTok、廣告短片", icon: Clapperboard },
-      { name: "AI 影片製作",        href: "/services/ai-video",        desc: "AI 廣告片及微電影", icon: Film },
-      { name: "影片製作及商業攝影",           href: "/services/production",      desc: "企業影片、產品及活動拍攝", icon: Camera },
-      { name: "小紅書及中國市場",   href: "/services/china-market",    desc: "小紅書專業號及推廣", icon: Globe },
-      { name: "香港市場在地化推廣", href: "/services/hong-kong-market", desc: "外地品牌進入香港", icon: MapPin },
+      { name: "Google 及 Meta 廣告",       href: "/services/ads/",             desc: "Meta、Google 廣告代操", icon: TrendingUp },
+      { name: "社交媒體管理",       href: "/services/social/",          desc: "IG、Facebook 內容經營", icon: Smartphone },
+      { name: "Threads 打手及 Seeding", href: "/services/threads-seeding/", desc: "真人帳號話題推廣", icon: AtSign },
+      { name: "KOL 推廣",       href: "/services/kol/",             desc: "KOL／KOC 招募及合作", icon: Star },
+      { name: "短片製作",           href: "/services/video/",           desc: "Reels、TikTok、廣告短片", icon: Clapperboard },
+      { name: "AI 影片製作",        href: "/services/ai-video/",        desc: "AI 廣告片及微電影", icon: Film },
+      { name: "影片製作及商業攝影",           href: "/services/production/",      desc: "企業影片、產品及活動拍攝", icon: Camera },
+      { name: "小紅書及中國市場",   href: "/services/china-market/",    desc: "小紅書專業號及推廣", icon: Globe },
+      { name: "香港市場在地化推廣", href: "/services/hong-kong-market/", desc: "外地品牌進入香港", icon: MapPin },
     ],
   },
   {
     id: "industry", label: "行業及機構方案", desc: "企業、學校、診所、NGO", icon: Building2,
     links: [
-      { name: "企業及集團",     href: "/services/enterprise", desc: "系統整合、SSO、採購文件", icon: Building2 },
-      { name: "學校及教育機構", href: "/services/education",  desc: "QEF 及校務系統", icon: School },
-      { name: "診所及醫療機構", href: "/services/healthcare", desc: "預約、病歷及推廣", icon: Stethoscope },
-      { name: "NGO 及社福機構", href: "/services/ngo-system", desc: "會員、義工系統，社署專項基金", icon: HeartHandshake },
+      { name: "企業及集團",     href: "/services/enterprise/", desc: "系統整合、SSO、採購文件", icon: Building2 },
+      { name: "學校及教育機構", href: "/services/education/",  desc: "QEF 及校務系統", icon: School },
+      { name: "診所及醫療機構", href: "/services/healthcare/", desc: "預約、病歷及推廣", icon: Stethoscope },
+      { name: "NGO 及社福機構", href: "/services/ngo-system/", desc: "會員、義工系統，社署專項基金", icon: HeartHandshake },
     ],
   },
   {
     id: "funding", label: "資助及顧問", desc: "政府資助及企業顧問", icon: Landmark,
     links: [
-      { name: "機構資助總覽",       href: "/funding",             desc: "BUD、QEF、社署基金等一覽", icon: Landmark },
-      { name: "BUD 專項基金供應商", href: "/services/bud-fund",   desc: "按 BUD 要求分項報價", icon: Banknote },
-      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp", desc: "DTSPP 2.0 最新進度", icon: Puzzle },
-      { name: "企業顧問服務",       href: "/services/consulting", desc: "數碼轉型及增長策略", icon: Compass },
+      { name: "機構資助總覽",       href: "/funding/",             desc: "BUD、QEF、社署基金等一覽", icon: Landmark },
+      { name: "BUD 專項基金供應商", href: "/services/bud-fund/",   desc: "按 BUD 要求分項報價", icon: Banknote },
+      { name: "數碼轉型支援先導計劃 2.0", href: "/services/dtspp/", desc: "DTSPP 2.0 最新進度", icon: Puzzle },
+      { name: "企業顧問服務",       href: "/services/consulting/", desc: "數碼轉型及增長策略", icon: Compass },
     ],
   },
 ];
 
 /* 免費工具（選單底部一行，唔佔服務分組位置） */
 const freeTools: { name: string; href: string; icon: LucideIcon }[] = [
-  { name: "SEO／GEO 免費自檢",  href: "/seo-geo-check",             icon: ScanSearch },
-  { name: "Threads 帖文健檢",   href: "/threads-post-check",        icon: ClipboardCheck },
-  { name: "Threads 預算計算器", href: "/threads-budget-calculator", icon: Calculator },
+  { name: "SEO／GEO 免費自檢",  href: "/seo-geo-check/",             icon: ScanSearch },
+  { name: "Threads 帖文健檢",   href: "/threads-post-check/",        icon: ClipboardCheck },
+  { name: "Threads 預算計算器", href: "/threads-budget-calculator/", icon: Calculator },
 ];
 
 const waLink = getWhatsAppUrl("Hello ADWire, 我想查詢增長方案");
@@ -330,14 +330,14 @@ function DesktopServicesPanel({ dark }: { dark: boolean }) {
         ))}
         <span className="flex-1" />
         <Link
-          href="/start"
+          href="/start/"
           prefetch={false}
           className={`text-xs font-semibold ${dark ? "text-[#f5a623] hover:text-white" : "text-[#0f4c81] hover:text-[#f5a623]"}`}
         >
           唔知揀邊項？幫你配對方案
         </Link>
         <Link
-          href="/services"
+          href="/services/"
           prefetch={false}
           className={`ml-2 flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
             dark ? "border-white/25 text-white/80 hover:bg-white/10" : "border-[#0f4c81]/25 text-[#0f4c81] hover:bg-[#0f4c81]/[0.06]"
@@ -438,7 +438,7 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
         >
           <Link
             ref={servicesTriggerRef}
-            href="/services"
+            href="/services/"
             prefetch={false}
             aria-haspopup="true"
             aria-expanded={servicesOpen}
@@ -493,10 +493,10 @@ function NavContent({ variant, onMobileOpen }: NavContentProps) {
           </div>
         </div>
 
-        <NavLink href="/portfolio" dark={dark}>成功案例</NavLink>
-        <NavLink href="/about"     dark={dark}>關於我們</NavLink>
-        <NavLink href="/blog"      dark={dark}>增長洞察 Blog</NavLink>
-        <NavLink href="/contact"   dark={dark}>聯絡我們</NavLink>
+        <NavLink href="/portfolio/" dark={dark}>成功案例</NavLink>
+        <NavLink href="/about/"     dark={dark}>關於我們</NavLink>
+        <NavLink href="/blog/"      dark={dark}>增長洞察 Blog</NavLink>
+        <NavLink href="/contact/"   dark={dark}>聯絡我們</NavLink>
 
         {/* 分隔線（裝飾性） */}
         <div className={`h-5 w-px mx-1 ${dark ? "bg-white/15" : "bg-gray-200"}`} aria-hidden="true" />
@@ -888,7 +888,7 @@ export default function Navbar() {
                 })}
               </ul>
               <Link
-                href="/services"
+                href="/services/"
                 onClick={() => setIsOpen(false)}
                 className="mt-3 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-dashed
                   border-[#0f4c81]/30 text-[#0f4c81] text-sm font-semibold active:bg-[#0f4c81]/[0.06]"
@@ -929,7 +929,7 @@ export default function Navbar() {
 
             {/* ── 唔知揀邊項 + 免費工具 ── */}
             <Link
-              href="/start"
+              href="/start/"
               onClick={() => setIsOpen(false)}
               className="mt-2 flex items-center justify-between px-4 py-3 rounded-2xl bg-[#f5a623]/10 active:bg-[#f5a623]/20"
             >
@@ -955,10 +955,10 @@ export default function Navbar() {
             <p className="px-1 pt-3 pb-1 text-xs font-bold tracking-wide text-gray-400">了解 ADWire</p>
             {/* ── 主導航項目 ── */}
             {[
-              { href: "/portfolio", label: "成功案例",    emoji: "🏆" },
-              { href: "/about",     label: "關於我們",    emoji: "👥" },
-              { href: "/blog",      label: "增長洞察 Blog", emoji: "💡" },
-              { href: "/contact",   label: "聯絡我們",    emoji: "📩" },
+              { href: "/portfolio/", label: "成功案例",    emoji: "🏆" },
+              { href: "/about/",     label: "關於我們",    emoji: "👥" },
+              { href: "/blog/",      label: "增長洞察 Blog", emoji: "💡" },
+              { href: "/contact/",   label: "聯絡我們",    emoji: "📩" },
             ].map(({ href, label, emoji }) => (
               <Link
                 key={href}

@@ -798,7 +798,7 @@ export default function PortfolioContent({ cases }: PortfolioContentProps) {
                 <ArrowUpRight size={18} />
               </a>
               <Link
-                href="/services"
+                href="/services/"
                 className="inline-flex items-center justify-center gap-2 liquid-glass text-white font-semibold px-8 py-4 rounded-2xl transition-all duration-300 hover:liquid-glass-hover text-base"
               >
                 探索服務方案

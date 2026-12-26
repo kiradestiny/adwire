@@ -279,7 +279,7 @@ export default function HeroSection() {
                 保留原有「討論你的項目」直接查詢入口，不強迫所有人答問卷。 */}
             <div className="flex flex-col sm:flex-row gap-4 mb-4 animate-fade-in-up" data-mobile-visible="true" style={{ animationDelay: "0.6s", opacity: 0 }}>
               <Link
-                href="/start"
+                href="/start/"
                 prefetch={false}
                 aria-label="找出適合你的方案與預算"
                 className="group relative px-8 py-4 bg-[#f5a623] text-white font-bold rounded-full overflow-hidden transition-all duration-300 flex items-center justify-center gap-2
@@ -294,7 +294,7 @@ export default function HeroSection() {
               </Link>
 
               <Link
-                href="/contact"
+                href="/contact/"
                 prefetch={false}
                 aria-label="討論你的項目"
                 className="group px-8 py-4 liquid-glass text-white font-bold rounded-full
@@ -311,7 +311,7 @@ export default function HeroSection() {
             {/* 次入口（文字連結）：保留原有「探索服務方案」，另加案例入口 */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 animate-fade-in-up" data-mobile-visible="true" style={{ animationDelay: "0.65s", opacity: 0 }}>
               <Link
-                href="/services"
+                href="/services/"
                 prefetch={false}
                 aria-label="探索服務方案"
                 className="group inline-flex items-center gap-1 text-sm font-medium text-gray-300 hover:text-white transition-colors duration-200"

@@ -177,13 +177,13 @@ export default function AboutContent() {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/contact"
+                href="/contact/"
                 className="inline-flex items-center gap-2 bg-[#f5a623] hover:bg-[#e59815] text-[#0f4c81] font-bold px-7 py-3.5 rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
               >
                 討論你的項目 <ArrowRight size={17} />
               </Link>
               <Link
-                href="/portfolio"
+                href="/portfolio/"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-7 py-3.5 rounded-full transition-colors duration-200"
               >
                 查看成功案例
@@ -467,7 +467,7 @@ export default function AboutContent() {
               ))}
             </div>
             <Link
-              href="/portfolio"
+              href="/portfolio/"
               className="inline-flex items-center gap-2 bg-[#f5a623] hover:bg-[#e59815] text-[#0f4c81] font-bold px-7 py-3.5 rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-lg"
             >
               查看成功案例 <ArrowRight size={17} />
@@ -605,7 +605,7 @@ export default function AboutContent() {
                 WhatsApp 查詢
               </a>
               <Link
-                href="/contact"
+                href="/contact/"
                 className="inline-flex items-center gap-2 bg-[#f5a623] hover:bg-[#e59815] text-[#0f4c81] font-bold px-6 py-3 rounded-full transition-colors duration-200"
               >
                 聯絡我們 <ArrowRight size={16} />

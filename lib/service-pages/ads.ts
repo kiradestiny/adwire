@@ -215,6 +215,8 @@ export const ADS_PAGE: ServicePageData = {
     { href: "/services/web/", title: "高轉換 Landing Page", desc: "廣告流量要有一個會轉換的落點。" },
     { href: "/services/ai-video/", title: "AI 影片及廣告素材", desc: "大量素材版本，加快 A/B 測試。" },
     { href: "/services/social/", title: "社交媒體代管", desc: "IG／FB 內容經營與廣告配合。" },
+    { href: "/blog/google-ads-hong-kong-cost-cpc-budget-guide/", title: "Google Ads 香港收費及防燒錢清單", desc: "拆解點擊成本、代操費結構及帳戶擁有權檢查。" },
+    { href: "/blog/hong-kong-agency-types-how-to-choose/", title: "香港廣告公司四類點樣揀", desc: "比較 4As、數碼營銷公司、製作公司及專項顧問。" },
     { href: "/blog/google-meta-ads-guide/", title: "Google 及 Meta 廣告指南", desc: "兩大平台的分別及揀選方法。" },
     { href: "/blog/ai-manage-meta-google-ads/", title: "用 AI 管理廣告", desc: "AI 工具點樣幫手優化 Meta 及 Google 廣告。" },
     { href: "/blog/google-ads-medical-aesthetics-policy-hong-kong-2027/", title: "醫美及診所廣告政策", desc: "2027 Google Ads 拒登、MDACS 及診所牌照要點。" },

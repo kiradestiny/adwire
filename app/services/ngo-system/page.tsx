@@ -7,9 +7,9 @@ import { NGO_SYSTEM_PAGE } from "@/lib/service-pages/ngo-system";
 
 // 2026-12-14 新增（大客及資助內容第 2 批）
 const PATH = "/services/ngo-system/";
-const TITLE = "NGO 系統開發：社署專項基金 IT 項目支援";
+const TITLE = "社福機構及 NGO 系統開發｜會員義工系統與專項基金";
 const DESCRIPTION =
-  "為 NGO 及社福機構開發會員、義工、活動報名及內部管理系統，協助社署專項基金 IT 項目的技術部分、預算及報價，配合 SRAA 及 PIA。AI 及系統項目 HK$50,000 起。";
+  "社福機構及 NGO 系統開發：訂造會員、義工、活動報名及預約系統，協助社署專項基金 IT 項目技術部分、預算及報價，配合 SRAA 及 PIA 要求。AI 及系統項目 HK$50,000 起。";
 const IMAGE = NGO_SYSTEM_PAGE.heroImage.src;
 const SHARE_IMAGE = { url: "https://adwire.com.hk/adwire_ogimage.png", width: 1200, height: 634, alt: "ADWire Agency" };
 

@@ -40,12 +40,12 @@ export const GEO_PAGE: ServicePageData = {
           "Google AI Overview 會直接撮寫答案，排首頁但內容結構散亂仍可能唔被引用。透過重寫問題導向段落、真實數據表及 FAQ／Service Schema，可以爭取成為 AI 摘要的引用來源。",
       },
       {
-        label: "想先免費測試自己品牌喺 AI 搜尋有冇出現",
+        label: "想先免費測試自己網站嘅 SEO 同 AI 搜尋就緒程度",
         verdict: "fit",
         answer:
-          "你可以直接用我們建立的 AI 品牌可見度檢查工具，或 WhatsApp 傳網址給我們做人工深度抽測。",
-        href: "/ai-visibility-check/",
-        hrefLabel: "免費檢查 AI 品牌可見度",
+          "你可以直接用我們建立的免費 SEO／GEO 網站即時檢測工具，或 WhatsApp 傳網址給我們做人工深度抽測。",
+        href: "/seo-geo-check/",
+        hrefLabel: "免費 SEO／GEO 網站自檢",
       },
       {
         label: "網站連傳統 Google 搜尋都未收錄好",
@@ -251,7 +251,7 @@ export const GEO_PAGE: ServicePageData = {
   },
 
   related: [
-    { href: "/ai-visibility-check/", title: "免費 AI 品牌可見度檢查工具", desc: "即場輸入你的公司名及網址，檢視網站的 AI 搜尋就緒程度。" },
+    { href: "/seo-geo-check/", title: "免費網站 SEO／GEO 即時自檢工具", desc: "即場輸入網址，實時檢查網站 SEO 架構、追蹤碼及 AI 搜尋就緒程度。" },
     { href: "/services/seo/", title: "香港 SEO 及 GEO 整合服務", desc: "了解傳統搜尋引擎優化如何與 GEO 協同運作。" },
     { href: "/blog/seo-vs-geo/", title: "SEO 與 GEO 有乜分別？", desc: "深入拆解兩者分工、衡量指標及香港中小企優先次序。" },
     { href: "/blog/aeo-answer-engine-optimization-hong-kong/", title: "AEO 解答引擎優化指南", desc: "了解 AEO／GEO 如何影響 Google AI Overview 與語音／AI 回答。" },

@@ -444,7 +444,7 @@ export default async function BlogPost({
             </Link>
             <ChevronRight size={14} className="text-gray-300" />
             <Link
-              href="/blog"
+              href="/blog/"
               className="hover:text-[#0f4c81] transition-colors"
             >
               增長洞察 Blog
@@ -462,7 +462,7 @@ export default async function BlogPost({
         {/* ── 文章 Header ── */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <Link
-            href="/blog"
+            href="/blog/"
             className="inline-flex items-center gap-2 text-gray-400 hover:text-[#0f4c81] mb-6 transition-colors text-sm"
           >
             <ArrowLeft size={16} /> 返回所有文章

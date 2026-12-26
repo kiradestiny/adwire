@@ -380,7 +380,7 @@ function LeadMagnetForm() {
           <span>
             我同意 ADWire 就此事與我聯絡。我們會依《個人資料（私隱）條例》處理你的資料，
             詳見
-            <Link href="/privacy" prefetch={false} className="text-[#0f4c81] underline mx-1">
+            <Link href="/privacy/" prefetch={false} className="text-[#0f4c81] underline mx-1">
               私隱政策
             </Link>
             。

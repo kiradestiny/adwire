@@ -134,7 +134,7 @@ export default function FAQSection({ faqs }: FAQSectionProps) {
               WhatsApp 即時咨詢
             </Link>
             <Link
-              href="/contact"
+              href="/contact/"
               className="px-6 py-3 border border-[#0f4c81] text-[#0f4c81] font-bold rounded-full hover:bg-blue-50 transition-all flex items-center justify-center"
             >
               填寫表格聯絡我們
